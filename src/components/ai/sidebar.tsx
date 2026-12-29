@@ -93,7 +93,7 @@ export default function AiSidebar(props: Props) {
 
   return (
     <aside
-      className={`scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+      className={`relative z-40 scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
         ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
       <SnackBar ref={snackbarRef} />

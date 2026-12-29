@@ -99,12 +99,13 @@ export default function SidebarProfile({
           role="menu"
           aria-label="Account"
           className={
-            "absolute z-10 flex min-w-44 flex-col rounded-md border border-border bg-surface py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)] " +
+            "absolute z-50 flex min-w-44 flex-col rounded-md border border-border bg-surface py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)] " +
             (isDesktop ? "bottom-full left-0 mb-1 w-full" : "top-full right-0 mt-1 w-44")
           }>
           <Link
             role="menuitem"
             href="/settings"
+            onClick={() => setMenuOpen(false)}
             className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
             <IconSettings size={18} aria-hidden />
             Settings
@@ -112,6 +113,7 @@ export default function SidebarProfile({
           <Link
             role="menuitem"
             href="/settings?section=billing"
+            onClick={() => setMenuOpen(false)}
             className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
             <IconReceipt2 size={18} aria-hidden />
             Billing
@@ -119,6 +121,7 @@ export default function SidebarProfile({
           <Link
             role="menuitem"
             href="/users/me"
+            onClick={() => setMenuOpen(false)}
             className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
             <IconUserCircle size={18} aria-hidden />
             My profile
