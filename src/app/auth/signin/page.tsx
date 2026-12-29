@@ -22,7 +22,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 //Modules imports
 import { signInModule } from "@/modules/auth.module";
 import { verifyModule } from "@/modules/auth.module";
-import { postLoginPath, rememberLoginNext } from "@/utils/safe-path";
+import { authSwitchPath, postLoginPath, rememberLoginNext } from "@/utils/safe-path";
 
 export default function LogInPage() {
   //Next setup
@@ -129,7 +129,7 @@ export default function LogInPage() {
               <p>
                 Don&apos;t have an account {" "}
                 <Link
-                href="/auth/signup"
+                href={authSwitchPath("/auth/signup")}
                 className="text-sky-600 duration-200 hover:text-blue-400">
                   Sign up
                 </Link> 

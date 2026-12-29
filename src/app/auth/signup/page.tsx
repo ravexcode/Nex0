@@ -21,7 +21,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 
 //Actions imports
 import { signUpModule, verifyModule } from "@/modules/auth.module";
-import { postLoginPath, rememberLoginNext } from "@/utils/safe-path";
+import { authSwitchPath, postLoginPath, rememberLoginNext } from "@/utils/safe-path";
 
 export default function RegisterPage() {
   //NextJS Setup
@@ -159,7 +159,7 @@ export default function RegisterPage() {
             <p>
               Don&apos;t have an account {" "}
                <Link
-               href="/auth/signin"
+               href={authSwitchPath("/auth/signin")}
                className="text-sky-600 duration-200 hover:text-blue-400">
                 Sign in
               </Link> 

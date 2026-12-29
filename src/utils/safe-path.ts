@@ -16,9 +16,19 @@ const LOGIN_NEXT_KEY = "nexzero_login_next";
 
 export function rememberLoginNext(next?: string | null) {
   if (typeof window === "undefined") return;
-  const safe = safeInternalPath(next ?? new URLSearchParams(window.location.search).get("next"));
+  const candidate = next ?? new URLSearchParams(window.location.search).get("next");
+  if (!candidate) return;
+  const safe = safeInternalPath(candidate);
   if (safe) sessionStorage.setItem(LOGIN_NEXT_KEY, safe);
   else sessionStorage.removeItem(LOGIN_NEXT_KEY);
+}
+
+export function authSwitchPath(path: string) {
+  if (typeof window === "undefined") return path;
+  const next = safeInternalPath(
+    new URLSearchParams(window.location.search).get("next") ?? sessionStorage.getItem(LOGIN_NEXT_KEY)
+  );
+  return next ? `${path}?next=${encodeURIComponent(next)}` : path;
 }
 
 export function postLoginPath(explicit?: string | null) {
