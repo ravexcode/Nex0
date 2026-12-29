@@ -85,4 +85,18 @@ export default interface Team {
   created_at: string;
   ERD?: Node[];
   ERD_connections?: Edge[];
+  is_private?: boolean;
+  flowchart?: {
+    nodes: Node[];
+    edges: Edge[];
+  };
+  github?: {
+    owner: string;
+    repo: string;
+    mode: "live" | "mock";
+  } | null;
+  slack?: {
+    channel: string;
+    mode: "live" | "mock";
+  } | null;
 }

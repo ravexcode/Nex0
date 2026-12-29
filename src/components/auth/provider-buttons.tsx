@@ -1,4 +1,3 @@
-//React imports
 import { IconBrandGithubFilled, IconBrandGitlab, IconBrandGoogleFilled, IconZoomCancel } from "@tabler/icons-react";
 import { oauthRedirectRequest } from "@/client/auth";
 
@@ -27,27 +26,30 @@ export default function ProviderButton(props: {
       goToProviderAuth();
     }}
     disabled={props.toggled ? false : true}
-    className="bg-neutral-900 flex gap-2 text-lg font-bold rounded-full justify-center items-center w-full py-2 cursor-pointer duration-500 hover:-translate-y-0.5 hover:bg-main shadow-md disabled:grayscale disabled:hover:bg-black disabled:cursor-wait disabled:hover:scale-100 disabled:brightness-80 disabled:duration-100">
+    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-surface-hover py-2 text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60">
       {
         props.provider === "Github" ? (
           <IconBrandGithubFilled
-          size={20}/>
+          size={18}
+          aria-hidden />
         ) : props.provider === "Google" ? (
           <IconBrandGoogleFilled
-          size={20}/>
+          size={18}
+          aria-hidden />
         ) : props.provider === "Gitlab" ? (
           <IconBrandGitlab
-          size={20}/>
+          size={18}
+          aria-hidden />
         ) : (
           <IconZoomCancel
-          size={20}/>
+          size={18}
+          aria-hidden />
         )
       }
 
-      <p
-      className="font-medium tracking-wide">
+      <span>
         { props.provider }
-      </p>
+      </span>
     </button>
   )
 }

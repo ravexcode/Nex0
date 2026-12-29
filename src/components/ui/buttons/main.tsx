@@ -13,6 +13,7 @@ export default function MainButton(props: Props) {
     <button
     type={props.type || "button"}
     disabled={props.isLoading || props.isDisabled}
+    aria-busy={props.isLoading || undefined}
     onClick={() => {
       if(props.action) {
         props.action();
@@ -20,8 +21,11 @@ export default function MainButton(props: Props) {
 
       return ;
     }}
-    className={"bg-main rounded-md p-2 text-sm duration-400 cursor-pointer active:bg-main/60 active:scale-95 hover:bg-main/60 disabled:grayscale disabled:hover:bg-main " + props.className + " " + props.size + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading && "disabled:cursor-wait") }>
-      { props.children }
+    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md bg-stone-100 p-2 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 " + props.className + " " + props.size + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading && "disabled:cursor-wait") }>
+      {props.isLoading && (
+        <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-background/30 border-t-[#010101]" aria-hidden />
+      )}
+      {props.children}
     </button>
   )
 }

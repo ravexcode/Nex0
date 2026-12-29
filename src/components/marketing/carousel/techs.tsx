@@ -37,7 +37,7 @@ export default function TechCarousel() {
             <Link 
               href={icon.url}
               key={`carousel-${icon.alt}-${index}`}
-              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-all duration-300"
+              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
             >
               <Image
                 src={icon.src}

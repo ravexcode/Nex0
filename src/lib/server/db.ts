@@ -1,5 +1,6 @@
 //We use Supabase for SQL DataBase
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createLocalClient, localStoreEnabled } from "@/lib/server/local-db";
 
 //Function that checks if we have URL and ANON KEY
 function getSupabaseData() {
@@ -15,10 +16,15 @@ function getSupabaseData() {
   throw new Error("Supabase URL or ANON Key not found");
 }
 
-//Create the supabase client
-const supabase = createClient(
-  getSupabaseData().url,
-  getSupabaseData().key
-);
+// Local JSON store keeps the app usable when Supabase is only a placeholder.
+const supabase = (
+  localStoreEnabled()
+    ? createLocalClient()
+    : createClient(
+      getSupabaseData().url,
+      getSupabaseData().key
+    )
+) as unknown as SupabaseClient;
+
 //Exports the supabase client
 export default supabase

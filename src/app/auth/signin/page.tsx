@@ -44,22 +44,24 @@ export default function LogInPage() {
   }, [router]);
 
   return (
-    <div className="bg-background min-h-screeb grid grid-rows-[1fr_auto]">
+    <div className="grid min-h-screen grid-rows-[1fr_auto] bg-background">
         <SnackBar
         ref={snackbar} />
 
         <main
-        className="flex justify-start items-center w-full min-h-screen relative">
+        id="content"
+        className="relative flex min-h-screen w-full items-center justify-start">
 
           <section
-          className="bg-linear-to-t from-black to-neutral-900 w-full lg:w-max lg:min-w-150 p-10 h-full z-2 flex flex-col justify-center items-center relative">
+          className="relative z-2 flex h-full w-full flex-col items-center justify-center border-border bg-background p-6 sm:p-10 lg:w-max lg:min-w-150 lg:border-r">
             <Link
             href="/"
-            className="absolute top-2 left-2 p-2 rounded-full duration-300 hover:bg-white/15">
+            aria-label="Back to home"
+            className="absolute left-3 top-3 flex h-11 w-11 items-center justify-center rounded-md text-text transition-colors duration-150 hover:bg-white/8">
               <IconArrowLeft
-              size={25}
-              stroke={2.5}
-              color="whitesmoke" />
+              size={22}
+              stroke={2}
+              aria-hidden />
             </Link>
 
             <AuthForm
@@ -78,7 +80,7 @@ export default function LogInPage() {
 
               <div
               className="flex flex-col gap-3 w-full justify-center items-center">
-                <p>Sign in with</p>
+                <p className="text-sm text-text-secondary">Sign in with</p>
                 <ProviderButton
                 provider="Github"
                 toggler={setIsFormDisponible}
@@ -94,13 +96,13 @@ export default function LogInPage() {
               </div>
 
               <div className="flex items-center w-full my-6">
-                <div className="flex-1 h-px bg-gray-300"></div>
+                <div className="h-px flex-1 bg-border"></div>
                 
-                <p className="px-4 text-center whitespace-nowrap">
+                <p className="whitespace-nowrap px-4 text-center text-sm text-text-secondary">
                   Or
                 </p>
                 
-                <div className="flex-1 h-px bg-gray-300"></div>
+                <div className="h-px flex-1 bg-border"></div>
               </div>
 
               <Input
@@ -123,22 +125,21 @@ export default function LogInPage() {
             </AuthForm>
 
             <div
-            className="max-w-100 text-text flex flex-col justify-center z-2 animate-fade-in-up text-center tracking-wide">
+            className="z-2 flex max-w-100 flex-col justify-center text-center text-sm text-text-secondary">
               <p>
-                Don&apos;t have an account {" "}
+                Don&apos;t have an account{" "}
                 <Link
                 href="/auth/signup"
-                className="text-sky-600 duration-200 hover:text-blue-400">
+                className="text-text underline-offset-4 transition-colors duration-150 hover:underline">
                   Sign up
-                </Link> 
+                </Link>
               </p>
 
               <p>
-                By logging in you agree to our {" "}
+                By logging in you agree to our{" "}
                 <Link
-                download={true}
                 href="/legal/tos"
-                className="text-sky-600 duration-200 hover:text-blue-400">
+                className="text-text underline-offset-4 transition-colors duration-150 hover:underline">
                   Terms of service
                 </Link>
               </p>
@@ -147,14 +148,10 @@ export default function LogInPage() {
           </section>
 
           <section
-          className="relative w-full h-full overflow-hidden animate-fade-in hidden lg:flex items-start justify-center text-text text-center">
+          className="relative hidden h-full w-full items-start justify-center overflow-hidden bg-background text-center text-text lg:flex">
             <div
-            className="w-[150%] aspect-square rounded-full absolute top-1/4 left-1/2 -translate-x-1/2 bg-blue-950/40 flex items-center justify-center blur-3xl animate-pulse">
-              <div
-              className="w-8/10 aspect-square rounded-full bg-blue-600/40 flex items-center justify-center">
-                <div className="w-7/10 aspect-square rounded-full bg-blue-500/40"> </div>
-              </div>
-            </div>
+            className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-main/15 blur-3xl"
+            aria-hidden />
 
             <div
             className="my-auto py-10 z-5">

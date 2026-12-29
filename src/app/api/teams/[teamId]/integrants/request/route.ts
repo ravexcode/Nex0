@@ -60,6 +60,8 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     //Verifies if the user is in the team
     if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You aren't in the team");
 
+    if(team.is_private) return unauthorizedErrorHandler("Private projects do not accept new members");
+
     //Searchs the user
     const { data: requested, error: getRequestedError } = await supabase
     .from("profiles")
@@ -71,8 +73,10 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     if(!requested) return notFoundErrorHandler("Profile don't found");
     if(getRequestedError) return supabaseErrorHandler(getRequestedError);
     
-    for(let i = 0; i >= requested.requests.length; i++) {
-      if(requested.request[i].id === team.id) return errorTemplate(
+    const pending = Array.isArray(requested.request) ? requested.request : [];
+
+    if (pending.some((item: { id?: string | number }) => String(item.id) === String(teamId))) {
+      return errorTemplate(
         "User already requested",
         "Conflict",
         409
@@ -88,7 +92,7 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
       subject: "Request recivied",
       react: RequestTemplate({
         username: requested.display_name,
-        link: `${process.env.API_URL ?? "http://localhost:3000"}/teams/${teamId}/accept-request`
+        link: `${process.env.API_URL ?? "http://localhost:7000"}/projects/${teamId}/accept-request`
       })
     });
 
@@ -99,8 +103,8 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     const { error: saveRequestError } = await supabase
     .from("profiles")
     .update({
-      requests: [
-        ...requested.requests || [],
+      request: [
+        ...pending,
         {
           name: team.name,
           id: teamId,
@@ -108,7 +112,7 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
         }
       ]
     })
-    .eq("id", user.id);
+    .eq("id", requested.id);
 
     if(saveRequestError) return supabaseErrorHandler(saveRequestError);
 

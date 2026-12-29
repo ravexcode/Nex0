@@ -20,7 +20,7 @@ export default function CreatorForm(props: CreatorFormProps) {
       e.nativeEvent.stopImmediatePropagation();
       e.stopPropagation();
     }}
-    className={"animate-fade-in-up w-100 rounded-lg px-6 py-4 flex flex-col justify-center items-center my-auto text-text " + (props.bgColor ?? "bg-neutral-900")}>
+    className={"animate-fade-in-up mx-4 flex w-full max-w-100 min-w-0 flex-col items-center justify-center rounded-lg px-6 py-4 my-auto text-text " + (props.bgColor ?? "bg-surface")}>
 
       <h2
       className="text-lg w-full text-start mb-3">
@@ -34,7 +34,7 @@ export default function CreatorForm(props: CreatorFormProps) {
         onClick={() => {
           if (props.hideAction) props.hideAction();
         }}
-        className="px-4 py-1 rounded-md bg-neutral-800 duration-200 hover:brightness-80 cursor-pointer">
+        className="px-4 py-1 rounded-md bg-surface-hover duration-200 hover:brightness-80 cursor-pointer">
           Cancel
         </button>
 

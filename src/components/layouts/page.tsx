@@ -1,4 +1,3 @@
-//Prebuit ui imports
 import Header from "@/components/ui/header";
 import Footer from "@/components/ui/footer";
 
@@ -9,10 +8,12 @@ export default function PageLayout({
 }) {
   return (
     <div
-    className="min-h-screen grid grid-rows-[auto_1fr_auto] text-text bg-background">
+    className="grid min-h-screen grid-rows-[auto_1fr_auto] bg-background text-text">
       <Header />
 
-        {children}
+        <div id="content">
+          {children}
+        </div>
 
       <Footer />
     </div>

@@ -1,7 +1,5 @@
-//Next imports
 import Link from "next/link";
 
-//Icon interface
 export interface IconProps {
   action: string;
   name: string;
@@ -11,14 +9,16 @@ export interface IconProps {
   key?: number | string;
 }
 
-//Icon button component
 export default function Icon(props : IconProps) {
   return (
     <Link
     href={props.action}
-    className={"flex items-center gap-1.5 py-1.5 px-2 rounded-sm hover:bg-blue-900 cursor-pointer transition focus:outline-none opacity-90 duration-200 w-full " + (props.disabled && "grayscale brightness-50 pointer-events-none ") + (props.isDisplayed ? " justify-start" : " justify-center")}>
+    aria-label={props.name}
+    title={props.name}
+    aria-disabled={props.disabled || undefined}
+    className={"flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-stone-300 transition-[background-color,color] duration-150 hover:bg-sidebar-hover hover:text-text " + (props.disabled && "pointer-events-none opacity-40 ") + (props.isDisplayed ? " w-full justify-start" : " w-10 justify-center md:w-full")}>
       {props.children}
-      {props.isDisplayed && <span className="text-sm animate-fade-in-right"> {props.name} </span>}
+      {props.isDisplayed && <span className="text-sm"> {props.name} </span>}
     </Link>
   )
 }

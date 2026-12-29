@@ -28,7 +28,7 @@ export default function OptionsInput(props: Props) {
       </label>
 
       <div
-      className={"w-full flex items-center rounded-sm px-3 py-2 text-sm focus:outline-none mb-1 text-text/80 border border-transparent duration-300 " + ( visible ? "brightness-75" : "hover:border-main" ) + " " + ( props.bgColor ?? "bg-neutral-800" ) }
+      className={"w-full flex items-center rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-300 " + ( visible ? "brightness-75" : "hover:border-main" ) + " " + ( props.bgColor ?? "bg-surface-hover" ) }
       onClick={() => setVisible(p => p ? false : true)}>
         { props.value }
 
@@ -40,12 +40,12 @@ export default function OptionsInput(props: Props) {
       {
         visible &&
           <div
-          className="absolute top-1/1 left-0 rounded-md border border-neutral-800 bg-neutral-900 text-sm flex flex-col items-center justify-center text-start w-full cursor-pointer z-5 overflow-y-auto max-h-50">
+          className="absolute top-1/1 left-0 rounded-md border border-border bg-surface text-sm flex flex-col items-center justify-center text-start w-full cursor-pointer z-5 overflow-y-auto max-h-50">
             {
               props.options.map(opt =>
                 <p
                 key={opt}
-                className="w-full px-3 py-2 duration-300 hover:bg-neutral-800 flex gap-2 items-center justify-between"
+                className="w-full px-3 py-2 duration-300 hover:bg-surface-hover flex gap-2 items-center justify-between"
                 onClick={() => {
                   props.onChange(opt);
                   setVisible(false);

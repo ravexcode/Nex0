@@ -195,7 +195,7 @@ export default function Page(){
   return (
     team && user ? (
       <div
-      className="grid grid-cols-[auto_1fr] w-screen h-screen overflow-hidden bg-background text-text">
+      className="app-shell w-screen h-screen overflow-hidden bg-background text-text">
         <SnackBar
         ref={snackbar} />
 
@@ -223,7 +223,7 @@ export default function Page(){
           <CreatorForm
           action={async(e) => { await save_integrant(e) }}
           title="Add a new teammate"
-          actionIsDisabled={formDisabled || !found || found.length < 1}
+          actionIsDisabled={formDisabled || !added || added.length < 1}
           hideAction={() => toggleOverlay(addIntgForm)}
           confirmMessage="Request integrant">
 
@@ -242,7 +242,7 @@ export default function Page(){
                 searchUsersHandler();
               }
             }}
-            className="w-full text-sm rounded-md bg-neutral-800 p-2 mt-1 border border-transparent outline-none duration-300 focus:border-main hover:bg-neutral-800/50 focus:hover:bg-neutral-800"
+            className="w-full text-sm rounded-md bg-surface-hover p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main hover:bg-surface-hover/50 focus:hover:bg-surface-hover"
             placeholder="Crtl + Enter" />
 
             <label
@@ -250,13 +250,13 @@ export default function Page(){
               Users found
             </label>
             <section
-            className="w-full rounded-md bg-neutral-800/50 py-2 mb-3">
+            className="w-full rounded-md bg-surface-hover/50 py-2 mb-3">
               {
                 found && found.length > 0 ? found.map((user, index) =>
                   <button
                   type="button"
                   key={index}
-                  className="w-full text-sm p-2 hover:bg-black/20 cursor-pointer text-start"
+                  className="w-full text-sm p-2 hover:bg-background/20 cursor-pointer text-start"
                   onClick={() => {
                     setAdded(prev => prev ? [
                       ...prev,
@@ -299,13 +299,13 @@ export default function Page(){
               Integrants to request
             </label>
             <section
-            className="w-full rounded-md bg-neutral-800/50 py-2 mb-4">
+            className="w-full rounded-md bg-surface-hover/50 py-2 mb-4">
               {
                 added && added.length > 0 ? added.map((user, index) =>
                   <button
                   type="button"
                   key={index}
-                  className="w-full text-sm p-2 hover:bg-black/20 cursor-pointer text-start"
+                  className="w-full text-sm p-2 hover:bg-background/20 cursor-pointer text-start"
                   onClick={() => {
                     setAdded(prev => prev?.filter((_, int_index) => int_index !== index));
                   }}>
@@ -331,7 +331,7 @@ export default function Page(){
         team={team} />
 
         <main
-        className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-18 bg-background relative flex flex-col justify-start items-start">
+        className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-4 md:px-10 bg-background relative flex flex-col justify-start items-start">
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
           </div>
@@ -366,9 +366,9 @@ export default function Page(){
 
           {/* Integrants section */}
           <section
-          className="w-full border border-neutral-800 bg-neutral-950 backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
+          className="w-full border border-border bg-surface backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
             <header
-            className="px-6 py-4 border-b border-neutral-800 bg-neutral-950 flex justify-between items-center">
+            className="px-6 py-4 border-b border-border bg-surface flex justify-between items-center">
               <h3
               className="text-xl font-semibold text-white">
                 Project integrants: {team.integrants?.length || 0}
@@ -381,50 +381,44 @@ export default function Page(){
                   { team.integrants.map((member: IntegrantData) => (
                     <li
                     key={member.id}
-                    className="flex gap-4 py-3 px-2 rounded-lg transition-colors hover:bg-white/5 items-center group">
-                      {/* Member profile picture */}
-                      <div className="flex items-center gap-3">
-                        {
-                          member.avatar_url ? (
-                          <Image
-                          src={member.avatar_url}
-                          alt={member.username + " profile picture"}
-                          width={50}
-                          height={50}
-                          className="w-9 rounded-full"
-                          loading="eager" />
-                          ) : (
-                            <IconUserCircle
-                            size={30}
-                            stroke={1.5} />
-                          )
-                        }
-                        <span className="font-medium text-neutral-200 group-hover:text-blue-500 transition-colors">
-                          {member.username}
-                        </span>
+                    className="flex items-center gap-4 rounded-lg px-2 py-3 transition-colors hover:bg-surface-hover">
+                      {
+                        member.avatar_url ? (
+                        <Image
+                        src={member.avatar_url}
+                        alt={member.username + " profile picture"}
+                        width={50}
+                        height={50}
+                        className="h-9 w-9 shrink-0 rounded-full object-cover"
+                        loading="eager" />
+                        ) : (
+                          <IconUserCircle
+                          size={30}
+                          stroke={1.5}
+                          className="shrink-0" />
+                        )
+                      }
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-text">{member.username}</p>
+                        <p className="truncate text-sm text-text-secondary">{member.email}</p>
                       </div>
 
-                      <span className="font-light text-neutral-400 truncate text-sm">
-                        {member.email}
-                      </span>
-
-                        {/* Member role */}
-                      <div className="flex items-center gap-2">
-                        {member.type === "admin" ? (
+                      <div className="flex shrink-0 items-center gap-2">
+                        {member.type === "owner" || member.type === "admin" ? (
                           <>
                             <IconShieldCheck
                             size={16}
                             stroke={2}
-                            className="text-green-500" />
-                            <span className="text-xs font-semibold text-green-500 uppercase">Admin</span>
+                            className="text-success" />
+                            <span className="text-xs font-semibold uppercase text-success">{member.type === "owner" ? "Owner" : "Admin"}</span>
                           </>
                         ) : (
                           <>
                             <IconShield
                             size={16}
                             stroke={2}
-                            className="text-blue-400" />
-                            <span className="text-xs font-semibold text-blue-400 uppercase">Member</span>
+                            className="text-text-secondary" />
+                            <span className="text-xs font-semibold uppercase text-text-secondary">Member</span>
                           </>
                         )}
                       </div>
@@ -437,7 +431,7 @@ export default function Page(){
                             type="button"
                             onClick={() => changeMemberRole(member.id, member.type || "member")}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? `Change role to ${member.type === "admin" ? "member" : "admin"}` : "Only admins can change roles"}>
                               <IconUsers
                               size={16}
@@ -448,7 +442,7 @@ export default function Page(){
                             type="button"
                             onClick={() => deleteMember(member.id)}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-neutral-800 hover:bg-red-900 text-neutral-300 hover:text-red-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? "Remove member" : "Only admins can remove members"}>
                               <IconTrash
                               size={16}
@@ -457,7 +451,7 @@ export default function Page(){
                           </div>
                         ) : (
                           <span
-                          className="text-neutral-500 w-full text-end pr-2">
+                          className="shrink-0 pr-2 text-sm text-text-secondary">
                             You
                           </span>
                         )

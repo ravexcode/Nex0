@@ -7,18 +7,18 @@ interface Props {
 export default function SectionHeading(props: Props) {
   return (
     <div
-    className={"w-full flex flex-col items-center gap-3 " + props.className}>
-      <p
-      className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-balance font-bold tracking-wide w-full text-center timeline-view-y animate-fade-in-down animate-range-[entry_0%_cover_30%]">
+    className={"flex w-full flex-col items-center gap-3 " + props.className}>
+      <h2
+      className="w-full text-balance text-center text-3xl font-semibold leading-tight tracking-tight text-text sm:text-4xl md:text-5xl">
         {props.title}
-      </p>
+      </h2>
 
       {
         props.subtitle && (
-          <span
-          className="text-neutral-400 font-normal text-base text-center px-4 timeline-view-y animate-fade-in-down animate-range-[entry_0%_cover_30%]">
+          <p
+          className="max-w-2xl px-4 text-center text-base text-text-secondary">
             {props.subtitle}
-          </span>
+          </p>
         )
       }
     </div>

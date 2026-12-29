@@ -56,7 +56,7 @@ export async function DELETE(
 
     //Verifies if the user is admin in the team
     const userIntegrant = team.integrants?.find((int: {id: string; type: string}) => int.id === user.id);
-    if(!userIntegrant || userIntegrant.type !== "admin") {
+    if(!userIntegrant || (userIntegrant.type !== "admin" && userIntegrant.type !== "owner")) {
       return unauthorizedErrorHandler("You don't have permission to remove members");
     }
 

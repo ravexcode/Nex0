@@ -2,10 +2,7 @@
 "use client";
 
 //Table icons imports
-import {
-  IconPlus,
-  IconReload
-} from "@tabler/icons-react";
+import { IconPlus } from "@tabler/icons-react";
 
 //React imports
 import { useEffect, useState, useRef } from "react";
@@ -34,8 +31,6 @@ export default function Dashboard(){
   //State values
   //User data
   const [ user, setUser ] = useState<UserData>();
-  //Is reloading button
-  const [ isReloading, setIsReloading ] = useState<boolean>(false);
   //Snackbar container
   const snackbar = useRef(null);
 
@@ -56,7 +51,7 @@ export default function Dashboard(){
   return (
     !user ? <LoadingDashboard />
       :
-    <div className="min-h-screen bg-background grid grid-rows-[auto_1fr] sm:grid-cols-[auto_1fr] overflow-hidden text-text">
+    <div className="app-shell overflow-hidden">
       {/* Layout sections */}
       <SnackBar
       ref={snackbar} />
@@ -67,68 +62,38 @@ export default function Dashboard(){
           <>
             <Sidebar
             user={user} />
-            <main className="relative flex flex-col h-screen overflow-y-auto px-4 md:px-8 animate-fade-in">
+            <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto px-4 md:h-dvh md:px-8">
               {
                 user.plan && (
                   <div
-                  className="flex justify-end items-center w-full my-5">
+                  className="flex justify-end items-center w-full mt-4 mb-2">
                     <span
-                    className="text-sm px-5 py-1 bg-main shadow-lg shadow-main/30 rounded-full cursor-default">
+                    className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                       { user.plan }
                     </span>
                   </div>
                 )
               }
 
-              <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-                <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
+              <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
+                <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-main/10 blur-3xl" />
               </div>
 
-              <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-10">
-                
-                <header className="flex h-max">
-                  <div
-                  className="flex flex-col justify-center items-between gap-2 w-full">
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                    Welcome back, {user.name}!
-                    </h2>
-                    <p className="text-text/70 text-sm md:text-base">
-                      There are your recent projects
-                    </p>
-                  </div>
-
-                  <button
-                  className="text-sm py-2 px-6 border border-neutral-800 rounded-full cursor-pointer duration-300 hover:border-neutral-700 h-max w-max flex gap-2 my-auto disabled:hover:brightness-80 disabled:hover:bg-transparent disabled:hover:scale-100 disabled:brightness-80 disabled:cursor-wait"
-                  disabled={isReloading}
-                  onClick={ async() => {
-                    setIsReloading(true);
-
-                    await getUser(router);
-                    setIsReloading(false);
-                  }}>
-                    <IconReload
-                    size={20}
-                    color="white"
-                    stroke={2} />
-
-                    Refresh
-                  </button>
-                </header>
-                
+              <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col pt-2">
                 <section className="flex flex-col gap-6">
                   
                   <div className="flex w-full items-center justify-between">
-                    <h3 className="text-xl font-semibold tracking-tight text-white/90">
+                    <h2 className="text-xl font-semibold tracking-tight text-text">
                       Projects
-                    </h3>
+                    </h2>
 
                     <Link
-                    className="flex items-center gap-2 bg-main px-6 py-1.5 text-sm font-medium text-white rounded-md transition-all duration-300 hover:bg-main/80 focus:outline-none active:scale-95 cursor-pointer"
+                    className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-stone-100 px-4 py-1.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white"
                     href="/projects/build">
                       <IconPlus
-                      color="white"
                       size={16}
-                      stroke={2.5}/>
+                      stroke={2.5}
+                      aria-hidden />
                       Create new
                     </Link>
                   </div>
@@ -147,7 +112,7 @@ export default function Dashboard(){
                         goToTeam={() => { return router.push(`/projects/${team.team_id}`) }}/>
                       )) : (
                         <span
-                        className="w-full text-center text-2xl font-light text-text py-4"> No projects found, try creating a new project!  </span>
+                        className="w-full py-10 text-center text-base text-text-secondary">No projects yet. Create a project to get started.</span>
                       )
                     }
                   </div>

@@ -135,7 +135,7 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
           type="text"
           defaultValue={column.name}
           onChange={(e) => updateColumn(table_id, column.key, "name", e.target.value)}
-          className="bg-neutral-900/50 p-2 rounded-md outline-none border border-transparent duration-400 focus:border-main" />
+          className="bg-surface/50 p-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main border border-transparent duration-400 focus:border-main" />
       </div>
 
       <div className="flex flex-col items-center justify-center gap-1">
@@ -146,12 +146,12 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
           type="text"
           defaultValue={column.type}
           onChange={(e) => updateColumn(table_id, column.key, "type", e.target.value)}
-          className="bg-neutral-900/50 p-2 rounded-md outline-none border border-transparent duration-400 focus:border-main" />
+          className="bg-surface/50 p-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main border border-transparent duration-400 focus:border-main" />
       </div>
 
       <button
         type="button"
-        className="bg-neutral-900/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-400 border border-transparent outline-none hover:border-main focus:border-main"
+        className="bg-surface/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-400 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main hover:border-main focus:border-main"
         onClick={() => removeColumn(table_id, column.key)}>
         <IconTrash color="red" />
       </button>
@@ -329,7 +329,7 @@ export default function Page(){
   return (
     team && user ? (
       <div
-      className="bg-background grid grid-cols-[auto_1fr] min-h-screen w-screen text-text overflow-hidden">
+      className="relative bg-background app-shell min-h-screen w-screen text-text overflow-hidden">
         <SnackBar ref={snackbar} />
 
          {/* DB Data exported */}
@@ -337,7 +337,7 @@ export default function Page(){
          className={`w-screen h-screen fixed top-0 left-0 ${isExporterOpen ? "flex" : "hidden"} justify-center items-start backdrop-brightness-50 backdrop-blur-xs z-10 overflow-y-auto animate-fade-in`}
          onClick={toggleExporter}>
            <section
-           className="w-150 h-200 bg-neutral-900 my-10 mr-20 rounded-md px-6 py-3 flex flex-col gap-2 animate-fade-in-up"
+           className="w-150 h-200 bg-surface my-10 mr-20 rounded-md px-6 py-3 flex flex-col gap-2 animate-fade-in-up"
            onClick={(e) => {
              e.stopPropagation();
              e.nativeEvent.stopPropagation();
@@ -352,7 +352,7 @@ export default function Page(){
 
               <button
               type="button"
-              className="p-2 rounded-full duration-200 hover:bg-black cursor-pointer w-10 aspect-square flex items-center justify-center"
+              className="p-2 rounded-full duration-200 hover:bg-background cursor-pointer w-10 aspect-square flex items-center justify-center"
               title="Copy as SQL"
               onClick={copySql}>
                 {
@@ -374,13 +374,13 @@ export default function Page(){
             onChange={(e) => {
               setSqlValue(e.target.value);
             }}
-            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md outline-none p-3">
+            className="w-full min-h-max h-full bg-surface/50 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main p-3">
 
             </textarea>
           </section>
 
           <section
-          className="w-150 h-200 bg-neutral-900 my-10 mr-20 rounded-md px-6 py-3 animate-fade-in-up"
+          className="w-150 h-200 bg-surface my-10 mr-20 rounded-md px-6 py-3 animate-fade-in-up"
           onClick={(e) => {
             e.stopPropagation();
             e.nativeEvent.stopPropagation();
@@ -395,7 +395,7 @@ export default function Page(){
 
               <button
               type="button"
-              className="p-2 rounded-full duration-200 hover:bg-black cursor-pointer w-10 aspect-square flex items-center justify-center"
+              className="p-2 rounded-full duration-200 hover:bg-background cursor-pointer w-10 aspect-square flex items-center justify-center"
               title="Copy as JSON"
               onClick={copyJson}>
                 {
@@ -417,7 +417,7 @@ export default function Page(){
             onChange={(e) => {
               setJsonValue(e.target.value);
             }}
-            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md outline-none p-3">
+            className="w-full min-h-max h-full bg-surface/50 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main p-3">
 
             </textarea>
           </section>
@@ -493,7 +493,7 @@ export default function Page(){
                       </label>
                       <input
                       placeholder="e.g. email"
-                      className="rounded-md w-full border border-transparent duration-200 outline-none focus:border-main bg-neutral-800 p-2"
+                      className="rounded-md w-full border border-transparent duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main bg-surface-hover p-2"
                       value={newRows[index].name || ""}
                       onChange={(e) => {
                         handleUpdateField(index, e.target.value, newRows[index].type);
@@ -508,7 +508,7 @@ export default function Page(){
                       </label>
                       <input
                       placeholder="e.g. VARCHAR"
-                      className="rounded-md w-full border border-transparent duration-200 outline-none focus:border-main bg-neutral-800 p-2"
+                      className="rounded-md w-full border border-transparent duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main bg-surface-hover p-2"
                       value={newRows[index].type || ""}
                       onChange={(e) => {
                         handleUpdateField(index, newRows[index].name, e.target.value);
@@ -522,7 +522,7 @@ export default function Page(){
             }
 
             <button
-            className="text-sm my-3 p-2 w-full rounded-md bg-neutral-800 opacity-50 border border-dashed border-neutral-600 cursor-pointer duration-400 hover:opacity-80"
+            className="text-sm my-3 p-2 w-full rounded-md bg-surface-hover opacity-50 border border-dashed border-neutral-600 cursor-pointer duration-400 hover:opacity-80"
             type="button"
             onClick={() =>{
               setNewRows(prev => [
@@ -548,7 +548,7 @@ export default function Page(){
 
 
           <section
-          className="h-full w-150 animate-fade-in-left bg-neutral-900 px-4 overflow-auto"
+          className="h-full w-150 animate-fade-in-left bg-surface px-4 overflow-auto"
           onClick={(e) => {
             e.nativeEvent.stopPropagation();
             e.stopPropagation();
@@ -558,7 +558,7 @@ export default function Page(){
               tableNodes && tableNodes.length > 0 ? tableNodes.map((table, table_index) =>(
                 <section
                 key={table_index}
-                className="w-full rounded-lg bg-neutral-800 px-4 flex flex-col items-center justify-center py-4 my-5 gap-4" >
+                className="w-full rounded-lg bg-surface-hover px-4 flex flex-col items-center justify-center py-4 my-5 gap-4" >
                   <div
                   className="flex justify-between items-center w-full">
                     <p
@@ -604,7 +604,7 @@ export default function Page(){
 
                   <button
                   type="button"
-                  className="w-full rounded-xl opacity-60 bg-neutral-900 text-center p-2 border border-neutral-600 border-dashed cursor-pointer duration-300 hover:opacity-80"
+                  className="w-full rounded-xl opacity-60 bg-surface text-center p-2 border border-neutral-600 border-dashed cursor-pointer duration-300 hover:opacity-80"
                   onClick={() => {
                     addNewNode(table);
                   }}>
@@ -663,9 +663,29 @@ export default function Page(){
           className="brightness-75" />
         </ReactFlow>
 
+        {nodes.length === 0 && !isCreatorOpen && (
+          <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center px-4">
+            <div className="pointer-events-auto flex max-w-md flex-col items-center rounded-xl border border-border bg-surface px-6 py-8 text-center">
+              <IconDatabaseOff size={40} stroke={1.5} aria-hidden />
+              <h1 className="mt-3 text-2xl font-medium tracking-tight">No tables yet</h1>
+              <p className="mt-2 text-sm leading-6 text-text-secondary">
+                Create a table to start the database diagram for this project.
+              </p>
+              <button
+                type="button"
+                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-stone-100 px-4 text-sm font-medium text-background hover:bg-white"
+                onClick={() => {
+                  toggleCreatorForm();
+                }}>
+                Create a table
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Buttons controls */}
         <section
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-md flex gap-3 justify-center items-center bg-neutral-900 duration-500 border border-neutral-700 animate-fade-in-up">
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-md flex gap-3 justify-center items-center bg-surface duration-500 border border-border animate-fade-in-up">
           {/* Mouse toggler */}
           <ButtonControl
           content="Set mouse"

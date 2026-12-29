@@ -71,7 +71,7 @@ export default function TicketsTeamPage(){
   return (
     team && user ? (
       <div
-      className="bg-background text-text h-screen grid grid-cols-[auto_1fr]">
+      className="bg-background text-text h-screen app-shell">
         <SnackBar
         ref={snackbar} />
         <TeamSidebar
@@ -86,7 +86,7 @@ export default function TicketsTeamPage(){
             <button
             type="button"
             onClick={() => router.back()}
-            className="flex items-center justify-center gap-1 font-medium text-neutral-200 duration-300 hover:bg-neutral-800 cursor-pointer px-5 py-2 rounded-md">
+            className="flex items-center justify-center gap-1 font-medium text-neutral-200 duration-300 hover:bg-surface-hover cursor-pointer px-5 py-2 rounded-md">
               <IconArrowLeft
               size={20} />
               Go back
@@ -94,7 +94,7 @@ export default function TicketsTeamPage(){
           </div>
 
           <form
-          className="w-full h-full max-w-130 rounded-sm border-neutral-900 bg-neutral-950 border px-6 py-5 flex flex-col items-center"
+          className="w-full h-full max-w-130 rounded-sm border-border bg-surface border px-6 py-5 flex flex-col items-center"
           onSubmit={async(e) => {
             e.preventDefault();
 
@@ -128,7 +128,7 @@ export default function TicketsTeamPage(){
                 ticket
               )
             }}
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             required />
 
             <CreatorInput
@@ -146,14 +146,14 @@ export default function TicketsTeamPage(){
                 ticket
               )
             }}
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             required />
 
             <CreatorInput
             label="Creator"
             value={user.email}
             onChange={() => {}}
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             disabled />
 
             <CreatorInput
@@ -170,7 +170,7 @@ export default function TicketsTeamPage(){
                 ticket
               )
             }}
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             required />
 
             <OptionsInput
@@ -178,7 +178,7 @@ export default function TicketsTeamPage(){
             value={importance as string}
             options={IMPORTANCE_OPTIONS}
             onChange={setImportance}
-            bgColor="bg-neutral-900" />
+            bgColor="bg-surface" />
 
             <MainButton
             type="submit"

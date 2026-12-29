@@ -1,0 +1,71 @@
+import LegalDocument from "@/components/legal/legal-document";
+
+export default function LicensePage() {
+  return (
+    <LegalDocument title="NexZero Community License 1.0" updated="2026">
+      <section>
+        <p>Copyright (c) 2026 Ravexcode. All rights reserved.</p>
+        <p>
+          NexZero is source-available software. The source code is publicly accessible for transparency, education, personal use, and community contributions. This license does not grant permission to use the Software commercially.
+        </p>
+      </section>
+      <section>
+        <h2>1. Definitions</h2>
+        <ul>
+          <li>Software refers to the NexZero source code, documentation, assets, and all associated files.</li>
+          <li>Commercial Use means any activity intended to generate revenue or other commercial advantage, directly or indirectly.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>2. Permitted uses</h2>
+        <ul>
+          <li>View, download, and study the source code.</li>
+          <li>Fork the repository for personal or educational purposes.</li>
+          <li>Modify the Software for your own personal use.</li>
+          <li>Submit pull requests or contribute improvements to the official repository.</li>
+          <li>Use portions of the code for learning and experimentation.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. Restrictions</h2>
+        <p>Without prior written permission from Ravexcode, you may not:</p>
+        <ul>
+          <li>Sell the Software or any derivative work.</li>
+          <li>Offer the Software as a hosted or managed service.</li>
+          <li>Deploy the Software for customers or third parties.</li>
+          <li>Use the Software, in whole or in part, in a commercial product or service.</li>
+          <li>Remove or modify copyright or license notices.</li>
+          <li>Rebrand, clone, or redistribute NexZero as a competing product.</li>
+          <li>Use the Software in any activity that directly or indirectly generates revenue.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Commercial licensing</h2>
+        <p>
+          Commercial licenses are available separately. For commercial licensing inquiries, write to <a href="mailto:contact@ravexcode.com">contact@ravexcode.com</a>.
+        </p>
+      </section>
+      <section>
+        <h2>5. Contributions</h2>
+        <p>
+          By submitting a contribution to this repository, you agree that your contribution may be incorporated into NexZero and distributed under this license or any future version of this license.
+        </p>
+      </section>
+      <section>
+        <h2>6. Ownership</h2>
+        <p>
+          The Software is licensed, not sold. All intellectual property rights remain the exclusive property of Ravexcode.
+        </p>
+      </section>
+      <section>
+        <h2>7. Warranty</h2>
+        <p>
+          THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+        </p>
+        <p>
+          IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+        </p>
+      </section>
+    </LegalDocument>
+  );
+}

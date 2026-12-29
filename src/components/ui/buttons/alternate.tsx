@@ -11,6 +11,7 @@ export default function AltButton(props: Props) {
     <button
     type="button"
     disabled={props.isLoading}
+    aria-busy={props.isLoading || undefined}
     onClick={() => {
       if(props.action) {
         props.action();
@@ -18,7 +19,7 @@ export default function AltButton(props: Props) {
 
       return ;
     }}
-    className={"bg-neutral-800 rounded-md p-2 text-sm duration-400 cursor-pointer active:bg-neutral-600 active:scale-95 hover:bg-neutral-600 disabled:grayscale disabled:cursor-wait disabled:hover:bg-neutral-800 " + props.className + " " + props.size}>
+    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md border border-border bg-transparent p-2 text-sm text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover disabled:cursor-wait disabled:opacity-50 " + props.className + " " + props.size}>
       { props.children }
     </button>
   )

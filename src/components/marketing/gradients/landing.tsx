@@ -4,20 +4,15 @@ export default function LandingGradient(
 ) {
   return (
     <div
-    className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+    aria-hidden>
       <div
-      className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-200 bg-main rounded-full animate-pulse blur-3xl brightness-50 animate-duration-[4s]"
+      className="absolute left-1/2 top-1/3 h-130 w-130 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/20 blur-3xl"
       style={{
-        transform: `scale(${(scale ?? 100) / 100})`,
-      }}>
-        <div
-        className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-sky-600 rounded-full" />
-        <div
-        className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-sky-300 rounded-full" />
-      </div>
-
-      <div className="bg-linear-to-t to-transparent from-background w-screen h-20 left-0 bottom-0 absolute z-3 pointer-events-none" />
-      <div className="bg-linear-to-b from-background to-transparent w-screen h-20 left-0 top-0 absolute z-3 pointer-events-none" />
+        transform: `translate(-50%, -50%) scale(${(scale ?? 100) / 100})`,
+      }} />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-background to-transparent" />
     </div>
   )
 }

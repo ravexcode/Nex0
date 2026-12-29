@@ -16,8 +16,8 @@ export const STATUS_OPTIONS = [
 ] as const;
 
 export const WARN_TEXTS = [
-  "Are you sure you want to leave from this team?",
-  "Are you sure you want to delete this team?",
+  "Are you sure you want to leave this project?",
+  "Are you sure you want to delete this project?",
 ];
 
 type LoadResult = {

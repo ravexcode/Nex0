@@ -185,7 +185,7 @@ export default function Calendar({ projectId }: Props) {
   if (isLoading || !team || !user) return <LoadingScreen />;
 
   return (
-    <div className="bg-background text-text h-screen grid grid-cols-[auto_1fr]">
+    <div className="bg-background text-text h-screen app-shell">
       <SnackBar ref={snackbar} />
 
       {showCreator && (

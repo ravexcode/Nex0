@@ -6,7 +6,7 @@ export default function ColumnNode() {
       <Handle
         type="target"
         position={Position.Left}
-        className="bg-neutral-700! w-2.5! h-2.5! border-neutral-700! pointer-events-auto"
+        className="bg-neutral-700! w-2.5! h-2.5! border-border! pointer-events-auto"
       />
       
       <div className="w-full h-full" />
@@ -14,7 +14,7 @@ export default function ColumnNode() {
       <Handle
         type="source"
         position={Position.Right}
-        className="bg-neutral-700! w-2.5! h-2.5! border-neutral-700! pointer-events-auto"
+        className="bg-neutral-700! w-2.5! h-2.5! border-border! pointer-events-auto"
       />
     </div>
   );

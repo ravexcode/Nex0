@@ -64,7 +64,7 @@ export default function TicketsShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-neutral-800 bg-neutral-950 p-5 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-surface p-5 flex flex-col overflow-hidden">
       <div
       className="flex justify-between items-center">
         <p
@@ -92,7 +92,7 @@ export default function TicketsShowcase() {
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && addIssue()}
             placeholder="Issue title..."
-            className="w-full rounded-sm bg-neutral-900 border border-neutral-800 px-3 py-1.5 text-sm outline-none focus:border-main" />
+            className="w-full rounded-sm bg-surface border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
             <button
             type="button"
             onClick={addIssue}
@@ -109,7 +109,7 @@ export default function TicketsShowcase() {
           issues.map((issue) => (
             <div
             key={issue.id}
-            className="group rounded-md bg-neutral-900 border border-neutral-800 p-3 flex items-center gap-3 duration-300 hover:border-main">
+            className="group rounded-md bg-surface border border-border p-3 flex items-center gap-3 duration-300 hover:border-main">
               <span
               className={"text-[10px] font-medium px-2 py-0.5 rounded-full border w-max " + priorityStyle[issue.priority]}>
                 {issue.priority}
@@ -131,14 +131,14 @@ export default function TicketsShowcase() {
                 type="button"
                 onClick={() => cyclePriority(issue.id)}
                 title="Cycle priority"
-                className="rounded-sm bg-neutral-800 px-2 py-1 text-[10px] duration-300 hover:bg-neutral-700">
+                className="rounded-sm bg-surface-hover px-2 py-1 text-[10px] duration-300 hover:bg-neutral-700">
                   Priority
                 </button>
                 <button
                 type="button"
                 onClick={() => deleteIssue(issue.id)}
                 title="Delete issue"
-                className="rounded-sm bg-neutral-800 px-2 py-1 text-neutral-400 duration-300 hover:bg-red-600 hover:text-white">
+                className="rounded-sm bg-surface-hover px-2 py-1 text-neutral-400 duration-300 hover:bg-red-600 hover:text-white">
                   <IconTrash
                   size={12}
                   stroke={2} />

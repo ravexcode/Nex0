@@ -40,11 +40,11 @@
        id="linearGradient56"
        inkscape:collect="always">
       <stop
-         style="stop-color:#0033ff;stop-opacity:1;"
+         style="stop-color:#f5f5f4;stop-opacity:1;"
          offset="0"
          id="stop56" />
       <stop
-         style="stop-color:#00178b;stop-opacity:1;"
+         style="stop-color:#d6d3d1;stop-opacity:1;"
          offset="1"
          id="stop57" />
     </linearGradient>
@@ -69,15 +69,15 @@
        id="linearGradient49"
        inkscape:collect="always">
       <stop
-         style="stop-color:#3147ff;stop-opacity:1;"
+         style="stop-color:#e7e5e4;stop-opacity:1;"
          offset="0"
          id="stop47" />
       <stop
-         style="stop-color:#b1bff3;stop-opacity:1;"
+         style="stop-color:#f5f5f4;stop-opacity:1;"
          offset="0.49401197"
          id="stop48" />
       <stop
-         style="stop-color:#003c9b;stop-opacity:1;"
+         style="stop-color:#a8a29e;stop-opacity:1;"
          offset="1"
          id="stop49" />
     </linearGradient>
@@ -85,15 +85,15 @@
        id="linearGradient38"
        inkscape:collect="always">
       <stop
-         style="stop-color:#3147ff;stop-opacity:1;"
+         style="stop-color:#e7e5e4;stop-opacity:1;"
          offset="0"
          id="stop37" />
       <stop
-         style="stop-color:#b1bff3;stop-opacity:1;"
+         style="stop-color:#f5f5f4;stop-opacity:1;"
          offset="0.49401197"
          id="stop39" />
       <stop
-         style="stop-color:#002560;stop-opacity:1;"
+         style="stop-color:#78716c;stop-opacity:1;"
          offset="1"
          id="stop38" />
     </linearGradient>

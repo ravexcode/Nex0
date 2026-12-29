@@ -18,6 +18,7 @@ import SectionHeading from "@/components/marketing/section-heading";
 import CapabilitiesGrid from "@/components/marketing/capabilities-grid";
 import PricingCard from "@/components/marketing/pricing-card";
 import MiniCode from "@/components/marketing/mini-code";
+import LandingScroll from "@/components/marketing/landing-scroll";
 
 //Hooks imports
 import { IconBrain, IconCheck, IconRocket, IconCode, IconBrandGithub } from "@tabler/icons-react";
@@ -89,41 +90,45 @@ export default function HomePage(){
       <Header />
 
       <main
-      className="flex flex-col justify-center items-center mb-10">
+      id="content"
+      className="mb-10 flex flex-col items-center justify-center">
         <SmoothProvider />
+        <LandingScroll />
         <section
-        className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 animate-fade-in-up overflow-hidden z-2 select-none">
+        className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 overflow-hidden z-2 select-none">
           <LandingGradient scale={150} />
 
           <div
-          className="w-full animate-duration-1000 animate-blurred-fade-in">
+          data-hero-copy
+          className="w-full">
             <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight text-balance font-black mb-4 z-2 text-center animate-fade-in-down animate-duration-500 delay-200">
+            className="z-2 mb-4 text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               Built to improve <br />
-              your team <span className="text-main"> Workflow </span>
+              your team <span className="text-main">workflow</span>
             </h1>
           </div>
 
           <p
-          className="opacity-80 z-2 animate-fade-in-down">
-            For design, development, code, databases and more!
+          className="z-2 max-w-xl text-center text-text-secondary">
+            For design, development, code, databases and more.
           </p>
 
           <div
           className="w-full md:w-[50%] flex justify-center items-center mt-5 z-2 animate-fade-in-up">
             <Link
             href="/product"
-            className="bg-main rounded-full px-8 sm:px-12 py-2.5 duration-200 hover:brightness-120 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
+            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-6 py-2.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
               Take a look
             </Link>
           </div>
 
           <div
+          data-hero-preview
           className="w-full max-w-300 mx-auto px-5 overflow-hidden flex items-center justify-center">
             <Suspense
             fallback={
               <div
-              className="w-full max-w-300 aspect-video flex items-center justify-center"> Loading presentation dashboard... </div>
+              className="flex aspect-video w-full max-w-300 items-center justify-center text-sm text-text-secondary">Loading presentation dashboard…</div>
             }>
               <MiniDashboard />
             </Suspense>
@@ -132,20 +137,21 @@ export default function HomePage(){
 
         <Suspense
         fallback={
-          <div> Loading carousel... </div>
+          <div className="text-sm text-text-secondary">Loading carousel…</div>
         }>
           <TechCarousel />
         </Suspense>
 
         <Suspense
         fallback={
-          <div> Loading carousel... </div>
+          <div className="text-sm text-text-secondary">Loading carousel…</div>
         }>
           <ProvCarousel />
         </Suspense>
 
         <section
-        className="w-full max-w-280 flex flex-col items-center px-4 mt-15 sm:mt-30">
+        data-scroll-section
+        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-15 sm:mt-30">
           <SectionHeading
           title={<>Stop wasting time building across multiple <br /> <span className="text-main">platforms</span></>}
           subtitle={<>With nexzero <span className="text-blue-600">centralize</span> your workflow with AI-powered automation</>} />
@@ -154,23 +160,23 @@ export default function HomePage(){
           className="mt-15 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-180 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
             {
               [
-                { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars and databases in a single place." },
+                { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
                 { icon: IconBrain, title: "AI powered", text: "Automate repetitive tasks and generate workflows with AI." },
-                { icon: IconCode, title: "Developer friendly", text: "Built for teams that ship code, schemas and designs fast." },
+                { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and ship from one workspace." },
               ].map((value) => (
                 <div
                 key={value.title}
-                className="w-full rounded-md border border-neutral-800 bg-neutral-950 px-6 py-8 flex flex-col items-center justify-center text-center gap-3 duration-300 hover:border-main hover:-translate-y-1">
+                className="flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface px-6 py-8 text-center transition-[border-color] duration-150 hover:border-border-hover">
                   <value.icon
                   size={40}
                   stroke={1.5}
                   className="text-main" />
                   <p
-                  className="font-bold text-xl">
+                  className="text-xl font-semibold tracking-tight">
                     {value.title}
                   </p>
                   <p
-                  className="text-sm opacity-80 leading-relaxed">
+                  className="text-sm leading-relaxed text-text-secondary">
                     {value.text}
                   </p>
                 </div>
@@ -180,7 +186,8 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Everything you need <span className="text-main">to ship</span></>}
           subtitle="Projects, teams, code, databases and AI in a single workspace" />
@@ -189,7 +196,8 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Built for <span className="text-main">code</span> and databases</>}
           subtitle="From schemas to scripts, NexZero keeps your technical work close to your workflow" />
@@ -212,7 +220,7 @@ export default function HomePage(){
                 {
                   [
                     "Entity Relation diagrams for your database",
-                    "Workflow generation powered by AI",
+                    "Flowchart builder for the project workflow",
                     "Tickets and issues tied to your builds",
                   ].map((benefit) => (
                     <p
@@ -230,13 +238,13 @@ export default function HomePage(){
 
               <Link
               href="/product"
-              className="w-max rounded-full bg-main px-10 py-2 duration-200 hover:brightness-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
+              className="inline-flex min-h-10 w-max items-center rounded-md bg-stone-100 px-5 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
                 Explore product
               </Link>
             </div>
 
             <div
-            className="w-full rounded-md border border-neutral-800 bg-neutral-950 p-5">
+            className="w-full rounded-lg border border-border bg-surface p-5">
               <MiniCode />
             </div>
           </div>
@@ -244,7 +252,8 @@ export default function HomePage(){
 
         <section
         id="pricing"
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50 scroll-mt-20">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Simple pricing, <span className="text-main">scaled</span> for your team</>}
           subtitle="Start free and upgrade when your workflow grows" />
@@ -267,18 +276,28 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-280 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
-          title="Testimonials"
-          subtitle="Know what people say about us" />
+          title="Start from the workspace"
+          subtitle="Create a project, or open the product tour before you sign in" />
 
-          <div
-          className="mt-15 w-full max-w-200 rounded-md border border-neutral-800 bg-neutral-950 text-center flex flex-col items-center justify-center text-neutral-400 h-40 text-4xl animate-pulse">
-            Coming soon...
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link
+            href="/auth/signup"
+            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              Create an account
+            </Link>
+            <Link
+            href="/product"
+            className="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
+              View the product
+            </Link>
           </div>
         </section>
 
         <section
+          data-scroll-section
           className="w-full max-w-280 px-4 h-150 flex flex-col items-center justify-center relative mt-20">
 
           <div
@@ -300,7 +319,7 @@ export default function HomePage(){
           subtitle="Explore about us and our projects" />
 
           <a href="https://github.com/ravexcode/programmate"
-          className="rounded-xl bg-black w-60 p-2 text-center flex items-center justify-center mt-8 gap-2 text-lg font-medium hover:scale-110 duration-300 z-2">
+          className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-surface p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
             <IconBrandGithub
               size={20} />
             View repo

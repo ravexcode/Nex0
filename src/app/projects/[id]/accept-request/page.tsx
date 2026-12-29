@@ -60,7 +60,7 @@ export default function AcceptRequestPage(){
       <main
       className="w-full flex items-center justify-center py-20">
         <section
-        className="bg-neutral-900 rounded-xl border border-neutral-700 px-5 py-3 text-lg font-medium tracking-wide text-center animate-fade-in-up w-max">
+        className="bg-surface rounded-xl border border-border px-5 py-3 text-lg font-medium tracking-wide text-center animate-fade-in-up w-max">
           Are you sure you want to join the team?
 
           <p
@@ -72,7 +72,7 @@ export default function AcceptRequestPage(){
           className="text-sm p-3 mt-4 w-full grid grid-cols-2 gap-2 items-center justify-center font-normal">
             <Link
             href="/"
-            className="w-full rounded-md duration-300 bg-neutral-800/80 hover:bg-neutral-700 p-2">
+            className="w-full rounded-md duration-300 bg-surface-hover/80 hover:bg-neutral-700 p-2">
               Cancel
             </Link>
 

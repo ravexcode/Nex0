@@ -60,7 +60,7 @@ export default function TeamPage(){
   return (
       team && user ? (
         <div
-        className="bg-background grid grid-cols-[auto_1fr] text-text">
+        className="app-shell">
           <SnackBar
           ref={snackbar} />
           <TeamSidebar
@@ -68,14 +68,15 @@ export default function TeamPage(){
           team={team} />
 
           <main
-          className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-18 bg-background relative flex flex-col justify-start items-start">
+          id="content"
+          className="relative flex h-[calc(100dvh-3.5rem)] w-full flex-col items-start justify-start overflow-y-auto bg-background px-4 py-5 md:h-dvh md:px-10">
             <BgGradient />
 
             {/* Team data section */}
             <section
             className="flex flex-col py-2 w-full justify-center items-start mb-5">
               <h2
-              className="text-5xl font-semibold mb-2">
+              className="mb-2 text-3xl font-semibold tracking-tight md:text-5xl">
                 {team.name}
               </h2>
 
@@ -123,7 +124,7 @@ export default function TeamPage(){
                 </p>
 
                 <span
-                className="my-1 h-px bg-neutral-800 rounded-full w-full" />
+                className="my-1 h-px bg-surface-hover rounded-full w-full" />
 
                 {
                   team.integrants && team.integrants.length > 0 && team.integrants.map((int) =>
@@ -176,7 +177,7 @@ export default function TeamPage(){
                 </p>
 
                 <span
-                className="my-1 h-px bg-neutral-800 rounded-full w-full" />
+                className="my-1 h-px bg-surface-hover rounded-full w-full" />
 
                 {
                   team.tickets && team.tickets.length > 0 ?

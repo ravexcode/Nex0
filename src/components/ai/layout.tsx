@@ -14,7 +14,7 @@ interface Props {
 export default function AiLayout(props: Props) {
   return (
     <div
-    className="min-h-screen grid grid-cols-[auto_1fr]">
+    className="app-shell min-h-screen">
       <AiSidebar
       user={props.user}
       router={props.router}
