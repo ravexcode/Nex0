@@ -1,3 +1,5 @@
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 import { issuerUrl, MCP_SCOPES, mcpResourceUrl, resolveOrigin } from "./origin";
 import { issueClientId, readClientId } from "./tokens";
 
@@ -54,6 +56,54 @@ export function isAllowedRedirectUri(uri: string) {
   }
 }
 
+function isPrivateAddress(address: string) {
+  const normalized = address.toLowerCase();
+  if (normalized === "::1" || normalized === "0.0.0.0") return true;
+  if (normalized.startsWith("fe80:") || normalized.startsWith("fc") || normalized.startsWith("fd")) return true;
+  if (normalized.startsWith("::ffff:")) return isPrivateAddress(normalized.slice(7));
+
+  const parts = normalized.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((part) => Number.isNaN(part))) return false;
+  const [a, b] = parts;
+  return (
+    a === 10 ||
+    a === 127 ||
+    a === 0 ||
+    a === 169 && b === 254 ||
+    a === 192 && b === 168 ||
+    a === 172 && b >= 16 && b <= 31
+  );
+}
+
+function allowLoopbackMetadata() {
+  return process.env.IS_PRODUCTION !== "true" && process.env.NODE_ENV !== "production";
+}
+
+async function resolvePublicMetadataUrl(clientId: string) {
+  let parsed: URL;
+  try {
+    parsed = new URL(clientId);
+  } catch {
+    return null;
+  }
+
+  const loopbackHost = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1" || parsed.hostname === "[::1]" || parsed.hostname === "::1";
+  if (parsed.protocol === "http:") {
+    if (!allowLoopbackMetadata() || !loopbackHost) return null;
+    return parsed;
+  }
+  if (parsed.protocol !== "https:") return null;
+  if (parsed.username || parsed.password) return null;
+
+  const addresses = isIP(parsed.hostname)
+    ? [{ address: parsed.hostname }]
+    : await lookup(parsed.hostname, { all: true });
+
+  if (addresses.length === 0) return null;
+  if (addresses.some((entry) => isPrivateAddress(entry.address))) return null;
+  return parsed;
+}
+
 export async function resolveOAuthClient(clientId: string) {
   const registered = readClientId(clientId);
   if (registered) {
@@ -65,14 +115,14 @@ export async function resolveOAuthClient(clientId: string) {
     };
   }
 
-  if (!clientId.startsWith("https://") && !clientId.startsWith("http://localhost") && !clientId.startsWith("http://127.0.0.1")) {
-    return null;
-  }
-
   try {
-    const response = await fetch(clientId, {
+    const metadataUrl = await resolvePublicMetadataUrl(clientId);
+    if (!metadataUrl) return null;
+
+    const response = await fetch(metadataUrl, {
       headers: { Accept: "application/json" },
       redirect: "error",
+      signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) return null;
     const doc = (await response.json()) as CimdDocument;

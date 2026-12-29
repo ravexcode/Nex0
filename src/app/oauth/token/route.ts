@@ -1,5 +1,5 @@
 import { corsHeaders, jsonWithCors, originFromRequest, resolveOAuthClient } from "@/lib/server/mcp/oauth";
-import { resolveLiveSession } from "@/lib/server/mcp/sessions";
+import { consumeAuthorizationCode, resolveLiveSession } from "@/lib/server/mcp/sessions";
 import { defaultScopes, issueTokenPair, pkceS256, readGrant } from "@/lib/server/mcp/tokens";
 import { mcpResourceUrl } from "@/lib/server/mcp/origin";
 
@@ -55,11 +55,11 @@ export async function POST(req: Request) {
       return jsonWithCors({ error: "unsupported_grant_type" }, 400);
     }
 
-    const client = body.client_id ? await resolveOAuthClient(body.client_id) : null;
-    if (!client) return jsonWithCors({ error: "invalid_client" }, 401);
-
     const grant = readGrant(body.code ?? "", "code");
     if (!grant) return jsonWithCors({ error: "invalid_grant" }, 400);
+
+    const client = body.client_id ? await resolveOAuthClient(body.client_id) : null;
+    if (!client) return jsonWithCors({ error: "invalid_client" }, 401);
     if (grant.cid !== client.clientId) return jsonWithCors({ error: "invalid_grant" }, 400);
     if (grant.redir !== body.redirect_uri) return jsonWithCors({ error: "invalid_grant" }, 400);
     if (!body.code_verifier || pkceS256(body.code_verifier) !== grant.chal) {
@@ -69,6 +69,9 @@ export async function POST(req: Request) {
     if (body.resource && grant.res && body.resource !== grant.res) {
       return jsonWithCors({ error: "invalid_target" }, 400);
     }
+
+    const consumed = await consumeAuthorizationCode(grant.jti, grant.exp);
+    if (!consumed) return jsonWithCors({ error: "invalid_grant" }, 400);
 
     const live = await liveSession(grant);
     if (!live) return jsonWithCors({ error: "invalid_grant" }, 400);
