@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 //Hooks imports
-import { IconBrain, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboard, IconTicket, IconChecklist, IconUsers, IconArrowUpRight, IconSitemap, IconBrandGithub, IconLock, IconBrandSlack } from "@tabler/icons-react";
+import { IconPointer, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboard, IconTicket, IconChecklist, IconUsers, IconArrowUpRight, IconSitemap, IconBrandGithub, IconLock, IconBrandSlack } from "@tabler/icons-react";
 
 //Shared tile classes
 const tileClasses =
@@ -53,7 +53,7 @@ export const capabilities: Capability[] = [
     href: "/todo",
   },
   {
-    icon: IconBrain,
+    icon: IconPointer,
     title: "NexZero AI",
     text: "Chat with your workflow using OpenAI, Claude or your own models.",
     href: "/ai",

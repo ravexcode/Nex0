@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import SideBar from "@/components/dashboard/sidebar";
 import LoadingDashboard from "@/components/screens/loading-screen";
+import AiProvidersSettings from "@/components/settings/ai-providers-settings";
 import {
   SettingsActions,
   SettingsPanel,
@@ -24,6 +25,7 @@ type PaymentRow = { plan?: string; paid_at?: string };
 
 const SECTIONS = [
   { id: "profile", label: "Profile" },
+  { id: "providers", label: "AI providers" },
   { id: "support", label: "Support" },
   { id: "billing", label: "Billing" },
   { id: "danger", label: "Danger zone" },
@@ -39,6 +41,13 @@ export default function ConfigurationPage() {
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
   const snackbar = useRef(null);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("section");
+    if (requested && SECTIONS.some((item) => item.id === requested)) {
+      setSection(requested);
+    }
+  }, []);
 
   useEffect(() => {
     async function get() {
@@ -102,7 +111,7 @@ export default function ConfigurationPage() {
       <main id="content" className="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-auto md:h-dvh">
         <SettingsShell
           title="Settings"
-          description="Your account, support, and billing."
+          description="Your account, AI providers, support, and billing."
           sections={SECTIONS}
           active={section}
           onSelect={setSection}>
@@ -187,6 +196,10 @@ export default function ConfigurationPage() {
                 />
               </SettingsPanel>
             </form>
+          )}
+
+          {section === "providers" && (
+            <AiProvidersSettings user={user} onUserChange={setUserData} />
           )}
 
           {section === "support" && (

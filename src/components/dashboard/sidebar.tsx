@@ -12,7 +12,7 @@ import type { UserData } from "@/types/user.types";
 import {
   IconChecklist,
   IconLayoutDashboard,
-  IconSparkles
+  IconPointer,
 } from "@tabler/icons-react";
 
 interface Props {
@@ -31,7 +31,7 @@ function SideBar({ user }: Props) {
             <IconLayoutDashboard
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
 
           { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> User </span> ) }
@@ -50,10 +50,10 @@ function SideBar({ user }: Props) {
           action="/ai"
           name="NexZero AI"
           isDisplayed={expanded} >
-            <IconSparkles
+            <IconPointer
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
         </>
       )}

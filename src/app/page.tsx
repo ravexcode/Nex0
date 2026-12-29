@@ -21,7 +21,7 @@ import MiniCode from "@/components/marketing/mini-code";
 import LandingScroll from "@/components/marketing/landing-scroll";
 
 //Hooks imports
-import { IconBrain, IconCheck, IconRocket, IconCode, IconBrandGithub } from "@tabler/icons-react";
+import { IconPointer, IconCheck, IconRocket, IconCode, IconBrandGithub } from "@tabler/icons-react";
 
 //Lazy loading
 //Carousel consumes many resources because it renders images
@@ -161,7 +161,7 @@ export default function HomePage(){
             {
               [
                 { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
-                { icon: IconBrain, title: "AI powered", text: "Automate repetitive tasks and generate workflows with AI." },
+                { icon: IconPointer, title: "AI powered", text: "Automate repetitive tasks and generate workflows with AI." },
                 { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and ship from one workspace." },
               ].map((value) => (
                 <div

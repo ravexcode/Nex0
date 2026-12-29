@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 import { getUser } from "@/modules/user.module";
 import {
@@ -35,7 +34,6 @@ import { providers } from "@/utils/getURL";
 
 import {
   IconArrowUp,
-  IconCloudCog,
   IconMessage,
   IconBuildingSkyscraper,
 } from "@tabler/icons-react";
@@ -613,7 +611,7 @@ export default function AiPage({ initialSession }: Props) {
                       ? buildMode
                         ? "Describe the project to build"
                         : "Ask me anything"
-                      : "Connect a provider first"
+                      : "No models available"
                   }
                   className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                   disabled={
@@ -646,19 +644,8 @@ export default function AiPage({ initialSession }: Props) {
                     onSelect={setSelectedModel}
                   />
                 ) : (
-                  <Link
-                    href="/ai/providers"
-                    className="flex items-center gap-1.5 cursor-pointer hover:text-main transition duration-200 px-1 py-0.5 rounded-sm hover:bg-surface-hover">
-                    <IconCloudCog size={15} />
-                    <span>Connect a provider</span>
-                  </Link>
+                  <span className="text-text-secondary">No models available</span>
                 )}
-
-                <Link
-                  href="/ai/providers"
-                  className="text-neutral-500 hover:text-neutral-300 transition duration-200 px-1 py-0.5 rounded-sm hover:bg-surface-hover">
-                  Providers
-                </Link>
               </div>
             </section>
           </>

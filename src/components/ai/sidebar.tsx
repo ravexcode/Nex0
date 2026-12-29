@@ -9,7 +9,6 @@ import { usePathname } from "next/navigation";
 import { UserData } from "@/types/user.types";
 import {
   IconArrowsMoveVertical,
-  IconCloudCog,
   IconLayoutDashboard,
   IconLayoutSidebar,
   IconMessageChatbot,
@@ -174,10 +173,6 @@ export default function AiSidebar(props: Props) {
       <nav className="flex min-w-0 flex-1 flex-row flex-wrap items-center justify-start gap-1 px-1 py-2 md:h-full md:w-full md:flex-col md:flex-nowrap md:justify-center md:overflow-x-visible md:px-3 md:py-0" aria-label="AI workspace">
         <Icon action="/dashboard" name="Dashboard" isDisplayed={showExpanded}>
           <IconLayoutDashboard size={18} stroke={2} aria-hidden />
-        </Icon>
-
-        <Icon action="/ai/providers" name="Providers" isDisplayed={showExpanded}>
-          <IconCloudCog size={18} stroke={2} aria-hidden />
         </Icon>
 
         {showExpanded && (

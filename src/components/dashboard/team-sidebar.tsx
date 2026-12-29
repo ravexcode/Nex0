@@ -20,8 +20,8 @@ import {
   IconBrandGithub,
   IconSitemap,
   IconLayoutKanban,
+  IconPointer,
   IconSettings,
-  IconSparkles,
   IconUsers
 } from "@tabler/icons-react";
 
@@ -42,7 +42,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconLayoutDashboard
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
 
           { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> User </span> ) }
@@ -61,10 +61,10 @@ function TeamSideBar({ user, team }: Props) {
           action="/ai"
           name="NexZero AI"
           isDisplayed={expanded} >
-            <IconSparkles
+            <IconPointer
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
 
           { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> Project </span> ) }
@@ -76,7 +76,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconAppWindow
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -86,7 +86,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconUsers
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -96,7 +96,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconFolder
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -107,7 +107,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconDatabase
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -118,7 +118,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconLayoutKanban
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -129,7 +129,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconCalendar
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -139,7 +139,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconSitemap
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -150,7 +150,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconBrandGithub
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
 
           <Icon
@@ -160,7 +160,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconSettings
             size={18}
             stroke={2}
-            color="white"/>
+            aria-hidden/>
           </Icon>
         </>
       )}
