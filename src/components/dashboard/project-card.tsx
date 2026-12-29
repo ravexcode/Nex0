@@ -21,7 +21,7 @@ export default function ProjectCard(props : Props) {
       aria-label={`Open project ${props.title}`} />
 
       <header
-      className="relative mb-3 flex items-start justify-between">
+      className="pointer-events-none relative mb-3 flex items-start justify-between">
 
         <div
         className="flex w-full flex-col gap-1">
@@ -42,7 +42,7 @@ export default function ProjectCard(props : Props) {
       </header>
 
       <p
-      className="relative line-clamp-3 max-h-18 text-sm leading-relaxed text-text-secondary">
+      className="pointer-events-none relative line-clamp-3 max-h-18 text-sm leading-relaxed text-text-secondary">
         {
           props.description.length > 200 ?
             props.description.slice(0, 200) + "…" :
@@ -51,7 +51,7 @@ export default function ProjectCard(props : Props) {
       </p>
 
       <div
-      className="relative mt-auto flex flex-wrap gap-2 pt-3">
+      className="pointer-events-none relative mt-auto flex flex-wrap gap-2 pt-3">
         {
           props.tags && props.tags.length > 0 ? props.tags.map((tag: string, index) => (
             <div
