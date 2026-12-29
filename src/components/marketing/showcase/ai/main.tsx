@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 
 //Hooks imports
-import { IconSend, IconRobot } from "@tabler/icons-react";
+import { IconSend, IconPointer } from "@tabler/icons-react";
 
 interface Message {
   id: number;
@@ -68,7 +68,7 @@ export default function AiShowcase() {
       className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p
         className="flex items-center gap-2 text-sm font-medium tracking-wide">
-          <IconRobot
+          <IconPointer
           size={16}
           stroke={2}
           className="text-main" />

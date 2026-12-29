@@ -7,7 +7,7 @@ import {
   IconLayoutDashboard,
   IconLayoutKanban,
   IconSitemap,
-  IconSparkles,
+  IconPointer,
   IconTicket,
 } from "@tabler/icons-react";
 import type { Views } from "./main";
@@ -19,7 +19,7 @@ const ITEMS: Array<{ id: Views; label: string; icon: typeof IconLayoutDashboard 
   { id: "kanban", label: "Kanban", icon: IconLayoutKanban },
   { id: "flowchart", label: "Flowchart", icon: IconSitemap },
   { id: "github", label: "GitHub", icon: IconBrandGithub },
-  { id: "ai", label: "AI", icon: IconSparkles },
+  { id: "ai", label: "AI", icon: IconPointer },
 ];
 
 export default function MiniDashboardSidebar({
