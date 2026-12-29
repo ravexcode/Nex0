@@ -30,7 +30,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<UserData | null>(null);
 
   //Constraints
-  const cardClasses = "w-full rounded-md bg-neutral-950 border border-neutral-800 p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
+  const cardClasses = "w-full rounded-md bg-neutral-950 border border-border p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
   
   //Gets user data
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function ProfilePage() {
   return (
     user ? (
       <div
-      className="w-full bg-background grid grid-cols-[auto_1fr] h-screen">
+      className="w-full bg-background app-shell h-screen">
         <SideBar
         user={user} />
 

@@ -98,7 +98,7 @@ export default function KanBanBoard() {
   return (
     team && user ? (
       <div
-      className="h-screen grid grid-cols-[auto_1fr] bg-background overflow-hidden">
+      className="h-screen app-shell bg-background overflow-hidden">
         <SnackBar
         ref={snackbar} />
 

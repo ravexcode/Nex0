@@ -77,7 +77,7 @@ export default function MiniDashboard() {
 
   return (
     <div
-    className="flex flex-row bg-background rounded-md border border-neutral-800 w-full max-w-300 z-2 aspect-auto lg:aspect-video mt-6 animate-fade-in-up animate-duration-1000">
+    className="z-2 mt-6 flex w-full max-w-300 flex-row overflow-hidden rounded-lg border border-border bg-background aspect-auto lg:aspect-video">
       <MiniDashboardSidebar
       setCurrentView={setCurrentView} />
 
@@ -85,12 +85,8 @@ export default function MiniDashboard() {
       className={"w-full h-full relative flex flex-col justify-center items-center " + (currentView !== "ai" && "p-4 sm:p-8 lg:p-10")}>
         {
           currentView !== "ai" && (
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden animate-zoom-in animate-duration-300">
-              <div className="absolute left-1/2 top-1/2 aspect-square w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main animate-pulse scale-55 flex items-center justify-center blur-3xl brightness-40">
-                <div className="aspect-square flex items-center justify-center w-8/10 bg-sky-600 rounded-full">
-                  <div className="aspect-square block w-6/10 bg-sky-200 rounded-full" />
-                </div>
-              </div>
+            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
+              <div className="absolute left-1/2 top-1/3 h-56 w-56 -translate-x-1/2 rounded-full bg-main/15 blur-3xl" />
             </div>
           )
         }

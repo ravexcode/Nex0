@@ -1,4 +1,3 @@
-//Project card
 interface Props {
   title: string;
   description: string;
@@ -11,26 +10,31 @@ interface Props {
 
 export default function ProjectCard(props : Props) {
   return (
-    <section
-    onClick={() => {
-      props.goToTeam()
-    }}
-    className="group relative w-full flex flex-col rounded-sm border border-neutral-800 bg-neutral-950 cursor-pointer duration-400 hover:-translate-y-1 hover:border-main p-5 h-full">
+    <article
+    className="group relative flex h-full w-full flex-col rounded-lg border border-border bg-[#0a0a0a] p-5 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-[#111]">
+      <button
+      type="button"
+      onClick={() => {
+        props.goToTeam()
+      }}
+      className="absolute inset-0 rounded-lg"
+      aria-label={`Open project ${props.title}`} />
 
       <header
-      className="flex items-start justify-between mb-3">
+      className="relative mb-3 flex items-start justify-between">
 
         <div
-        className="w-full flex flex-col gap-1">
+        className="flex w-full flex-col gap-1">
           <h3
-          className="text-lg font-semibold text-text">
+          className="text-lg font-semibold tracking-tight text-text">
             {props.title}
           </h3>
 
           <p
-          className="text-sm text-neutral-400 font-medium tracking-wide flex justify-start items-center gap-2">
+          className="flex items-center gap-2 text-sm font-medium text-text-secondary">
             <span
-            className={"h-2 w-2 rounded-full block " + ( props.status === "Backlog" ? "bg-zinc-500" : props.status === "Planning" ? "bg-blue-400" : props.status === "In progress" ? "bg-orange-400" : props.status === "On Hold" ? "bg-red-400" : "bg-purple-500" )}></span>
+            className={"block h-2 w-2 rounded-full " + ( props.status === "Backlog" ? "bg-zinc-500" : props.status === "Planning" ? "bg-blue-400" : props.status === "In progress" ? "bg-orange-400" : props.status === "On Hold" ? "bg-red-400" : "bg-purple-500" )}
+            aria-hidden></span>
             {props.status}
           </p>
         </div>
@@ -38,30 +42,30 @@ export default function ProjectCard(props : Props) {
       </header>
 
       <p
-      className="text-sm text-text/60 line-clamp-3 leading-relaxed max-h-18">
+      className="relative line-clamp-3 max-h-18 text-sm leading-relaxed text-text-secondary">
         {
           props.description.length > 200 ?
-            props.description.slice(0, 200) + "..." :
+            props.description.slice(0, 200) + "…" :
             props.description
         }
       </p>
-      
+
       <div
-      className="flex gap-2 mt-auto pt-3 flex-wrap">
+      className="relative mt-auto flex flex-wrap gap-2 pt-3">
         {
           props.tags && props.tags.length > 0 ? props.tags.map((tag: string, index) => (
             <div
-            className="px-3 py-1 rounded-md text-xs font-light border border-main/50 bg-main/20 text-text/80 w-max cursor-default"
+            className="w-max rounded-md border border-border bg-surface-hover px-2.5 py-1 text-xs text-text-secondary"
             key={ index }>
               {tag}
             </div>
           )) :
           <p
-          className="text-neutral-600 text-sm">
-            No project tags...
+          className="text-sm text-[#878787]">
+            No project tags…
           </p>
         }
       </div>
-    </section>
+    </article>
   )
 }

@@ -56,7 +56,7 @@ export default function TicketsTeamPage(){
   return (
     team && user ? (
       <div
-      className="bg-background text-text h-screen grid grid-cols-[auto_1fr]">
+      className="bg-background text-text h-screen app-shell">
         <SnackBar
         ref={snackbar} />
         <TeamSidebar

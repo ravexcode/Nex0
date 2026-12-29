@@ -1,19 +1,23 @@
-//Next imports
 import Image from "next/image"
 
 export default function LoadingScreen() {
   return (
     <div
-    className="bg-black fixed top-0 left-0 h-screen w-screen z-999 animate-fade-in flex items-center justify-center">
+    role="status"
+    aria-live="polite"
+    aria-label="Loading"
+    className="fixed left-0 top-0 z-999 flex h-screen w-screen items-center justify-center bg-background">
       <Image
       src="/logos/white.svg"
-      alt="Logo made by RavexCode"
+      alt=""
+      aria-hidden
       className="aspect-square w-10 animate-impulse-rotation-right animate-iteration-count-infinite"
       width={50}
       height={50}
       preload
       loading="eager"
       />
+      <span className="sr-only">Loading…</span>
     </div>
   )
 }

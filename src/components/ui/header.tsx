@@ -1,14 +1,12 @@
-//Next imports
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 
-//Services imports
 import { getSessionStr } from "@/services/session.service";
 
-//React imports
 import { useState, useSyncExternalStore } from "react";
 
-//Icons imports
 import { IconMenu2, IconX } from "@tabler/icons-react";
 
 function subscribeSigned(callback: () => void) {
@@ -25,11 +23,10 @@ function OptionsButton(props: {
   children: React.ReactNode
 }){
   return (
-    <li
-    className="w-25 h-8 cursor-pointer rounded-sm duration-200 hover:bg-zinc-50/10 text-center">
+    <li>
       <Link
       href={props.link}
-      className="w-full h-full flex items-center justify-center">
+      className="inline-flex min-h-10 items-center justify-center rounded-md px-3 text-sm text-text-secondary transition-[color,background-color] duration-150 hover:bg-white/8 hover:text-text">
         {props.children}
       </Link>
     </li>
@@ -52,38 +49,40 @@ export default function Header(){
 
   return (
     <header
-    className="relative text-zinc-50 flex justify-between items-center p-4 border-b border-neutral-800 text-sm sticky top-0 animate-slide-in-top z-10 backdrop-blur-xl bg-black/40 h-max">
+    className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background/80 px-4 text-sm text-text backdrop-blur-xl">
       <Link href="/"
-      className="duration-400 hover:brightness-150 relative">
-        <Image src="/logos/large.svg" alt="Logo large made by RavexCode"
+      className="relative rounded-md transition-opacity duration-150 hover:opacity-80"
+      aria-label="NexZero home">
+        <Image src="/logos/large.svg" alt="NexZero"
         width={100}
         height={24}
         className="h-6"/>
       </Link>
 
       <ul
-      className="hidden md:flex gap-2 justify-center items-center">
-        <OptionsButton link="/product"> Product </OptionsButton>
-        <OptionsButton link="/pricing"> Pricing </OptionsButton>
-        <OptionsButton link="/product#contact"> Contact </OptionsButton>
+      className="hidden items-center justify-center gap-1 md:flex">
+        <OptionsButton link="/product">Product</OptionsButton>
+        <OptionsButton link="/pricing">Pricing</OptionsButton>
+        <OptionsButton link="/product#contact">Contact</OptionsButton>
       </ul>
 
       <div
       className="flex items-center gap-2">
         <Link
         href={signed ? "/dashboard" : "/auth/signup"}
-        className="bg-main hover:bg-main/80 duration-400 py-2 w-30 text-center text-sm tracking-wide rounded-md">
-          {signed ? "Dashboard" : "Get started"}
+        className="inline-flex min-h-10 items-center justify-center rounded-md bg-[#ededed] px-3 text-sm font-medium text-[#0a0a0a] transition-[background-color,opacity] duration-150 hover:bg-white">
+          {signed ? "Dashboard" : "Get Started"}
         </Link>
 
         <button
         type="button"
-        aria-label="Toggle navigation menu"
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={menuOpen}
+        aria-controls="mobile-nav"
         onClick={() => setMenuOpen((value) => !value)}
-        className="md:hidden flex items-center justify-center w-10 h-9 rounded-md duration-200 hover:bg-zinc-50/10 cursor-pointer">
+        className="flex h-11 w-11 items-center justify-center rounded-md text-text transition-colors duration-150 hover:bg-white/8 md:hidden">
           {
-            menuOpen ? <IconX size={22} /> : <IconMenu2 size={22} />
+            menuOpen ? <IconX size={22} aria-hidden /> : <IconMenu2 size={22} aria-hidden />
           }
         </button>
       </div>
@@ -91,14 +90,15 @@ export default function Header(){
       {
         menuOpen && (
           <nav
-          className="absolute top-full inset-x-0 md:hidden bg-neutral-950/95 backdrop-blur-xl border-b border-neutral-800 px-4 py-4 flex flex-col gap-1 animate-slide-in-top">
+          id="mobile-nav"
+          className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-border bg-background px-4 py-3 md:hidden">
             {
               mobileLinks.map((link) => (
                 <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-sm px-3 py-2 text-sm duration-200 hover:bg-zinc-50/10">
+                className="flex min-h-11 items-center rounded-md px-3 text-sm text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text">
                   {link.label}
                 </Link>
               ))

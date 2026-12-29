@@ -40,7 +40,7 @@ export default function ConfirmationCard({
     className="fixed w-screen min-h-screen overflow-x-hidden p-10 z-30 bg-black/50 backdrop-blur flex justify-center items-center animate-fade-in-up"
     onClick={onCancel} >
       <div
-      className="bg-neutral-900 border border-neutral-800 rounded-lg p-6 max-w-md w-full shadow-2xl"
+      className="bg-neutral-900 border border-border rounded-lg p-6 max-w-md w-full shadow-2xl"
       onClick={(e) => {
         e.stopPropagation();
         e.nativeEvent.stopPropagation();

@@ -71,7 +71,7 @@ export default function TicketsTeamPage(){
   return (
     team && user ? (
       <div
-      className="bg-background text-text h-screen grid grid-cols-[auto_1fr]">
+      className="bg-background text-text h-screen app-shell">
         <SnackBar
         ref={snackbar} />
         <TeamSidebar
@@ -94,7 +94,7 @@ export default function TicketsTeamPage(){
           </div>
 
           <form
-          className="w-full h-full max-w-130 rounded-sm border-neutral-900 bg-neutral-950 border px-6 py-5 flex flex-col items-center"
+          className="w-full h-full max-w-130 rounded-sm border-border bg-neutral-950 border px-6 py-5 flex flex-col items-center"
           onSubmit={async(e) => {
             e.preventDefault();
 

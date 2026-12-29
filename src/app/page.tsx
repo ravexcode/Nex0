@@ -89,7 +89,8 @@ export default function HomePage(){
       <Header />
 
       <main
-      className="flex flex-col justify-center items-center mb-10">
+      id="content"
+      className="mb-10 flex flex-col items-center justify-center">
         <SmoothProvider />
         <section
         className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 animate-fade-in-up overflow-hidden z-2 select-none">
@@ -98,22 +99,22 @@ export default function HomePage(){
           <div
           className="w-full animate-duration-1000 animate-blurred-fade-in">
             <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight text-balance font-black mb-4 z-2 text-center animate-fade-in-down animate-duration-500 delay-200">
+            className="z-2 mb-4 text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               Built to improve <br />
-              your team <span className="text-main"> Workflow </span>
+              your team <span className="text-main">workflow</span>
             </h1>
           </div>
 
           <p
-          className="opacity-80 z-2 animate-fade-in-down">
-            For design, development, code, databases and more!
+          className="z-2 max-w-xl text-center text-text-secondary">
+            For design, development, code, databases and more.
           </p>
 
           <div
           className="w-full md:w-[50%] flex justify-center items-center mt-5 z-2 animate-fade-in-up">
             <Link
             href="/product"
-            className="bg-main rounded-full px-8 sm:px-12 py-2.5 duration-200 hover:brightness-120 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
+            className="inline-flex min-h-11 items-center rounded-md bg-[#ededed] px-6 py-2.5 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
               Take a look
             </Link>
           </div>
@@ -123,7 +124,7 @@ export default function HomePage(){
             <Suspense
             fallback={
               <div
-              className="w-full max-w-300 aspect-video flex items-center justify-center"> Loading presentation dashboard... </div>
+              className="flex aspect-video w-full max-w-300 items-center justify-center text-sm text-text-secondary">Loading presentation dashboard…</div>
             }>
               <MiniDashboard />
             </Suspense>
@@ -132,14 +133,14 @@ export default function HomePage(){
 
         <Suspense
         fallback={
-          <div> Loading carousel... </div>
+          <div className="text-sm text-text-secondary">Loading carousel…</div>
         }>
           <TechCarousel />
         </Suspense>
 
         <Suspense
         fallback={
-          <div> Loading carousel... </div>
+          <div className="text-sm text-text-secondary">Loading carousel…</div>
         }>
           <ProvCarousel />
         </Suspense>
@@ -160,17 +161,17 @@ export default function HomePage(){
               ].map((value) => (
                 <div
                 key={value.title}
-                className="w-full rounded-md border border-neutral-800 bg-neutral-950 px-6 py-8 flex flex-col items-center justify-center text-center gap-3 duration-300 hover:border-main hover:-translate-y-1">
+                className="flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-border bg-[#0a0a0a] px-6 py-8 text-center transition-[border-color] duration-150 hover:border-border-hover">
                   <value.icon
                   size={40}
                   stroke={1.5}
                   className="text-main" />
                   <p
-                  className="font-bold text-xl">
+                  className="text-xl font-semibold tracking-tight">
                     {value.title}
                   </p>
                   <p
-                  className="text-sm opacity-80 leading-relaxed">
+                  className="text-sm leading-relaxed text-text-secondary">
                     {value.text}
                   </p>
                 </div>
@@ -230,13 +231,13 @@ export default function HomePage(){
 
               <Link
               href="/product"
-              className="w-max rounded-full bg-main px-10 py-2 duration-200 hover:brightness-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main">
+              className="inline-flex min-h-10 w-max items-center rounded-md bg-[#ededed] px-5 py-2 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
                 Explore product
               </Link>
             </div>
 
             <div
-            className="w-full rounded-md border border-neutral-800 bg-neutral-950 p-5">
+            className="w-full rounded-lg border border-border bg-[#0a0a0a] p-5">
               <MiniCode />
             </div>
           </div>
@@ -273,8 +274,8 @@ export default function HomePage(){
           subtitle="Know what people say about us" />
 
           <div
-          className="mt-15 w-full max-w-200 rounded-md border border-neutral-800 bg-neutral-950 text-center flex flex-col items-center justify-center text-neutral-400 h-40 text-4xl animate-pulse">
-            Coming soon...
+          className="mt-15 flex h-40 w-full max-w-200 flex-col items-center justify-center rounded-lg border border-border bg-[#0a0a0a] text-center text-2xl text-text-secondary">
+            Coming soon…
           </div>
         </section>
 
@@ -300,7 +301,7 @@ export default function HomePage(){
           subtitle="Explore about us and our projects" />
 
           <a href="https://github.com/ravexcode/programmate"
-          className="rounded-xl bg-black w-60 p-2 text-center flex items-center justify-center mt-8 gap-2 text-lg font-medium hover:scale-110 duration-300 z-2">
+          className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-[#0a0a0a] p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-[#111]">
             <IconBrandGithub
               size={20} />
             View repo

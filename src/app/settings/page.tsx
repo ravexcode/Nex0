@@ -89,7 +89,7 @@ export default function ConfigurationPage(){
 
   return (
     <div
-    className="grid grid-cols-[auto_1fr] bg-background relative animate-fade-in h-screen text-text overflow-hidden">
+    className="app-shell relative h-dvh overflow-hidden">
       <SnackBar ref={snackbar} />
       <SideBar
       user={user} />
@@ -102,7 +102,8 @@ export default function ConfigurationPage(){
       {
         user ? (
           <main
-          className="w-full flex flex-col justify-start items-center px-4 pt-2 pb-10 gap-2 z-3 relative min-h-screen overflow-auto">
+          id="content"
+          className="relative z-3 flex h-[calc(100dvh-3.5rem)] w-full flex-col items-center justify-start gap-2 overflow-auto px-4 pb-10 pt-2 md:h-dvh">
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
               <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
             </div>

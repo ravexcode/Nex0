@@ -108,7 +108,7 @@ export default function ToDoListPage() {
   return (
     user && toDoList ? (
       <div
-      className="h-screen bg-background grid grid-cols-[auto_1fr] text-text overflow-hidden">
+      className="h-screen bg-background app-shell text-text overflow-hidden">
           <SideBar
           user={user} />
           <SnackBar
@@ -168,7 +168,7 @@ export default function ToDoListPage() {
                   setTaskName(e.target.value)
                 }}
                 placeholder="e.g. Refactor App API..."
-                className={`w-full outline-none duration-200 ${taskCompleted ? "line-through text-text/60" : "text-text"}`}
+                className={`w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-200 ${taskCompleted ? "line-through text-text/60" : "text-text"}`}
                 onKeyDown={(e) => {
                   if(e.key === "Enter" && taskName && taskName.length > 0) {
                     setTasks( prev => [
@@ -233,7 +233,7 @@ export default function ToDoListPage() {
                     </div>
 
                     <p
-                    className={`w-full outline-none duration-200 ${task.isCompleted ? "line-through text-text/60" : "text-text"}`}>
+                    className={`w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-200 ${task.isCompleted ? "line-through text-text/60" : "text-text"}`}>
                       { task.title }
                     </p>
 

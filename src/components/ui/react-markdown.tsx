@@ -80,14 +80,14 @@ export default function ReactMarkdown(props: Props){
 
       pre: (props) => (
         <pre
-          className="bg-neutral-900 border border-neutral-800 rounded-lg p-4 overflow-x-auto"
+          className="bg-neutral-900 border border-border rounded-lg p-4 overflow-x-auto"
           {...props}
         />
       ),
 
       blockquote: (props) => (
         <blockquote
-          className="border-l-4 border-blue-500 pl-4 italic text-neutral-400 my-4"
+          className="my-4 border-l border-border pl-4 italic text-text-secondary"
           {...props}
         />
       ),

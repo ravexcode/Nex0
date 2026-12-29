@@ -57,7 +57,7 @@ function ModeToggle({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="flex rounded-md border border-neutral-800 overflow-hidden text-sm">
+    <div className="flex rounded-md border border-border overflow-hidden text-sm">
       <button
         type="button"
         onClick={() => onChange(false)}
@@ -526,7 +526,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isSending && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-neutral-900 border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
                     Thinking...
                   </div>
                 </div>
@@ -534,7 +534,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isBuilding && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-neutral-900 border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
                     Building project...
                   </div>
                 </div>
@@ -554,7 +554,7 @@ export default function AiPage({ initialSession }: Props) {
               </div>
             )}
 
-            <section className="w-full mt-auto p-3 px-5 rounded-xl border border-neutral-900 bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
+            <section className="w-full mt-auto p-3 px-5 rounded-xl border border-border bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
               <div className="w-full flex items-center gap-3">
                 <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
                 {buildMode && (
@@ -575,7 +575,7 @@ export default function AiPage({ initialSession }: Props) {
                       ? "Describe the project to build"
                       : "Ask me anything"
                   }
-                  className="w-full outline-none"
+                  className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                   disabled={isSending || isBuilding || isCommitting}
                 />
 
@@ -600,12 +600,12 @@ export default function AiPage({ initialSession }: Props) {
         ) : (
           <>
             <section className="h-full w-full flex flex-col items-center justify-center">
-              <div className="flex flex-col items-center justify-center h-full text-4xl font-light text-neutral-400 cursor-default select-none animate-fade-in-up">
+              <div className="flex h-full cursor-default select-none flex-col items-center justify-center px-4 text-center text-3xl font-medium tracking-tight text-text md:text-4xl">
                 {greetings[gIndex].replace("User", user.name)}
               </div>
             </section>
 
-            <section className="w-full p-3 px-5 rounded-xl border border-neutral-900 bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
+            <section className="w-full p-3 px-5 rounded-xl border border-border bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
               <div className="w-full flex items-center gap-3">
                 <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
                 {buildMode && (
@@ -628,7 +628,7 @@ export default function AiPage({ initialSession }: Props) {
                         : "Ask me anything"
                       : "Connect a provider first"
                   }
-                  className="w-full outline-none"
+                  className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                   disabled={
                     isSending ||
                     isBuilding ||
@@ -667,7 +667,7 @@ export default function AiPage({ initialSession }: Props) {
                     </button>
 
                     {showModelPicker && (
-                      <div className="absolute bottom-full left-0 mb-1 rounded-md border border-neutral-800 bg-neutral-900 text-sm flex flex-col w-72 max-h-60 overflow-y-auto z-20">
+                      <div className="absolute bottom-full left-0 mb-1 rounded-md border border-border bg-neutral-900 text-sm flex flex-col w-72 max-h-60 overflow-y-auto z-20">
                         {flatModels.map((m) => (
                           <button
                             key={m.displayName}

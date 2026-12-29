@@ -9,7 +9,7 @@ export default function DashCard(props: Props) {
 
   return (
     <article
-    className={"bg-neutral-950 border border-neutral-800 rounded-md py-3 px-5 z-2 duration-300 " + size + " " + props.className}>
+    className={"z-2 rounded-lg border border-border bg-[#0a0a0a] px-5 py-4 " + size + " " + props.className}>
       { props.children }
     </article>
   )

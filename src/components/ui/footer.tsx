@@ -1,4 +1,3 @@
-// Next imports
 import Link from "next/link";
 import Image from "next/image";
 
@@ -8,7 +7,7 @@ function CustomLi({ link, children }: { link: string; children: React.ReactNode 
       <Link
         href={link}
         prefetch={false}
-        className="text-sm md:text-base tracking-wide text-gray-400 duration-200 hover:text-blue-500">
+        className="text-sm text-text-secondary transition-colors duration-150 hover:text-text">
         {children}
       </Link>
     </li>
@@ -18,10 +17,10 @@ function CustomLi({ link, children }: { link: string; children: React.ReactNode 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col items-start">
-      <h3 className="mb-4 text-lg font-medium tracking-widest text-white">
+      <h3 className="mb-3 text-sm font-medium text-text">
         {title}
       </h3>
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-2">
         {children}
       </ul>
     </div>
@@ -30,16 +29,14 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
 
 export default function Footer() {
   return (
-    <footer className="relative bg-black text-white z-50 h-max">
-      <div className="mx-auto px-6 lg:px-8 py-10">
-        
+    <footer className="relative z-10 h-max border-t border-border bg-background text-text">
+      <div className="mx-auto px-6 py-12 lg:px-8">
         <div className="flex flex-col gap-12 xl:flex-row xl:justify-between">
-          
-          <div className="flex flex-col items-start">
-            <Link href="/" prefetch={false} className="hover:opacity-80 transition-opacity">
+          <div className="flex min-w-52 flex-col items-start">
+            <Link href="/" prefetch={false} className="rounded-md transition-opacity duration-150 hover:opacity-80" aria-label="NexZero home">
               <Image
                 src="/logos/white_gradient.svg"
-                alt="NexZero logo"
+                alt="NexZero"
                 width={40}
                 height={40}
                 className="mb-4 aspect-square w-10"
@@ -47,12 +44,12 @@ export default function Footer() {
                 loading="eager"
               />
             </Link>
-            <p className="max-w-xs text-gray-400 tracking-wider">
-              Building your workflow with a single App
+            <p className="max-w-xs text-sm text-text-secondary">
+              Building your workflow with a single app
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 xl:mt-0 w-full xl:w-auto">
+          <div className="grid w-full grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 xl:mt-0 xl:w-auto">
             <FooterColumn title="About">
               <CustomLi link="/product">More info</CustomLi>
               <CustomLi link="/">Home</CustomLi>
@@ -74,9 +71,9 @@ export default function Footer() {
             </FooterColumn>
 
             <FooterColumn title="Support">
-              <CustomLi link="/support/bugs"> Report a bug </CustomLi>
-              <CustomLi link="/support/suggestions"> Make a sugestion </CustomLi>
-              <CustomLi link="/support/tickets"> Request a ticket </CustomLi>
+              <CustomLi link="/support/bugs">Report a bug</CustomLi>
+              <CustomLi link="/support/suggestions">Make a suggestion</CustomLi>
+              <CustomLi link="/support/tickets">Request a ticket</CustomLi>
             </FooterColumn>
 
             <FooterColumn title="Legal">
@@ -87,22 +84,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between border-t border-gray-800 pt-8 sm:flex-row gap-4">
-          <p className="text-sm tracking-widest text-gray-500">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
+          <p className="text-sm text-text-secondary">
             © 2026 NexZero.
           </p>
-          <p className="text-sm tracking-widest text-gray-500">
+          <p className="text-sm text-text-secondary">
             Powered by{" "}
             <Link
               href="https://github.com/RDev00"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-500 duration-200 hover:text-blue-400 font-medium">
+              className="font-medium text-text transition-colors duration-150 hover:text-white">
               RavexCode
             </Link>
           </p>
         </div>
-        
       </div>
     </footer>
   );

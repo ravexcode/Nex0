@@ -71,6 +71,7 @@ export default function PricingPage() {
       ref={snackbar} />
 
       <main
+      id="content"
       className="relative flex items-start justify-center">
         <SmoothProvider />
         <div
@@ -89,7 +90,7 @@ export default function PricingPage() {
         <section
         className="py-10 z-2 mt-10 flex flex-col items-center justify-center w-full">
           <p
-          className="text-6xl font-medium tracking-wide animate-fade-in-down">
+          className="text-5xl font-semibold tracking-tight text-text md:text-6xl">
             Pricing
           </p>
 

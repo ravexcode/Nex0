@@ -7,11 +7,11 @@ export default function ViewDashboard(
     <section
     className="w-full min-w-0 h-full z-2 animate-fade-in animate-duration-300">
       <p
-      className="text-xl sm:text-3xl font-semibold tracking-wide w-full text-start flex flex-col gap-1">
-        Welcome to NexZero! <br />
+      className="flex w-full flex-col gap-1 text-start text-xl font-semibold tracking-tight text-text sm:text-3xl">
+        Welcome to NexZero <br />
         <span
-        className="text-sm sm:text-base font-normal tracking-normal opacity-80">
-          There will be your proyects
+        className="text-sm font-normal tracking-normal text-text-secondary sm:text-base">
+          Your projects will show up here
         </span>
       </p>
 
@@ -22,8 +22,8 @@ export default function ViewDashboard(
         </p>
         <Link
         href="/auth/signup"
-        className="rounded-md px-4 py-1.5 text-sm bg-main duration-300 hover:bg-main/60">
-          Start creating +
+        className="inline-flex min-h-9 items-center rounded-md bg-[#ededed] px-4 py-1.5 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
+          Start creating
         </Link>
       </div>
 

@@ -1,4 +1,3 @@
-//Config button
 export default function ActionButton({
   title,
   action,
@@ -12,13 +11,16 @@ export default function ActionButton({
 }) {
   return (
     <button
-    className={"py-4 rounded-lg flex justify-between items-center px-8 gap-5 border  duration-200  hover:-translate-y-1 w-full outline-none bg-[#101010] cursor-pointer text-center " + (isDangerous ? "border-red-900/40 hover:border-red-700" : "border-neutral-900 hover:border-main")}
+    type="button"
+    className={"flex min-h-12 w-full cursor-pointer items-center justify-between gap-5 rounded-lg border bg-[#0a0a0a] px-5 py-3 text-left transition-[border-color,background-color] duration-150 hover:bg-[#111] " + (isDangerous ? "border-red-900/50 hover:border-red-700" : "border-border hover:border-border-hover")}
     onClick={action}>
-      <p
-      className="text-lg tracking-wide">
+      <span
+      className="text-base text-text">
         { title }
-      </p>
-      { children }
+      </span>
+      <span aria-hidden className="text-text-secondary">
+        { children }
+      </span>
     </button>
   )
 }

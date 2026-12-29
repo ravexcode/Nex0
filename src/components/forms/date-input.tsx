@@ -18,7 +18,7 @@ export default function DateInput(props: Props) {
       value={props.value}
       onChange={(e) => props.onChange(e)}
       type="date"
-      className="w-full rounded-sm px-3 py-2 bg-neutral-800 text-sm focus:outline-none mb-3 text-text/80 border border-transparent focus:border-main duration-400" />
+      className="w-full rounded-sm px-3 py-2 bg-neutral-800 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-3 text-text/80 border border-transparent focus:border-main duration-400" />
     </>
     
   )

@@ -121,7 +121,7 @@ export default function GetStarted() {
   }
 
   return (
-    <div className="w-screen overflow-hidden min-h-screen bg-[#0A0A0A] text-zinc-200 relative font-sans selection:bg-indigo-500/30">
+    <div className="relative min-h-screen w-screen overflow-hidden bg-background text-text">
     <SnackBar ref={snackbar} />
       
       {/* Linear-style Subtle Background Glow */}
@@ -132,7 +132,7 @@ export default function GetStarted() {
         {/* Moving radial glow */}
         <div
           className={
-            "absolute transition-all duration-1000 ease-out rounded-full bg-main/15 blur-3xl animate-pulse aspect-square blockd " +
+            "absolute transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-1000 ease-out rounded-full bg-main/15 blur-3xl animate-pulse aspect-square blockd " +
             (screenSelected === 1 ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200" :
              screenSelected === 2 ? "top-1/2 left-1/2 -translate-x-1/2 w-300" :
              screenSelected === 3 ? "-top-1/2 left-1/2 -translate-x-1/2 w-250" :
@@ -152,7 +152,7 @@ export default function GetStarted() {
         </p>
 
         <button
-          className="text-sm font-medium px-8 py-3 rounded-full bg-main text-text hover:brightness-80 duration-400 cursor-pointer"
+          className="min-h-11 cursor-pointer rounded-md bg-[#ededed] px-8 py-3 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white"
           onClick={() => setScreenSelected(2)}
         >
           Start a new project
@@ -172,19 +172,19 @@ export default function GetStarted() {
             onChange={(e) => setNewProjectName(e.target.value)}
             required
             placeholder="e.g. Project Apollo"
-            className="w-full bg-neutral-900 border border-white/10 rounded-xl px-6 py-4 text-lg xl:text-xl text-white placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-inner"
+            className="w-full bg-neutral-900 border border-white/10 rounded-xl px-6 py-4 text-lg xl:text-xl text-white placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner"
           />
         </div>
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(1)}
           >
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-main text-text hover:brightness-80 cursor-pointer transition-all duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-[#ededed] text-[#0a0a0a] hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(3)}
           >
@@ -203,18 +203,18 @@ export default function GetStarted() {
           value={newProjectDescription}
           onChange={(e) => setNewProjectDescription(e.target.value)}
           placeholder="Briefly explain the core objective of this project..."
-          className="w-full max-w-2xl bg-[#121212] border border-white/10 rounded-xl px-6 py-4 text-base xl:text-lg text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300 shadow-inner min-h-40 resize-none"
+          className="w-full max-w-2xl bg-[#121212] border border-white/10 rounded-xl px-6 py-4 text-base xl:text-lg text-zinc-300 placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner min-h-40 resize-none"
         />
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(2)}
           >
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-main text-text hover:brightness-80 cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-[#ededed] text-[#0a0a0a] hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(4)}
           >
@@ -238,7 +238,7 @@ export default function GetStarted() {
             <button
               type="button"
               onClick={() => setIsStatusOpen(!isStatusOpen)}
-              className="w-full flex items-center justify-between bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white hover:bg-[#181818] transition-all duration-200 group"
+              className="w-full flex items-center justify-between bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white hover:bg-[#181818] transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 group"
             >
               <div className="flex items-center gap-3">
                 {/* Dynamic Status Icon */}
@@ -271,7 +271,7 @@ export default function GetStarted() {
                           setStatus(option.value);
                           setIsStatusOpen(false);
                         }}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-150 ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                           status === option.value 
                           ? 'bg-white/10 text-white' 
                           : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
@@ -304,11 +304,11 @@ export default function GetStarted() {
                   if (e.key === 'Enter' || e.key === " ") addTag();
                 }}
                 placeholder="e.g. Frontend, Marketing"
-                className="flex-1 bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-all duration-300"
+                className="flex-1 bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
               />
               <button 
                 onClick={addTag}
-                className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/5 text-white text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer"
+                className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/5 text-white text-sm font-medium rounded-lg transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
               >
                 Add
               </button>
@@ -330,13 +330,13 @@ export default function GetStarted() {
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(3)}
           >
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-full bg-main text-text hover:brightness-80 cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-[#ededed] text-[#0a0a0a] hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(5)}
           >
@@ -379,14 +379,14 @@ export default function GetStarted() {
 
           <div className="flex justify-center gap-4 mt-10">
             <button
-              className="text-sm font-medium px-6 py-2.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer disabled:hover:bg-white/5 disabled:hover:text-zinc-300 disabled:brightness-70 disabled:grayscale disabled:cursor-wait"
+              className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-white/5 disabled:hover:text-zinc-300 disabled:brightness-70 disabled:grayscale disabled:cursor-wait"
               disabled={disabled}
               onClick={() => setScreenSelected(4)}
             >
               Go Back
             </button>
             <button
-              className="text-sm font-medium px-8 py-2.5 rounded-full text-text bg-main cursor-pointer hover:brightness-80 disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-all duration-200 flex items-center gap-2"
+              className="text-sm font-medium px-8 py-2.5 rounded-full text-text bg-main cursor-pointer hover:brightness-80 disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 flex items-center gap-2"
               disabled={disabled}
               onClick={handleCreateProject}
             >
@@ -414,7 +414,7 @@ export default function GetStarted() {
             <div
               key={i}
               className={
-                "h-1 rounded-full transition-all duration-500 " +
+                "h-1 rounded-full transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-500 " +
                 (screenSelected === i ? "w-8 bg-white" : screenSelected > i ? "w-4 bg-white/30" : "w-2 bg-white/10")
               }
             />

@@ -135,7 +135,7 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
           type="text"
           defaultValue={column.name}
           onChange={(e) => updateColumn(table_id, column.key, "name", e.target.value)}
-          className="bg-neutral-900/50 p-2 rounded-md outline-none border border-transparent duration-400 focus:border-main" />
+          className="bg-neutral-900/50 p-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main border border-transparent duration-400 focus:border-main" />
       </div>
 
       <div className="flex flex-col items-center justify-center gap-1">
@@ -146,12 +146,12 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
           type="text"
           defaultValue={column.type}
           onChange={(e) => updateColumn(table_id, column.key, "type", e.target.value)}
-          className="bg-neutral-900/50 p-2 rounded-md outline-none border border-transparent duration-400 focus:border-main" />
+          className="bg-neutral-900/50 p-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main border border-transparent duration-400 focus:border-main" />
       </div>
 
       <button
         type="button"
-        className="bg-neutral-900/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-400 border border-transparent outline-none hover:border-main focus:border-main"
+        className="bg-neutral-900/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-400 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main hover:border-main focus:border-main"
         onClick={() => removeColumn(table_id, column.key)}>
         <IconTrash color="red" />
       </button>
@@ -329,7 +329,7 @@ export default function Page(){
   return (
     team && user ? (
       <div
-      className="bg-background grid grid-cols-[auto_1fr] min-h-screen w-screen text-text overflow-hidden">
+      className="bg-background app-shell min-h-screen w-screen text-text overflow-hidden">
         <SnackBar ref={snackbar} />
 
          {/* DB Data exported */}
@@ -374,7 +374,7 @@ export default function Page(){
             onChange={(e) => {
               setSqlValue(e.target.value);
             }}
-            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md outline-none p-3">
+            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main p-3">
 
             </textarea>
           </section>
@@ -417,7 +417,7 @@ export default function Page(){
             onChange={(e) => {
               setJsonValue(e.target.value);
             }}
-            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md outline-none p-3">
+            className="w-full min-h-max h-full bg-neutral-950/50 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main p-3">
 
             </textarea>
           </section>
@@ -493,7 +493,7 @@ export default function Page(){
                       </label>
                       <input
                       placeholder="e.g. email"
-                      className="rounded-md w-full border border-transparent duration-200 outline-none focus:border-main bg-neutral-800 p-2"
+                      className="rounded-md w-full border border-transparent duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main bg-neutral-800 p-2"
                       value={newRows[index].name || ""}
                       onChange={(e) => {
                         handleUpdateField(index, e.target.value, newRows[index].type);
@@ -508,7 +508,7 @@ export default function Page(){
                       </label>
                       <input
                       placeholder="e.g. VARCHAR"
-                      className="rounded-md w-full border border-transparent duration-200 outline-none focus:border-main bg-neutral-800 p-2"
+                      className="rounded-md w-full border border-transparent duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main bg-neutral-800 p-2"
                       value={newRows[index].type || ""}
                       onChange={(e) => {
                         handleUpdateField(index, newRows[index].name, e.target.value);

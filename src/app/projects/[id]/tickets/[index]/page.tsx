@@ -192,7 +192,7 @@ export default function TicketPage(){
               </div>
 
               {/* Metadata Section */}
-              <div className="flex justify-center items-center gap-4 py-6 border-t border-neutral-800 cursor-default w-full"
+              <div className="flex justify-center items-center gap-4 py-6 border-t border-border cursor-default w-full"
               title={"Ticket: " + ticket.title + "\nCreated by: " + ticket.creator_id}>
                 <p
                 className="border-r-2 border-neutral-600 pr-4">
@@ -245,7 +245,7 @@ export default function TicketPage(){
             className="mb-2 text-lg font-medium tracking-wide px-2">
               Content
             </p>
-            <section className="rounded-md border border-neutral-800 bg-neutral-950 p-3 z-5 duration-300 hover:border-neutral-600 cursor-default select-none">
+            <section className="rounded-md border border-border bg-neutral-950 p-3 z-5 duration-300 hover:border-neutral-600 cursor-default select-none">
               <ReactMarkdown
               content={ticket.message} />
             </section>

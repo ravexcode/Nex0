@@ -11,23 +11,27 @@ interface Props {
 const AuthForm = forwardRef<HTMLFormElement, Props>((props, ref) => {
   return (
     <form
-    className="flex flex-col justify-start items-center px-6 py-3 max-w-120 text-text w-full z-2 animate-fade-in-up overflow-hidden"
+    className="z-2 flex w-full max-w-120 flex-col items-center justify-start overflow-hidden px-6 py-3 text-text"
     onSubmit={props.onSubmit}
     ref={ref}>
-      <h2
-      className="text-3xl font-medium tracking-wider">
+      <h1
+      className="text-3xl font-semibold tracking-tight text-text">
         {props.title}
-      </h2>
+      </h1>
 
       <span className="h-5" />
       {props.children}
 
-      <span className="h-10" />
+      <span className="h-8" />
 
       <button
       type="submit"
-      className="w-full py-2 rounded-full tracking-wider font-medium text-lg bg-main cursor-pointer duration-300 hover:brightness-120 hover:-translate-y-0.5 disabled:hover:translate-y-0 active:scale-95 disabled:hover:brightness-100 disabled:active:scale-100 disabled:cursor-wait disabled:grayscale"
-      disabled={props.disponible ? true : false}>
+      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#ededed] py-2 text-sm font-medium text-[#0a0a0a] transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60"
+      disabled={props.disponible ? true : false}
+      aria-busy={props.disponible || undefined}>
+        {props.disponible && (
+          <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0a0a0a]/30 border-t-[#0a0a0a]" aria-hidden />
+        )}
         {props.submitText}
       </button>
     </form>

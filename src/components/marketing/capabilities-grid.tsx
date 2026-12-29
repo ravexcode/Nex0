@@ -6,7 +6,7 @@ import { IconBrain, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboa
 
 //Shared tile classes
 const tileClasses =
-  "w-full rounded-md border border-neutral-800 bg-neutral-950 p-6 flex flex-col items-start justify-start gap-3 duration-300 hover:border-main hover:-translate-y-1 group";
+  "group flex w-full flex-col items-start justify-start gap-3 rounded-lg border border-border bg-[#0a0a0a] p-6 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-[#111]";
 
 export interface Capability {
   icon: React.ElementType;

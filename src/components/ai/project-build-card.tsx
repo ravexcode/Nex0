@@ -26,7 +26,7 @@ export default function ProjectBuildCard({
     kanban.verified.length;
 
   return (
-    <section className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-4 animate-fade-in-up">
+    <section className="w-full rounded-xl border border-border bg-neutral-950 p-4 animate-fade-in-up">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xl text-sky-600 truncate">{project.name}</h3>
         <span

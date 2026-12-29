@@ -36,8 +36,8 @@
 .border-animate {
   background: conic-gradient(
     from var(--gradient-angle),
-    #1A43BF,
-    #1A43BF,
+    #0070f3,
+    #0070f3,
     #00000000 40%,
     #00000000
   );

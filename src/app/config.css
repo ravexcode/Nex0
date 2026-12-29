@@ -1,26 +1,38 @@
 * {
-  /* Custom scrollbar */
   scrollbar-width: thin;
-  scrollbar-color: #4a4a4a #01010a;
+  scrollbar-color: #454545 #0a0a0a;
 }
 
-/* Hidden scrollbar */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #454545;
+  border: 2px solid #0a0a0a;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #878787;
+}
+
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari, and Opera */
-} 
+  display: none;
+}
 
 .dotted-background {
-  /* Create the dot pattern */
-  background-image: radial-gradient(circle, #72727253 2px, transparent 2px);
-  
-  /* Define the spacing between dots (repeat every 20px) */
+  background-image: radial-gradient(circle, #ffffff14 1px, transparent 1px);
   background-size: 20px 20px;
-  
-  /* Optional: Ensure dots are not clipped at edges */
   background-repeat: round;
-}   
+}

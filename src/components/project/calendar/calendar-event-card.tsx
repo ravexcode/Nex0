@@ -33,7 +33,7 @@ export default function CalendarEventCard({
   onDelete,
 }: Props) {
   return (
-    <section className="w-full rounded-sm bg-neutral-950 border border-neutral-800 p-4 animate-fade-in-down animate-duration-200 hover:border-neutral-700 duration-300">
+    <section className="w-full rounded-sm bg-neutral-950 border border-border p-4 animate-fade-in-down animate-duration-200 hover:border-neutral-700 duration-300">
       <div className="w-full flex gap-3 items-start">
         <div
           className="w-1 h-12 rounded-full shrink-0 mt-0.5"
@@ -66,7 +66,7 @@ export default function CalendarEventCard({
         </div>
       </div>
 
-      <div className="w-full flex items-center justify-between mt-3 pt-3 border-t border-neutral-800">
+      <div className="w-full flex items-center justify-between mt-3 pt-3 border-t border-border">
         <div className="flex items-center gap-2">
           {event.creator.avatar_url ? (
             <Image

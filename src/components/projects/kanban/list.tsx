@@ -12,7 +12,7 @@ export default function List(props: Props) {
 
   return (
     <section
-    className="min-w-90 bg-neutral-950 h-full border border-neutral-900 flex flex-col">
+    className="min-w-90 bg-neutral-950 h-full border border-border flex flex-col">
       <header
       className="text-center w-full p-2 uppercase font-medium tracking-wide"
       style={{

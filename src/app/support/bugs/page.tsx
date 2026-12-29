@@ -106,7 +106,7 @@ export default function BugReportsPage() {
         <section className="w-full p-10 flex justify-center items-center relative">
           <form
           onSubmit={(e: React.SubmitEvent) => { handleSubmit(e) }}
-          className="bg-neutral-900 rounded-md flex flex-col items-center justify-center px-6 py-4 w-120 max-w-full z-2 mb-10">
+          className="z-2 mb-10 flex w-full min-w-0 max-w-120 flex-col items-center justify-center rounded-md border border-border bg-[#0a0a0a] px-6 py-4">
             <p
             className="mb-5 text-2xl font-medium tracking-wide w-full text-center">
               Insert your report info

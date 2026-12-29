@@ -50,7 +50,7 @@ export default function KanbanShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-neutral-800 bg-neutral-950 p-5 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-neutral-950 p-5 flex flex-col overflow-hidden">
       <p
       className="text-sm font-medium tracking-wide">
         Kanban board <span className="text-main">drag &amp; drop</span>
@@ -64,7 +64,7 @@ export default function KanbanShowcase() {
             key={column.id}
             onDragOver={(e) => e.preventDefault()}
             onDrop={() => dragging && moveCard(dragging, column.id)}
-            className="rounded-md bg-neutral-900 border border-neutral-800 p-2 flex flex-col gap-2 overflow-y-auto scrollbar-hide">
+            className="rounded-md bg-neutral-900 border border-border p-2 flex flex-col gap-2 overflow-y-auto scrollbar-hide">
               <div
               className="flex items-center justify-between">
                 <p
@@ -93,7 +93,7 @@ export default function KanbanShowcase() {
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && addCard(column.id)}
                     placeholder="Task name..."
-                    className="w-full rounded-sm bg-neutral-950 border border-neutral-800 px-2 py-1 text-xs outline-none focus:border-main" />
+                    className="w-full rounded-sm bg-neutral-950 border border-border px-2 py-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
                     <button
                     type="button"
                     onClick={() => addCard(column.id)}
@@ -111,7 +111,7 @@ export default function KanbanShowcase() {
                   draggable
                   onDragStart={() => setDragging(card)}
                   onDragEnd={() => setDragging(null)}
-                  className="cursor-grab active:cursor-grabbing rounded-sm bg-neutral-950 border border-neutral-800 px-2.5 py-2 text-xs duration-300 hover:border-main">
+                  className="cursor-grab active:cursor-grabbing rounded-sm bg-neutral-950 border border-border px-2.5 py-2 text-xs duration-300 hover:border-main">
                     {card}
                   </div>
                 ))

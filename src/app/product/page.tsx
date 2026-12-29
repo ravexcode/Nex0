@@ -25,7 +25,7 @@ const AiShowcase = lazy(() => import("@/components/marketing/showcase/ai/main"))
 
 const showcaseFallback = (
   <div
-  className="w-full aspect-video rounded-md border border-neutral-800 bg-neutral-950 flex items-center justify-center text-text/40">
+  className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex items-center justify-center text-text/40">
     Loading demo...
   </div>
 );
@@ -37,7 +37,8 @@ export default function ProductPage() {
       <Header />
 
       <main
-      className="w-full flex flex-col items-center justify-start h-full py-10">
+      id="content"
+      className="flex h-full w-full flex-col items-center justify-start py-10">
         <SmoothProvider />
 
         <section
@@ -45,14 +46,14 @@ export default function ProductPage() {
 
           <div
           className="relative z-2 w-full flex items-center justify-center flex-col gap-5">
-            <p
-            className="text-6xl font-black tracking-wide w-full text-start animate-blurred-fade-in animate-duration-700">
-              Build for developers <br />
+            <h1
+            className="w-full text-start text-4xl font-semibold tracking-tight text-text md:text-6xl">
+              Built for developers <br />
               Designed for projects <br />
-              Powered by <span className="text-main">AI</span> <br />
-            </p>
+              Powered by <span className="text-main">AI</span>
+            </h1>
             <p
-            className="w-full text-start animate-blurred-fade-in animate-duration-700">
+            className="w-full text-start text-text-secondary">
               A closer look at the ideas, philosophy and people behind NexZero.
             </p>
 
@@ -60,13 +61,13 @@ export default function ProductPage() {
             className="w-full sm:w-100 gap-3 mr-auto grid grid-cols-2 text-center">
               <Link
               href="/auth/signup"
-              className="w-full py-2 text-sm rounded-sm bg-main duration-400 hover:brightness-75 cursor-pointer outline-none animate-fade-in-up animate-delay-100">
+              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-[#ededed] py-2 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
                 Start building
               </Link>
               <Link
               href="/pricing"
-              className="w-full py-2 text-sm rounded-sm border border-neutral-800 duration-400 hover:bg-neutral-800 cursor-pointer outline-none animate-fade-in-up animate-delay-200">
-                Look pricing
+              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md border border-border py-2 text-sm text-text transition-colors duration-150 hover:bg-white/8">
+                View pricing
               </Link>
             </div>
           </div>
@@ -199,7 +200,7 @@ export default function ProductPage() {
           title="Meet the creator" />
 
           <div
-          className="mt-15 w-full max-w-150 rounded-md border border-neutral-800 bg-neutral-950 p-10 flex flex-col md:flex-row items-center justify-center gap-10 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+          className="mt-15 w-full max-w-150 rounded-md border border-border bg-neutral-950 p-10 flex flex-col md:flex-row items-center justify-center gap-10 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
             <Image
             src="https://avatars.githubusercontent.com/u/195974083?v=4"
             alt="Ravexcode profile picture"

@@ -195,7 +195,7 @@ export default function Page(){
   return (
     team && user ? (
       <div
-      className="grid grid-cols-[auto_1fr] w-screen h-screen overflow-hidden bg-background text-text">
+      className="app-shell w-screen h-screen overflow-hidden bg-background text-text">
         <SnackBar
         ref={snackbar} />
 
@@ -242,7 +242,7 @@ export default function Page(){
                 searchUsersHandler();
               }
             }}
-            className="w-full text-sm rounded-md bg-neutral-800 p-2 mt-1 border border-transparent outline-none duration-300 focus:border-main hover:bg-neutral-800/50 focus:hover:bg-neutral-800"
+            className="w-full text-sm rounded-md bg-neutral-800 p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main hover:bg-neutral-800/50 focus:hover:bg-neutral-800"
             placeholder="Crtl + Enter" />
 
             <label
@@ -331,7 +331,7 @@ export default function Page(){
         team={team} />
 
         <main
-        className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-18 bg-background relative flex flex-col justify-start items-start">
+        className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-4 md:px-10 bg-background relative flex flex-col justify-start items-start">
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
           </div>
@@ -366,9 +366,9 @@ export default function Page(){
 
           {/* Integrants section */}
           <section
-          className="w-full border border-neutral-800 bg-neutral-950 backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
+          className="w-full border border-border bg-neutral-950 backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
             <header
-            className="px-6 py-4 border-b border-neutral-800 bg-neutral-950 flex justify-between items-center">
+            className="px-6 py-4 border-b border-border bg-neutral-950 flex justify-between items-center">
               <h3
               className="text-xl font-semibold text-white">
                 Project integrants: {team.integrants?.length || 0}

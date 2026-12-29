@@ -148,9 +148,9 @@ export default function ErdShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-neutral-800 bg-neutral-950 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex flex-col overflow-hidden">
       <div
-      className="flex justify-between items-center px-5 py-3 border-b border-neutral-800">
+      className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p
         className="text-sm font-medium tracking-wide">
           Database diagram <span className="text-main">drag the tables</span>

@@ -5,7 +5,7 @@ export default function ViewAI() {
     <section
     className="grid grid-rows-[auto_1fr_auto] cursor-default text-sm w-full h-full animate-fade-in animate-duration-300">
       <header
-      className="w-full flex items-center justify-between p-2 border-b border-neutral-800 animate-fade-in animate-duration-400">
+      className="w-full flex items-center justify-between p-2 border-b border-border animate-fade-in animate-duration-400">
         <div
         className="flex gap-2 items-center py-2 px-5 duration-300 rounded-md hover:bg-neutral-900 animate-fade-in-down">
           <IconArrowLeft
@@ -35,7 +35,7 @@ export default function ViewAI() {
       className="mx-auto gap-3 p-3 mb-3 w-full max-w-200 flex items-center">
         <input
         type="text"
-        className="rounded-md bg-neutral-900 border border-neutral-700 duration-300 outline-none focus:border-main p-2 w-full animate-fade-in-up"
+        className="rounded-md bg-neutral-900 border border-neutral-700 duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main p-2 w-full animate-fade-in-up"
         placeholder="Ask me anything" />
 
         <div

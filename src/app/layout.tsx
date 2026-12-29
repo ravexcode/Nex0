@@ -1,4 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import SkipTarget from "@/components/ui/skip-target";
 import "./globals.css";
 import "./animations.css";
 import "./config.css";
@@ -85,6 +88,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -93,9 +103,13 @@ export default function RootLayout({
   return (
     <html
     lang="en"
-    data-scroll-behavior="smooth">
+    data-scroll-behavior="smooth"
+    className={`${GeistSans.variable} ${GeistMono.variable}`}
+    style={{ colorScheme: "dark" }}>
       <link rel="shortcut icon" href="/logos/logo.svg" type="image/x-icon" />
-      <body className="bg-black text-zinc-50 font-open-sans">
+      <body className={`${GeistSans.className} bg-background text-text antialiased`}>
+        <a href="#content" className="skip-link">Skip to content</a>
+        <SkipTarget />
         <Analytics />
         <SpeedInsights />
         {children}

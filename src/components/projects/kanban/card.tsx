@@ -87,7 +87,7 @@ export default function Card(props: Props) {
         <input
         value={props.content.title}
         onChange={props.onChange}
-        className="w-full outline-none py-2"
+        className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main py-2"
         placeholder="Card title..."
         type="text" />
 

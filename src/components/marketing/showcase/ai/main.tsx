@@ -27,9 +27,12 @@ export default function AiShowcase() {
   const [ draft, setDraft ] = useState("");
   const [ thinking, setThinking ] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const thread = threadRef.current;
+    if (!thread) return;
+    thread.scrollTop = thread.scrollHeight;
   }, [messages, thinking]);
 
   const send = () => {
@@ -60,9 +63,9 @@ export default function AiShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-neutral-800 bg-neutral-950 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex flex-col overflow-hidden">
       <div
-      className="flex justify-between items-center px-5 py-3 border-b border-neutral-800">
+      className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p
         className="flex items-center gap-2 text-sm font-medium tracking-wide">
           <IconRobot
@@ -79,6 +82,7 @@ export default function AiShowcase() {
       </div>
 
       <div
+      ref={threadRef}
       className="flex-1 flex flex-col gap-3 overflow-y-auto scrollbar-hide px-5 py-4">
         {
           messages.map((message) => (
@@ -112,21 +116,23 @@ export default function AiShowcase() {
       </div>
 
       <div
-      className="px-5 py-3 border-t border-neutral-800 flex gap-2">
+      className="px-5 py-3 border-t border-border flex gap-2">
         <input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && send()}
         placeholder="Ask about your project..."
-        className="w-full rounded-sm bg-neutral-900 border border-neutral-800 px-3 py-2 text-sm outline-none focus:border-main" />
+        className="w-full rounded-sm bg-neutral-900 border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
         <button
         type="button"
         onClick={send}
-        className="rounded-sm bg-main px-4 duration-300 hover:brightness-80 disabled:opacity-50"
+        aria-label="Send message"
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md bg-main px-3 text-white transition-[filter,opacity] duration-150 hover:brightness-110 disabled:opacity-50"
         disabled={thinking}>
           <IconSend
           size={16}
-          stroke={2} />
+          stroke={2}
+          aria-hidden />
         </button>
       </div>
     </div>

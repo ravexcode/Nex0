@@ -20,7 +20,7 @@ export default function CreatorForm(props: CreatorFormProps) {
       e.nativeEvent.stopImmediatePropagation();
       e.stopPropagation();
     }}
-    className={"animate-fade-in-up w-100 rounded-lg px-6 py-4 flex flex-col justify-center items-center my-auto text-text " + (props.bgColor ?? "bg-neutral-900")}>
+    className={"animate-fade-in-up mx-4 flex w-full max-w-100 min-w-0 flex-col items-center justify-center rounded-lg px-6 py-4 my-auto text-text " + (props.bgColor ?? "bg-neutral-900")}>
 
       <h2
       className="text-lg w-full text-start mb-3">

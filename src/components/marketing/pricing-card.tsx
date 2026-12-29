@@ -13,21 +13,21 @@ interface Props {
 
 export default function PricingCard(props: Props) {
   return (
-    <div
-    className="rounded-2xl border border-neutral-900 bg-[#111111] p-4 w-90 max-w-full flex flex-col items-start justify-start gap-2 h-auto min-h-120 animate-fade-in-up">
+    <article
+    className="flex h-auto min-h-120 w-90 max-w-full flex-col items-start justify-start gap-2 rounded-xl border border-border bg-[#0a0a0a] p-5 shadow-[0_1px_0_rgb(255_255_255_/_0.04),0_12px_32px_rgb(0_0_0_/_0.28)]">
+      <h2
+      className="w-full text-start text-xl font-semibold tracking-tight text-text">
+        {props.tier}
+      </h2>
       <p
-      className="text-2xl tracking-wide w-full text-start">
-        {props.tier} tier
-      </p>
-      <p
-      className="font-light">
+      className="text-sm text-text-secondary">
         {props.slogan}
       </p>
       <p
-      className="font-medium text-xl tracking-wider">
+      className="font-mono text-2xl font-medium tabular-nums tracking-tight text-text">
         ${props.price}
         <span
-        className="text-base">
+        className="text-base text-text-secondary">
           {props.price > 0 && " /month"}
         </span>
       </p>
@@ -36,8 +36,8 @@ export default function PricingCard(props: Props) {
         props.type === "free" ? (
           <button
           type="button"
-          onClick={() => props.action}
-          className="w-full rounded-xl border-2 border-neutral-800 p-2 text-sm mt-2 cursor-pointer duration-300 hover:bg-neutral-800 font-medium text-center">
+          onClick={props.action}
+          className="mt-2 min-h-10 w-full cursor-pointer rounded-md border border-border p-2 text-center text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover">
             Start in NexZero
           </button>
         ) : (
@@ -45,27 +45,32 @@ export default function PricingCard(props: Props) {
           type="button"
           onClick={props.action}
           disabled={props.loading}
-          className="w-full rounded-xl bg-main p-2 text-sm mt-2 cursor-pointer duration-300 hover:brightness-75 font-medium disabled:cursor-wait disabled:grayscale disabled:hover:brightness-100">
-            Get {props.tier.toLowerCase()}
+          aria-busy={props.loading || undefined}
+          className="mt-2 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-[#ededed] p-2 text-sm font-medium text-[#0a0a0a] transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60">
+            {props.loading && (
+              <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0a0a0a]/30 border-t-[#0a0a0a]" aria-hidden />
+            )}
+            Get {props.tier}
           </button>
         )
       }
 
-      <div
-      className="mt-5 flex flex-col gap-1 w-full items-center justify-center text-start">
+      <ul
+      className="mt-5 flex w-full flex-col items-start justify-center gap-2 text-start">
         {
           props.benefits.map((content, index) =>
-            <p
+            <li
             key={index}
-            className="flex gap-2 w-full items-center">
+            className="flex w-full items-center gap-2 text-sm text-text-secondary">
               <IconCheck
               size={15}
-              stroke={3} />
+              stroke={2}
+              aria-hidden />
               {content}
-            </p>
+            </li>
           )
         }
-      </div>
-    </div>
+      </ul>
+    </article>
   )
 }

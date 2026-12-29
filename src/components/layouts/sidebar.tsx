@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 //React imports
-import { memo, useState, useRef } from "react";
+import { memo, useState, useRef, useEffect } from "react";
 
 //Hooks imports
 import animationClose from "@/utils/animation-close";
@@ -37,6 +37,17 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     return !!window.localStorage.getItem("expanded");
   });
   const [ settingsVisible, changeSettingsVisibility ] = useState(false);
+  const [ isDesktop, setIsDesktop ] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const showExpanded = expanded && isDesktop;
 
   const userSettings = useRef(null);
 
@@ -53,7 +64,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
 
   const toggleSettings = () => {
     if(!userSettings.current) return;
-    if(!expanded) return;
+    if(!showExpanded) return;
 
     changeSettingsVisibility(prev => prev ? false : true);
 
@@ -74,17 +85,18 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
 
   return (
     <aside
-      className={`text-xs md:text-sm scrollbar-hide h-full items-center justify-start bg-neutral-950 text-text transition-all duration-400 flex flex-col animate-fade-in overflow-x-auto sm:overflow-y-auto overflow-hidden
-        ${expanded ? "w-64" : "w-16"}
+      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-black text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+        ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
 
       <div
-      className="flex flex-col justify-center items-center sm:mt-1 sm:mb-3">
+      className="flex flex-col items-center justify-center md:mt-1 md:mb-3">
         <Link
         href="/"
-        className="duration-300 hover:scale-105 hover:brightness-120 p-3">
+        aria-label="NexZero home"
+        className="rounded-md p-3 transition-opacity duration-150 hover:opacity-80">
           {
-            expanded ?
+            showExpanded ?
               <Image
               src="/logos/large.svg"
               alt="Logo made by RavexCode"
@@ -107,72 +119,87 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
       </div>
 
       {/* Toggler */}
-      <div className="px-3 hidden sm:flex w-full">
+      <div className="hidden w-full px-3 md:flex">
 
         <button
         type="button"
           onClick={toggleExpanded}
-          className={"flex items-center gap-1.5 p-2 rounded-sm hover:bg-blue-900 cursor-pointer transition focus:outline-none opacity-90 duration-200 w-full " + (expanded ? "justify-start" : "justify-center")}>
+          aria-expanded={showExpanded}
+          aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
+          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text " + (showExpanded ? "justify-start" : "justify-center")}>
           <IconLayoutSidebar
           size={18}
           stroke={2}
-          color="white" />
+          aria-hidden />
 
-          {expanded && <span className="text-sm animate-fade-in-right"> Close </span>}
+          {showExpanded && <span className="text-sm">Collapse</span>}
 
         </button>
 
       </div>
 
       {/* Items */}
-      <nav className="flex flex-row sm:flex-col gap-1 sm:px-3 w-auto sm:w-full h-full duration-400 items-center justify-center">
+      <nav className="flex h-full min-w-0 flex-1 flex-row items-center justify-start gap-1 overflow-x-auto px-1 md:w-full md:flex-col md:justify-center md:overflow-x-visible md:px-3" aria-label="Workspace">
         {
-          children(expanded)
+          children(showExpanded)
         }
 
         <div
-        className="ml-auto sm:ml-0 mt-auto flex flex-row sm:flex-col items-center justify-center sm:justify-end gap-1 sm:pb-3">
+        className="ml-auto flex flex-row items-center justify-center gap-1 md:ml-0 md:mt-auto md:flex-col md:justify-end md:pb-3">
           {
             (user.plan === "Free" || user.plan === "Pro") ?
-              expanded ? (
+              showExpanded ? (
                 <Link
                 href="/pricing"
-                className="w-full rounded-xl border border-neutral-800 p-2 bg-neutral-900 animate-fade-in-right sm:mt-10">
-                  <div className="w-full flex items-center gap-1 sm:pt-1">
+                className="mt-4 w-full rounded-lg border border-border bg-[#0a0a0a] p-3">
+                  <div className="flex w-full items-center gap-1">
                     <IconBolt
                     size={18}
                     stroke={2}
-                    color="#2b5ffb"/>
-                    <p className="font-semibold text-wrap text-center bg-linear-to-r from-blue-600 via-sky-500 to-blue-200 w-max bg-clip-text text-transparent text-lg"> Upgrade your plan </p>
+                    className="text-main"
+                    aria-hidden />
+                    <p className="text-sm font-medium text-text">Upgrade your plan</p>
                   </div>
-                  <p className="text-neutral-200 font-light text-sm pb-2 px-1">
+                  <p className="px-1 pb-2 text-sm text-text-secondary">
                     Upgrade your projects workflow with a monthly subscription
                   </p>
-                  <button
-                  className="bg-main rounded-md w-full px-2 py-1 cursor-pointer text-center duration-400 hover:brightness-80 shadow-lg shadow-blue-800/30">
+                  <span
+                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-[#ededed] px-2 py-1 text-center text-sm font-medium text-[#0a0a0a]">
                     Look pricing
-                  </button>
+                  </span>
                 </Link>
               ) : (
                 <Link
                 href="/pricing"
-                className="flex justify-start items-center gap-2 p-2 rounded-lg hover:bg-blue-900 duration-400 border-transparent">
+                aria-label="Upgrade your plan"
+                className="flex items-center justify-center gap-2 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text">
                   <IconBolt
                   size={18}
                   stroke={2}
-                  color="white" />
+                  aria-hidden />
                 </Link>
               )
             : null
           }
 
           <div
-          className={"flex justify-start items-center gap-2 p-1 md:p-2 rounded-lg cursor-pointer transition focus:outline-none duration-400 relative " + (expanded ? "w-46 md:w-60" : "w-full") + (settingsVisible  ? "" : " hover:bg-blue-900")}
+          className={"relative flex min-h-10 cursor-pointer items-center justify-start gap-2 rounded-md p-2 transition-colors duration-150 " + (showExpanded ? "w-46 md:w-60" : "w-full") + (settingsVisible  ? "" : " hover:bg-white/8")}
+          role="button"
+          tabIndex={0}
+          aria-expanded={showExpanded ? settingsVisible : undefined}
+          aria-label="Account menu"
           onClick={() => {
-            if(expanded) {
+            if(showExpanded) {
               return toggleSettings();
             } else {
               return router.push("/users/me")
+            }
+          }}
+          onKeyDown={(event) => {
+            if(event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              if(showExpanded) return toggleSettings();
+              return router.push("/users/me");
             }
           }}>
             {
@@ -189,46 +216,48 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                 <IconUserCircle
                 size={23}
                 stroke={2}
-                color="white" />
+                aria-hidden />
               )
             }
-            {expanded && (
+            {showExpanded && (
               <div
               className="w-full flex gap-2 h-full items-center justify-center">
                 <div
                 className="w-full flex flex-col items-start">
-                  <p className="text-sm animate-fade-in-right"> {user.name} </p>
-                  <p className="text-xs text-neutral-400 animate-fade-in-right"> {user.email} </p>
+                  <p className="text-sm text-text"> {user.name} </p>
+                  <p className="text-xs text-text-secondary"> {user.email} </p>
                 </div>
 
                 <IconArrowsMoveVertical
                 size={15}
                 stroke={2}
-                color="white"
-                className="w-6 aspect-square" />
+                className="aspect-square w-6"
+                aria-hidden />
               </div>
             )}
 
             <section
-            className="absolute w-full py-2 bg-neutral-950 border border-neutral-800 rounded-md left-0 bottom-full z-10 hidden flex-col animate-fade-in-up animate-duration-300"
+            className="absolute bottom-full left-0 z-10 hidden w-full flex-col rounded-md border border-border bg-[#0a0a0a] py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)]"
             ref={userSettings}>
               <Link
               href="/settings"
-              className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
+              className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
                 <IconSettings
-                size={18} />
+                size={18}
+                aria-hidden />
                 Settings
               </Link>
               <Link
               href="/user/billing"
-              className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
+              className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
                 <IconReceipt2
-                size={18} />
+                size={18}
+                aria-hidden />
                 Billing
               </Link>
               <Link
               href="/users/me"
-              className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
+              className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
                 <IconUserCircle
                 size={18} />
                 My profile

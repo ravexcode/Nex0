@@ -69,20 +69,20 @@ export default function CreatorPage() {
     !user || !project ?
     <LoadingScreen /> :
     <div
-    className="min-h-screen bg-background grid grid-rows-[auto_1fr] sm:grid-cols-[auto_1fr] overflow-hidden text-text select-none" >
+    className="app-shell overflow-hidden select-none" >
       <SideBar
       user={user} />
 
       <SnackBar
       ref={snackbar} />
 
-      <main className="relative flex flex-col h-screen overflow-y-auto px-4 md:px-8 animate-fade-in items-center">
+      <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] flex-col items-center overflow-y-auto px-4 md:h-dvh md:px-8">
         {
           user.plan && (
             <div
             className="flex justify-end items-center w-full my-5">
               <span
-              className="text-sm px-5 py-1 bg-main shadow-lg shadow-main/30 rounded-full cursor-default">
+              className="cursor-default rounded-md border border-border bg-[#111] px-3 py-1 text-sm text-text">
                 { user.plan }
               </span>
             </div>
@@ -99,7 +99,7 @@ export default function CreatorPage() {
         <div
         className="flex md:flex-row gap-10 p-10 flex-col items-start justify-center w-full">
           <form
-          className="w-full max-w-120 rounded-sm border border-neutral-900 p-5 bg-neutral-950 gap-2"
+          className="w-full max-w-120 rounded-sm border border-border p-5 bg-neutral-950 gap-2"
           onSubmit={async(e) => {
             e.preventDefault();
             setLoading(true);
@@ -163,7 +163,7 @@ export default function CreatorPage() {
               Project tags
             </label>
             <input
-            className="w-full rounded-sm px-3 py-2 text-sm focus:outline-none mb-1 text-text/80 border border-transparent duration-300 bg-neutral-900 hover:border-main"
+            className="w-full rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-300 bg-neutral-900 hover:border-main"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
             onKeyDown={(e) => {
