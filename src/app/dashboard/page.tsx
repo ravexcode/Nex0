@@ -2,10 +2,7 @@
 "use client";
 
 //Table icons imports
-import {
-  IconPlus,
-  IconReload
-} from "@tabler/icons-react";
+import { IconPlus } from "@tabler/icons-react";
 
 //React imports
 import { useEffect, useState, useRef } from "react";
@@ -34,8 +31,6 @@ export default function Dashboard(){
   //State values
   //User data
   const [ user, setUser ] = useState<UserData>();
-  //Is reloading button
-  const [ isReloading, setIsReloading ] = useState<boolean>(false);
   //Snackbar container
   const snackbar = useRef(null);
 
@@ -71,7 +66,7 @@ export default function Dashboard(){
               {
                 user.plan && (
                   <div
-                  className="flex justify-end items-center w-full my-5">
+                  className="flex justify-end items-center w-full mt-4 mb-2">
                     <span
                     className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                       { user.plan }
@@ -84,31 +79,7 @@ export default function Dashboard(){
                 <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-main/10 blur-3xl" />
               </div>
 
-              <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-10">
-                
-                <header className="flex h-max justify-end">
-                  <button
-                  className="my-auto flex h-max min-h-10 w-max cursor-pointer items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-text transition-colors duration-150 hover:border-border-hover hover:bg-white/8 disabled:cursor-wait disabled:opacity-60"
-                  disabled={isReloading}
-                  aria-busy={isReloading || undefined}
-                  onClick={ async() => {
-                    setIsReloading(true);
-
-                    await getUser(router);
-                    setIsReloading(false);
-                  }}>
-                    <IconReload
-                    size={20}
-                    stroke={2}
-                    aria-hidden />
-
-                    {isReloading && (
-                      <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-text/30 border-t-text" aria-hidden />
-                    )}
-                    Refresh
-                  </button>
-                </header>
-                
+              <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col pt-2">
                 <section className="flex flex-col gap-6">
                   
                   <div className="flex w-full items-center justify-between">
