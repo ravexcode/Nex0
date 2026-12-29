@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import SideBar from "@/components/dashboard/sidebar";
@@ -34,21 +34,19 @@ const SECTIONS = [
 
 export default function ConfigurationPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [user, setUserData] = useState<UserData>();
-  const [section, setSection] = useState("profile");
+  const [pickedSection, setPickedSection] = useState("profile");
+  const requestedSection = searchParams.get("section");
+  const section = requestedSection && SECTIONS.some((item) => item.id === requestedSection)
+    ? requestedSection
+    : pickedSection;
   const [username, setUsername] = useState("");
   const [savingName, setSavingName] = useState(false);
   const [payments, setPayments] = useState<PaymentRow[] | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
   const snackbar = useRef(null);
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("section");
-    if (requested && SECTIONS.some((item) => item.id === requested)) {
-      setSection(requested);
-    }
-  }, []);
 
   useEffect(() => {
     async function get() {
@@ -115,7 +113,10 @@ export default function ConfigurationPage() {
           description="Your account, AI providers, MCP, support, and billing."
           sections={SECTIONS}
           active={section}
-          onSelect={setSection}>
+          onSelect={(id) => {
+            setPickedSection(id);
+            router.replace(`/settings?section=${id}`);
+          }}>
           {section === "profile" && (
             <form
               onSubmit={(event) => {
