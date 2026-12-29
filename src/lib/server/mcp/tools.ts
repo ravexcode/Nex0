@@ -467,7 +467,30 @@ export function registerNexZeroTools(server: McpServer) {
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async (args, ctx) => run(ctx as ToolContext, "/api/todos", { method: "PUT", body: args })
+    async ({ list_index, content, tasks }, ctx) => {
+      const token = sessionOf(ctx as ToolContext);
+      let last: unknown = { message: "Nothing to update" };
+
+      if (content) {
+        const result = await callAppApi(token, "/api/todos", {
+          method: "PUT",
+          body: { list_index, content },
+        });
+        if (result.status >= 400) return jsonResult(result.data, true);
+        last = result.data;
+      }
+
+      if (tasks) {
+        const result = await callAppApi(token, "/api/todos", {
+          method: "PUT",
+          body: { list_index, tasks },
+        });
+        if (result.status >= 400) return jsonResult(result.data, true);
+        last = result.data;
+      }
+
+      return jsonResult(last);
+    }
   );
 
   server.registerTool(
