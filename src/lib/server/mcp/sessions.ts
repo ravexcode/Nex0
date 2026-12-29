@@ -135,18 +135,18 @@ export async function consumeAuthorizationCode(jti: string, expiresAt: number) {
   return true;
 }
 
-export async function resolveLiveSession(input: {
-  id: string;
-  accessToken: string;
-  refreshToken?: string | null;
-}) {
-  const stored = await loadMcpSession(input.id);
-  const accessToken = stored?.accessToken ?? input.accessToken;
-  const refreshToken = stored?.refreshToken ?? input.refreshToken ?? null;
+async function clearMcpSession(id: string) {
+  memory.delete(id);
+  const disk = readDisk();
+  delete disk[id];
+  writeDisk(disk);
+  await supabase.from("mcp_sessions").delete().eq("id", id);
+}
 
+async function activateSession(accessToken: string, refreshToken?: string | null) {
   const current = await supabase.auth.getUser(accessToken);
   if (!current.error && current.data.user) {
-    return { user: current.data.user, sessionToken: accessToken, refreshToken };
+    return { user: current.data.user, sessionToken: accessToken, refreshToken: refreshToken ?? null };
   }
 
   if (!refreshToken) return null;
@@ -157,10 +157,38 @@ export async function resolveLiveSession(input: {
   const user = refreshed.data.user ?? refreshed.data.session?.user;
   if (refreshed.error || !nextAccess || !user) return null;
 
-  await saveMcpSession(input.id, {
-    accessToken: nextAccess,
-    refreshToken: nextRefresh,
-  });
-
   return { user, sessionToken: nextAccess, refreshToken: nextRefresh };
+}
+
+export async function resolveLiveSession(input: {
+  id: string;
+  accessToken: string;
+  refreshToken?: string | null;
+}) {
+  const stored = await loadMcpSession(input.id);
+  if (stored) {
+    const cached = await activateSession(stored.accessToken, stored.refreshToken);
+    if (cached) {
+      if (cached.sessionToken !== stored.accessToken || cached.refreshToken !== stored.refreshToken) {
+        await saveMcpSession(input.id, {
+          accessToken: cached.sessionToken,
+          refreshToken: cached.refreshToken ?? stored.refreshToken,
+        });
+      }
+      return cached;
+    }
+    await clearMcpSession(input.id);
+  }
+
+  const fresh = await activateSession(input.accessToken, input.refreshToken);
+  if (!fresh) return null;
+
+  if (fresh.refreshToken) {
+    await saveMcpSession(input.id, {
+      accessToken: fresh.sessionToken,
+      refreshToken: fresh.refreshToken,
+    });
+  }
+
+  return fresh;
 }
