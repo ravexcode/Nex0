@@ -1,4 +1,4 @@
-import { IconBrandGithubFilled, IconBrandGitlab, IconBrandGoogleFilled, IconZoomCancel } from "@tabler/icons-react";
+import { IconBrandGithubFilled, IconZoomCancel } from "@tabler/icons-react";
 import { oauthRedirectRequest } from "@/client/auth";
 import { rememberLoginNext } from "@/utils/safe-path";
 
@@ -32,14 +32,6 @@ export default function ProviderButton(props: {
       {
         props.provider === "Github" ? (
           <IconBrandGithubFilled
-          size={18}
-          aria-hidden />
-        ) : props.provider === "Google" ? (
-          <IconBrandGoogleFilled
-          size={18}
-          aria-hidden />
-        ) : props.provider === "Gitlab" ? (
-          <IconBrandGitlab
           size={18}
           aria-hidden />
         ) : (

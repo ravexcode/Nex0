@@ -21,8 +21,21 @@ export async function signUpRequest(credentials: {
   });
 }
 
+const ENABLED_OAUTH_PROVIDERS = new Set(["github"]);
+
 export async function oauthRedirectRequest(provider: string) {
-  return apiFetch(`/api/auth/${provider.toLowerCase()}`, {
+  const name = provider.toLowerCase();
+  if(!ENABLED_OAUTH_PROVIDERS.has(name)) {
+    return {
+      status: 403,
+      data: {
+        message: "OAuth provider is disabled",
+        url: null,
+      },
+    };
+  }
+
+  return apiFetch(`/api/auth/${name}`, {
     method: "GET",
   });
 }

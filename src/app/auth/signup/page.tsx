@@ -93,14 +93,6 @@ export default function RegisterPage() {
               provider="Github"
               toggled={isFormDisponible}
               toggler={setIsFormDisponible} />
-              <ProviderButton
-              provider="Google"
-              toggled={isFormDisponible}
-              toggler={setIsFormDisponible} />
-              <ProviderButton
-              provider="Gitlab"
-              toggler={setIsFormDisponible}
-              toggled={isFormDisponible} />
             </div>
 
             <div className="flex items-center w-full my-6">

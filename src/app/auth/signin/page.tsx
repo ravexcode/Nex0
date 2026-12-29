@@ -87,14 +87,6 @@ export default function LogInPage() {
                 provider="Github"
                 toggler={setIsFormDisponible}
                 toggled={isFormDisponible} />
-                <ProviderButton
-                provider="Google"
-                toggler={setIsFormDisponible}
-                toggled={isFormDisponible} />
-                <ProviderButton
-                provider="Gitlab"
-                toggler={setIsFormDisponible}
-                toggled={isFormDisponible} />
               </div>
 
               <div className="flex items-center w-full my-6">

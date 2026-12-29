@@ -100,7 +100,7 @@ export default function DevsPage(){
             <ArticleComponent  title="Backend (API)"   content="NextJS Server" />
             <ArticleComponent  title="Database"   content="Supabase" />
             <ArticleComponent  title="Auth"   content="Supabase Auth" />
-            <ArticleComponent  title="Providers"   content="Google, Github & Gitlab" />
+            <ArticleComponent  title="Providers"   content="Github" />
             <ArticleComponent  title="Infraestucture"   content="Vercel" />
           </article>
         </section>
