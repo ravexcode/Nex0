@@ -4,6 +4,22 @@
 
 > **Note: this project is source-avaible. Learn more in LICENSE.md**
 
+# Landing
+
+Capturas de la página de inicio de NexZero, en escritorio y en móvil.
+
+**Escritorio**
+
+![Landing de NexZero en escritorio](docs/screenshots/landing-desktop-hero.png)
+
+![Planes de precios del landing en escritorio](docs/screenshots/landing-desktop-pricing.png)
+
+**Móvil**
+
+![Landing de NexZero en móvil](docs/screenshots/landing-mobile-hero.png)
+
+![Planes de precios del landing en móvil](docs/screenshots/landing-mobile-pricing.png)
+
 # Get started about our project
 1. **Languajes used:**
   - Docker
