@@ -15,7 +15,7 @@ import {
   parseChatResponse,
 } from "@/utils/ai-chat";
 import { sendChatRequest, openRouterChatRequest } from "@/client/ai";
-import { OPENROUTER_MODELS } from "@/utils/openrouter-models";
+import { OPENROUTER_MODEL_OPTIONS } from "@/utils/openrouter-models";
 import { getSessionStr } from "@/services/session.service";
 import {
   generateProjectSpec,
@@ -24,6 +24,9 @@ import {
 
 import LoadingScreen from "@/components/screens/loading-screen";
 import AiLayout from "@/components/ai/layout";
+import ModelSelector, {
+  type SelectorModel,
+} from "@/components/ai/model-selector";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import ProjectBuildCard from "@/components/ai/project-build-card";
 
@@ -32,7 +35,6 @@ import { providers } from "@/utils/getURL";
 
 import {
   IconArrowUp,
-  IconAssembly,
   IconCloudCog,
   IconMessage,
   IconBuildingSkyscraper,
@@ -42,12 +44,7 @@ import type { UserData } from "@/types/user.types";
 import type { AiChatSession, AiChatMessage } from "@/types/ai.types";
 import type { AiProjectSpec } from "@/types/ai-project.types";
 
-interface FlatModel {
-  providerKey: string;
-  providerName: string;
-  model: string;
-  displayName: string;
-}
+type FlatModel = SelectorModel;
 
 function ModeToggle({
   buildMode,
@@ -117,7 +114,8 @@ function flattenModels(user: UserData): FlatModel[] {
         providerKey,
         providerName,
         model,
-        displayName: `${providerName} / ${model}`,
+        displayName: model,
+        group: providerName,
       });
     });
   });
@@ -172,10 +170,7 @@ export default function AiPage({ initialSession }: Props) {
   const [isBuilding, setIsBuilding] = useState(false);
   const [isCommitting, setIsCommitting] = useState(false);
 
-  // Model selector
-  const [showModelPicker, setShowModelPicker] = useState(false);
   const [selectedModel, setSelectedModel] = useState<FlatModel | null>(null);
-  const modelPickerRef = useRef<HTMLDivElement>(null);
 
   const [session, setSession] = useState<AiChatSession | undefined>(initialSession);
 
@@ -186,11 +181,12 @@ export default function AiPage({ initialSession }: Props) {
         ...flattenModels(user),
         // Built-in OpenRouter (app key, paid plans only — missing plan counts as free)
         ...((user.plan || "free").toLowerCase() !== "free"
-          ? OPENROUTER_MODELS.map((model) => ({
+          ? OPENROUTER_MODEL_OPTIONS.map((option) => ({
               providerKey: "openrouter",
               providerName: providers.openrouter.name,
-              model,
-              displayName: `${providers.openrouter.name} / ${model}`,
+              model: option.id,
+              displayName: option.name,
+              group: option.group,
             }))
           : []),
       ]
@@ -212,24 +208,15 @@ export default function AiPage({ initialSession }: Props) {
   if (prevFlatModels !== flatModels) {
     setPrevFlatModels(flatModels);
     setSelectedModel((current) =>
-      current && flatModels.some((m) => m.displayName === current.displayName)
+      current &&
+      flatModels.some(
+        (m) =>
+          m.providerKey === current.providerKey && m.model === current.model
+      )
         ? current
         : (flatModels[0] ?? null)
     );
   }
-
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      if (
-        modelPickerRef.current &&
-        !modelPickerRef.current.contains(e.target as Node)
-      ) {
-        setShowModelPicker(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -653,44 +640,11 @@ export default function AiPage({ initialSession }: Props) {
 
               <div className="w-full flex items-center justify-between text-sm font-light py-1">
                 {flatModels.length > 0 ? (
-                  <div ref={modelPickerRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setShowModelPicker((p) => !p)}
-                      className="flex items-center gap-1.5 cursor-pointer transition duration-200 py-1.5 px-4 rounded-sm hover:bg-surface-hover">
-                      <span>
-                        {selectedModel
-                          ? selectedModel.displayName
-                          : "Select model"}
-                      </span>
-                      <IconAssembly size={13} />
-                    </button>
-
-                    {showModelPicker && (
-                      <div className="absolute bottom-full left-0 mb-1 rounded-md border border-border bg-surface text-sm flex flex-col w-72 max-h-60 overflow-y-auto z-20">
-                        {flatModels.map((m) => (
-                          <button
-                            key={m.displayName}
-                            type="button"
-                            onClick={() => {
-                              setSelectedModel(m);
-                              setShowModelPicker(false);
-                            }}
-                            className={
-                              "w-full text-left px-3 py-2 duration-200 flex items-center justify-between " +
-                              (selectedModel?.displayName === m.displayName
-                                ? "bg-surface-hover text-main"
-                                : "hover:bg-surface-hover")
-                            }>
-                            <span className="truncate">{m.displayName}</span>
-                            {selectedModel?.displayName === m.displayName && (
-                              <span className="w-2 h-2 rounded-full bg-main shrink-0 ml-2" />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <ModelSelector
+                    models={flatModels}
+                    selected={selectedModel}
+                    onSelect={setSelectedModel}
+                  />
                 ) : (
                   <Link
                     href="/ai/providers"
