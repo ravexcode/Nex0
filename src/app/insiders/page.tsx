@@ -25,7 +25,7 @@ function ArticleComponent(props: {
     className="w-full max-w-7xl rounded-xl bg-surface p-5 text-lg flex flex-col md:flex-row justify-center items-center border border-transparent hover:border-main duration-300 hover:-translate-y-1 cursor-default timeline-view-y animate-fade-in animate-range-[entry_0%_cover_10%]">
       { props.title }
       <span
-      className="md:ml-auto text-gray-400"> {  props.content } </span>
+      className="text-text-secondary md:ml-auto"> {  props.content } </span>
     </p>
   )
 }
@@ -57,7 +57,7 @@ export default function DevsPage(){
         </section>
 
         <section
-        className="px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
+        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
         id="arch">
           <p
           className="text-4xl font-medium tracking-wide z-2 text-center">
@@ -82,7 +82,7 @@ export default function DevsPage(){
         </section>
 
         <section
-        className="px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
+        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
         id="techs">
           <p
           className="text-4xl font-medium tracking-wide z-2 text-center">
@@ -107,7 +107,7 @@ export default function DevsPage(){
 
         
         <section
-        className="px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
+        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
         id="lnt">
           <p
           className="text-4xl font-medium tracking-wide z-2 text-center">

@@ -1,57 +1,27 @@
-//Client page
 "use client";
 
-//Prebuilt ui imports
+import Link from "next/link";
 import Header from "@/components/ui/header";
 import Footer from "@/components/ui/footer";
-import MainButton from "@/components/ui/buttons/main";
-
-//Icons imports
 import { IconMail } from "@tabler/icons-react";
 
-export default function AuthSuccess(){
-
+export default function AuthSuccess() {
   return (
-    <div className="bg-background min-h-screen grid grid-rows-[auto_1fr_auto] text-zinc-50">
+    <div className="grid min-h-screen grid-rows-[auto_1fr_auto] bg-background text-text">
       <Header />
-
-      <main className="flex flex-col justify-center items-center h-full py-20 relative">
-
-        <section
-        className="z-2 flex w-full max-w-100 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface py-8 text-center animate-fade-in-up">
-          <IconMail
-          size={40}
-          stroke={2}
-          color="blue" />
-
-          <h1
-          className="text-3xl font-bold">
-            Signed up successfully!
-          </h1>
-          <p
-          className="font-semibold">
-            We sent you an email
+      <main id="content" className="relative flex h-full flex-col items-center justify-center py-20">
+        <section className="z-2 flex w-full max-w-md flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface px-6 py-8 text-center">
+          <IconMail size={40} stroke={1.5} className="text-main" aria-hidden />
+          <h1 className="text-3xl font-semibold tracking-tight">Check your email</h1>
+          <p className="text-sm leading-6 text-text-secondary">
+            If the account needs confirmation, open the message we sent. You can also sign in if the account is already active.
           </p>
-          
-          <MainButton
-          size="w-50 mt-4"
-          action={() => {
-            window.location.href = "https://mail.google.com";
-            return;
-          }}>
-            Go to Gmail
-          </MainButton>
-
+          <Link href="/auth/signin" className="mt-3 inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background hover:bg-white">
+            Sign in
+          </Link>
         </section>
-
-        <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-          className="absolute aspect-square block left-1/2 top-1/1 -translate-x-1/2 -translate-y-1/2 h-150 bg-main/20 blur-3xl rounded-full animate-pulse" />
-        </div>
       </main>
-
       <Footer />
     </div>
-  )
+  );
 }

@@ -89,10 +89,10 @@ export default function PricingPage() {
 
         <section
         className="py-10 z-2 mt-10 flex flex-col items-center justify-center w-full">
-          <p
+          <h1
           className="text-5xl font-semibold tracking-tight text-text md:text-6xl">
             Pricing
-          </p>
+          </h1>
 
           <div
           className="flex gap-10 items-start justify-center flex-wrap mt-10">

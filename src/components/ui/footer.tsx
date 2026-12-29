@@ -2,14 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 
 function CustomLi({ link, children }: { link: string; children: React.ReactNode }) {
+  const className = "text-sm text-text-secondary transition-colors duration-150 hover:text-text";
+  const external = link.startsWith("mailto:") || link.startsWith("http");
   return (
     <li>
-      <Link
-        href={link}
-        prefetch={false}
-        className="text-sm text-text-secondary transition-colors duration-150 hover:text-text">
-        {children}
-      </Link>
+      {external ? (
+        <a href={link} className={className}>{children}</a>
+      ) : (
+        <Link href={link} prefetch={false} className={className}>
+          {children}
+        </Link>
+      )}
     </li>
   );
 }
@@ -49,7 +52,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="grid w-full grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 xl:mt-0 xl:w-auto">
+          <div className="grid w-full grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4 xl:mt-0 xl:w-auto">
             <FooterColumn title="About">
               <CustomLi link="/product">More info</CustomLi>
               <CustomLi link="/">Home</CustomLi>
@@ -63,22 +66,16 @@ export default function Footer() {
               <CustomLi link="/insiders#lnt">Libraries</CustomLi>
             </FooterColumn>
 
-            <FooterColumn title="Social media">
-              <CustomLi link="/">Youtube</CustomLi>
-              <CustomLi link="/">X (Twitter)</CustomLi>
-              <CustomLi link="/">Reddit</CustomLi>
-              <CustomLi link="/">Facebook</CustomLi>
-            </FooterColumn>
-
             <FooterColumn title="Support">
+              <CustomLi link="/support/tickets">Support</CustomLi>
               <CustomLi link="/support/bugs">Report a bug</CustomLi>
               <CustomLi link="/support/suggestions">Make a suggestion</CustomLi>
-              <CustomLi link="/support/tickets">Request a ticket</CustomLi>
+              <CustomLi link="mailto:contact@ravexcode.com">Contact</CustomLi>
             </FooterColumn>
 
             <FooterColumn title="Legal">
               <CustomLi link="/legal/tos">Terms of service</CustomLi>
-              <CustomLi link="/legal/privacy">Privacy policy</CustomLi>
+              <CustomLi link="/legal/privacy-policy">Privacy policy</CustomLi>
               <CustomLi link="/legal/license">License</CustomLi>
             </FooterColumn>
           </div>

@@ -18,19 +18,21 @@ export async function PUT(req: NextRequest) {
     const { name, avatar_url } = await req.json();
     const token = (await headers()).get("Authorization");
 
-    if(!name || !avatar_url) return badRequestErrorHandler();
+    if(!name || typeof name !== "string" || !name.trim()) return badRequestErrorHandler();
     if(!token) return unauthorizedErrorHandler("Authorization key not inserted");
 
     const { data: auth, error: getUserError } = await supabase.auth.getUser(token);
 
-    if(getUserError) return unauthorizedErrorHandler(getUserError.message);
+    if(getUserError || !auth.user) return unauthorizedErrorHandler(getUserError?.message ?? "User not found");
+
+    const updates: { display_name: string; avatar_url?: string } = {
+      display_name: name.trim(),
+    };
+    if (typeof avatar_url === "string" && avatar_url) updates.avatar_url = avatar_url;
 
     const { error: updateProfileError } = await supabase
     .from("profiles")
-    .update({
-      display_name: name,
-      avatar_url
-    })
+    .update(updates)
     .eq("id", auth.user.id);
 
     if(updateProfileError) return supabaseErrorHandler(updateProfileError);

@@ -223,7 +223,7 @@ export default function Page(){
           <CreatorForm
           action={async(e) => { await save_integrant(e) }}
           title="Add a new teammate"
-          actionIsDisabled={formDisabled || !found || found.length < 1}
+          actionIsDisabled={formDisabled || !added || added.length < 1}
           hideAction={() => toggleOverlay(addIntgForm)}
           confirmMessage="Request integrant">
 
@@ -381,50 +381,44 @@ export default function Page(){
                   { team.integrants.map((member: IntegrantData) => (
                     <li
                     key={member.id}
-                    className="flex gap-4 py-3 px-2 rounded-lg transition-colors hover:bg-white/5 items-center group">
-                      {/* Member profile picture */}
-                      <div className="flex items-center gap-3">
-                        {
-                          member.avatar_url ? (
-                          <Image
-                          src={member.avatar_url}
-                          alt={member.username + " profile picture"}
-                          width={50}
-                          height={50}
-                          className="w-9 rounded-full"
-                          loading="eager" />
-                          ) : (
-                            <IconUserCircle
-                            size={30}
-                            stroke={1.5} />
-                          )
-                        }
-                        <span className="font-medium text-neutral-200 group-hover:text-blue-500 transition-colors">
-                          {member.username}
-                        </span>
+                    className="flex items-center gap-4 rounded-lg px-2 py-3 transition-colors hover:bg-surface-hover">
+                      {
+                        member.avatar_url ? (
+                        <Image
+                        src={member.avatar_url}
+                        alt={member.username + " profile picture"}
+                        width={50}
+                        height={50}
+                        className="h-9 w-9 shrink-0 rounded-full object-cover"
+                        loading="eager" />
+                        ) : (
+                          <IconUserCircle
+                          size={30}
+                          stroke={1.5}
+                          className="shrink-0" />
+                        )
+                      }
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-text">{member.username}</p>
+                        <p className="truncate text-sm text-text-secondary">{member.email}</p>
                       </div>
 
-                      <span className="font-light text-neutral-400 truncate text-sm">
-                        {member.email}
-                      </span>
-
-                        {/* Member role */}
-                      <div className="flex items-center gap-2">
-                        {member.type === "admin" ? (
+                      <div className="flex shrink-0 items-center gap-2">
+                        {member.type === "owner" || member.type === "admin" ? (
                           <>
                             <IconShieldCheck
                             size={16}
                             stroke={2}
-                            className="text-green-500" />
-                            <span className="text-xs font-semibold text-green-500 uppercase">Admin</span>
+                            className="text-success" />
+                            <span className="text-xs font-semibold uppercase text-success">{member.type === "owner" ? "Owner" : "Admin"}</span>
                           </>
                         ) : (
                           <>
                             <IconShield
                             size={16}
                             stroke={2}
-                            className="text-blue-400" />
-                            <span className="text-xs font-semibold text-blue-400 uppercase">Member</span>
+                            className="text-text-secondary" />
+                            <span className="text-xs font-semibold uppercase text-text-secondary">Member</span>
                           </>
                         )}
                       </div>
@@ -437,7 +431,7 @@ export default function Page(){
                             type="button"
                             onClick={() => changeMemberRole(member.id, member.type || "member")}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-surface-hover hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? `Change role to ${member.type === "admin" ? "member" : "admin"}` : "Only admins can change roles"}>
                               <IconUsers
                               size={16}
@@ -448,7 +442,7 @@ export default function Page(){
                             type="button"
                             onClick={() => deleteMember(member.id)}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-surface-hover hover:bg-red-900 text-neutral-300 hover:text-red-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? "Remove member" : "Only admins can remove members"}>
                               <IconTrash
                               size={16}
@@ -457,7 +451,7 @@ export default function Page(){
                           </div>
                         ) : (
                           <span
-                          className="text-neutral-500 w-full text-end pr-2">
+                          className="shrink-0 pr-2 text-sm text-text-secondary">
                             You
                           </span>
                         )

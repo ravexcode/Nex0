@@ -1,28 +1,20 @@
-import { IconRocket } from "@tabler/icons-react";
 import Link from "next/link";
 
 export default function InConstruction() {
   return (
-    <div
-    className="bg-surface text-text flex flex-col justify-center items-center h-screen w-screen">
-      <IconRocket
-      size={100}
-      stroke={0.6} />
-
-      <p
-      className="text-xl tracking-wide text-center font-medium">
-        We&apos;re sorry <br />
-        <span
-        className="text-lg font-light">
-          This page is currently in construction
-        </span>
+    <div className="flex h-screen w-screen flex-col items-center justify-center bg-background px-4 text-text">
+      <h1 className="text-center text-2xl font-semibold tracking-tight">This page is not available</h1>
+      <p className="mt-2 max-w-md text-center text-sm text-text-secondary">
+        The page you opened is not ready. Go back to the home page or open your dashboard.
       </p>
-
-      <Link
-      href="/"
-      className="tracking-wide bg-main px-6 py-2 mt-5 text-sm rounded-md hover:bg-main/60">
-        Go to the main page
-      </Link>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background hover:bg-white">
+          Go to home
+        </Link>
+        <Link href="/dashboard" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 text-sm text-text hover:bg-surface-hover">
+          Open dashboard
+        </Link>
+      </div>
     </div>
   );
 }

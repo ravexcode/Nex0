@@ -80,7 +80,7 @@ export default function TicketPage(){
   return (
     user && ticket ? (
       <div
-      className="h-screen text-zinc-50">
+      className="h-screen bg-background text-text">
         <SnackBar
         ref={snackbar} />
 

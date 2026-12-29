@@ -1,43 +1,29 @@
 "use client";
 
-//Next imports
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 
-//React imports
-import { useState, useRef } from "react";
-
-//Components imports
 import Header from "@/components/ui/header";
 import Footer from "@/components/ui/footer";
-import SmoothProvider from "@/components/ui/smooth-provider";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import CreatorInput from "@/components/forms/creator-inputs";
 import MainButton from "@/components/ui/buttons/main";
-
-//Client imports
 import { submitBugRequest } from "@/client/support";
 
 export default function BugReportsPage() {
-  //Next setup
   const router = useRouter();
-
-  //Form states
-  const [isLoading, setIsLoading] = useState(false);
-
-  //Component
   const snackbar = useRef(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [steps, setSteps] = useState("");
+  const [version, setVersion] = useState("");
+  const [email, setEmail] = useState("");
+  const [screenUrl, setScreenUrl] = useState("");
+  const [errorDate, setErrorDate] = useState("");
 
-  //Form data
-  const [ title, setTitle ] = useState<string>("");
-  const [ description, setDescription ] = useState<string>("");
-  const [ steps, setSteps ] = useState<string>("");
-  const [ version, setVersion ] = useState<string>("");
-  const [ email, setEmail ] = useState<string>("");
-  const [ screenUrl, setScreenUrl ] = useState<string>("");
-  const [ errorDate, setErrorDate ] = useState<string>("");
-
-  const handleSubmit = async (e: React.SubmitEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
     setIsLoading(true);
 
     try {
@@ -48,161 +34,89 @@ export default function BugReportsPage() {
         version,
         email: email || "",
         screenshot_url: screenUrl || "",
-        error_date: errorDate
+        error_date: errorDate,
       });
 
-      const data = response.data;
-
       if (response.status !== 201) {
-        showSnackbar(data.message, (response.status >= 500 ? "critic" : "warn"), snackbar);
-        setIsLoading(false);
+        showSnackbar(response.data?.message ?? "The bug report could not be saved. Check the fields and try again.", response.status >= 500 ? "critic" : "warn", snackbar);
         return;
       }
 
-      showSnackbar("Bug reported successfully! Thanks for help us.", "valid", snackbar);
+      showSnackbar("Bug report saved.", "valid", snackbar);
+      window.setTimeout(() => router.push("/support/tickets"), 1200);
     } catch (error) {
-      if(error instanceof Error) {
-        return showSnackbar(error.message, "critic", snackbar);
-      }
-      return showSnackbar("Server error", "critic", snackbar);
+      showSnackbar(error instanceof Error ? error.message : "The bug report could not be saved. Try again.", "critic", snackbar);
     } finally {
-      const interval = setInterval(returnToHome, 2000);
-
-      function returnToHome() {
-        router.push("/");
-        return clearInterval(interval);
-      }
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="bg-background text-zinc-50 min-h-screen grid grid-rows-[auto_1fr_auto]">
+    <div className="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-background text-text">
       <Header />
+      <SnackBar ref={snackbar} />
+      <main id="content" className="mx-auto flex w-full max-w-xl flex-col px-4 py-12 md:px-8">
+        <h1 className="text-4xl font-semibold tracking-tight">Report a bug</h1>
+        <p className="mt-3 text-base leading-7 text-text-secondary">
+          Describe what broke, how to reproduce it, and the version you used. The report is saved with the workspace.
+        </p>
 
-      <SnackBar
-      ref={snackbar} />
-
-      <main className="flex flex-col justify-start items-center pb-10">
-        <SmoothProvider />
-
-        <section className="relative px-4 w-full min-h-200 flex flex-col justify-center items-center text-text py-10 animate-fade-in-up overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <div className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 md:h-230 bg-main/60 blur-3xl rounded-full animate-pulse" />
-            <div className="bg-linear-to-t from-background to-transparent w-screen h-30 left-0 bottom-0 absolute z-3 pointer-events-none" />
-            <div className="bg-linear-to-b from-background to-transparent w-screen h-30 left-0 top-0 absolute z-3 pointer-events-none" />
-          </div>
-
-          <div className="z-2 text-center">
-            <h1 className="text-6xl font-bold mb-4">
-              Report a <br />
-              Bug
-            </h1>
-            <p className="opacity-80 max-w-2xl tracking-wide">
-              You found a bug? Help us to improve a better experience reporting bugs in NexZero. Your opinion is important
-            </p>
-          </div>
-        </section>
-
-        <section className="w-full p-10 flex justify-center items-center relative">
-          <form
-          onSubmit={(e: React.SubmitEvent) => { handleSubmit(e) }}
-          className="z-2 mb-10 flex w-full min-w-0 max-w-120 flex-col items-center justify-center rounded-md border border-border bg-surface px-6 py-4">
-            <p
-            className="mb-5 text-2xl font-medium tracking-wide w-full text-center">
-              Insert your report info
-            </p>
-
-            <CreatorInput
-            label="Insert a short description for the bug"
-            placeholder="e.g. Login don't returns me to dashboard"
+        <form onSubmit={(event) => { void handleSubmit(event); }} className="mt-8 flex w-full flex-col rounded-xl border border-border bg-surface px-5 py-5">
+          <CreatorInput
+            label="Short summary"
+            placeholder="Sign-in stays on the login page"
             value={title}
-            onChange={(e) => {
-              setTitle(e.target.value)
-            }}
+            onChange={(event) => setTitle(event.target.value)}
             required />
-            
-            <CreatorInput
-            label="Insert the bug description"
-            placeholder="e.g. This bugs happens when i..."
+          <CreatorInput
+            label="What happened"
+            placeholder="After a successful sign-in, the dashboard did not open."
             type="textarea"
             value={description}
-            onChange={(e) => {
-              setDescription(e.target.value)
-            }} />
-            
-            <CreatorInput
-            label="Insert bug process steps"
-            placeholder="e.g. Login don't returns me to dashboard"
+            onChange={(event) => setDescription(event.target.value)}
+            required />
+          <CreatorInput
+            label="Steps to reproduce"
+            placeholder="Open sign-in, enter the local account, and submit."
             type="textarea"
             value={steps}
-            onChange={(e) => {
-              setSteps(e.target.value)
-            }}
+            onChange={(event) => setSteps(event.target.value)}
             required />
-            
-            <CreatorInput
+          <CreatorInput
             label="NexZero version"
-            placeholder="e.g. Production 1.0.0"
+            placeholder="Local development"
             value={version}
-            onChange={(e) => {
-              setVersion(e.target.value)
-            }}
+            onChange={(event) => setVersion(event.target.value)}
             required />
-            
-            <CreatorInput
-            label="Insert your contact email"
-            placeholder="e.g. jhondoe@example.com"
+          <CreatorInput
+            label="Contact email"
+            placeholder="you@example.com"
             type="email"
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value)
-            }} />
-            
-            <CreatorInput
-            label="Screenshot(s)"
-            placeholder="e.g. https://imgur.com/awesome-image"
+            onChange={(event) => setEmail(event.target.value)} />
+          <CreatorInput
+            label="Screenshot link"
+            placeholder="https://example.com/screenshot.png"
             type="textarea"
             value={screenUrl}
-            onChange={(e) => {
-              setScreenUrl(e.target.value)
-            }} />
+            onChange={(event) => setScreenUrl(event.target.value)} />
 
-            <div
-            className="flex flex-col gap-1 justify-center items-center w-full" >
-              <label
-              className="text-sm text-start w-full">
-                Insert the date when the bug happened <span className="text-red-600">*</span>
-              </label>
+          <label className="mb-2 w-full text-sm text-text-secondary" htmlFor="bug-date">
+            Date the bug happened <span className="text-danger">*</span>
+          </label>
+          <input
+            id="bug-date"
+            type="date"
+            value={errorDate}
+            onChange={(event) => setErrorDate(event.target.value)}
+            className="mb-5 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-text"
+            required />
 
-              <input
-              type="date"
-              value={errorDate}
-              onChange={(e) => {
-                setErrorDate(e.target.value)
-              }}
-              className="w-full rounded-md p-2 bg-surface-hover"
-              required />
-            </div>
-
-            <span className="h-5"></span>
-
-            <MainButton
-            type="submit"
-            size="w-full"
-            isLoading={isLoading} >
-              Submit error
-            </MainButton>
-          </form>
-
-          <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <div
-            className="absolute aspect-square left-1/2 top-1/1 -translate-x-1/2 -translate-y-1/2 h-300 md:h-250 bg-main/60 blur-3xl rounded-full animate-pulse" />
-            <div className="bg-linear-to-t from-background to-transparent w-screen h-50 left-0 bottom-0 absolute z-3 pointer-events-none"></div>
-          </div>
-        </section>
+          <MainButton type="submit" size="w-full" isLoading={isLoading}>
+            {isLoading ? "Saving…" : "Submit bug report"}
+          </MainButton>
+        </form>
       </main>
-
       <Footer />
     </div>
   );

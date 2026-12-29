@@ -12,7 +12,7 @@ export function isUserAdmin(team: Team | null, userId: string | undefined): bool
   if(!team || !userId) return false;
   
   const userIntegrant = team.integrants?.find((int: IntegrantData) => int.id === userId);
-  return userIntegrant?.type === "admin";
+  return userIntegrant?.type === "admin" || userIntegrant?.type === "owner";
 }
 
 /**

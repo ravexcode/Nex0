@@ -1,37 +1,26 @@
 "use client";
 
-//Prebuilt ui imports
 import PageLayout from "@/components/layouts/page";
 import Link from "next/link";
 
-export default function NotFoundPage(){
+export default function NotFoundPage() {
   return (
     <PageLayout>
-      <main
-      className="w-full min-h-200 relative flex flex-col items-center justify-center animate-fade-in-up">
-        <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-          className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 md:h-230 bg-main/40 blur-3xl rounded-full animate-pulse" />
-          <div className="bg-linear-to-t from-background to-transparent w-screen h-20 left-0 bottom-0 absolute z-3 pointer-events-none"></div>
-          <div className="bg-linear-to-b from-background to-transparent w-screen h-20 left-0 top-0 absolute z-3 pointer-events-none"></div>
-        </div>
-
-        <p
-        className="text-8xl text-center z-2 font-medium tracking-wide">
-          404
+      <main id="content" className="relative flex min-h-200 w-full flex-col items-center justify-center px-4">
+        <p className="text-8xl font-medium tracking-tight text-text">404</p>
+        <h1 className="mt-3 text-xl font-medium text-text">Page not found</h1>
+        <p className="mt-2 max-w-md text-center text-sm text-text-secondary">
+          That address is not part of NexZero. Go back home or open the dashboard.
         </p>
-        <span
-        className="text-xl z-2 opacity-70 font-light">
-          Page not found
-        </span>
-
-        <Link
-        href="/"
-        className="mt-5 duration-400 hover:bg-neutral-100/20 z-2 py-2 px-6 rounded-xl">
-          Go back to home
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background hover:bg-white">
+            Go to home
+          </Link>
+          <Link href="/dashboard" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 text-sm text-text hover:bg-surface-hover">
+            Open dashboard
+          </Link>
+        </div>
       </main>
     </PageLayout>
-  )
+  );
 }

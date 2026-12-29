@@ -76,7 +76,7 @@ export default function GetStarted() {
   };
 
   const statusOptions = [
-    { value: "Backlog", label: "Backlog", color: "bg-zinc-500" },
+    { value: "Backlog", label: "Backlog", color: "bg-stone-400" },
     { value: "Planning", label: "Planning", color: "bg-blue-400" },
     { value: "In Progress", label: "In Progress", color: "bg-orange-400" },
     { value: "On Hold", label: "On Hold", color: "bg-red-400" },
@@ -147,7 +147,7 @@ export default function GetStarted() {
         <h1 className="text-4xl xl:text-6xl font-semibold tracking-tight text-text mb-6">
           Welcome to this new experience
         </h1>
-        <p className="text-base xl:text-lg text-zinc-400 font-light max-w-lg mb-10">
+        <p className="text-base xl:text-lg text-text-secondary font-light max-w-lg mb-10">
           In nexzero our principal goal is a better flow in your proyect
         </p>
 
@@ -172,13 +172,13 @@ export default function GetStarted() {
             onChange={(e) => setNewProjectName(e.target.value)}
             required
             placeholder="e.g. Project Apollo"
-            className="w-full bg-surface border border-white/10 rounded-xl px-6 py-4 text-lg xl:text-xl text-white placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner"
+            className="w-full bg-surface border border-border rounded-xl px-6 py-4 text-lg xl:text-xl text-white placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus-visible:border-main transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner"
           />
         </div>
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(1)}
           >
             Back
@@ -203,12 +203,12 @@ export default function GetStarted() {
           value={newProjectDescription}
           onChange={(e) => setNewProjectDescription(e.target.value)}
           placeholder="Briefly explain the core objective of this project..."
-          className="w-full max-w-2xl bg-surface border border-white/10 rounded-xl px-6 py-4 text-base xl:text-lg text-zinc-300 placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner min-h-40 resize-none"
+          className="w-full max-w-2xl bg-surface border border-border rounded-xl px-6 py-4 text-base xl:text-lg text-text placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus-visible:border-main transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner min-h-40 resize-none"
         />
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(2)}
           >
             Back
@@ -232,24 +232,24 @@ export default function GetStarted() {
         <div className="flex flex-col gap-8 w-full max-w-xl">
           {/* Custom Status Selection */}
           <div className="w-full flex flex-col items-start gap-3 relative">
-            <label className="text-sm font-medium text-zinc-400 text-left">Project Status</label>
+            <label className="text-sm font-medium text-text-secondary text-left">Project Status</label>
             
             {/* Trigger Button */}
             <button
               type="button"
               onClick={() => setIsStatusOpen(!isStatusOpen)}
-              className="w-full flex items-center justify-between bg-surface border border-white/10 rounded-lg px-4 py-3 text-white hover:bg-surface-hover transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 group"
+              className="w-full flex items-center justify-between bg-surface border border-border rounded-lg px-4 py-3 text-white hover:bg-surface-hover transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 group"
             >
               <div className="flex items-center gap-3">
                 {/* Dynamic Status Icon */}
                 <span className={`w-2 h-2 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.1)] ${
-                  statusOptions.find(opt => opt.value === status)?.color || "bg-zinc-500"
+                  statusOptions.find(opt => opt.value === status)?.color || "bg-stone-400"
                 }`} />
                 <span className="text-sm font-medium">{status}</span>
               </div>
               
               <svg 
-                className={`w-4 h-4 text-zinc-500 transition-transform duration-200 ${isStatusOpen ? 'rotate-180' : ''}`} 
+                className={`w-4 h-4 text-text-secondary transition-transform duration-200 ${isStatusOpen ? 'rotate-180' : ''}`} 
                 fill="none" stroke="currentColor" viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -262,7 +262,7 @@ export default function GetStarted() {
                 {/* Overlay invisible para cerrar al hacer click fuera */}
                 <div className="fixed inset-0 z-10" onClick={() => setIsStatusOpen(false)} />
                 
-                <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-[#161616] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200">
+                <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-surface border border-border rounded-xl shadow-2xl overflow-hidden z-20 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200">
                   <div className="p-1">
                     {statusOptions.map((option) => (
                       <button
@@ -274,13 +274,13 @@ export default function GetStarted() {
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150 ${
                           status === option.value 
                           ? 'bg-white/10 text-white' 
-                          : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200'
+                          : 'text-text-secondary hover:bg-surface-hover hover:text-text'
                         }`}
                       >
                         <span className={`w-2 h-2 rounded-full ${option.color}`} />
                         <span className="flex-1 text-left">{option.label}</span>
                         {status === option.value && (
-                          <svg className="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-4 w-4 text-main" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         )}
@@ -294,7 +294,7 @@ export default function GetStarted() {
 
           {/* Tags Input */}
           <div className="w-full flex flex-col items-start gap-3">
-            <label className="text-sm font-medium text-zinc-400">Labels</label>
+            <label className="text-sm font-medium text-text-secondary">Labels</label>
             <div className="flex w-full gap-3">
               <input
                 type="text"
@@ -304,7 +304,7 @@ export default function GetStarted() {
                   if (e.key === 'Enter' || e.key === " ") addTag();
                 }}
                 placeholder="e.g. Frontend, Marketing"
-                className="flex-1 bg-surface border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/50 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
+                className="flex-1 bg-surface border border-border rounded-lg px-4 py-3 text-white placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus-visible:border-main transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
               />
               <button 
                 onClick={addTag}
@@ -317,9 +317,9 @@ export default function GetStarted() {
             {/* Tag Pills */}
             <div className="flex flex-wrap gap-2 mt-2">
               {tags.map((tag, idx) => (
-                <span key={idx} className="bg-white/5 border border-white/10 px-3 py-1.5 rounded-full text-xs font-medium text-zinc-300 flex items-center gap-2 hover:bg-white/10 transition-colors">
+                <span key={idx} className="bg-surface-hover border border-border px-3 py-1.5 rounded-full text-xs font-medium text-text flex items-center gap-2 hover:bg-surface-active transition-colors">
                   {tag}
-                  <button onClick={() => removeTag(tag)} className="text-zinc-500 hover:text-white transition-colors">
+                  <button onClick={() => removeTag(tag)} className="text-text-secondary hover:text-white transition-colors">
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                   </button>
                 </span>
@@ -330,7 +330,7 @@ export default function GetStarted() {
 
         <div className="flex gap-4 mt-12">
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
             onClick={() => setScreenSelected(3)}
           >
             Back
@@ -352,34 +352,34 @@ export default function GetStarted() {
             Ready to launch
           </h1>
 
-          <div className="bg-surface/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 w-full shadow-2xl">
+          <div className="bg-surface border border-border rounded-2xl p-8 w-full shadow-2xl">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-semibold text-white tracking-tight">{newProjectName}</h2>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_5px_rgba(99,102,241,0.8)]"></span>
+              <span className="px-3 py-1 rounded-full bg-surface-hover border border-border text-xs font-medium text-text flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-main"></span>
                 {status}
               </span>
             </div>
             
-            <p className="text-zinc-400 text-sm leading-relaxed mb-8 pb-8 border-b border-white/10">
+            <p className="text-text-secondary text-sm leading-relaxed mb-8 pb-8 border-b border-border">
               {newProjectDescription}
             </p>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">Labels</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-4">Labels</h3>
               <div className="flex flex-wrap gap-2">
                 {tags.length > 0 ? tags.map((tag, i) => (
-                  <span key={i} className="text-xs font-medium bg-white/5 border border-white/10 text-zinc-300 px-2.5 py-1 rounded-md">
+                  <span key={i} className="text-xs font-medium bg-surface-hover border border-border text-text px-2.5 py-1 rounded-md">
                     {tag}
                   </span>
-                )) : <span className="text-xs text-zinc-600">No labels applied</span>}
+                )) : <span className="text-xs text-text-secondary">No labels applied</span>}
               </div>
             </div>
           </div>
 
           <div className="flex justify-center gap-4 mt-10">
             <button
-              className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-white/8 hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-white/5 disabled:hover:text-zinc-300 disabled:brightness-70 disabled:grayscale disabled:cursor-wait"
+              className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-surface-hover disabled:hover:text-text disabled:brightness-70 disabled:grayscale disabled:cursor-wait"
               disabled={disabled}
               onClick={() => setScreenSelected(4)}
             >

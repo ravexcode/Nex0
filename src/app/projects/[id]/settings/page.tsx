@@ -412,7 +412,7 @@ export default function SettingsPage(){
             </HazardButton>
 
             {
-              user && team.integrants.find(int => int.id === user.id)?.type === "admin" &&
+              user && ["admin", "owner"].includes(team.integrants.find(int => int.id === user.id)?.type ?? "") &&
               <HazardButton
               size="w-60"
               className="font-medium tracking-wide flex gap-2 items-center justify-center z-2"

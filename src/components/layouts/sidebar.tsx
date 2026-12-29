@@ -207,7 +207,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               user.avatar_url ? (
                 <Image
                 src={user.avatar_url}
-                alt={user.name + "avatar"}
+                alt={`${user.name} avatar`}
                 width={50}
                 height={50}
                 className="rounded-full w-6 aspect-square"

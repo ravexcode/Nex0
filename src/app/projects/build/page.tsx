@@ -10,7 +10,7 @@ import Link from "next/link";
 //Prebuilt UI imports
 import SideBar from "@/components/dashboard/sidebar";
 import CreatorInput from "@/components/forms/creator-inputs";
-import SnackBar from "@/components/ui/snackbar";
+import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import ProjectCard from "@/components/dashboard/project-card";
 import LoadingScreen from "@/components/screens/loading-screen";
 import OptionsInput from "@/components/forms/options-input";
@@ -44,12 +44,6 @@ export default function CreatorPage() {
   const [ tag, setTag ] = useState("");
 
   const snackbar = useRef(null);
-
-  const disabled = (
-    !project ||
-    !project.name ||
-    !user
-  );
 
   useEffect(() => {
     async function fetch() {
@@ -102,6 +96,10 @@ export default function CreatorPage() {
           className="w-full max-w-120 rounded-sm border border-border p-5 bg-surface gap-2"
           onSubmit={async(e) => {
             e.preventDefault();
+            if (!project.name.trim()) {
+              showSnackbar("Enter a project name before creating it.", "warn", snackbar);
+              return;
+            }
             setLoading(true);
             const data = await submitProject(
               router,
@@ -204,18 +202,10 @@ export default function CreatorPage() {
 
             <button
             type="submit"
-            disabled={loading || disabled}
-            className={"w-full p-2 text-sm bg-main mt-5 rounded-md hover:brightness-75 duration-300 cursor-pointer disabled:hover:brightness-100 disabled:bg-neutral-600 " + ( loading ? "disabled:cursor-wait" : "disabled:cursor-not-allowed" )}>
-              Create
+            disabled={loading || !user}
+            className={"mt-5 w-full cursor-pointer rounded-md bg-main p-2 text-sm text-white transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"}>
+              {loading ? "Creating…" : "Create"}
             </button>
-
-            {
-              disabled &&
-                <p
-                className="w-full text-red-500 text-sm text-center mt-2 font-medium tracking-wide">
-                  Please set a name for your project
-                </p>
-            }
           </form>
 
 

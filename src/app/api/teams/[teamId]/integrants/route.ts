@@ -28,7 +28,7 @@ export async function POST(
     const token = (await headers()).get("Authorization");
 
     //Verifies if the data is OK
-    if(!teamId || !id || !email || !username || !type || !avatar_url) return badRequestErrorHandler();
+    if(!teamId || !id || !email || !username || !type || avatar_url === undefined || avatar_url === null) return badRequestErrorHandler();
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -137,7 +137,7 @@ export async function DELETE(
     //Check if user is admin
     const currentUserIntegrant = team.integrants.find((integrant: {id: string; type: string}) => integrant.id === user.id);
     
-    if(!currentUserIntegrant || currentUserIntegrant.type !== "admin") return NextResponse.json({
+    if(!currentUserIntegrant || (currentUserIntegrant.type !== "admin" && currentUserIntegrant.type !== "owner")) return NextResponse.json({
       message: "You don't have permission to delete integrants",
       error: "Forbidden"
     }, {

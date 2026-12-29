@@ -18,6 +18,8 @@ type Store = {
   profiles: Row[];
   teams: Row[];
   payments: Row[];
+  reports: Row[];
+  suggestions: Row[];
 };
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -93,12 +95,29 @@ function seedStore(): Store {
         paid_at: now,
       },
     ],
+    reports: [],
+    suggestions: [],
   };
 }
 
 function readStore(): Store {
   try {
-    return JSON.parse(readFileSync(STORE_PATH, "utf8")) as Store;
+    const store = JSON.parse(readFileSync(STORE_PATH, "utf8")) as Store;
+    store.reports ??= [];
+    store.suggestions ??= [];
+    let changed = false;
+    for (const profile of store.profiles) {
+      if (!profile.created_at) {
+        profile.created_at = new Date().toISOString();
+        changed = true;
+      }
+      if (!profile.plan) {
+        profile.plan = "Free";
+        changed = true;
+      }
+    }
+    if (changed) writeStore(store);
+    return store;
   } catch {
     const seeded = seedStore();
     writeStore(seeded);
@@ -129,7 +148,7 @@ function project(row: Row, columns: string | null) {
 }
 
 class LocalQuery implements PromiseLike<{ data: unknown; error: { message: string } | null }> {
-  private table: keyof Pick<Store, "profiles" | "teams" | "payments">;
+  private table: keyof Pick<Store, "profiles" | "teams" | "payments" | "reports" | "suggestions">;
   private action: "select" | "insert" | "update" | "delete" = "select";
   private columns: string | null = "*";
   private filters: Array<(row: Row) => boolean> = [];
@@ -138,7 +157,7 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
   private wantSingle: "single" | "maybe" | null = null;
   private returning = false;
 
-  constructor(table: keyof Pick<Store, "profiles" | "teams" | "payments">) {
+  constructor(table: keyof Pick<Store, "profiles" | "teams" | "payments" | "reports" | "suggestions">) {
     this.table = table;
   }
 
@@ -324,7 +343,7 @@ export function createLocalClient() {
       },
     },
     from(table: string) {
-      if (table !== "profiles" && table !== "teams" && table !== "payments") {
+      if (table !== "profiles" && table !== "teams" && table !== "payments" && table !== "reports" && table !== "suggestions") {
         throw new Error(`Unknown local table ${table}`);
       }
       return new LocalQuery(table);

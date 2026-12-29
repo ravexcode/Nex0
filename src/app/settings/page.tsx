@@ -1,26 +1,9 @@
-//Client page
 "use client";
 
-//Next imports
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-
-//Prebuilt components
-import SideBar from "@/components/dashboard/sidebar";
-import ActionButton from "@/components/settings/action-button";
-import LoadingDashboard from "@/components/screens/loading-screen";
-import SnackBar from "@/components/ui/snackbar";
-
-//Hooks imports
-import animationClose from "@/utils/animation-close";
-
-//React imports
 import { useEffect, useRef, useState } from "react";
-
-//Types imports
-import { UserData } from "@/types/user.types";
-
-//Icons imports
 import {
   IconBug,
   IconLogout,
@@ -29,231 +12,238 @@ import {
   IconSparkles,
   IconTrash,
   IconUserCog,
-  IconZoomMoney
+  IconZoomMoney,
 } from "@tabler/icons-react";
 
-//Services imports
-import {
-  logOut
-} from "@/services/session.service";
+import SideBar from "@/components/dashboard/sidebar";
+import ActionButton from "@/components/settings/action-button";
+import LoadingDashboard from "@/components/screens/loading-screen";
+import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
+import { UserData } from "@/types/user.types";
+import { getSessionStr, logOut } from "@/services/session.service";
+import { getUser } from "@/modules/user.module";
+import { apiFetch } from "@/utils/http";
 
-//Modules imports
-import {
-  getUser,
-} from "@/modules/user.module";
+type PaymentRow = { plan?: string; paid_at?: string };
 
-export default function ConfigurationPage(){
-  //Next setup
+export default function ConfigurationPage() {
   const router = useRouter();
-
-  //State handlers
-  //User data
-  const [ user, setUserData ] = useState<UserData>();
-
-  //Confirmation card
-  const confirmationCard = useRef(null);
-  //Snackbar card
+  const [user, setUserData] = useState<UserData>();
+  const [usernameOpen, setUsernameOpen] = useState(false);
+  const [username, setUsername] = useState("");
+  const [savingName, setSavingName] = useState(false);
+  const [paymentsOpen, setPaymentsOpen] = useState(false);
+  const [payments, setPayments] = useState<PaymentRow[]>([]);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
+  const [deleting, setDeleting] = useState(false);
   const snackbar = useRef(null);
 
-  //Gets the user data from cache
   useEffect(() => {
     async function get() {
       const data = await getUser(router);
-
       setUserData(data!);
+      setUsername(data?.name ?? "");
     }
-
     get();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [router]);
 
-  const toggleConfirmation = () => {
-    if(!confirmationCard.current) return;
-
-    const current : HTMLElement = confirmationCard.current;
-    const classlist = current.classList;
-
-    if(classlist.contains("hidden")){
-      classlist.remove("animate-fade-out-down");
-      classlist.replace("hidden", "flex");
-
+  async function saveUsername() {
+    const token = getSessionStr();
+    if (!token || !user || !username.trim()) {
+      showSnackbar("Enter a display name.", "warn", snackbar);
       return;
-    };
+    }
+    setSavingName(true);
+    const response = await apiFetch("/api/users/update", {
+      method: "PUT",
+      token,
+      body: { name: username.trim(), avatar_url: user.avatar_url ?? "" },
+    });
+    setSavingName(false);
+    if (response.status >= 400) {
+      showSnackbar("The display name could not be saved. Try again.", "critic", snackbar);
+      return;
+    }
+    window.localStorage.removeItem("user");
+    setUserData({ ...user, name: username.trim() });
+    setUsernameOpen(false);
+    showSnackbar("Display name saved.", "valid", snackbar);
+  }
 
-    classlist.add("animate-fade-out-down");
-    animationClose(current, "fade-out-down", "hidden", "flex");
-    return;
+  async function openPayments() {
+    const token = getSessionStr();
+    if (!token) return;
+    const response = await apiFetch("/api/users/me", { method: "GET", token });
+    setPayments(Array.isArray(response.data.payments) ? response.data.payments : []);
+    setPaymentsOpen(true);
+  }
+
+  async function deleteAccount() {
+    const token = getSessionStr();
+    if (!token || !user || deleteConfirm !== user.email) return;
+    setDeleting(true);
+    const response = await apiFetch("/api/users/delete", { method: "DELETE", token });
+    setDeleting(false);
+    if (response.status >= 400) {
+      showSnackbar("The account could not be deleted. Try again.", "critic", snackbar);
+      return;
+    }
+    logOut(router);
   }
 
   if (!user) return <LoadingDashboard />;
 
   return (
-    <div
-    className="app-shell relative h-dvh overflow-hidden">
+    <div className="app-shell relative h-dvh overflow-hidden">
       <SnackBar ref={snackbar} />
-      <SideBar
-      user={user} />
-
-      <div
-      className="w-screen h-screen z-10 backdrop-blur backdrop-brightness-75 items-center justify-center fixed animate-fade-in-up hidden">
-        
-      </div>
-
-      {
-        user ? (
-          <main
-          id="content"
-          className="relative z-3 flex h-[calc(100dvh-3.5rem)] w-full flex-col items-center justify-start gap-2 overflow-auto px-4 pb-10 pt-2 md:h-dvh">
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-              <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
-            </div>
-
-            <section
-            className="w-full max-w-4xl flex flex-col gap-6 z-2 items-center justify-center">
-              <article className="bg-surface text-white p-5 flex flex-col w-full rounded-xl items-center h-max mt-16">
-                <div className="-mt-16 mb-4 bg-surface rounded-full w-32 aspect-square p-3 relative">
-                  {
-                    user.avatar_url ? (
-                      <Image
-                        src={user.avatar_url!}
-                        alt={`${user.email} profile picture`}
-                        width={500}
-                        height={500}
-                        className="object-cover rounded-full aspect-square w-26 block"
-                        preload
-                        loading="eager"
-                      />
-                    ) : (
-                      <div
-                      className="w-26 aspect-square flex items-center justify-center rounded-full bg-linear-30 from-blue-950/50 to-blue-700 text-6xl font-bold">
-                        { user.name.slice(0, 1) }
-                      </div>
-                    )
-                  }
-                  <label
-                  className="flex items-center justify-center absolute aspect-square w-26 rounded-full bg-background/50 backdrop-blur z-2 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 hover:opacity-100 focus-within:opacity-100 duration-300 cursor-pointer">
-                    <span className="sr-only">Upload profile picture</span>
-                    <IconPencil
-                    size={50}
-                    stroke={1.5} />
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      className="sr-only"
-                      onChange={async (event) => {
-                        const file = event.target.files?.[0];
-                        const token = (await import("@/services/session.service")).getSessionStr();
-                        if (!file || !token) return;
-                        const { uploadAvatarRequest } = await import("@/client/features");
-                        const response = await uploadAvatarRequest(token, file);
-                        if (response.status < 400 && response.data.avatar_url) {
-                          setUserData({ ...user, avatar_url: response.data.avatar_url });
-                          window.localStorage.removeItem("user");
-                        }
-                      }}
-                    />
-                  </label>
+      <SideBar user={user} />
+      <main id="content" className="relative z-3 flex h-[calc(100dvh-3.5rem)] w-full flex-col items-center justify-start gap-2 overflow-auto px-4 pb-10 pt-2 md:h-dvh">
+        <section className="z-2 mt-8 flex w-full max-w-4xl flex-col items-center gap-4">
+          <article className="flex h-max w-full flex-col items-center rounded-xl border border-border bg-surface p-5 text-text">
+            <div className="relative mb-4 aspect-square w-32 rounded-full bg-surface p-3">
+              {user.avatar_url ? (
+                <Image
+                  src={user.avatar_url}
+                  alt={`${user.name} profile picture`}
+                  width={500}
+                  height={500}
+                  className="block aspect-square w-26 rounded-full object-cover"
+                  preload
+                  loading="eager"
+                />
+              ) : (
+                <div className="flex aspect-square w-26 items-center justify-center rounded-full bg-surface-active text-6xl font-bold text-text">
+                  {user.name.slice(0, 1)}
                 </div>
+              )}
+              <label className="absolute left-1/2 top-1/2 z-2 flex aspect-square w-26 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-background/70 opacity-0 duration-150 hover:opacity-100 focus-within:opacity-100">
+                <span className="sr-only">Upload profile picture</span>
+                <IconPencil size={32} stroke={1.5} aria-hidden />
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="sr-only"
+                  onChange={async (event) => {
+                    const file = event.target.files?.[0];
+                    const token = getSessionStr();
+                    if (!file || !token) return;
+                    const { uploadAvatarRequest } = await import("@/client/features");
+                    const response = await uploadAvatarRequest(token, file);
+                    if (response.status < 400 && response.data.avatar_url) {
+                      setUserData({ ...user, avatar_url: response.data.avatar_url });
+                      window.localStorage.removeItem("user");
+                      showSnackbar("Profile picture saved.", "valid", snackbar);
+                    } else {
+                      showSnackbar(response.data?.message ?? "Profile pictures need a Pro or Enterprise plan.", "warn", snackbar);
+                    }
+                  }}
+                />
+              </label>
+            </div>
+            <h1 className="text-2xl font-medium tracking-tight">{user.name}</h1>
+            <p className="text-sm text-text-secondary">{user.email}</p>
+          </article>
 
-                <p className="text-2xl font-medium tracking-wide">
-                  {user?.name}
-                </p>
-                
-                <p className="font-light tracking-wide opacity-60">
-                  {user?.email}
-                </p>
-                
-              </article>
-
-              <div
-              className="w-full flex justify-between items-center py-3 opacity-70 cursor-default">
-                <div className="w-full bg-zinc-50 h-px rounded-full"></div>
-                <p
-                className="w-80 text-center">
-                  Account settings
-                </p>
-                <div className="w-full bg-zinc-50 h-px rounded-full"></div>
-              </div>
-
-              
-              <ActionButton
-              title="Change username"
-              action={() => {
-                
+          <h2 className="w-full pt-4 text-sm font-medium text-text-secondary">Account settings</h2>
+          <ActionButton title="Change username" action={() => setUsernameOpen(true)}>
+            <IconUserCog />
+          </ActionButton>
+          {usernameOpen && (
+            <form
+              className="flex w-full flex-col gap-3 rounded-lg border border-border bg-surface p-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void saveUsername();
               }}>
-                <IconUserCog />
-              </ActionButton>
+              <label className="text-sm text-text" htmlFor="display-name">Display name</label>
+              <input
+                id="display-name"
+                name="display-name"
+                autoComplete="nickname"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                className="min-h-11 rounded-md border border-border bg-surface-hover px-3 text-text"
+              />
+              <div className="flex gap-2">
+                <button type="submit" disabled={savingName} className="min-h-10 rounded-md bg-stone-100 px-4 text-sm font-medium text-background disabled:opacity-60">
+                  {savingName ? "Saving…" : "Save username"}
+                </button>
+                <button type="button" className="min-h-10 rounded-md border border-border px-4 text-sm" onClick={() => setUsernameOpen(false)}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+          <ActionButton title="Log out" action={() => logOut(router)}>
+            <IconLogout />
+          </ActionButton>
 
-              <ActionButton
-              title="Log out"
-              action={() => {
-                logOut(router);
+          <h2 className="w-full pt-4 text-sm font-medium text-text-secondary">Support</h2>
+          <ActionButton title="Report a bug" action={() => router.push("/support/bugs")}>
+            <IconBug />
+          </ActionButton>
+          <ActionButton title="Make a suggestion" action={() => router.push("/support/suggestions")}>
+            <IconSparkles />
+          </ActionButton>
+          <ActionButton title="Contact us" action={() => { window.location.href = "mailto:contact@ravexcode.com"; }}>
+            <IconMail />
+          </ActionButton>
+          <ActionButton title="View my subscription payments" action={() => { void openPayments(); }}>
+            <IconZoomMoney />
+          </ActionButton>
+          {paymentsOpen && (
+            <div className="w-full rounded-lg border border-border bg-surface p-4">
+              <h3 className="text-sm font-medium text-text">Payments</h3>
+              {payments.length === 0 ? (
+                <p className="mt-2 text-sm text-text-secondary">No payments are recorded for this account.</p>
+              ) : (
+                <ul className="mt-3 flex flex-col gap-2">
+                  {payments.map((payment, index) => (
+                    <li key={`${payment.plan}-${payment.paid_at}-${index}`} className="flex justify-between gap-4 text-sm text-text-secondary">
+                      <span className="text-text">{payment.plan ?? "Plan"}</span>
+                      <time dateTime={payment.paid_at}>{payment.paid_at ? new Date(payment.paid_at).toLocaleDateString() : "Date unavailable"}</time>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Link href="/pricing" className="mt-3 inline-flex text-sm text-text underline underline-offset-2">View plans</Link>
+            </div>
+          )}
+
+          <h2 className="w-full pt-4 text-sm font-medium text-danger">Danger zone</h2>
+          <ActionButton title="Delete account" action={() => setDeleteOpen(true)} isDangerous>
+            <IconTrash />
+          </ActionButton>
+          {deleteOpen && (
+            <form
+              className="flex w-full flex-col gap-3 rounded-lg border border-danger/40 bg-surface p-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void deleteAccount();
               }}>
-                <IconLogout />
-              </ActionButton>
-
-              
-              <div
-              className="w-full flex justify-between items-center py-3 opacity-70 cursor-default">
-                <div className="w-full bg-zinc-50 h-px rounded-full"></div>
-                <p
-                className="w-80 text-center">
-                  Support
-                </p>
-                <div className="w-full bg-zinc-50 h-px rounded-full"></div>
+              <p className="text-sm text-text-secondary">This deletes the account and removes it from projects. Type {user.email} to confirm.</p>
+              <label className="text-sm text-text" htmlFor="delete-confirm">Account email</label>
+              <input
+                id="delete-confirm"
+                value={deleteConfirm}
+                onChange={(event) => setDeleteConfirm(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                className="min-h-11 rounded-md border border-border bg-surface-hover px-3 text-text"
+              />
+              <div className="flex gap-2">
+                <button type="submit" disabled={deleting || deleteConfirm !== user.email} className="min-h-10 rounded-md bg-danger px-4 text-sm font-medium text-white disabled:opacity-50">
+                  {deleting ? "Deleting…" : "Delete account"}
+                </button>
+                <button type="button" className="min-h-10 rounded-md border border-border px-4 text-sm" onClick={() => setDeleteOpen(false)}>
+                  Cancel
+                </button>
               </div>
-
-              <ActionButton
-              title="Report a bug"
-              action={() => {  }}>
-                <IconBug />
-              </ActionButton>
-
-              
-              <ActionButton
-              title="Make a suggestion"
-              action={() => {  }}>
-                <IconSparkles />
-              </ActionButton>
-
-              
-              <ActionButton
-              title="Contact us"
-              action={() => {  }}>
-                <IconMail />
-              </ActionButton>
-
-              <ActionButton
-              title="View my subscription payments"
-              action={() => {  }}>
-                <IconZoomMoney />
-              </ActionButton>
-
-              <div
-              className="w-full flex justify-between items-center py-3 cursor-default text-red-500">
-                <div className="w-full bg-red-500 h-px rounded-full"></div>
-                <p
-                className="w-80 text-center">
-                  Danger zone
-                </p>
-                <div className="w-full bg-red-500 h-px rounded-full"></div>
-              </div>
-
-              <ActionButton
-              title="Delete account"
-              action={toggleConfirmation}
-              isDangerous>
-                <IconTrash />
-              </ActionButton>
-
-            </section>
-
-            
-          </main>
-        ) : (
-          <LoadingDashboard />
-        )
-      }
+            </form>
+          )}
+        </section>
+      </main>
     </div>
-  )
+  );
 }

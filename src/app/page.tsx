@@ -18,6 +18,7 @@ import SectionHeading from "@/components/marketing/section-heading";
 import CapabilitiesGrid from "@/components/marketing/capabilities-grid";
 import PricingCard from "@/components/marketing/pricing-card";
 import MiniCode from "@/components/marketing/mini-code";
+import LandingScroll from "@/components/marketing/landing-scroll";
 
 //Hooks imports
 import { IconBrain, IconCheck, IconRocket, IconCode, IconBrandGithub } from "@tabler/icons-react";
@@ -92,12 +93,14 @@ export default function HomePage(){
       id="content"
       className="mb-10 flex flex-col items-center justify-center">
         <SmoothProvider />
+        <LandingScroll />
         <section
-        className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 animate-fade-in-up overflow-hidden z-2 select-none">
+        className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 overflow-hidden z-2 select-none">
           <LandingGradient scale={150} />
 
           <div
-          className="w-full animate-duration-1000 animate-blurred-fade-in">
+          data-hero-copy
+          className="w-full">
             <h1
             className="z-2 mb-4 text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               Built to improve <br />
@@ -120,6 +123,7 @@ export default function HomePage(){
           </div>
 
           <div
+          data-hero-preview
           className="w-full max-w-300 mx-auto px-5 overflow-hidden flex items-center justify-center">
             <Suspense
             fallback={
@@ -146,7 +150,8 @@ export default function HomePage(){
         </Suspense>
 
         <section
-        className="w-full max-w-280 flex flex-col items-center px-4 mt-15 sm:mt-30">
+        data-scroll-section
+        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-15 sm:mt-30">
           <SectionHeading
           title={<>Stop wasting time building across multiple <br /> <span className="text-main">platforms</span></>}
           subtitle={<>With nexzero <span className="text-blue-600">centralize</span> your workflow with AI-powered automation</>} />
@@ -181,7 +186,8 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Everything you need <span className="text-main">to ship</span></>}
           subtitle="Projects, teams, code, databases and AI in a single workspace" />
@@ -190,7 +196,8 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Built for <span className="text-main">code</span> and databases</>}
           subtitle="From schemas to scripts, NexZero keeps your technical work close to your workflow" />
@@ -245,7 +252,8 @@ export default function HomePage(){
 
         <section
         id="pricing"
-        className="w-full max-w-300 flex flex-col items-center px-4 mt-20 sm:mt-50 scroll-mt-20">
+        data-scroll-section
+        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
           title={<>Simple pricing, <span className="text-main">scaled</span> for your team</>}
           subtitle="Start free and upgrade when your workflow grows" />
@@ -268,18 +276,28 @@ export default function HomePage(){
         </section>
 
         <section
-        className="w-full max-w-280 flex flex-col items-center px-4 mt-20 sm:mt-50">
+        data-scroll-section
+        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
           <SectionHeading
-          title="Testimonials"
-          subtitle="Know what people say about us" />
+          title="Start from the workspace"
+          subtitle="Create a project, or open the product tour before you sign in" />
 
-          <div
-          className="mt-15 flex h-40 w-full max-w-200 flex-col items-center justify-center rounded-lg border border-border bg-surface text-center text-2xl text-text-secondary">
-            Coming soon…
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link
+            href="/auth/signup"
+            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              Create an account
+            </Link>
+            <Link
+            href="/product"
+            className="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
+              View the product
+            </Link>
           </div>
         </section>
 
         <section
+          data-scroll-section
           className="w-full max-w-280 px-4 h-150 flex flex-col items-center justify-center relative mt-20">
 
           <div

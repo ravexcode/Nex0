@@ -329,7 +329,7 @@ export default function Page(){
   return (
     team && user ? (
       <div
-      className="bg-background app-shell min-h-screen w-screen text-text overflow-hidden">
+      className="relative bg-background app-shell min-h-screen w-screen text-text overflow-hidden">
         <SnackBar ref={snackbar} />
 
          {/* DB Data exported */}
@@ -662,6 +662,26 @@ export default function Page(){
           variant={BackgroundVariant.Dots}
           className="brightness-75" />
         </ReactFlow>
+
+        {nodes.length === 0 && !isCreatorOpen && (
+          <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center px-4">
+            <div className="pointer-events-auto flex max-w-md flex-col items-center rounded-xl border border-border bg-surface px-6 py-8 text-center">
+              <IconDatabaseOff size={40} stroke={1.5} aria-hidden />
+              <h1 className="mt-3 text-2xl font-medium tracking-tight">No tables yet</h1>
+              <p className="mt-2 text-sm leading-6 text-text-secondary">
+                Create a table to start the database diagram for this project.
+              </p>
+              <button
+                type="button"
+                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-stone-100 px-4 text-sm font-medium text-background hover:bg-white"
+                onClick={() => {
+                  toggleCreatorForm();
+                }}>
+                Create a table
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Buttons controls */}
         <section
