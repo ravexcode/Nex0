@@ -26,6 +26,7 @@ type PaymentRow = { plan?: string; paid_at?: string };
 const SECTIONS = [
   { id: "profile", label: "Profile" },
   { id: "providers", label: "AI providers" },
+  { id: "mcp", label: "MCP" },
   { id: "support", label: "Support" },
   { id: "billing", label: "Billing" },
   { id: "danger", label: "Danger zone" },
@@ -111,7 +112,7 @@ export default function ConfigurationPage() {
       <main id="content" className="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-auto md:h-dvh">
         <SettingsShell
           title="Settings"
-          description="Your account, AI providers, support, and billing."
+          description="Your account, AI providers, MCP, support, and billing."
           sections={SECTIONS}
           active={section}
           onSelect={setSection}>
@@ -200,6 +201,19 @@ export default function ConfigurationPage() {
 
           {section === "providers" && (
             <AiProvidersSettings user={user} onUserChange={setUserData} />
+          )}
+
+          {section === "mcp" && (
+            <SettingsPanel title="MCP connections" description="Connect ChatGPT, Muse, Claude Code, or Grok Bot to this workspace.">
+              <SettingsRow title="MCP connections" description="Create a token and copy the server URL for remote MCP clients.">
+                <button
+                  type="button"
+                  onClick={() => router.push("/settings/mcp")}
+                  className="min-h-10 rounded-md border border-border px-3 text-sm text-text hover:bg-surface-hover">
+                  Open MCP settings
+                </button>
+              </SettingsRow>
+            </SettingsPanel>
           )}
 
           {section === "support" && (
