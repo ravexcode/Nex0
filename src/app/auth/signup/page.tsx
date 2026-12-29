@@ -21,6 +21,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 
 //Actions imports
 import { signUpModule, verifyModule } from "@/modules/auth.module";
+import { authSwitchPath, postLoginPath, rememberLoginNext } from "@/utils/safe-path";
 
 export default function RegisterPage() {
   //NextJS Setup
@@ -43,7 +44,8 @@ export default function RegisterPage() {
 
   //Verifies session status
   useEffect(() => {
-    if(verifyModule()) return router.push("/dashboard");
+    rememberLoginNext();
+    if(verifyModule()) return router.push(postLoginPath());
   }, [router]);
 
 
@@ -159,7 +161,7 @@ export default function RegisterPage() {
             <p>
               Already have an account{" "}
                <Link
-               href="/auth/signin"
+               href={authSwitchPath("/auth/signin")}
                className="text-text underline-offset-4 transition-colors duration-150 hover:underline">
                 Sign in
               </Link>

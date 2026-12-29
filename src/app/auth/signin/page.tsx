@@ -22,6 +22,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 //Modules imports
 import { signInModule } from "@/modules/auth.module";
 import { verifyModule } from "@/modules/auth.module";
+import { authSwitchPath, postLoginPath, rememberLoginNext } from "@/utils/safe-path";
 
 export default function LogInPage() {
   //Next setup
@@ -40,7 +41,8 @@ export default function LogInPage() {
 
   //Verifies session status
   useEffect(() => {
-    if(verifyModule()) return router.push("/dashboard");
+    rememberLoginNext();
+    if(verifyModule()) return router.push(postLoginPath());
   }, [router]);
 
   return (
@@ -129,7 +131,7 @@ export default function LogInPage() {
               <p>
                 Don&apos;t have an account{" "}
                 <Link
-                href="/auth/signup"
+                href={authSwitchPath("/auth/signup")}
                 className="text-text underline-offset-4 transition-colors duration-150 hover:underline">
                   Sign up
                 </Link>

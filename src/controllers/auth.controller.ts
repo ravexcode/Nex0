@@ -16,6 +16,7 @@ type AuthResponse = {
   status: number;
   message?: string;
   token?: string;
+  refreshToken?: string;
 };
 
 export async function signInController(credentials: SignInCredentials): Promise<AuthResponse> {
@@ -25,6 +26,7 @@ export async function signInController(credentials: SignInCredentials): Promise<
     status: res.status,
     message: res.data.message,
     token: res.data.token,
+    refreshToken: res.data.refresh_token,
   };
 }
 
@@ -35,6 +37,7 @@ export async function signUpController(credentials: SignUpCredentials): Promise<
     status: res.status,
     message: res.data.message,
     token: res.data.token,
+    refreshToken: res.data.refresh_token,
   };
 }
 

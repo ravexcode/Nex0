@@ -24,6 +24,7 @@ type PaymentRow = { plan?: string; paid_at?: string };
 
 const SECTIONS = [
   { id: "profile", label: "Profile" },
+  { id: "mcp", label: "MCP" },
   { id: "support", label: "Support" },
   { id: "billing", label: "Billing" },
   { id: "danger", label: "Danger zone" },
@@ -187,6 +188,19 @@ export default function ConfigurationPage() {
                 />
               </SettingsPanel>
             </form>
+          )}
+
+          {section === "mcp" && (
+            <SettingsPanel title="MCP connections" description="Connect ChatGPT, Muse, Claude Code, or Grok Bot to this workspace.">
+              <SettingsRow title="MCP connections" description="Create a token and copy the server URL for remote MCP clients.">
+                <button
+                  type="button"
+                  onClick={() => router.push("/settings/mcp")}
+                  className="min-h-10 rounded-md border border-border px-3 text-sm text-text hover:bg-surface-hover">
+                  Open MCP settings
+                </button>
+              </SettingsRow>
+            </SettingsPanel>
           )}
 
           {section === "support" && (
