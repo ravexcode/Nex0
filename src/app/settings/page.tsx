@@ -29,6 +29,7 @@ import {
   IconSparkles,
   IconTrash,
   IconUserCog,
+  IconPlugConnected,
   IconZoomMoney
 } from "@tabler/icons-react";
 
@@ -164,6 +165,14 @@ export default function ConfigurationPage(){
                 
               }}>
                 <IconUserCog />
+              </ActionButton>
+
+              <ActionButton
+              title="MCP connections"
+              action={() => {
+                router.push("/settings/mcp");
+              }}>
+                <IconPlugConnected />
               </ActionButton>
 
               <ActionButton
