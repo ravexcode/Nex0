@@ -21,6 +21,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 
 //Actions imports
 import { signUpModule, verifyModule } from "@/modules/auth.module";
+import { postLoginPath } from "@/utils/safe-path";
 
 export default function RegisterPage() {
   //NextJS Setup
@@ -43,7 +44,7 @@ export default function RegisterPage() {
 
   //Verifies session status
   useEffect(() => {
-    if(verifyModule()) return router.push("/dashboard");
+    if(verifyModule()) return router.push(postLoginPath());
   }, [router]);
 
 

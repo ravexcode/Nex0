@@ -7,6 +7,7 @@ import {
 } from "@/controllers/auth.controller";
 
 import { saveSession } from "./session.service";
+import { postLoginPath } from "@/utils/safe-path";
 
 type SignInCredentials = {
   email: string;
@@ -31,7 +32,7 @@ export async function signInService(
 
   if (response.status === 200 && response.token) {
     saveSession(response.token);
-    router.push("/dashboard");
+    router.push(postLoginPath());
     return true;
   }
 
@@ -57,7 +58,7 @@ export async function signUpService(
 
   if (response.status === 201 && response.token) {
     saveSession(response.token);
-    router.push("/dashboard");
+    router.push(postLoginPath());
     return true;
   }
 

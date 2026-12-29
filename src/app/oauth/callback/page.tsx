@@ -16,6 +16,7 @@ import { IconSparkleHighlight } from "@tabler/icons-react";
 
 //Services imports
 import { saveSession } from "@/services/session.service";
+import { postLoginPath } from "@/utils/safe-path";
 
 export default function OAuthCallback(){
   //Next router setup
@@ -42,7 +43,7 @@ export default function OAuthCallback(){
     setTimeout(() => {
       //Saves cookie and redirects to dashboard
       saveSession(access_token);
-      return router.push("/dashboard");
+      return router.push(postLoginPath());
     }, 2000);
   }, [router]);
 
