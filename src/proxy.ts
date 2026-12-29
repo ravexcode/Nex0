@@ -11,6 +11,9 @@ export function proxy(req: NextRequest) {
   //Ignore webhooks api path
   if(path.startsWith('/api/webhooks')) return NextResponse.next();
 
+  // MCP clients cannot send the app API key. Auth is handled by OAuth/PAT.
+  if(path === '/api/mcp') return NextResponse.next();
+
   //Gets the API Key
   const api_key = req.headers.get("nexzero-api-key");
 
