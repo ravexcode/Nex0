@@ -42,7 +42,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Se
 
   const { data: { user } } = await supabase.auth.getUser(sessionToken);
   if (!user) {
-    redirect(`/auth/signin?next=${encodeURIComponent(next)}`);
+    redirect(`/auth/clear-session?next=${encodeURIComponent(next)}`);
   }
 
   const client = await resolveOAuthClient(clientId);

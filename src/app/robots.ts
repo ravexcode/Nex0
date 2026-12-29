@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "/ai",
           "/get-started",
           "/oauth/",
+          "/auth/clear-session",
           "/mcp",
           "/settings/mcp",
         ],

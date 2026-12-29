@@ -7,6 +7,15 @@ import { resolveOAuthClient } from "@/lib/server/mcp/oauth";
 
 export const dynamic = "force-dynamic";
 
+function readCookie(value?: string) {
+  if (!value) return undefined;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export async function POST(req: Request) {
   const form = await req.formData();
   const clientId = String(form.get("client_id") ?? "");
@@ -29,7 +38,7 @@ export async function POST(req: Request) {
     url.searchParams.set("error", error);
     if (state) url.searchParams.set("state", state);
     url.searchParams.set("iss", issuer);
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, 303);
   };
 
   if (!client || !client.redirectUris.includes(redirectUri)) {
@@ -40,8 +49,8 @@ export async function POST(req: Request) {
   if (!codeChallenge) return fail("invalid_request");
 
   const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get("token")?.value;
-  const sessionToken = sessionCookie ? decodeURIComponent(sessionCookie) : undefined;
+  const sessionToken = readCookie(cookieStore.get("token")?.value);
+  const refreshToken = readCookie(cookieStore.get("refresh")?.value);
   if (!sessionToken) {
     const next = `/oauth/authorize?${new URLSearchParams({
       response_type: "code",
@@ -53,7 +62,7 @@ export async function POST(req: Request) {
       resource,
       scope,
     }).toString()}`;
-    return NextResponse.redirect(new URL(`/auth/signin?next=${encodeURIComponent(next)}`, origin));
+    return NextResponse.redirect(new URL(`/auth/signin?next=${encodeURIComponent(next)}`, origin), 303);
   }
 
   const { data: { user }, error } = await supabase.auth.getUser(sessionToken);
@@ -62,6 +71,7 @@ export async function POST(req: Request) {
   const code = issueAuthorizationCode({
     userId: user.id,
     sessionToken,
+    refreshToken,
     clientId,
     redirectUri,
     scopes: defaultScopes(scope),
@@ -73,5 +83,5 @@ export async function POST(req: Request) {
   url.searchParams.set("code", code);
   if (state) url.searchParams.set("state", state);
   url.searchParams.set("iss", issuer);
-  return NextResponse.redirect(url);
+  return NextResponse.redirect(url, 303);
 }
