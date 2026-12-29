@@ -29,7 +29,6 @@ import LoadingDashboard from "@/components/screens/loading-screen";
 import {
   IconDotsVertical,
   IconPencil,
-  IconReload,
   IconTrash
 } from "@tabler/icons-react";
 import MainButton from "@/components/ui/buttons/main";
@@ -41,8 +40,6 @@ export default function ToDoListPage() {
   //States handler
   //User data
   const [user, setUser] = useState<UserData | null>(null);
-  //Is reloading button
-  const [ isReloading, setIsReloading ] = useState<boolean>(false);
   //Creator form states
   const [ newListName, setNewListName ] = useState<string>("");
   const [ newListDescription, setNewListDescription ] = useState<string>("");
@@ -507,7 +504,7 @@ export default function ToDoListPage() {
             {
               user?.plan && (
                 <div
-                className="my-5 flex w-full items-center justify-end">
+                className="mt-4 mb-2 flex w-full items-center justify-end">
                   <span
                   className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                     { user.plan }
@@ -516,50 +513,12 @@ export default function ToDoListPage() {
               )
             }
 
-            <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-10">       
-              <header className="flex h-max">
-                <div
-                className="flex flex-col justify-center items-between gap-2 w-full">
-                  <h1 className="text-3xl font-semibold tracking-tight text-text md:text-4xl">
-                  Welcome back, {user.name}
-                  </h1>
-                  <p className="text-sm text-text-secondary md:text-base">
-                    Here are your recent lists
-                  </p>
-                </div>
-
-                <button
-                className="my-auto flex h-max min-h-10 w-max cursor-pointer items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-text transition-colors duration-150 hover:border-border-hover hover:bg-white/8 disabled:cursor-wait disabled:opacity-60"
-                disabled={isReloading}
-                onClick={ async() => {
-                  setIsReloading(true);
-                  const token = getSessionStr();
-                  if(!token) return;
-
-        const user_fetched = await getUser(router);
-
-
-                  if(!user_fetched) return router.push("/dashboard");
-
-                  setUser(user_fetched);
-
-                  setIsReloading(false);
-                }}>
-                  <IconReload
-                  size={20}
-                  color="white"
-                  stroke={2} />
-
-                  Refresh
-                </button>
-              </header>
-              
-              <section className="flex flex-col gap-6 h-full">
-                
+            <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col pt-2">
+              <section className="flex h-full flex-col gap-6">
                 <div className="flex w-full items-center justify-between">
-                  <h3 className="text-xl font-semibold tracking-tight text-white/90">
+                  <h1 className="text-xl font-semibold tracking-tight text-text">
                     To Do Lists
-                  </h3>
+                  </h1>
 
                   <MainButton
                   size="w-40"

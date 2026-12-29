@@ -78,7 +78,7 @@ export default function GetStarted() {
   const statusOptions = [
     { value: "Backlog", label: "Backlog", color: "bg-stone-400" },
     { value: "Planning", label: "Planning", color: "bg-blue-400" },
-    { value: "In Progress", label: "In Progress", color: "bg-orange-400" },
+    { value: "In progress", label: "In progress", color: "bg-orange-400" },
     { value: "On Hold", label: "On Hold", color: "bg-red-400" },
     { value: "Done", label: "Done", color: "bg-purple-500" },
   ];
@@ -148,7 +148,7 @@ export default function GetStarted() {
           Welcome to this new experience
         </h1>
         <p className="text-base xl:text-lg text-text-secondary font-light max-w-lg mb-10">
-          In nexzero our principal goal is a better flow in your proyect
+          NexZero keeps your projects, tasks, and team in one workspace.
         </p>
 
         <button
@@ -340,7 +340,7 @@ export default function GetStarted() {
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(5)}
           >
-            Review your proyect
+            Review your project
           </button>
         </div>
       </section>
