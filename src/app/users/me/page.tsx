@@ -22,6 +22,7 @@ import { useEffect, useState } from "react";
 //Types imports
 import type { UserData } from "@/types/user.types";
 import { IconUserCircle } from "@tabler/icons-react";
+import Link from "next/link";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<UserData | null>(null);
 
   //Constraints
-  const cardClasses = "w-full rounded-md bg-neutral-950 border border-neutral-800 p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
+  const cardClasses = "w-full rounded-md bg-surface border border-border p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
   
   //Gets user data
   useEffect(() => {
@@ -87,7 +88,7 @@ export default function ProfilePage() {
   return (
     user ? (
       <div
-      className="w-full bg-background grid grid-cols-[auto_1fr] h-screen">
+      className="w-full bg-background app-shell h-screen">
         <SideBar
         user={user} />
 
@@ -135,7 +136,7 @@ export default function ProfilePage() {
 
               <p
               className="text-neutral-400 w-full text-sm">
-                Created at: {(new Date(user.created_at!)).toDateString()} <br />
+                Created at: {user.created_at && !Number.isNaN(new Date(user.created_at).getTime()) ? new Date(user.created_at).toDateString() : "Unknown"} <br />
                 UUID: {user.id}
               </p>
             </article>
@@ -153,8 +154,9 @@ export default function ProfilePage() {
 
                   {
                     user.teams.map((team) => 
-                      <div
-                      className="w-full rounded-md bg-neutral-900 flex flex-col gap-1 p-2"
+                      <Link
+                      href={`/projects/${team.team_id}`}
+                      className="flex w-full flex-col gap-1 rounded-md border border-border bg-surface p-3 transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover"
                       key={team.team_id}>
                         <p className="text-lg font-medium tracking-wide"> {team.name} </p>
                         <p
@@ -196,7 +198,7 @@ export default function ProfilePage() {
                             )
                           }
                         </div>
-                      </div>
+                      </Link>
                     )
                   }
                 </article>

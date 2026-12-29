@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -54,13 +54,24 @@ export default function AiSidebar(props: Props) {
     getExpandedSnapshot,
     () => false
   );
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const showExpanded = expanded && isDesktop;
 
   const [settingsVisible, changeSettingsVisibility] = useState(false);
   const userSettings = useRef(null);
 
   const toggleSettings = () => {
     if (!userSettings.current) return;
-    if (!expanded) return;
+    if (!showExpanded) return;
 
     changeSettingsVisibility((prev) => !prev);
 
@@ -101,16 +112,16 @@ export default function AiSidebar(props: Props) {
 
   return (
     <aside
-      className={`text-xs md:text-sm scrollbar-hide h-full items-center justify-start bg-neutral-950 text-text transition-all duration-400 flex flex-col animate-fade-in overflow-x-auto sm:overflow-y-auto overflow-hidden
-        ${expanded ? "w-64" : "w-16"}
+      className={`scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+        ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
       <SnackBar ref={snackbarRef} />
 
-      <div className="flex flex-col justify-center items-center sm:mt-1 sm:mb-3">
+      <div className="flex shrink-0 flex-row items-center justify-start md:mt-1 md:mb-3 md:w-full md:flex-col md:justify-center">
         <Link
           href="/"
           className="duration-300 hover:scale-105 hover:brightness-120 p-3">
-          {expanded ? (
+          {showExpanded ? (
             <Image
               src="/logos/large.svg"
               alt="Logo made by RavexCode"
@@ -135,9 +146,11 @@ export default function AiSidebar(props: Props) {
       </div>
 
       {/* Toggler */}
-      <div className="px-3 hidden sm:flex w-full">
+      <div className="hidden w-full px-3 md:flex">
         <button
           type="button"
+          aria-expanded={showExpanded}
+          aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
           onClick={() => {
             if (expanded) {
               window.localStorage.removeItem("expanded");
@@ -147,40 +160,40 @@ export default function AiSidebar(props: Props) {
             window.dispatchEvent(new Event("expanded-change"));
           }}
           className={
-            "flex items-center gap-1.5 p-2 rounded-sm hover:bg-blue-900 cursor-pointer transition focus:outline-none opacity-90 duration-200 w-full " +
-            (expanded ? "justify-start" : "justify-center")
+            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text " +
+            (showExpanded ? "justify-start" : "justify-center")
           }>
-          <IconLayoutSidebar size={18} stroke={2} color="white" />
-          {expanded && (
-            <span className="text-sm animate-fade-in-right"> Close </span>
+          <IconLayoutSidebar size={18} stroke={2} aria-hidden />
+          {showExpanded && (
+            <span className="text-sm">Collapse</span>
           )}
         </button>
       </div>
 
       {/* Items */}
-      <nav className="flex flex-row sm:flex-col gap-1 sm:px-3 w-auto sm:w-full h-full duration-400 items-center justify-center">
-        <Icon action="/dashboard" name="Dashboard" isDisplayed={expanded}>
-          <IconLayoutDashboard size={18} stroke={2} color="white" />
+      <nav className="flex min-w-0 flex-1 flex-row flex-wrap items-center justify-start gap-1 px-1 py-2 md:h-full md:w-full md:flex-col md:flex-nowrap md:justify-center md:overflow-x-visible md:px-3 md:py-0" aria-label="AI workspace">
+        <Icon action="/dashboard" name="Dashboard" isDisplayed={showExpanded}>
+          <IconLayoutDashboard size={18} stroke={2} aria-hidden />
         </Icon>
 
-        <Icon action="/ai/providers" name="Providers" isDisplayed={expanded}>
-          <IconCloudCog size={18} stroke={2} color="white" />
+        <Icon action="/ai/providers" name="Providers" isDisplayed={showExpanded}>
+          <IconCloudCog size={18} stroke={2} aria-hidden />
         </Icon>
 
-        {expanded && (
-          <span className="w-full px-2 animate-fade-in-right"> Sessions </span>
+        {showExpanded && (
+          <span className="w-full px-2 text-stone-300">Sessions</span>
         )}
 
         <button
           type="button"
           onClick={handleNewChat}
           className={
-            "flex items-center gap-1.5 p-2 rounded-sm hover:bg-blue-900 cursor-pointer transition focus:outline-none opacity-90 duration-200 w-full " +
-            (expanded ? "justify-start" : "justify-center")
+            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text " +
+            (showExpanded ? "justify-start" : "justify-center")
           }>
-          <IconMessageChatbot size={18} stroke={2} color="white" />
-          {expanded && (
-            <span className="text-sm animate-fade-in-right"> New Chat </span>
+          <IconMessageChatbot size={18} stroke={2} aria-hidden />
+          {showExpanded && (
+            <span className="text-sm">New chat</span>
           )}
         </button>
 
@@ -193,28 +206,29 @@ export default function AiSidebar(props: Props) {
                 key={session.id}
                 className={
                   "w-full flex items-center gap-2 rounded-sm transition duration-200 " +
-                  (expanded ? "px-2 py-1.5" : "justify-center p-1.5") +
-                  (isActive ? " bg-blue-900" : " hover:bg-blue-900/50")
+                  (showExpanded ? "px-2 py-1.5" : "justify-center p-1.5") +
+                  (isActive ? " bg-white/10" : " hover:bg-white/8")
                 }>
                 <Link
                   href={`/ai/${session.id}`}
                   className={
                     "flex items-center gap-1.5 rounded-sm cursor-pointer transition duration-200 " +
-                    (expanded
+                    (showExpanded
                       ? "flex-1 justify-start gap-2"
                       : "justify-center")
                   }>
-                  <IconMessageChatbot size={18} stroke={2} color="white" />
-                  {expanded && (
+                  <IconMessageChatbot size={18} stroke={2} aria-hidden />
+                  {showExpanded && (
                     <span className="text-sm truncate animate-fade-in-right">
                       {session.title}
                     </span>
                   )}
                 </Link>
 
-                {expanded && (
+                {showExpanded && (
                   <button
                     type="button"
+                    aria-label={`Delete session ${session.title}`}
                     onClick={() => handleDeleteSession(session.id)}
                     className="p-1 rounded-sm hover:bg-red-900/50 hover:text-red-400 transition duration-200 cursor-pointer shrink-0">
                     <IconTrash size={14} />
@@ -224,15 +238,18 @@ export default function AiSidebar(props: Props) {
             );
           })}
 
-        <div className="ml-auto sm:ml-0 mt-auto flex flex-row sm:flex-col items-center justify-center sm:justify-end gap-1 sm:pb-3">
+        <div className="ml-auto flex flex-row items-center justify-center gap-1 md:ml-0 md:mt-auto md:flex-col md:justify-end md:pb-3">
           <div
             className={
-              "flex justify-start items-center gap-2 p-1 md:p-2 rounded-lg cursor-pointer transition focus:outline-none duration-400 relative " +
-              (expanded ? "w-46 md:w-60" : "w-full") +
-              (settingsVisible ? "" : " hover:bg-blue-900")
+              "relative flex min-h-10 cursor-pointer items-center justify-start gap-2 rounded-md p-2 transition-colors duration-150 " +
+              (showExpanded ? "w-46 md:w-60" : "w-full") +
+              (settingsVisible ? "" : " hover:bg-white/8")
             }
+            role="button"
+            tabIndex={0}
+            aria-label="Account menu"
             onClick={() => {
-              if (expanded) {
+              if (showExpanded) {
                 return toggleSettings();
               } else {
                 return router.push("/users/me");
@@ -249,17 +266,17 @@ export default function AiSidebar(props: Props) {
                 loading="eager"
               />
             ) : (
-              <IconUserCircle size={23} stroke={2} color="white" />
+              <IconUserCircle size={23} stroke={2} aria-hidden />
             )}
 
-            {expanded && (
+            {showExpanded && (
               <div className="w-full flex gap-2 h-full items-center justify-center">
                 <div className="w-full flex flex-col items-start">
                   <p className="text-sm animate-fade-in-right">
                     {" "}
                     {props.user.name}{" "}
                   </p>
-                  <p className="text-xs text-neutral-400 animate-fade-in-right">
+                  <p className="text-xs text-stone-300 animate-fade-in-right">
                     {" "}
                     {props.user.email}{" "}
                   </p>
@@ -268,31 +285,31 @@ export default function AiSidebar(props: Props) {
                 <IconArrowsMoveVertical
                   size={15}
                   stroke={2}
-                  color="white"
-                  className="w-6 aspect-square"
+                  className="aspect-square w-6"
+                  aria-hidden
                 />
               </div>
             )}
 
             <section
-              className="absolute w-full py-2 bg-neutral-950 border border-neutral-800 rounded-md left-0 bottom-1/1 z-5 hidden flex-col animate-fade-in-up animate-duration-300"
+              className="absolute bottom-full left-0 z-5 hidden w-full flex-col rounded-md border border-border bg-surface py-2"
               ref={userSettings}>
               <Link
                 href="/settings"
-                className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
-                <IconSettings size={18} />
+                className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
+                <IconSettings size={18} aria-hidden />
                 Settings
               </Link>
               <Link
                 href="/user/billing"
-                className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
-                <IconReceipt2 size={18} />
+                className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
+                <IconReceipt2 size={18} aria-hidden />
                 Billing
               </Link>
               <Link
                 href="/users/me"
-                className="w-full flex gap-1 justify-start items-center hover:bg-neutral-700 px-2 py-1">
-                <IconUserCircle size={18} />
+                className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8">
+                <IconUserCircle size={18} aria-hidden />
                 My profile
               </Link>
             </section>

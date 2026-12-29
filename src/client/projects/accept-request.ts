@@ -25,7 +25,7 @@ export async function acceptTeamInvite(
       email: user.email,
       username: user.name,
       type: "member",
-      avatar_url: user.avatar_url,
+      avatar_url: user.avatar_url ?? "",
     },
     router,
     snackbar,

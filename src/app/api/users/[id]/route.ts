@@ -49,10 +49,12 @@ export async function GET(
 
     if( payments !== null && payments !== undefined && payments.length < 1 && getPaymentsError ) return supabaseErrorHandler(getPaymentsError)
 
+    const visibleTeams = (teams || []).filter((team: { is_private?: boolean }) => !team.is_private);
+
     return NextResponse.json({
       message: "User data got",
       user: user,
-      teams: teams || [],
+      teams: visibleTeams,
       payments: payments || []
     })
   } catch(e) {

@@ -56,27 +56,27 @@ export default function McpSettingsPage() {
 }`;
 
   return (
-    <div className="grid grid-cols-[auto_1fr] bg-background relative animate-fade-in h-screen text-text overflow-hidden">
+    <div className="app-shell relative h-dvh overflow-hidden">
       <SnackBar ref={snackbar} />
       <SideBar user={user} />
-      <main className="w-full flex flex-col justify-start items-center px-4 pt-16 pb-10 gap-4 z-3 relative min-h-screen overflow-auto">
+      <main id="content" className="relative z-3 flex h-[calc(100dvh-3.5rem)] w-full flex-col items-center overflow-auto px-4 pb-10 pt-16 md:h-dvh">
         <section className="w-full max-w-4xl flex flex-col gap-4">
           <h1 className="text-2xl font-medium">MCP connections</h1>
-          <p className="opacity-70">
-            Connect ChatGPT, Muse, Claude Code or Grok Bot to the same NexZero projects, tickets, kanban, calendar, ERD, to-dos and AI tools you already use here.
+          <p className="text-text-secondary">
+            Connect ChatGPT, Muse, Claude Code or Grok Bot to the same NexZero projects, tickets, kanban, calendar, ERD, flowcharts, to-dos and AI tools you already use here.
           </p>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-3">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-3">
             <p className="font-medium">Server URL</p>
             <code className="break-all text-sm">{mcpUrl}</code>
-            <button className="w-max rounded-lg border border-neutral-700 px-3 py-2" onClick={() => copy("url", mcpUrl)}>
+            <button className="w-max rounded-lg border border-border px-3 py-2" onClick={() => copy("url", mcpUrl)}>
               {copied === "url" ? "Copied" : "Copy URL"}
             </button>
           </article>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-3">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-3">
             <p className="font-medium">Access token</p>
-            <p className="text-sm opacity-70">
+            <p className="text-sm text-text-secondary">
               ChatGPT, Muse and Grok Bot can sign in with OAuth. Claude Code and Muse Code can also use a personal token in an Authorization header.
             </p>
             <button className="w-max rounded-lg bg-main px-3 py-2 text-white" onClick={createToken}>
@@ -85,38 +85,38 @@ export default function McpSettingsPage() {
             {token ? (
               <>
                 <code className="break-all text-sm">{token}</code>
-                <button className="w-max rounded-lg border border-neutral-700 px-3 py-2" onClick={() => copy("token", token)}>
+                <button className="w-max rounded-lg border border-border px-3 py-2" onClick={() => copy("token", token)}>
                   {copied === "token" ? "Copied" : "Copy token"}
                 </button>
               </>
             ) : null}
           </article>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-2">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-2">
             <p className="font-medium">ChatGPT</p>
-            <p className="text-sm opacity-70">Add a custom connector with the server URL. ChatGPT will open NexZero OAuth and ask you to allow access.</p>
+            <p className="text-sm text-text-secondary">Add a custom connector with the server URL. ChatGPT will open NexZero OAuth and ask you to allow access.</p>
           </article>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-2">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-2">
             <p className="font-medium">Muse</p>
-            <p className="text-sm opacity-70">Ask Muse to add a custom connector with the server URL, or paste this Muse Code config:</p>
+            <p className="text-sm text-text-secondary">Ask Muse to add a custom connector with the server URL, or paste this Muse Code config:</p>
             <pre className="overflow-auto text-xs bg-background p-3 rounded-lg">{muse}</pre>
-            <button className="w-max rounded-lg border border-neutral-700 px-3 py-2" onClick={() => copy("muse", muse)}>
+            <button className="w-max rounded-lg border border-border px-3 py-2" onClick={() => copy("muse", muse)}>
               {copied === "muse" ? "Copied" : "Copy Muse config"}
             </button>
           </article>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-2">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-2">
             <p className="font-medium">Claude Code</p>
             <pre className="overflow-auto text-xs bg-background p-3 rounded-lg">{claude}</pre>
-            <button className="w-max rounded-lg border border-neutral-700 px-3 py-2" onClick={() => copy("claude", claude)}>
+            <button className="w-max rounded-lg border border-border px-3 py-2" onClick={() => copy("claude", claude)}>
               {copied === "claude" ? "Copied" : "Copy Claude Code command"}
             </button>
           </article>
 
-          <article className="rounded-xl border border-neutral-800 bg-[#101010] p-5 flex flex-col gap-2">
+          <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-2">
             <p className="font-medium">Grok Bot</p>
-            <p className="text-sm opacity-70">
+            <p className="text-sm text-text-secondary">
               In Grok Bot choose Connect apps, add a custom remote HTTPS connector, paste the server URL, then complete OAuth or add the token as an Authorization header.
             </p>
           </article>

@@ -1,54 +1,55 @@
-"use client";
+import LegalDocument from "@/components/legal/legal-document";
 
-//Prebuilt ui compontents
-import Header from "@/components/ui/header";
-import Footer from "@/components/ui/footer";
-
-//Scroll hook provider
-import SmoothProvider from "@/components/ui/smooth-provider";
-
-//React imports
-
-export default function TOSPage() {
+export default function PrivacyPolicyPage() {
   return (
-    <div
-    className="min-h-screen bg-background grid grid-rows-[auto_1fr_auto] text-text">
-      <Header />
-
-      <main
-      className="">
-        <SmoothProvider />
-
-        <section
-        className="relative px-4 w-full min-h-200 flex flex-col justify-center items-center text-text py-10 animate-fade-in-up overflow-hidden">
-
-          <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <div
-            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 md:h-230 bg-main/60 blur-3xl rounded-full animate-pulse" />
-            <div className="bg-linear-to-t from-background to-transparent w-screen h-50 left-0 bottom-0 absolute z-3 pointer-events-none"></div>
-            <div className="bg-linear-to-b from-background to-transparent w-screen h-20 left-0 top-0 absolute z-3 pointer-events-none"></div>
-          </div>
-
-          <h1
-          className="text-6xl font-bold mb-4 z-2 text-center">
-            Terms of Service
-          </h1>
-          <p
-          className="opacity-80 z-2 max-w-md text-center">
-            These Terms of Service govern the access and use of NexZero and
-            all related services provided by NexZero.
-          </p>
-        </section>
-
-        <section
-        className="p-10 flex flex-col items-center justify-center">
-
-        </section>
-
-      </main>
-
-      <Footer />
-    </div>
-  )
+    <LegalDocument title="Privacy Policy" updated="December 29, 2026">
+      <section>
+        <h2>What this policy covers</h2>
+        <p>
+          This policy explains what NexZero stores when you use the workspace, why it is stored, and how you can change or delete it.
+        </p>
+      </section>
+      <section>
+        <h2>Data we store</h2>
+        <ul>
+          <li>Account details: email, display name, password hash or local password record, plan, and profile picture when you upload one.</li>
+          <li>Workspace data: projects, members, issues, kanban cards, calendar events, diagrams, flowcharts, and to-do lists.</li>
+          <li>Connection data: the GitHub repository and Slack channel you connect to a project.</li>
+          <li>AI provider settings you save, including API keys, which are encrypted before storage.</li>
+          <li>Support messages you send through the bug and suggestion forms.</li>
+          <li>Payment records needed to show your plan: plan name and payment date.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How the data is used</h2>
+        <p>
+          NexZero uses this data to sign you in, show your projects, enforce plan limits, and run the features you open. We do not sell account data.
+        </p>
+      </section>
+      <section>
+        <h2>Local development</h2>
+        <p>
+          When the app runs against the local store, account and project data stay in a local file on that machine. Uploaded profile pictures stay in the local uploads folder. GitHub and Slack use a local mock unless a live token is set.
+        </p>
+      </section>
+      <section>
+        <h2>Sharing</h2>
+        <p>
+          Project members can see the projects they belong to. A private project is omitted from public profiles. Issue text is encrypted at rest and decrypted for members who open the issue. Connected GitHub and Slack services receive only the data required for that connection.
+        </p>
+      </section>
+      <section>
+        <h2>Your choices</h2>
+        <p>
+          You can update your display name and profile picture in Settings, leave a project, or delete your account. Deleting the account removes your profile and removes you from projects you joined.
+        </p>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Privacy questions can go to <a href="mailto:contact@ravexcode.com">contact@ravexcode.com</a>.
+        </p>
+      </section>
+    </LegalDocument>
+  );
 }

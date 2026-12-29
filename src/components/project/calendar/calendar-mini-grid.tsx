@@ -57,7 +57,7 @@ export default function CalendarMiniGrid({
   }
 
   return (
-    <section className="w-full rounded-sm bg-neutral-800 mt-3 flex flex-col items-center p-2 py-4">
+    <section className="w-full rounded-sm bg-surface-hover mt-3 flex flex-col items-center p-2 py-4">
       <div className="grid grid-cols-7 w-full font-medium text-center mb-4 uppercase text-xs">
         {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
           <p key={i}>{d}</p>
@@ -79,7 +79,7 @@ export default function CalendarMiniGrid({
                 type="button"
                 className={`
                   aspect-square w-8 flex items-center justify-center
-                  rounded-sm text-sm transition-all duration-200 cursor-pointer
+                  rounded-sm text-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer
                   ${day.isOff ? "text-neutral-600" : "text-neutral-100"}
                   ${selected ? "bg-main hover:brightness-80" : today ? "ring-1 ring-main/50 hover:bg-neutral-700" : "hover:bg-neutral-700"}
                 `}

@@ -26,7 +26,7 @@ export default function ProjectBuildCard({
     kanban.verified.length;
 
   return (
-    <section className="w-full rounded-xl border border-neutral-800 bg-neutral-950 p-4 animate-fade-in-up">
+    <section className="w-full rounded-xl border border-border bg-surface p-4 animate-fade-in-up">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xl text-sky-600 truncate">{project.name}</h3>
         <span
@@ -45,7 +45,7 @@ export default function ProjectBuildCard({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-2 py-0.5 rounded-full bg-neutral-800 text-neutral-300">
+              className="text-xs px-2 py-0.5 rounded-full bg-surface-hover text-neutral-300">
               {tag}
             </span>
           ))}
@@ -53,19 +53,19 @@ export default function ProjectBuildCard({
       )}
 
       <div className="grid grid-cols-3 gap-3 mt-4 text-sm">
-        <div className="rounded-md bg-neutral-900 p-3">
+        <div className="rounded-md bg-surface p-3">
           <div className="text-neutral-500 text-xs uppercase tracking-wide">
             Kanban
           </div>
           <div className="text-white font-medium mt-1">{kanbanTotal} cards</div>
         </div>
-        <div className="rounded-md bg-neutral-900 p-3">
+        <div className="rounded-md bg-surface p-3">
           <div className="text-neutral-500 text-xs uppercase tracking-wide">
             Tickets
           </div>
           <div className="text-white font-medium mt-1">{tickets.length}</div>
         </div>
-        <div className="rounded-md bg-neutral-900 p-3">
+        <div className="rounded-md bg-surface p-3">
           <div className="text-neutral-500 text-xs uppercase tracking-wide">
             Calendar
           </div>

@@ -98,7 +98,7 @@ export default function KanBanBoard() {
   return (
     team && user ? (
       <div
-      className="h-screen grid grid-cols-[auto_1fr] bg-background overflow-hidden">
+      className="h-screen app-shell bg-background overflow-hidden">
         <SnackBar
         ref={snackbar} />
 
@@ -107,25 +107,26 @@ export default function KanBanBoard() {
         team={team} />
 
         <main
-        className="min-h-screen">
+        id="content"
+        className="flex h-dvh min-w-0 flex-col overflow-hidden">
           <header
-          className="border-b border-neutral-700 p-4 flex justify-between items-center">
-            <p
-            className="text-3xl font-medium tracking-wide">
+          className="flex items-center justify-between gap-4 border-b border-border p-4">
+            <h1
+            className="min-w-0 truncate text-2xl font-medium tracking-wide md:text-3xl">
               { team.name } Kanban board
-            </p>
+            </h1>
 
             <button
             type="button"
-            className="p-1 w-30 bg-main duration-300 cursor-pointer hover:bg-main/60 flex items-center justify-center rounded-md h-max disabled:grayscale disabled:cursor-wait disabled:hover:bg-main"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"
             disabled={isLoading}
             onClick={handleSave}>
-              Update
+              {isLoading ? "Saving…" : "Update"}
             </button>
           </header>
 
           <section
-          className="min-h-max h-full flex 2xl:grid 2xl:grid-cols-4 overflow-auto">
+          className="flex min-h-0 flex-1 overflow-auto 2xl:grid 2xl:grid-cols-4">
             <List type="todo"
             onDrop={(sourceList, id) => {
               setTeam(prev => prev ? moveCard(prev, sourceList, id, "todo") : prev);
@@ -137,7 +138,7 @@ export default function KanBanBoard() {
                   prev => prev ? addCard(prev, "todo", user.name) : team
                 )
               }}
-              className="border border-dashed opacity-80 border-neutral-700 bg-neutral-900 rounded-md w-full p-2">
+              className="border border-dashed opacity-80 border-border bg-surface rounded-md w-full p-2">
                 + Add a new task
               </button>
 

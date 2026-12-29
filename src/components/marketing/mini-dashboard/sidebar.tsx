@@ -1,95 +1,59 @@
-//Types setup
-import type { Views } from "./main";
-interface Props {
-  setCurrentView: React.Dispatch<React.SetStateAction<Views>>;
-}
+"use client";
 
-//Next imports
 import Image from "next/image";
-
-//Button comp
-function Button(props: {
-  action: () => void;
-  icon: React.ReactNode;
-  content: string
-}) {
-  return (
-    <button
-    type="button"
-    className="flex gap-1 w-full items-center justify-start p-2 text-sm duration-300 hover:bg-main/60 rounded-md cursor-pointer"
-    onClick={props.action}>
-      { props.icon }
-      <span
-      className="hidden sm:inline">
-        { props.content }
-      </span>
-    </button>
-  )
-}
-
-//Icons imports
 import {
+  IconBrandGithub,
   IconChecklist,
   IconLayoutDashboard,
-  IconLayoutSidebar,
-  IconSparkles
+  IconLayoutKanban,
+  IconSitemap,
+  IconSparkles,
+  IconTicket,
 } from "@tabler/icons-react";
+import type { Views } from "./main";
 
-export default function MiniDashboardSidebar(props: Props) {
+const ITEMS: Array<{ id: Views; label: string; icon: typeof IconLayoutDashboard }> = [
+  { id: "dashboard", label: "Projects", icon: IconLayoutDashboard },
+  { id: "issues", label: "Issues", icon: IconTicket },
+  { id: "todo", label: "To-do", icon: IconChecklist },
+  { id: "kanban", label: "Kanban", icon: IconLayoutKanban },
+  { id: "flowchart", label: "Flowchart", icon: IconSitemap },
+  { id: "github", label: "GitHub", icon: IconBrandGithub },
+  { id: "ai", label: "AI", icon: IconSparkles },
+];
+
+export default function MiniDashboardSidebar({
+  view,
+  projectName,
+  onChange,
+}: {
+  view: Views;
+  projectName: string;
+  onChange: (view: Views) => void;
+}) {
   return (
-    <aside
-    className="flex flex-col gap-2 items-center justify-start bg-neutral-950 w-16 sm:w-70 py-3 px-2">
-      <Image
-      src="/logos/large.svg"
-      alt="NexZero logo"
-      width={40}
-      height={40}
-      className="h-4 mb-2" />
-      <div
-      className="flex gap-1 w-full items-center justify-start p-2 text-xs duration-300 hover:bg-main/60 rounded-md cursor-pointer">
-        <IconLayoutSidebar size={18} />
-        <span
-        className="hidden sm:inline">
-          Close
-        </span>
+    <aside className="flex w-full shrink-0 flex-col border-b border-border bg-sidebar lg:w-52 lg:border-r lg:border-b-0">
+      <div className="hidden items-center gap-2 px-3 py-3 lg:flex">
+        <Image src="/logos/logo.svg" alt="" width={20} height={20} className="h-5 w-5" />
+        <span className="text-sm font-medium">NexZero</span>
       </div>
-      <Button
-      content="Dashboard"
-      action={() => props.setCurrentView("dashboard")}
-      icon={<IconLayoutDashboard size={18} />} />
-
-      <span
-      className="px-2 font-medium tracking-wide w-full text-start">
-        User
-      </span>
-
-      <Button
-      content="To Do"
-      action={() => props.setCurrentView("todo")}
-      icon={<IconChecklist size={18} />} />
-      <Button
-      content="NexZero AI"
-      action={() => props.setCurrentView("ai")}
-      icon={<IconSparkles size={18} />} />
-
-      <div
-      className="mt-auto flex gap-2 w-full items-center justify-start p-2 text-xs duration-300 hover:bg-main/60 rounded-md cursor-pointer">
-        <Image
-        src="/logos/logo.svg"
-        alt="NexZero logo"
-        width={24}
-        height={24}
-        className="aspect-square rounded-full w-6" />
-
-        <p
-        className="hidden sm:block text-xs">
-          NexZero <br />
-          <span
-          className="text-[10px] opacity-70">
-            example@nexzero.app
-          </span>
-        </p>
-      </div>
+      <p className="hidden px-3 pb-2 text-xs text-text-secondary lg:block">{projectName}</p>
+      <nav aria-label="Workspace views" className="flex flex-wrap gap-1 p-2 lg:flex-col lg:flex-nowrap">
+        {ITEMS.map((item) => {
+          const active = view === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-current={active ? "page" : undefined}
+              onClick={() => onChange(item.id)}
+              className={"flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm " + (active ? "border-border bg-sidebar-active text-text" : "border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text")}>
+              <item.icon size={16} stroke={2} aria-hidden />
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
     </aside>
-  )
+  );
 }

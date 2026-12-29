@@ -1,14 +1,38 @@
 @import "tailwindcss";
-
-/*Plugin de MiduDev!*/
-@import 'tailwind-animations';
+@import "tailwind-animations";
 
 @theme {
-  /* Pre-built colors */
-  --color-background: #060606;
-  --color-text: #EEF5DB;
-  --color-main: #1A43BF;
-  
+  --color-background: #010101;
+  --color-background-secondary: #010101;
+  --color-sidebar: #010101;
+  --color-sidebar-hover: #0c0a09;
+  --color-sidebar-active: #141210;
+  --color-surface: #080706;
+  --color-surface-hover: #110f0d;
+  --color-surface-active: #191613;
+  --color-text: #f5f5f4;
+  --color-text-secondary: #a8a29e;
+  --color-border: #34302d;
+  --color-border-hover: #4c4844;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #4c4844;
+  --color-stone-600: #3c3835;
+  --color-stone-700: #34302d;
+  --color-stone-800: #110f0d;
+  --color-stone-900: #080706;
+  --color-main: #0070f3;
+  --color-main-hover: #0060df;
+  --color-focus: #0070f3;
+  --color-danger: #e5484d;
+  --color-success: #46a758;
+  --color-warning: #f5a623;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
   --animate-carousel: carousel 25s linear infinite;
 
   @keyframes carousel {
@@ -17,6 +41,142 @@
   }
 }
 
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgb(0 112 243 / 0.24);
+}
+
+::selection {
+  background: rgb(0 112 243 / 0.35);
+  color: #fff;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+:focus-within {
+  --focus-within: 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 1000;
+  border-radius: 6px;
+  background: #f5f5f4;
+  color: #010101;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .app-shell {
+    height: 100dvh;
+    min-height: 100dvh;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .app-shell > aside {
+    height: auto;
+    min-height: 3.5rem;
+  }
+
+  .app-shell > :not(aside):not([role="status"]):not(.fixed):not(.absolute) {
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100%;
+  }
+}
+
+button,
+[role="button"],
+a,
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+  }
+}
+
+select {
+  background-color: #080706;
+  color: #f5f5f4;
+}
+
+.tabular-nums,
+time,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
 .hover\:pause:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
 }

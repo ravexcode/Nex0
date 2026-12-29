@@ -1,6 +1,7 @@
 type ApiCallOptions = {
   method?: string;
   body?: unknown;
+  formData?: FormData;
   headers?: Record<string, string>;
 };
 
@@ -26,14 +27,20 @@ export async function callAppApi(
     ...(options.headers ?? {}),
   };
 
-  if (options.body !== undefined && !headers["Content-Type"]) {
-    headers["Content-Type"] = "application/json";
+  let payload: BodyInit | undefined;
+  if (options.formData) {
+    payload = options.formData;
+  } else if (options.body !== undefined) {
+    if (!headers["Content-Type"]) {
+      headers["Content-Type"] = "application/json";
+    }
+    payload = JSON.stringify(options.body);
   }
 
   const response = await fetch(`${internalBaseUrl()}${path}`, {
     method: options.method ?? "GET",
     headers,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    body: payload,
   });
 
   let data: unknown = null;

@@ -13,7 +13,7 @@ const mcpHandler = createMcpHandler(
       version: "0.119.0",
     },
     instructions:
-      "NexZero MCP server. Use these tools to manage the signed-in user's projects, tickets, kanban boards, calendars, ERDs, members, to-do lists, AI sessions and account settings. Always call get_profile first when you need the current user or project ids.",
+      "NexZero MCP server. Use these tools to manage the signed-in user's projects, tickets, kanban boards, calendars, ERDs, flowcharts, members, to-do lists, AI sessions, GitHub, Slack and account settings. Always call get_profile first when you need the current user or project ids.",
   }
 );
 

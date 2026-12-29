@@ -38,7 +38,7 @@ export function saveSession(token: string, refreshToken?: string) {
     `token=${encodeURIComponent(token)}`,
     `Expires=${expires.toUTCString()}`,
     "Path=/",
-    "Secure",
+    ...(window.location.protocol === "https:" ? ["Secure"] : []),
     "SameSite=Lax"
   ].join("; ");
 
@@ -49,7 +49,7 @@ export function saveSession(token: string, refreshToken?: string) {
       `refresh=${encodeURIComponent(refreshToken)}`,
       `Expires=${expires.toUTCString()}`,
       "Path=/",
-      "Secure",
+      ...(window.location.protocol === "https:" ? ["Secure"] : []),
       "SameSite=Lax"
     ].join("; ");
   }

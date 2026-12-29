@@ -1,11 +1,10 @@
-//React imports
 import { IconEye, IconEyeClosed } from "@tabler/icons-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const inputClasses = {
-  container: "flex flex-col justify-center items-start w-full relative",
-  label: "text-sm font-light -translate-y-1",
-  input: "border border-neutral-700 bg-neutral-900/70 rounded-full py-3 px-4 w-full placeholder:text-text/40 duration-500 border-2 outline-none focus:border-main"
+  container: "relative flex w-full flex-col items-start justify-center gap-1.5",
+  label: "text-sm text-text-secondary",
+  input: "min-h-11 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color,box-shadow] duration-150 hover:border-border-hover focus-visible:border-main md:text-sm"
 }
 
 export function Input(props : {
@@ -16,18 +15,28 @@ export function Input(props : {
   onChange: (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
   value: string | number;
 }){
+  const id = useId();
+  const autoComplete =
+    props.type === "email" ? "email" :
+    props.name === "name" ? "username" :
+    "on";
+
   return (
     <div
     className={inputClasses.container}>
       <label
+      htmlFor={id}
       className={inputClasses.label}>
         {props.title}
       </label>
       <input
+      id={id}
       onChange={(e) => props.onChange(e)}
       value={props.value}
       name={props.name}
       type={props.type}
+      autoComplete={autoComplete}
+      spellCheck={props.type === "email" ? false : undefined}
       placeholder={props.guide}
       className={inputClasses.input}/>
     </div>
@@ -40,12 +49,14 @@ export function PasswordInput(props : {
   onChange: (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
   value: string;
 }){
+  const id = useId();
   const [ isShown, setIsShown ] = useState(false);
 
   return (
     <div
     className={inputClasses.container}>
       <label
+      htmlFor={id}
       className={inputClasses.label}>
         {props.title}
       </label>
@@ -53,28 +64,35 @@ export function PasswordInput(props : {
       <div
       className="relative flex w-full">
         <input
+        id={id}
         name={props.name}
         type={isShown ? "text" : "password"}
+        autoComplete={props.name === "confirm" ? "new-password" : "current-password"}
         onChange={(e) => props.onChange(e)}
         value={props.value}
-        placeholder="••••••••••"
+        placeholder="Enter a password…"
         minLength={8}
-        className={inputClasses.input}/>
-        <div
-        className="text-sky-600 text-sm absolute cursor-pointer right-5 h-full flex justify-center items-center"
+        className={inputClasses.input + " pr-12"}/>
+        <button
+        type="button"
+        aria-label={isShown ? "Hide password" : "Show password"}
+        aria-pressed={isShown}
+        className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text"
         onClick={() => {
           setIsShown(prev => prev === true ? false : true)
         }}>
           {
             isShown ? (
               <IconEye
-              size={22} />
+              size={18}
+              aria-hidden />
             ) : (
               <IconEyeClosed
-              size={22} />
+              size={18}
+              aria-hidden />
             )
           }
-        </div>
+        </button>
       </div>
     </div>
   )

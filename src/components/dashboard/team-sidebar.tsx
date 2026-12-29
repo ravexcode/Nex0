@@ -17,6 +17,8 @@ import {
   IconDatabase,
   IconFolder,
   IconLayoutDashboard,
+  IconBrandGithub,
+  IconSitemap,
   IconLayoutKanban,
   IconSettings,
   IconSparkles,
@@ -43,7 +45,7 @@ function TeamSideBar({ user, team }: Props) {
             color="white" />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 animate-fade-in-right"> User </span> ) }
+          { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> User </span> ) }
 
           <Icon
           action="/todo"
@@ -65,7 +67,7 @@ function TeamSideBar({ user, team }: Props) {
             color="white" />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 animate-fade-in-right"> Project </span> ) }
+          { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> Project </span> ) }
 
           <Icon
           action={`/projects/${team.team_id}`}
@@ -125,6 +127,27 @@ function TeamSideBar({ user, team }: Props) {
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
             <IconCalendar
+            size={18}
+            stroke={2}
+            color="white"/>
+          </Icon>
+
+          <Icon
+          action={`/projects/${team.team_id}/flowchart`}
+          name="Flowchart builder"
+          isDisplayed={expanded}>
+            <IconSitemap
+            size={18}
+            stroke={2}
+            color="white"/>
+          </Icon>
+
+          <Icon
+          action={`/projects/${team.team_id}/github`}
+          name="GitHub repository"
+          isDisplayed={expanded}
+          disabled={ user.plan === "Free" }>
+            <IconBrandGithub
             size={18}
             stroke={2}
             color="white"/>

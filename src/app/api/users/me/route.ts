@@ -58,7 +58,9 @@ export async function GET() {
         email: user.email,
         display_name: user.user_metadata?.display_name ?? "User",
         avatar_url: user.user_metadata?.avatar_url ?? "",
-        to_do_list: []
+        plan: "Free",
+        to_do_list: [],
+        created_at: new Date().toISOString(),
       })
       .select("*")
       .maybeSingle();

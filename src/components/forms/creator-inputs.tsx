@@ -1,3 +1,7 @@
+"use client";
+
+import { useId } from "react";
+
 interface CreatorInputProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void,
   value: string,
@@ -9,11 +13,17 @@ interface CreatorInputProps {
   disabled?: boolean;
 }
 
+const fieldClass =
+  "mb-3 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color] duration-150 hover:border-border-hover focus-visible:border-main disabled:opacity-60 md:text-sm";
+
 export default function CreatorInput(props: CreatorInputProps) {
+  const id = useId();
+
   return (
     <>
       <label
-      className="font-light w-full text-sm text-start mb-2 select-none">
+      htmlFor={id}
+      className="mb-2 w-full select-none text-start text-sm text-text-secondary">
         {props.label} {
           props.required && <span className="text-red-600">*</span>
         }
@@ -21,24 +31,28 @@ export default function CreatorInput(props: CreatorInputProps) {
       {
         props.type === "textarea" ? (
           <textarea
+          id={id}
           required={props.required}
           placeholder={props.placeholder}
           value={props.value}
           name={props.placeholder?.trim()}
           disabled={props.disabled}
-          className={"w-full rounded-sm px-3 py-2 text-sm focus:outline-none mb-3 text-text/80 border border-transparent focus:border-main duration-400 min-h-20 h-30 max-h-80 disabled:brightness-75 disabled:select-none " + ( props.bgColor ?? "bg-neutral-800" )}
+          className={fieldClass + " h-30 max-h-80 min-h-20 " + ( props.bgColor ?? "" )}
           onChange={(e) => {
             props.onChange(e);
           }}/>
         ) : (
           <input
+          id={id}
           required={props.required}
           type={props.type || "text"}
           placeholder={props.placeholder}
           value={props.value}
           name={props.placeholder?.trim()}
           disabled={props.disabled}
-          className={"w-full rounded-sm px-3 py-2 bg-neutral-800 text-sm focus:outline-none mb-3 text-text/80 border border-transparent focus:border-main duration-400 disabled:brightness-75 disabled:select-none " + ( props.bgColor ?? "bg-neutral-800" )}
+          autoComplete={props.type === "email" ? "email" : "off"}
+          spellCheck={props.type === "email" ? false : undefined}
+          className={fieldClass + " " + ( props.bgColor ?? "" )}
           onChange={(e) => {
             props.onChange(e);
           }}/>

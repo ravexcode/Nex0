@@ -1,53 +1,25 @@
-'use client';
+"use client";
 
-//Containers import
+import Link from "next/link";
 import PageLayout from "@/components/layouts/page";
-import Image from "next/image";
 
 export default function SuccessPayment() {
   return (
     <PageLayout>
-
-      <main className="flex flex-col justify-center items-center w-full h-full py-20 relative">
-
-        <section
-        className="px-4 py-10 bg-ultramarine-950 shadow-xl shadow-ultramarine-700/20 min-w-90 rounded-md flex flex-col justify-center items-center gap-2 border border-ultramarine-600/50 text-center show-element text-text z-2">
-
-          <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-ultramarine-900/20">
-            <div className="absolute inset-0 rounded-full bg-ultramarine-300/50 blur-xl animate-pulse" />
-            <Image 
-              src="/icons/party.svg" 
-              alt="Icon made by StreamlineHQ"
-              width={48}
-              height={48}
-              className="relative z-2 aspect-square w-12 drop-shadow-md"
-            />
-          </div>
-
-          <h1
-          className="text-3xl font-bold">
-            Payment successfull!
-          </h1>
-          <p
-          className="font-semibold">
-            We&apos;ve sent you an email
+      <main id="content" className="relative flex h-full w-full flex-col items-center justify-center py-20">
+        <section className="z-2 flex w-full max-w-md flex-col items-center gap-3 rounded-lg border border-border bg-surface px-6 py-10 text-center text-text">
+          <h1 className="text-3xl font-semibold tracking-tight">Payment recorded</h1>
+          <p className="text-sm leading-6 text-text-secondary">
+            Your plan is saved on this account. Open the dashboard to keep working, or review the payment in Settings.
           </p>
-          
-          <a
-          href="https://mail.google.com"
-          className="mt-5 w-full bg-main/50 py-2 rounded-md duration-200 hover:bg-main/70 hover:shadow-ultramarine-400">
-            Go to GMail
-          </a>
-
+          <Link href="/dashboard" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-stone-100 px-4 text-sm font-medium text-background hover:bg-white">
+            Go to dashboard
+          </Link>
+          <Link href="/settings" className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-4 text-sm text-text hover:bg-surface-hover">
+            View payments
+          </Link>
         </section>
-
-        <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-          className="absolute aspect-square block left-1/2 top-1/1 -translate-x-1/2 -translate-y-1/2 h-150 bg-main/20 blur-3xl rounded-full animate-pulse" />
-        </div>
       </main>
-
     </PageLayout>
-  )
+  );
 }

@@ -56,7 +56,7 @@ export default function CalendarDayEvents({
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
-          <div className="w-16 h-16 rounded-full bg-neutral-900 flex items-center justify-center border border-neutral-800">
+          <div className="w-16 h-16 rounded-full bg-surface flex items-center justify-center border border-border">
             <IconCalendarPlus size={28} className="text-neutral-500" />
           </div>
           <div className="text-center">

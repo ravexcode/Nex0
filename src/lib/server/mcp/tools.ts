@@ -78,6 +78,35 @@ export function registerNexZeroTools(server: McpServer) {
   );
 
   server.registerTool(
+    "upload_avatar",
+    {
+      title: "Upload avatar",
+      description: "Upload a custom profile picture. Requires Pro or Enterprise. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
+      inputSchema: z.object({
+        content_base64: z.string().min(1),
+        mime_type: z.enum(["image/png", "image/jpeg", "image/webp"]),
+      }),
+      annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ content_base64, mime_type }, ctx) => {
+      const bytes = Buffer.from(content_base64, "base64");
+      if (!bytes.length || bytes.length > 1_000_000) {
+        return jsonResult({ message: "Avatar must be a PNG, JPEG or WebP file up to 1 MB" }, true);
+      }
+      const extension = mime_type === "image/png" ? "png" : mime_type === "image/webp" ? "webp" : "jpg";
+      const formData = new FormData();
+      formData.append("file", new File([bytes], `avatar.${extension}`, { type: mime_type }));
+      const result = await callAppApi(sessionOf(ctx as ToolContext), "/api/users/avatar", {
+        method: "POST",
+        formData,
+      });
+      if (result.status >= 400) return jsonResult(result.data, true);
+      return jsonResult(result.data);
+    }
+  );
+
+  server.registerTool(
     "delete_account",
     {
       title: "Delete account",
@@ -194,6 +223,19 @@ export function registerNexZeroTools(server: McpServer) {
       _meta: oauthMeta,
     },
     async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}`, { method: "DELETE" })
+  );
+
+  server.registerTool(
+    "set_project_privacy",
+    {
+      title: "Set project privacy",
+      description: "Make a project private or visible. Requires a Pro or Enterprise plan.",
+      inputSchema: z.object({ team_id: teamId, is_private: z.boolean() }),
+      annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id, is_private }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/privacy`, { method: "PUT", body: { is_private } })
   );
 
   server.registerTool(
@@ -344,6 +386,35 @@ export function registerNexZeroTools(server: McpServer) {
   );
 
   server.registerTool(
+    "get_flowchart",
+    {
+      title: "Get flowchart",
+      description: "Load a project's flowchart.",
+      inputSchema: z.object({ team_id: teamId }),
+      annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/flowchart`)
+  );
+
+  server.registerTool(
+    "save_flowchart",
+    {
+      title: "Save flowchart",
+      description: "Save a project's flowchart nodes and edges.",
+      inputSchema: z.object({
+        team_id: teamId,
+        nodes: z.array(z.unknown()),
+        edges: z.array(z.unknown()),
+      }),
+      annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id, nodes, edges }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/flowchart`, { method: "PUT", body: { nodes, edges } })
+  );
+
+  server.registerTool(
     "add_member",
     {
       title: "Add member",
@@ -429,6 +500,81 @@ export function registerNexZeroTools(server: McpServer) {
         method: "DELETE",
         body: { member_id },
       })
+  );
+
+  server.registerTool(
+    "get_github",
+    {
+      title: "Get GitHub integration",
+      description: "Load GitHub issues for a connected project repository. Requires Pro or Enterprise.",
+      inputSchema: z.object({ team_id: teamId }),
+      annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/github`)
+  );
+
+  server.registerTool(
+    "connect_github",
+    {
+      title: "Connect GitHub",
+      description: "Connect a GitHub repository to a project.",
+      inputSchema: z.object({ team_id: teamId, owner: z.string(), repo: z.string() }),
+      annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id, owner, repo }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/github`, { method: "PUT", body: { owner, repo } })
+  );
+
+  server.registerTool(
+    "disconnect_github",
+    {
+      title: "Disconnect GitHub",
+      description: "Disconnect GitHub from a project.",
+      inputSchema: z.object({ team_id: teamId }),
+      annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
+      _meta: oauthMeta,
+    },
+    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/github`, { method: "DELETE" })
+  );
+
+  server.registerTool(
+    "get_slack",
+    {
+      title: "Get Slack integration",
+      description: "Load Slack channels and messages for a project. Requires Enterprise.",
+      inputSchema: z.object({ team_id: teamId }),
+      annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/slack`)
+  );
+
+  server.registerTool(
+    "connect_slack",
+    {
+      title: "Connect Slack",
+      description: "Connect a Slack channel to a project.",
+      inputSchema: z.object({ team_id: teamId, channel: z.string() }),
+      annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id, channel }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/slack`, { method: "PUT", body: { channel } })
+  );
+
+  server.registerTool(
+    "send_slack_message",
+    {
+      title: "Send Slack message",
+      description: "Send a message to the project's connected Slack channel.",
+      inputSchema: z.object({ team_id: teamId, text: z.string().min(1) }),
+      annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
+      _meta: oauthMeta,
+    },
+    async ({ team_id, text }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/slack`, { method: "POST", body: { text } })
   );
 
   server.registerTool(

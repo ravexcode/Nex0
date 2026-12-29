@@ -1,11 +1,19 @@
 import { Resend } from "resend";
 
-function getResendKey() {
+function createResend() {
   const key = process.env.RESEND_API_KEY;
 
-  if(!key) throw new Error("Resend API Key not set");
+  if (!key) {
+    return {
+      emails: {
+        async send() {
+          return { data: { id: "local" }, error: null };
+        },
+      },
+    };
+  }
 
-  return key;
+  return new Resend(key);
 }
 
-export const resend = new Resend(getResendKey());
+export const resend = createResend();

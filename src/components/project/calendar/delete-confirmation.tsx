@@ -39,7 +39,7 @@ export default function DeleteConfirmation({
       }}
     >
       <div
-        className="bg-neutral-950 border border-neutral-800 rounded-sm p-6 max-w-sm w-full shadow-2xl"
+        className="bg-surface border border-border rounded-sm p-6 max-w-sm w-full shadow-2xl"
         onClick={(e) => {
           e.stopPropagation();
           e.nativeEvent.stopPropagation();
