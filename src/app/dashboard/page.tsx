@@ -86,17 +86,7 @@ export default function Dashboard(){
 
               <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-10">
                 
-                <header className="flex h-max">
-                  <div
-                  className="flex flex-col justify-center items-between gap-2 w-full">
-                    <h1 className="text-3xl font-semibold tracking-tight text-text md:text-4xl">
-                    Welcome back, {user.name}
-                    </h1>
-                    <p className="text-sm text-text-secondary md:text-base">
-                      Here are your recent projects
-                    </p>
-                  </div>
-
+                <header className="flex h-max justify-end">
                   <button
                   className="my-auto flex h-max min-h-10 w-max cursor-pointer items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-text transition-colors duration-150 hover:border-border-hover hover:bg-white/8 disabled:cursor-wait disabled:opacity-60"
                   disabled={isReloading}
