@@ -49,3 +49,6 @@ next-env.d.ts
 # Docker files
 doc/
 doc/*
+
+# Local MCP session cache
+.data/

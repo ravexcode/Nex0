@@ -43,7 +43,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       message: "Signed up successfully",
-      token: data.session?.access_token
+      token: data.session?.access_token,
+      refresh_token: data.session?.refresh_token
     }, {
       status: 201
     });

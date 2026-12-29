@@ -21,7 +21,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       message: "Logged in from Supabase successfully",
-      token: data.session?.access_token
+      token: data.session?.access_token,
+      refresh_token: data.session?.refresh_token
     });
   } catch(e: unknown) {
     return serverErrorHandler(e);

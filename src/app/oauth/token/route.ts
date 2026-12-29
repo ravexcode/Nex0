@@ -1,4 +1,5 @@
 import { corsHeaders, jsonWithCors, originFromRequest, resolveOAuthClient } from "@/lib/server/mcp/oauth";
+import { resolveLiveSession } from "@/lib/server/mcp/sessions";
 import { defaultScopes, issueTokenPair, pkceS256, readGrant } from "@/lib/server/mcp/tokens";
 import { mcpResourceUrl } from "@/lib/server/mcp/origin";
 
@@ -14,6 +15,18 @@ async function readBody(req: Request) {
   return Object.fromEntries(new URLSearchParams(text).entries());
 }
 
+async function liveSession(grant: {
+  jti: string;
+  sessionToken: string;
+  refreshToken?: string | null;
+}) {
+  return resolveLiveSession({
+    id: grant.jti,
+    accessToken: grant.sessionToken,
+    refreshToken: grant.refreshToken,
+  });
+}
+
 export async function POST(req: Request) {
   try {
     const body = await readBody(req);
@@ -24,9 +37,13 @@ export async function POST(req: Request) {
       const grant = readGrant(body.refresh_token ?? "", "refresh");
       if (!grant) return jsonWithCors({ error: "invalid_grant" }, 400);
 
+      const live = await liveSession(grant);
+      if (!live) return jsonWithCors({ error: "invalid_grant" }, 400);
+
       const tokens = issueTokenPair({
         userId: grant.sub,
-        sessionToken: grant.sessionToken,
+        sessionToken: live.sessionToken,
+        refreshToken: live.refreshToken,
         clientId: grant.cid,
         scopes: grant.scp,
         resource: grant.res ?? mcpResourceUrl(origin),
@@ -53,9 +70,13 @@ export async function POST(req: Request) {
       return jsonWithCors({ error: "invalid_target" }, 400);
     }
 
+    const live = await liveSession(grant);
+    if (!live) return jsonWithCors({ error: "invalid_grant" }, 400);
+
     const tokens = issueTokenPair({
       userId: grant.sub,
-      sessionToken: grant.sessionToken,
+      sessionToken: live.sessionToken,
+      refreshToken: live.refreshToken,
       clientId: grant.cid,
       scopes: grant.scp.length ? grant.scp : defaultScopes(body.scope),
       resource: grant.res ?? body.resource ?? mcpResourceUrl(origin),

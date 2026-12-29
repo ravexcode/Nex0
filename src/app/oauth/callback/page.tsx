@@ -28,9 +28,11 @@ export default function OAuthCallback(){
     const hash = window.location.hash.substring(1);
     //Params data
     const params = new URLSearchParams(hash);
+    const next = postLoginPath();
 
     //Gets the access token from params
     const access_token = params.get("access_token");
+    const refresh_token = params.get("refresh_token");
 
     //If there's no params data returns to home
     if(!access_token) {
@@ -42,8 +44,8 @@ export default function OAuthCallback(){
     //Waits 2 seconds before redirecting to dashboard
     setTimeout(() => {
       //Saves cookie and redirects to dashboard
-      saveSession(access_token);
-      return router.push(postLoginPath());
+      saveSession(access_token, refresh_token ?? undefined);
+      return router.push(next);
     }, 2000);
   }, [router]);
 

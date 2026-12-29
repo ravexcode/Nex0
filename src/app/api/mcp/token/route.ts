@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import supabase from "@/lib/server/db";
 import { unauthorizedErrorHandler, serverErrorHandler } from "@/app/api/handlers";
 import { issuePersonalAccessToken } from "@/lib/server/mcp/tokens";
+
+function readCookie(value?: string) {
+  if (!value) return undefined;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
 
 export async function POST() {
   try {
@@ -12,9 +21,13 @@ export async function POST() {
     const { data: { user }, error } = await supabase.auth.getUser(token);
     if (error || !user) return unauthorizedErrorHandler("User not found");
 
+    const cookieStore = await cookies();
+    const refreshToken = readCookie(cookieStore.get("refresh")?.value);
+
     const issued = issuePersonalAccessToken({
       userId: user.id,
       sessionToken: token,
+      refreshToken,
     });
 
     return NextResponse.json({

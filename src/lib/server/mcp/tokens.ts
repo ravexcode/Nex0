@@ -7,6 +7,7 @@ export type McpGrant = {
   jti: string;
   sub: string;
   tok: string;
+  rtok?: string;
   cid: string;
   scp: string[];
   res?: string;
@@ -71,6 +72,7 @@ export function readClientId(clientId: string) {
 export function issueAuthorizationCode(input: {
   userId: string;
   sessionToken: string;
+  refreshToken?: string | null;
   clientId: string;
   redirectUri: string;
   scopes: string[];
@@ -83,6 +85,7 @@ export function issueAuthorizationCode(input: {
     jti: randomUUID(),
     sub: input.userId,
     tok: wrapSession(input.sessionToken),
+    rtok: input.refreshToken ? wrapSession(input.refreshToken) : undefined,
     cid: input.clientId,
     scp: input.scopes,
     res: input.resource,
@@ -96,6 +99,7 @@ export function issueAuthorizationCode(input: {
 export function issueTokenPair(input: {
   userId: string;
   sessionToken: string;
+  refreshToken?: string | null;
   clientId: string;
   scopes: string[];
   resource?: string;
@@ -106,6 +110,7 @@ export function issueTokenPair(input: {
     jti: randomUUID(),
     sub: input.userId,
     tok: wrapSession(input.sessionToken),
+    rtok: input.refreshToken ? wrapSession(input.refreshToken) : undefined,
     cid: input.clientId,
     scp: input.scopes,
     res: input.resource,
@@ -131,6 +136,7 @@ export function issueTokenPair(input: {
 export function issuePersonalAccessToken(input: {
   userId: string;
   sessionToken: string;
+  refreshToken?: string | null;
 }) {
   const issued = nowSec();
   const grant: McpGrant = {
@@ -138,6 +144,7 @@ export function issuePersonalAccessToken(input: {
     jti: randomUUID(),
     sub: input.userId,
     tok: wrapSession(input.sessionToken),
+    rtok: input.refreshToken ? wrapSession(input.refreshToken) : undefined,
     cid: "nexzero-pat",
     scp: [...MCP_SCOPES],
     iat: issued,
@@ -163,7 +170,9 @@ export function readGrant(token: string, expected: McpGrant["typ"] | McpGrant["t
   const sessionToken = unwrapSession(payload.tok);
   if (!sessionToken) return null;
 
-  return { ...payload, sessionToken };
+  const refreshToken = payload.rtok ? unwrapSession(payload.rtok) : null;
+
+  return { ...payload, sessionToken, refreshToken };
 }
 
 export function defaultScopes(scope?: string | null) {

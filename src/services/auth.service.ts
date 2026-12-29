@@ -31,7 +31,7 @@ export async function signInService(
   const response = await signInController(credentials);
 
   if (response.status === 200 && response.token) {
-    saveSession(response.token);
+    saveSession(response.token, response.refreshToken);
     router.push(postLoginPath());
     return true;
   }
@@ -57,7 +57,7 @@ export async function signUpService(
   const response = await signUpController(credentials);
 
   if (response.status === 201 && response.token) {
-    saveSession(response.token);
+    saveSession(response.token, response.refreshToken);
     router.push(postLoginPath());
     return true;
   }

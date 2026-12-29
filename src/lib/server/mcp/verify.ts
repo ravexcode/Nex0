@@ -1,6 +1,7 @@
 import type { AuthInfo } from "@modelcontextprotocol/server";
 import supabase from "@/lib/server/db";
 import { MCP_SCOPES } from "./origin";
+import { resolveLiveSession } from "./sessions";
 import { readGrant } from "./tokens";
 
 export async function verifyMcpBearer(_req: Request, bearerToken?: string): Promise<AuthInfo | undefined> {
@@ -8,8 +9,12 @@ export async function verifyMcpBearer(_req: Request, bearerToken?: string): Prom
 
   const grant = readGrant(bearerToken, ["access", "pat"]);
   if (grant) {
-    const { data: { user }, error } = await supabase.auth.getUser(grant.sessionToken);
-    if (error || !user) return undefined;
+    const live = await resolveLiveSession({
+      id: grant.jti,
+      accessToken: grant.sessionToken,
+      refreshToken: grant.refreshToken,
+    });
+    if (!live) return undefined;
 
     return {
       token: bearerToken,
@@ -17,9 +22,9 @@ export async function verifyMcpBearer(_req: Request, bearerToken?: string): Prom
       scopes: grant.scp,
       expiresAt: grant.exp,
       extra: {
-        userId: user.id,
-        sessionToken: grant.sessionToken,
-        email: user.email,
+        userId: live.user.id,
+        sessionToken: live.sessionToken,
+        email: live.user.email,
       },
     };
   }
