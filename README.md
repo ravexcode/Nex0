@@ -1,31 +1,90 @@
 <p align="center">
-  <img src="public/logos/large.svg" alt="Centered image" width="400">
+  <img src="public/logos/large.svg" alt="NexZero" width="400">
 </p>
 
-> **Note: this project is source-avaible. Learn more in LICENSE.md**
+> **Note:** this project is source-available. Learn more in [LICENSE.md](LICENSE.md).
 
-# Get started about our project
-1. **Languajes used:**
-  - Docker
-  - TypeScript
+# NexZero
 
-2. **Framework used:** NextJS
-3. **Architecture:** Screamming architecture
-4. **Node compiler** pnpm
-5. **Images types**
-  - Logos: _SVG_
-  - Images: _WEBP_
+NexZero is a project workspace for developers. It covers projects and teams, tickets, kanban, calendar, ERD diagrams, flowcharts, to-do lists, AI chat, and a remote MCP server.
 
-# MCP
-NexZero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code and Grok Bot.
-Users can connect from Settings → MCP connections. Public docs: `/mcp-docs`.
-For long-lived MCP sessions, create the optional `mcp_sessions` table (`id text primary key`, `access_token text`, `refresh_token text`, `updated_at timestamptz`).
+## Stack
 
-# Building in locale
-``` bash
-pnpm docker-build
-pnpm docker-run
+- Next.js 16 App Router, React 19, TypeScript
+- Tailwind CSS 4
+- pnpm
+- Supabase for hosted auth and data, with a local JSON store for development
+- Stripe, Resend, and OpenRouter for payments, email, and built-in AI
+
+## Local setup
+
+Requirements: Node.js 22 or newer, and pnpm.
+
+```bash
+pnpm install
+cp example.env .env
+pnpm dev
 ```
-> To know about the dockers running type in the bash: **pnpm what-docker**.
 
-> To kill the docker type: **pnpm docker-kill**.
+The app runs at [http://localhost:7000](http://localhost:7000).
+
+`example.env` uses placeholder Supabase values (`SUPABASE_URL=dburl`). That enables the local JSON store in `.data/local-store.json`. Sign in with:
+
+- Email: `local@nexzero.dev`
+- Password: `local-dev`
+
+Leave `IS_PRODUCTION` empty for local work. Any non-empty value, including the example word `boolean`, selects the production GitHub OAuth callback.
+
+The seeded local account is on the Enterprise plan, so project tools that the Free plan hides are available.
+
+### Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_KEY` | Server database and auth. Placeholder `dburl` turns on the local store. |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public Supabase pair listed for client config. |
+| `NEXZERO_LOCAL_STORE` | Set to `1` to force the local JSON store. |
+| `API_KEY`, `NEXT_PUBLIC_API_KEY` | Shared key checked on `/api/*`. |
+| `CRYPTO_SK` | Encrypts ticket messages and stored AI keys. |
+| `NEXT_PUBLIC_CRYPTO_PASS` | Listed for the client crypto helper. |
+| `IS_PRODUCTION` | Leave empty locally. |
+| `API_URL` | Optional. OAuth, signup, checkout, and invite links default to `http://localhost:7000`. |
+| `NEXT_PUBLIC_SITE_URL` | Optional public site URL for metadata, sitemap, and MCP docs. |
+| `STRIPE_SK`, `WH_STRIPE` | Stripe checkout and webhook. |
+| `RESEND_API_KEY` | Invite and receipt email. Unset it to skip sending. |
+| `OPENROUTER_API_KEY` | Built-in paid AI chat. |
+| `GITHUB_TOKEN` | Live GitHub issues. Without it the app uses a local mock. |
+| `SLACK_BOT_TOKEN` | Live Slack. Without it the app uses a local mock. |
+
+Placeholder values in `example.env` for Stripe, Resend, and OpenRouter are not live keys. A fake `RESEND_API_KEY` or `OPENROUTER_API_KEY` is treated as configured and then fails against the real service. Unset those variables if you do not have credentials.
+
+A hosted Supabase project needs the `profiles`, `teams`, `payments`, `reports`, and `suggestions` tables. This repository does not ship a SQL schema. Account deletion uses the Supabase admin API, so `SUPABASE_KEY` must be a service role key on a real project.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Development server on port 7000 |
+| `pnpm build` | Production build |
+| `pnpm start` | Production server on port 7000 |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | TypeScript check |
+
+## Docker
+
+The repository includes a Dockerfile for the Next.js app. It does not include Compose, and supporting services are not containerized here.
+
+```bash
+docker build -t nexzero .
+docker run --env-file .env -p 7000:7000 nexzero
+```
+
+The image serves the standalone server on port 7000. Pass the same environment the app needs at runtime. The local JSON store writes under `.data` inside the container unless that path is mounted.
+
+## MCP
+
+NexZero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code, and Grok Bot.
+
+Users can connect from Settings → MCP. Public docs are at `/mcp-docs`.
+
+For long-lived MCP sessions, create the optional `mcp_sessions` table (`id text primary key`, `access_token text`, `refresh_token text`, `updated_at timestamptz`).
