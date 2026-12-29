@@ -1,1 +1,3 @@
-export { GET, OPTIONS, dynamic } from "../route";
+export { GET, OPTIONS } from "../route";
+
+export const dynamic = "force-dynamic";
