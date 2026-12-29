@@ -16,12 +16,12 @@ async function readBody(req: Request) {
 }
 
 async function liveSession(grant: {
-  jti: string;
+  sub: string;
   sessionToken: string;
   refreshToken?: string | null;
 }) {
   return resolveLiveSession({
-    id: grant.jti,
+    id: grant.sub,
     accessToken: grant.sessionToken,
     refreshToken: grant.refreshToken,
   });

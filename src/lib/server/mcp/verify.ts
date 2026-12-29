@@ -10,7 +10,7 @@ export async function verifyMcpBearer(_req: Request, bearerToken?: string): Prom
   const grant = readGrant(bearerToken, ["access", "pat"]);
   if (grant) {
     const live = await resolveLiveSession({
-      id: grant.jti,
+      id: grant.sub,
       accessToken: grant.sessionToken,
       refreshToken: grant.refreshToken,
     });
