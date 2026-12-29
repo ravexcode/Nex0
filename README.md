@@ -16,6 +16,10 @@
   - Logos: _SVG_
   - Images: _WEBP_
 
+# MCP
+NexZero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code and Grok Bot.
+Users can connect from Settings → MCP connections. Public docs: `/mcp-docs`.
+
 # Building in locale
 ``` bash
 pnpm docker-build
