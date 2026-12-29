@@ -1,6 +1,7 @@
 //React imports
 import { IconBrandGithubFilled, IconBrandGitlab, IconBrandGoogleFilled, IconZoomCancel } from "@tabler/icons-react";
 import { oauthRedirectRequest } from "@/client/auth";
+import { rememberLoginNext } from "@/utils/safe-path";
 
 export default function ProviderButton(props: {
   provider: string;
@@ -9,6 +10,7 @@ export default function ProviderButton(props: {
 }) {
   const goToProviderAuth = async() => {
     props.toggler(false);
+    rememberLoginNext();
     const res = await oauthRedirectRequest(props.provider);
 
     if(res.status !== 200) {

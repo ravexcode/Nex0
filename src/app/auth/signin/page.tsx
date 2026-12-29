@@ -22,7 +22,7 @@ import { IconArrowLeft } from "@tabler/icons-react";
 //Modules imports
 import { signInModule } from "@/modules/auth.module";
 import { verifyModule } from "@/modules/auth.module";
-import { postLoginPath } from "@/utils/safe-path";
+import { postLoginPath, rememberLoginNext } from "@/utils/safe-path";
 
 export default function LogInPage() {
   //Next setup
@@ -41,6 +41,7 @@ export default function LogInPage() {
 
   //Verifies session status
   useEffect(() => {
+    rememberLoginNext();
     if(verifyModule()) return router.push(postLoginPath());
   }, [router]);
 
