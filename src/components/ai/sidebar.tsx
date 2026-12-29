@@ -112,12 +112,12 @@ export default function AiSidebar(props: Props) {
 
   return (
     <aside
-      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-background text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+      className={`scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
         ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
       <SnackBar ref={snackbarRef} />
 
-      <div className="flex flex-col justify-center items-center sm:mt-1 sm:mb-3">
+      <div className="flex shrink-0 flex-row items-center justify-start md:mt-1 md:mb-3 md:w-full md:flex-col md:justify-center">
         <Link
           href="/"
           className="duration-300 hover:scale-105 hover:brightness-120 p-3">
@@ -160,7 +160,7 @@ export default function AiSidebar(props: Props) {
             window.dispatchEvent(new Event("expanded-change"));
           }}
           className={
-            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text " +
+            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text " +
             (showExpanded ? "justify-start" : "justify-center")
           }>
           <IconLayoutSidebar size={18} stroke={2} aria-hidden />
@@ -171,7 +171,7 @@ export default function AiSidebar(props: Props) {
       </div>
 
       {/* Items */}
-      <nav className="flex h-full min-w-0 flex-1 flex-row items-center justify-start gap-1 overflow-x-auto px-1 md:w-full md:flex-col md:justify-center md:overflow-x-visible md:px-3" aria-label="AI workspace">
+      <nav className="flex min-w-0 flex-1 flex-row flex-wrap items-center justify-start gap-1 px-1 py-2 md:h-full md:w-full md:flex-col md:flex-nowrap md:justify-center md:overflow-x-visible md:px-3 md:py-0" aria-label="AI workspace">
         <Icon action="/dashboard" name="Dashboard" isDisplayed={showExpanded}>
           <IconLayoutDashboard size={18} stroke={2} aria-hidden />
         </Icon>
@@ -181,14 +181,14 @@ export default function AiSidebar(props: Props) {
         </Icon>
 
         {showExpanded && (
-          <span className="w-full px-2 text-text-secondary">Sessions</span>
+          <span className="w-full px-2 text-stone-300">Sessions</span>
         )}
 
         <button
           type="button"
           onClick={handleNewChat}
           className={
-            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text " +
+            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text " +
             (showExpanded ? "justify-start" : "justify-center")
           }>
           <IconMessageChatbot size={18} stroke={2} aria-hidden />
@@ -276,7 +276,7 @@ export default function AiSidebar(props: Props) {
                     {" "}
                     {props.user.name}{" "}
                   </p>
-                  <p className="text-xs text-neutral-400 animate-fade-in-right">
+                  <p className="text-xs text-stone-300 animate-fade-in-right">
                     {" "}
                     {props.user.email}{" "}
                   </p>

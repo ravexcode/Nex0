@@ -50,11 +50,11 @@ export default function CalendarSidebar({
   }
 
   return (
-    <aside className="h-full flex flex-col bg-surface p-4 w-80 shrink-0 border-r border-border">
+    <aside className="h-full flex flex-col bg-sidebar p-4 w-80 shrink-0 border-r border-border">
       <button
         type="button"
         onClick={() => router.back()}
-        className="w-max mb-3 mr-auto py-1.5 px-3 rounded-sm hover:bg-neutral-700 flex gap-2 items-center text-sm cursor-pointer duration-300"
+        className="w-max mb-3 mr-auto py-1.5 px-3 rounded-sm hover:bg-sidebar-hover flex gap-2 items-center text-sm cursor-pointer duration-300"
       >
         <IconArrowLeft size={14} />
         Back
@@ -81,7 +81,7 @@ export default function CalendarSidebar({
         <div className="flex gap-1 items-center">
           <button
             type="button"
-            className="px-3 py-1.5 rounded-sm duration-300 hover:bg-neutral-700 cursor-pointer text-xs"
+            className="px-3 py-1.5 rounded-sm duration-300 hover:bg-sidebar-hover cursor-pointer text-xs"
             onClick={onToday}
           >
             Now
@@ -89,7 +89,7 @@ export default function CalendarSidebar({
 
           <button
             type="button"
-            className="p-2 rounded-full duration-300 hover:bg-neutral-700 cursor-pointer"
+            className="p-2 rounded-full duration-300 hover:bg-sidebar-hover cursor-pointer"
             onClick={goBack}
           >
             <IconArrowLeft size={14} />
@@ -97,7 +97,7 @@ export default function CalendarSidebar({
 
           <button
             type="button"
-            className="p-2 rounded-full duration-300 hover:bg-neutral-700 cursor-pointer"
+            className="p-2 rounded-full duration-300 hover:bg-sidebar-hover cursor-pointer"
             onClick={goForward}
           >
             <IconArrowRight size={14} />

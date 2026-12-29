@@ -32,7 +32,7 @@ export default function MiniDashboardSidebar({
   onChange: (view: Views) => void;
 }) {
   return (
-    <aside className="flex w-full shrink-0 flex-col border-b border-border bg-surface lg:w-52 lg:border-r lg:border-b-0">
+    <aside className="flex w-full shrink-0 flex-col border-b border-border bg-sidebar lg:w-52 lg:border-r lg:border-b-0">
       <div className="hidden items-center gap-2 px-3 py-3 lg:flex">
         <Image src="/logos/logo.svg" alt="" width={20} height={20} className="h-5 w-5" />
         <span className="text-sm font-medium">NexZero</span>
@@ -47,7 +47,7 @@ export default function MiniDashboardSidebar({
               type="button"
               aria-current={active ? "page" : undefined}
               onClick={() => onChange(item.id)}
-              className={"flex min-h-10 items-center gap-2 rounded-md px-3 text-sm " + (active ? "bg-surface-active text-text" : "text-text-secondary hover:bg-surface-hover hover:text-text")}>
+              className={"flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm " + (active ? "border-border bg-sidebar-active text-text" : "border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text")}>
               <item.icon size={16} stroke={2} aria-hidden />
               {item.label}
             </button>

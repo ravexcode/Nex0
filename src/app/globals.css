@@ -4,6 +4,9 @@
 @theme {
   --color-background: #010101;
   --color-background-secondary: #010101;
+  --color-sidebar: #010101;
+  --color-sidebar-hover: #121110;
+  --color-sidebar-active: #1a1816;
   --color-surface: #1c1917;
   --color-surface-hover: #292524;
   --color-surface-active: #44403c;

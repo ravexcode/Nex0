@@ -16,7 +16,7 @@ export default function Icon(props : IconProps) {
     aria-label={props.name}
     title={props.name}
     aria-disabled={props.disabled || undefined}
-    className={"flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-text-secondary transition-[background-color,color] duration-150 hover:bg-white/8 hover:text-text " + (props.disabled && "pointer-events-none opacity-40 ") + (props.isDisplayed ? " w-full justify-start" : " w-10 justify-center md:w-full")}>
+    className={"flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-stone-300 transition-[background-color,color] duration-150 hover:bg-sidebar-hover hover:text-text " + (props.disabled && "pointer-events-none opacity-40 ") + (props.isDisplayed ? " w-full justify-start" : " w-10 justify-center md:w-full")}>
       {props.children}
       {props.isDisplayed && <span className="text-sm"> {props.name} </span>}
     </Link>

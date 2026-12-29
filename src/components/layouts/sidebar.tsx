@@ -85,12 +85,12 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
 
   return (
     <aside
-      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-background text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+      className={`scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
         ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
 
       <div
-      className="flex flex-col items-center justify-center md:mt-1 md:mb-3">
+      className="flex shrink-0 flex-row items-center justify-start md:mt-1 md:mb-3 md:w-full md:flex-col md:justify-center">
         <Link
         href="/"
         aria-label="NexZero home"
@@ -126,7 +126,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
           onClick={toggleExpanded}
           aria-expanded={showExpanded}
           aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text " + (showExpanded ? "justify-start" : "justify-center")}>
+          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text " + (showExpanded ? "justify-start" : "justify-center")}>
           <IconLayoutSidebar
           size={18}
           stroke={2}
@@ -139,7 +139,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
       </div>
 
       {/* Items */}
-      <nav className="flex h-full min-w-0 flex-1 flex-row items-center justify-start gap-1 overflow-x-auto px-1 md:w-full md:flex-col md:justify-center md:overflow-x-visible md:px-3" aria-label="Workspace">
+      <nav className="flex min-w-0 flex-1 flex-row flex-wrap items-center justify-start gap-1 px-1 py-2 md:h-full md:w-full md:flex-col md:flex-nowrap md:justify-center md:overflow-x-visible md:px-3 md:py-0" aria-label="Workspace">
         {
           children(showExpanded)
         }
@@ -172,7 +172,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                 <Link
                 href="/pricing"
                 aria-label="Upgrade your plan"
-                className="flex items-center justify-center gap-2 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-white/8 hover:text-text">
+                className="flex items-center justify-center gap-2 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text">
                   <IconBolt
                   size={18}
                   stroke={2}
@@ -183,7 +183,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
           }
 
           <div
-          className={"relative flex min-h-10 cursor-pointer items-center justify-start gap-2 rounded-md p-2 transition-colors duration-150 " + (showExpanded ? "w-46 md:w-60" : "w-full") + (settingsVisible  ? "" : " hover:bg-white/8")}
+          className={"relative flex min-h-10 cursor-pointer items-center justify-start gap-2 rounded-md p-2 transition-colors duration-150 " + (showExpanded ? "w-46 md:w-60" : "w-full") + (settingsVisible  ? "" : " hover:bg-sidebar-hover")}
           role="button"
           tabIndex={0}
           aria-expanded={showExpanded ? settingsVisible : undefined}
@@ -226,7 +226,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                 <div
                 className="w-full flex flex-col items-start">
                   <p className="text-sm text-text"> {user.name} </p>
-                  <p className="text-xs text-text-secondary"> {user.email} </p>
+                  <p className="text-xs text-stone-300"> {user.email} </p>
                 </div>
 
                 <IconArrowsMoveVertical

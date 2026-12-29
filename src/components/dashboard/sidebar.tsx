@@ -34,7 +34,7 @@ function SideBar({ user }: Props) {
             color="white" />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 animate-fade-in-right"> User </span> ) }
+          { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> User </span> ) }
 
           <Icon
           action="/todo"
