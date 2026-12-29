@@ -14,9 +14,22 @@ type DiskRecord = {
 };
 
 const memory = new Map<string, StoredMcpSession>();
+const consumedCodes = new Set<string>();
 
 function diskPath() {
   return path.join(process.cwd(), ".data", "mcp-sessions.json");
+}
+
+function consumedPath() {
+  return path.join(process.cwd(), ".data", "mcp-consumed-codes.json");
+}
+
+function readConsumed(): Record<string, number> {
+  try {
+    return JSON.parse(readFileSync(consumedPath(), "utf8")) as Record<string, number>;
+  } catch {
+    return {};
+  }
 }
 
 function readDisk(): Record<string, DiskRecord> {
@@ -88,6 +101,38 @@ export async function saveMcpSession(id: string, session: StoredMcpSession) {
     refresh_token: record.refresh,
     updated_at: new Date().toISOString(),
   });
+}
+
+export async function consumeAuthorizationCode(jti: string, expiresAt: number) {
+  if (!jti) return false;
+  if (consumedCodes.has(jti)) return false;
+
+  const inserted = await supabase.from("mcp_sessions").insert({
+    id: `code:${jti}`,
+    access_token: "consumed",
+    refresh_token: "consumed",
+    updated_at: new Date().toISOString(),
+  });
+  const duplicate = Boolean(inserted.error && /duplicate|unique/i.test(inserted.error.message ?? ""));
+  if (duplicate) return false;
+
+  const disk = readConsumed();
+  const now = Math.floor(Date.now() / 1000);
+  for (const [id, exp] of Object.entries(disk)) {
+    if (exp < now) delete disk[id];
+  }
+  if (disk[jti] && disk[jti] >= now) return false;
+
+  consumedCodes.add(jti);
+  disk[jti] = expiresAt;
+  try {
+    mkdirSync(path.dirname(consumedPath()), { recursive: true });
+    writeFileSync(consumedPath(), JSON.stringify(disk));
+  } catch {
+    // Local persistence is best-effort.
+  }
+
+  return true;
 }
 
 export async function resolveLiveSession(input: {
