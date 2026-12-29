@@ -110,8 +110,8 @@ export default function ConfigurationPage(){
 
             <section
             className="w-full max-w-4xl flex flex-col gap-6 z-2 items-center justify-center">
-              <article className="bg-[#101010] text-white p-5 flex flex-col w-full rounded-xl items-center h-max mt-16">
-                <div className="-mt-16 mb-4 bg-[#101010] rounded-full w-32 aspect-square p-3 relative">
+              <article className="bg-surface text-white p-5 flex flex-col w-full rounded-xl items-center h-max mt-16">
+                <div className="-mt-16 mb-4 bg-surface rounded-full w-32 aspect-square p-3 relative">
                   {
                     user.avatar_url ? (
                       <Image
@@ -130,12 +130,29 @@ export default function ConfigurationPage(){
                       </div>
                     )
                   }
-                  <div
-                  className="flex items-center justify-center absolute aspect-square w-26 rounded-full bg-black/50 backdrop-blur z-2 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 hover:opacity-100 duration-300 cursor-pointer">
+                  <label
+                  className="flex items-center justify-center absolute aspect-square w-26 rounded-full bg-background/50 backdrop-blur z-2 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 hover:opacity-100 focus-within:opacity-100 duration-300 cursor-pointer">
+                    <span className="sr-only">Upload profile picture</span>
                     <IconPencil
                     size={50}
                     stroke={1.5} />
-                  </div>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      className="sr-only"
+                      onChange={async (event) => {
+                        const file = event.target.files?.[0];
+                        const token = (await import("@/services/session.service")).getSessionStr();
+                        if (!file || !token) return;
+                        const { uploadAvatarRequest } = await import("@/client/features");
+                        const response = await uploadAvatarRequest(token, file);
+                        if (response.status < 400 && response.data.avatar_url) {
+                          setUserData({ ...user, avatar_url: response.data.avatar_url });
+                          window.localStorage.removeItem("user");
+                        }
+                      }}
+                    />
+                  </label>
                 </div>
 
                 <p className="text-2xl font-medium tracking-wide">

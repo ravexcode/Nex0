@@ -242,7 +242,7 @@ export default function Page(){
                 searchUsersHandler();
               }
             }}
-            className="w-full text-sm rounded-md bg-neutral-800 p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main hover:bg-neutral-800/50 focus:hover:bg-neutral-800"
+            className="w-full text-sm rounded-md bg-surface-hover p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main hover:bg-surface-hover/50 focus:hover:bg-surface-hover"
             placeholder="Crtl + Enter" />
 
             <label
@@ -250,13 +250,13 @@ export default function Page(){
               Users found
             </label>
             <section
-            className="w-full rounded-md bg-neutral-800/50 py-2 mb-3">
+            className="w-full rounded-md bg-surface-hover/50 py-2 mb-3">
               {
                 found && found.length > 0 ? found.map((user, index) =>
                   <button
                   type="button"
                   key={index}
-                  className="w-full text-sm p-2 hover:bg-black/20 cursor-pointer text-start"
+                  className="w-full text-sm p-2 hover:bg-background/20 cursor-pointer text-start"
                   onClick={() => {
                     setAdded(prev => prev ? [
                       ...prev,
@@ -299,13 +299,13 @@ export default function Page(){
               Integrants to request
             </label>
             <section
-            className="w-full rounded-md bg-neutral-800/50 py-2 mb-4">
+            className="w-full rounded-md bg-surface-hover/50 py-2 mb-4">
               {
                 added && added.length > 0 ? added.map((user, index) =>
                   <button
                   type="button"
                   key={index}
-                  className="w-full text-sm p-2 hover:bg-black/20 cursor-pointer text-start"
+                  className="w-full text-sm p-2 hover:bg-background/20 cursor-pointer text-start"
                   onClick={() => {
                     setAdded(prev => prev?.filter((_, int_index) => int_index !== index));
                   }}>
@@ -366,9 +366,9 @@ export default function Page(){
 
           {/* Integrants section */}
           <section
-          className="w-full border border-border bg-neutral-950 backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
+          className="w-full border border-border bg-surface backdrop-blur-sm rounded-md overflow-hidden shadow-xl relative z-10">
             <header
-            className="px-6 py-4 border-b border-border bg-neutral-950 flex justify-between items-center">
+            className="px-6 py-4 border-b border-border bg-surface flex justify-between items-center">
               <h3
               className="text-xl font-semibold text-white">
                 Project integrants: {team.integrants?.length || 0}
@@ -437,7 +437,7 @@ export default function Page(){
                             type="button"
                             onClick={() => changeMemberRole(member.id, member.type || "member")}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                             title={canManageTeam(team, user.id) ? `Change role to ${member.type === "admin" ? "member" : "admin"}` : "Only admins can change roles"}>
                               <IconUsers
                               size={16}
@@ -448,7 +448,7 @@ export default function Page(){
                             type="button"
                             onClick={() => deleteMember(member.id)}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-neutral-800 hover:bg-red-900 text-neutral-300 hover:text-red-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1 rounded-md bg-surface-hover hover:bg-red-900 text-neutral-300 hover:text-red-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                             title={canManageTeam(team, user.id) ? "Remove member" : "Only admins can remove members"}>
                               <IconTrash
                               size={16}

@@ -25,7 +25,7 @@ const AiShowcase = lazy(() => import("@/components/marketing/showcase/ai/main"))
 
 const showcaseFallback = (
   <div
-  className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex items-center justify-center text-text/40">
+  className="w-full aspect-video rounded-md border border-border bg-surface flex items-center justify-center text-text/40">
     Loading demo...
   </div>
 );
@@ -61,7 +61,7 @@ export default function ProductPage() {
             className="w-full sm:w-100 gap-3 mr-auto grid grid-cols-2 text-center">
               <Link
               href="/auth/signup"
-              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-[#ededed] py-2 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
+              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-stone-100 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
                 Start building
               </Link>
               <Link
@@ -200,7 +200,7 @@ export default function ProductPage() {
           title="Meet the creator" />
 
           <div
-          className="mt-15 w-full max-w-150 rounded-md border border-border bg-neutral-950 p-10 flex flex-col md:flex-row items-center justify-center gap-10 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+          className="mt-15 w-full max-w-150 rounded-md border border-border bg-surface p-10 flex flex-col md:flex-row items-center justify-center gap-10 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
             <Image
             src="https://avatars.githubusercontent.com/u/195974083?v=4"
             alt="Ravexcode profile picture"

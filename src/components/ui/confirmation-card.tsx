@@ -37,10 +37,10 @@ export default function ConfirmationCard({
 
   return (
     <section
-    className="fixed w-screen min-h-screen overflow-x-hidden p-10 z-30 bg-black/50 backdrop-blur flex justify-center items-center animate-fade-in-up"
+    className="fixed w-screen min-h-screen overflow-x-hidden p-10 z-30 bg-background/50 backdrop-blur flex justify-center items-center animate-fade-in-up"
     onClick={onCancel} >
       <div
-      className="bg-neutral-900 border border-border rounded-lg p-6 max-w-md w-full shadow-2xl"
+      className="bg-surface border border-border rounded-lg p-6 max-w-md w-full shadow-2xl"
       onClick={(e) => {
         e.stopPropagation();
         e.nativeEvent.stopPropagation();
@@ -71,7 +71,7 @@ export default function ConfirmationCard({
 
         {/* Member Info */}
         <article
-        className="bg-neutral-800/50 rounded-lg p-4 mb-6 border border-neutral-700">
+        className="bg-surface-hover/50 rounded-lg p-4 mb-6 border border-border">
 
           <div
           className="flex flex-col gap-2">

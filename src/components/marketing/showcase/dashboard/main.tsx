@@ -70,7 +70,7 @@ export default function DashboardShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-border bg-neutral-950 p-5 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-surface p-5 flex flex-col overflow-hidden">
       <div
       className="flex justify-between items-center">
         <p
@@ -98,11 +98,11 @@ export default function DashboardShowcase() {
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && addProject()}
             placeholder="Project name..."
-            className="w-full rounded-sm bg-neutral-900 border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
+            className="w-full rounded-sm bg-surface border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
             <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="w-full sm:w-40 rounded-sm bg-neutral-900 border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main">
+            className="w-full sm:w-40 rounded-sm bg-surface border border-border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main">
               {
                 statuses.map((option) => (
                   <option
@@ -129,7 +129,7 @@ export default function DashboardShowcase() {
           projects.map((project) => (
             <div
             key={project.title}
-            className="rounded-md bg-neutral-900 border border-border p-3 flex flex-col duration-300 hover:border-main">
+            className="rounded-md bg-surface border border-border p-3 flex flex-col duration-300 hover:border-main">
               <p
               className="text-sm font-medium tracking-wide">
                 {project.title}

@@ -27,7 +27,7 @@ export default function TicketCard(props: Props) {
 
   return (
     <section
-    className="rounded-md min-h-max md:h-65 xl:h-60 bg-neutral-950 border border-border duration-400 hover:border-main hover:-translate-y-1 p-4 relative cursor-pointer flex flex-col"
+    className="rounded-md min-h-max md:h-65 xl:h-60 bg-surface border border-border duration-400 hover:border-main hover:-translate-y-1 p-4 relative cursor-pointer flex flex-col"
     onClick={() => {
       props.router.push(`/projects/${props.teamId}/tickets/${props.index}`);
       return;
@@ -54,7 +54,7 @@ export default function TicketCard(props: Props) {
       </p>
 
       <section
-      className="w-full rounded-md py-2 px-4 text-sm bg-neutral-900 mt-auto flex gap-2 items-center">
+      className="w-full rounded-md py-2 px-4 text-sm bg-surface mt-auto flex gap-2 items-center">
         <IconCircleFilled
         size={10}
         color={color} />

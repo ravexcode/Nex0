@@ -14,7 +14,7 @@ interface CreatorInputProps {
 }
 
 const fieldClass =
-  "mb-3 w-full rounded-md border border-border bg-[#111] px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color] duration-150 hover:border-border-hover focus-visible:border-main disabled:opacity-60 md:text-sm";
+  "mb-3 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color] duration-150 hover:border-border-hover focus-visible:border-main disabled:opacity-60 md:text-sm";
 
 export default function CreatorInput(props: CreatorInputProps) {
   const id = useId();

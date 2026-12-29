@@ -112,7 +112,7 @@ export default function AiSidebar(props: Props) {
 
   return (
     <aside
-      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-black text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-background text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
         ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
       <SnackBar ref={snackbarRef} />
@@ -292,7 +292,7 @@ export default function AiSidebar(props: Props) {
             )}
 
             <section
-              className="absolute bottom-full left-0 z-5 hidden w-full flex-col rounded-md border border-border bg-[#0a0a0a] py-2"
+              className="absolute bottom-full left-0 z-5 hidden w-full flex-col rounded-md border border-border bg-surface py-2"
               ref={userSettings}>
               <Link
                 href="/settings"

@@ -50,7 +50,7 @@ export default function CalendarSidebar({
   }
 
   return (
-    <aside className="h-full flex flex-col bg-neutral-900 p-4 w-80 shrink-0 border-r border-border">
+    <aside className="h-full flex flex-col bg-surface p-4 w-80 shrink-0 border-r border-border">
       <button
         type="button"
         onClick={() => router.back()}

@@ -12,7 +12,7 @@ export default function ActionButton({
   return (
     <button
     type="button"
-    className={"flex min-h-12 w-full cursor-pointer items-center justify-between gap-5 rounded-lg border bg-[#0a0a0a] px-5 py-3 text-left transition-[border-color,background-color] duration-150 hover:bg-[#111] " + (isDangerous ? "border-red-900/50 hover:border-red-700" : "border-border hover:border-border-hover")}
+    className={"flex min-h-12 w-full cursor-pointer items-center justify-between gap-5 rounded-lg border bg-surface px-5 py-3 text-left transition-[border-color,background-color] duration-150 hover:bg-surface-hover " + (isDangerous ? "border-red-900/50 hover:border-red-700" : "border-border hover:border-border-hover")}
     onClick={action}>
       <span
       className="text-base text-text">

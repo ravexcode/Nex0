@@ -17,6 +17,8 @@ import {
   IconDatabase,
   IconFolder,
   IconLayoutDashboard,
+  IconBrandGithub,
+  IconSitemap,
   IconLayoutKanban,
   IconSettings,
   IconSparkles,
@@ -125,6 +127,27 @@ function TeamSideBar({ user, team }: Props) {
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
             <IconCalendar
+            size={18}
+            stroke={2}
+            color="white"/>
+          </Icon>
+
+          <Icon
+          action={`/projects/${team.team_id}/flowchart`}
+          name="Flowchart builder"
+          isDisplayed={expanded}>
+            <IconSitemap
+            size={18}
+            stroke={2}
+            color="white"/>
+          </Icon>
+
+          <Icon
+          action={`/projects/${team.team_id}/github`}
+          name="GitHub repository"
+          isDisplayed={expanded}
+          disabled={ user.plan === "Free" }>
+            <IconBrandGithub
             size={18}
             stroke={2}
             color="white"/>

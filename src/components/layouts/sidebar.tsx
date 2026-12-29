@@ -85,7 +85,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
 
   return (
     <aside
-      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-black text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
+      className={`scrollbar-hide flex h-14 w-full flex-row items-center justify-start overflow-x-auto border-b border-border bg-background text-xs text-text md:h-full md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
         ${showExpanded ? "md:w-64" : "md:w-16"}
       `}>
 
@@ -151,7 +151,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               showExpanded ? (
                 <Link
                 href="/pricing"
-                className="mt-4 w-full rounded-lg border border-border bg-[#0a0a0a] p-3">
+                className="mt-4 w-full rounded-lg border border-border bg-surface p-3">
                   <div className="flex w-full items-center gap-1">
                     <IconBolt
                     size={18}
@@ -164,7 +164,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                     Upgrade your projects workflow with a monthly subscription
                   </p>
                   <span
-                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-[#ededed] px-2 py-1 text-center text-sm font-medium text-[#0a0a0a]">
+                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-stone-100 px-2 py-1 text-center text-sm font-medium text-background">
                     Look pricing
                   </span>
                 </Link>
@@ -238,7 +238,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
             )}
 
             <section
-            className="absolute bottom-full left-0 z-10 hidden w-full flex-col rounded-md border border-border bg-[#0a0a0a] py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)]"
+            className="absolute bottom-full left-0 z-10 hidden w-full flex-col rounded-md border border-border bg-surface py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)]"
             ref={userSettings}>
               <Link
               href="/settings"

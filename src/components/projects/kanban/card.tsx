@@ -45,8 +45,8 @@ export default function Card(props: Props) {
     ref={cardRef}
     className={`border rounded-md w-full duration-300 ${
       props.isDraggingOver 
-        ? "border-main bg-neutral-800 scale-95" 
-        : "border-neutral-700 bg-neutral-900 hover:border-main"
+        ? "border-main bg-surface-hover scale-95" 
+        : "border-border bg-surface hover:border-main"
     } ${current.isDragging ? "opacity-50" : ""}`}
     draggable
     style={{

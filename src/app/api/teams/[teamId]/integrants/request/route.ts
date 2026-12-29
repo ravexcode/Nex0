@@ -60,6 +60,8 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     //Verifies if the user is in the team
     if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You aren't in the team");
 
+    if(team.is_private) return unauthorizedErrorHandler("Private projects do not accept new members");
+
     //Searchs the user
     const { data: requested, error: getRequestedError } = await supabase
     .from("profiles")

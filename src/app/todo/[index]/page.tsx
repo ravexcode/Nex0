@@ -126,7 +126,7 @@ export default function ToDoListPage() {
               <button
               type="button"
               onClick={() => router.back()}
-              className="p-2 flex gap-2 rounded-md duration-400 hover:bg-neutral-800 mt-10 mr-auto w-30 cursor-pointer items-center justify-center">
+              className="p-2 flex gap-2 rounded-md duration-400 hover:bg-surface-hover mt-10 mr-auto w-30 cursor-pointer items-center justify-center">
                 <IconArrowLeft
                 size={20}
                 stroke={2} />
@@ -143,9 +143,9 @@ export default function ToDoListPage() {
               </p>
 
               <section
-              className="w-full rounded-md bg-neutral-900 flex justify-center items-center p-4 max-w-3xl my-1 gap-3 mb-10 animate-fade-in-up">
+              className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 mb-10 animate-fade-in-up">
                 <button
-                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-neutral-700 cursor-pointer duration-200 hover:border-neutral-600 ${taskCompleted && "bg-main"}`}
+                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-neutral-600 ${taskCompleted && "bg-main"}`}
                 type="button"
                 onClick={() => {
                   setTaskCompleted(prev => prev ? false : true)
@@ -208,7 +208,7 @@ export default function ToDoListPage() {
                 tasks && tasks.length > 0 && tasks.map((task: Task, index: number) => 
                   <section
                   key={index}
-                  className="w-full rounded-md bg-neutral-900 flex justify-center items-center p-4 max-w-3xl my-1 gap-3 border border-transparent duration-300 hover:border-main hover:-translate-y-1 cursor-pointer animate-fade-in-up"
+                  className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 border border-transparent duration-300 hover:border-main hover:-translate-y-1 cursor-pointer animate-fade-in-up"
                   onClick={() => {
                     setTasks(prev => 
                       prev?.map((prev_task, i) => 
@@ -220,7 +220,7 @@ export default function ToDoListPage() {
                     )
                   }}>
                     <div
-                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-neutral-700 cursor-pointer duration-200 hover:border-neutral-600 ${task.isCompleted && "bg-main"}`}>
+                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-neutral-600 ${task.isCompleted && "bg-main"}`}>
                       {
                         task.isCompleted && (
                           <IconCheck

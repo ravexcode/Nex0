@@ -184,7 +184,7 @@ export default function AiProvidersPage() {
                     {provider.models.map((model) => (
                       <span
                         key={model + provider.name}
-                        className="text-xs bg-neutral-800 px-2 py-0.5 rounded-sm">
+                        className="text-xs bg-surface-hover px-2 py-0.5 rounded-sm">
                         {model}
                       </span>
                     ))}

@@ -71,7 +71,7 @@ function TableNode(props: {
     style={style}
     {...attributes}
     {...listeners}
-    className={"absolute w-44 cursor-grab active:cursor-grabbing select-none rounded-md border overflow-hidden " + (isDragging ? "border-main shadow-lg shadow-main/20" : "border-neutral-700 bg-neutral-900")}>
+    className={"absolute w-44 cursor-grab active:cursor-grabbing select-none rounded-md border overflow-hidden " + (isDragging ? "border-main shadow-lg shadow-main/20" : "border-border bg-surface")}>
       <p
       className="px-3 py-1.5 text-xs font-bold bg-main/20 border-b border-main/40 flex items-center gap-2">
         <IconTable
@@ -148,7 +148,7 @@ export default function ErdShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-surface flex flex-col overflow-hidden">
       <div
       className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p

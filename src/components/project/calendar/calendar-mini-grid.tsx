@@ -57,7 +57,7 @@ export default function CalendarMiniGrid({
   }
 
   return (
-    <section className="w-full rounded-sm bg-neutral-800 mt-3 flex flex-col items-center p-2 py-4">
+    <section className="w-full rounded-sm bg-surface-hover mt-3 flex flex-col items-center p-2 py-4">
       <div className="grid grid-cols-7 w-full font-medium text-center mb-4 uppercase text-xs">
         {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
           <p key={i}>{d}</p>

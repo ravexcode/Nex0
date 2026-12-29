@@ -148,7 +148,7 @@ export default function LogInPage() {
           </section>
 
           <section
-          className="relative hidden h-full w-full items-start justify-center overflow-hidden bg-black text-center text-text lg:flex">
+          className="relative hidden h-full w-full items-start justify-center overflow-hidden bg-background text-center text-text lg:flex">
             <div
             className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-main/15 blur-3xl"
             aria-hidden />

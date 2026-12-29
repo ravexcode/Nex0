@@ -114,7 +114,7 @@ export default function HomePage(){
           className="w-full md:w-[50%] flex justify-center items-center mt-5 z-2 animate-fade-in-up">
             <Link
             href="/product"
-            className="inline-flex min-h-11 items-center rounded-md bg-[#ededed] px-6 py-2.5 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
+            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-6 py-2.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
               Take a look
             </Link>
           </div>
@@ -155,13 +155,13 @@ export default function HomePage(){
           className="mt-15 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-180 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
             {
               [
-                { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars and databases in a single place." },
+                { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
                 { icon: IconBrain, title: "AI powered", text: "Automate repetitive tasks and generate workflows with AI." },
-                { icon: IconCode, title: "Developer friendly", text: "Built for teams that ship code, schemas and designs fast." },
+                { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and ship from one workspace." },
               ].map((value) => (
                 <div
                 key={value.title}
-                className="flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-border bg-[#0a0a0a] px-6 py-8 text-center transition-[border-color] duration-150 hover:border-border-hover">
+                className="flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface px-6 py-8 text-center transition-[border-color] duration-150 hover:border-border-hover">
                   <value.icon
                   size={40}
                   stroke={1.5}
@@ -213,7 +213,7 @@ export default function HomePage(){
                 {
                   [
                     "Entity Relation diagrams for your database",
-                    "Workflow generation powered by AI",
+                    "Flowchart builder for the project workflow",
                     "Tickets and issues tied to your builds",
                   ].map((benefit) => (
                     <p
@@ -231,13 +231,13 @@ export default function HomePage(){
 
               <Link
               href="/product"
-              className="inline-flex min-h-10 w-max items-center rounded-md bg-[#ededed] px-5 py-2 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white">
+              className="inline-flex min-h-10 w-max items-center rounded-md bg-stone-100 px-5 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
                 Explore product
               </Link>
             </div>
 
             <div
-            className="w-full rounded-lg border border-border bg-[#0a0a0a] p-5">
+            className="w-full rounded-lg border border-border bg-surface p-5">
               <MiniCode />
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function HomePage(){
           subtitle="Know what people say about us" />
 
           <div
-          className="mt-15 flex h-40 w-full max-w-200 flex-col items-center justify-center rounded-lg border border-border bg-[#0a0a0a] text-center text-2xl text-text-secondary">
+          className="mt-15 flex h-40 w-full max-w-200 flex-col items-center justify-center rounded-lg border border-border bg-surface text-center text-2xl text-text-secondary">
             Coming soon…
           </div>
         </section>
@@ -301,7 +301,7 @@ export default function HomePage(){
           subtitle="Explore about us and our projects" />
 
           <a href="https://github.com/ravexcode/programmate"
-          className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-[#0a0a0a] p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-[#111]">
+          className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-surface p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
             <IconBrandGithub
               size={20} />
             View repo

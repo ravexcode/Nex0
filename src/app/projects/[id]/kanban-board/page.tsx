@@ -109,7 +109,7 @@ export default function KanBanBoard() {
         <main
         className="min-h-screen">
           <header
-          className="border-b border-neutral-700 p-4 flex justify-between items-center">
+          className="border-b border-border p-4 flex justify-between items-center">
             <p
             className="text-3xl font-medium tracking-wide">
               { team.name } Kanban board
@@ -137,7 +137,7 @@ export default function KanBanBoard() {
                   prev => prev ? addCard(prev, "todo", user.name) : team
                 )
               }}
-              className="border border-dashed opacity-80 border-neutral-700 bg-neutral-900 rounded-md w-full p-2">
+              className="border border-dashed opacity-80 border-border bg-surface rounded-md w-full p-2">
                 + Add a new task
               </button>
 

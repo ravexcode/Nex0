@@ -73,7 +73,7 @@ export default function Dashboard(){
                   <div
                   className="flex justify-end items-center w-full my-5">
                     <span
-                    className="cursor-default rounded-md border border-border bg-[#111] px-3 py-1 text-sm text-text">
+                    className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                       { user.plan }
                     </span>
                   </div>
@@ -127,7 +127,7 @@ export default function Dashboard(){
                     </h2>
 
                     <Link
-                    className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-[#ededed] px-4 py-1.5 text-sm font-medium text-[#0a0a0a] transition-colors duration-150 hover:bg-white"
+                    className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-stone-100 px-4 py-1.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white"
                     href="/projects/build">
                       <IconPlus
                       size={16}

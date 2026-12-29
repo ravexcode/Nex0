@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 const inputClasses = {
   container: "relative flex w-full flex-col items-start justify-center gap-1.5",
   label: "text-sm text-text-secondary",
-  input: "min-h-11 w-full rounded-md border border-border bg-[#111] px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color,box-shadow] duration-150 hover:border-border-hover focus-visible:border-main md:text-sm"
+  input: "min-h-11 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color,box-shadow] duration-150 hover:border-border-hover focus-visible:border-main md:text-sm"
 }
 
 export function Input(props : {

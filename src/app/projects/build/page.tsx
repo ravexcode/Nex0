@@ -82,7 +82,7 @@ export default function CreatorPage() {
             <div
             className="flex justify-end items-center w-full my-5">
               <span
-              className="cursor-default rounded-md border border-border bg-[#111] px-3 py-1 text-sm text-text">
+              className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                 { user.plan }
               </span>
             </div>
@@ -91,7 +91,7 @@ export default function CreatorPage() {
 
         <Link
         href="/dashboard"
-        className="w-30 p-1.5 duration-300 rounded-sm hover:bg-neutral-800 text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
+        className="w-30 p-1.5 duration-300 rounded-sm hover:bg-surface-hover text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
           <IconArrowLeft size={15} />
           Go back
         </Link>
@@ -99,7 +99,7 @@ export default function CreatorPage() {
         <div
         className="flex md:flex-row gap-10 p-10 flex-col items-start justify-center w-full">
           <form
-          className="w-full max-w-120 rounded-sm border border-border p-5 bg-neutral-950 gap-2"
+          className="w-full max-w-120 rounded-sm border border-border p-5 bg-surface gap-2"
           onSubmit={async(e) => {
             e.preventDefault();
             setLoading(true);
@@ -132,7 +132,7 @@ export default function CreatorPage() {
               )
             }}
             label="Set project name"
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             placeholder="e.g. NextJS App"
             required />
 
@@ -147,7 +147,7 @@ export default function CreatorPage() {
               )
             }}
             label="Set project description"
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             placeholder="Make a description about your project"
             type="textarea" />
 
@@ -156,14 +156,14 @@ export default function CreatorPage() {
             value={status}
             onChange={setStatus}
             options={BUILD_STATUS_OPTIONS}
-            bgColor="bg-neutral-900" />
+            bgColor="bg-surface" />
 
             <label
             className="text-sm select-none">
               Project tags
             </label>
             <input
-            className="w-full rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-300 bg-neutral-900 hover:border-main"
+            className="w-full rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-300 bg-surface hover:border-main"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
             onKeyDown={(e) => {

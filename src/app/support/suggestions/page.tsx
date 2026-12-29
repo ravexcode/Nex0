@@ -98,7 +98,7 @@ export default function SuggestionsPage() {
         <section className="w-full p-10 flex justify-center items-center relative">
           <form
           onSubmit={(e: React.SubmitEvent) => { handleSubmit(e) }}
-          className="z-2 mb-10 flex w-full min-w-0 max-w-120 flex-col items-center justify-center rounded-md border border-border bg-[#0a0a0a] px-6 py-4">
+          className="z-2 mb-10 flex w-full min-w-0 max-w-120 flex-col items-center justify-center rounded-md border border-border bg-surface px-6 py-4">
             <p
             className="mb-5 text-2xl font-medium tracking-wide w-full text-center">
               Insert your suggestion info

@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function InConstruction() {
   return (
     <div
-    className="bg-neutral-950 text-text flex flex-col justify-center items-center h-screen w-screen">
+    className="bg-surface text-text flex flex-col justify-center items-center h-screen w-screen">
       <IconRocket
       size={100}
       stroke={0.6} />

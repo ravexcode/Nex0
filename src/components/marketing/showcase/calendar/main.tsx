@@ -54,7 +54,7 @@ export default function CalendarShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-border bg-neutral-950 p-5 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-surface p-5 flex flex-col overflow-hidden">
       <div
       className="flex justify-between items-center">
         <p
@@ -71,7 +71,7 @@ export default function CalendarShowcase() {
             if(newMonth < 0) { setViewMonth(11); setViewYear((year) => year - 1); }
             else setViewMonth(newMonth);
           }}
-          className="rounded-sm bg-neutral-800 p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
+          className="rounded-sm bg-surface-hover p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
             <IconChevronLeft
             size={14}
             stroke={2} />
@@ -89,7 +89,7 @@ export default function CalendarShowcase() {
             if(newMonth > 11) { setViewMonth(0); setViewYear((year) => year + 1); }
             else setViewMonth(newMonth);
           }}
-          className="rounded-sm bg-neutral-800 p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
+          className="rounded-sm bg-surface-hover p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
             <IconChevronRight
             size={14}
             stroke={2} />
@@ -122,7 +122,7 @@ export default function CalendarShowcase() {
               type="button"
               disabled={!valid}
               onClick={() => key && setSelected(key)}
-              className={"h-7 rounded-sm text-[11px] duration-200 disabled:opacity-0 " + (isSelected ? "bg-main text-white font-bold" : "text-text/70 hover:bg-neutral-800 " + (hasEvents && "border border-main/50"))}>
+              className={"h-7 rounded-sm text-[11px] duration-200 disabled:opacity-0 " + (isSelected ? "bg-main text-white font-bold" : "text-text/70 hover:bg-surface-hover " + (hasEvents && "border border-main/50"))}>
                 {day}
               </button>
             );
@@ -131,7 +131,7 @@ export default function CalendarShowcase() {
       </div>
 
       <div
-      className="mt-3 rounded-md bg-neutral-900 border border-border p-3">
+      className="mt-3 rounded-md bg-surface border border-border p-3">
         <p
         className="text-xs font-medium text-main">
           {selectedLabel}
@@ -144,7 +144,7 @@ export default function CalendarShowcase() {
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && addEvent()}
           placeholder="Event title..."
-          className="w-full rounded-sm bg-neutral-950 border border-border px-3 py-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
+          className="w-full rounded-sm bg-surface border border-border px-3 py-1 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
           <button
           type="button"
           onClick={addEvent}
@@ -162,7 +162,7 @@ export default function CalendarShowcase() {
             (events[selected] ?? []).map((event) => (
               <div
               key={event}
-              className="group flex items-center justify-between rounded-sm bg-neutral-950 border border-border px-2.5 py-1.5 text-xs">
+              className="group flex items-center justify-between rounded-sm bg-surface border border-border px-2.5 py-1.5 text-xs">
                 {event}
                 <button
                 type="button"

@@ -124,7 +124,7 @@ export default function TeamPage(){
                 </p>
 
                 <span
-                className="my-1 h-px bg-neutral-800 rounded-full w-full" />
+                className="my-1 h-px bg-surface-hover rounded-full w-full" />
 
                 {
                   team.integrants && team.integrants.length > 0 && team.integrants.map((int) =>
@@ -177,7 +177,7 @@ export default function TeamPage(){
                 </p>
 
                 <span
-                className="my-1 h-px bg-neutral-800 rounded-full w-full" />
+                className="my-1 h-px bg-surface-hover rounded-full w-full" />
 
                 {
                   team.tickets && team.tickets.length > 0 ?

@@ -2,11 +2,11 @@
 import Link from "next/link";
 
 //Hooks imports
-import { IconBrain, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboard, IconTicket, IconChecklist, IconUsers, IconArrowUpRight } from "@tabler/icons-react";
+import { IconBrain, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboard, IconTicket, IconChecklist, IconUsers, IconArrowUpRight, IconSitemap, IconBrandGithub, IconLock, IconBrandSlack } from "@tabler/icons-react";
 
 //Shared tile classes
 const tileClasses =
-  "group flex w-full flex-col items-start justify-start gap-3 rounded-lg border border-border bg-[#0a0a0a] p-6 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-[#111]";
+  "group flex w-full flex-col items-start justify-start gap-3 rounded-lg border border-border bg-surface p-6 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-surface-hover";
 
 export interface Capability {
   icon: React.ElementType;
@@ -63,6 +63,30 @@ export const capabilities: Capability[] = [
     title: "Team management",
     text: "Add members, assign roles and control permissions per project.",
     href: "/product",
+  },
+  {
+    icon: IconSitemap,
+    title: "Flowchart builder",
+    text: "Map a workflow with start, process, decision and end steps.",
+    href: "/product",
+  },
+  {
+    icon: IconBrandGithub,
+    title: "GitHub repositories",
+    text: "Connect a repository and read its issues from the project.",
+    href: "/pricing",
+  },
+  {
+    icon: IconLock,
+    title: "Private projects",
+    text: "Keep a project off public profiles and closed to new members.",
+    href: "/pricing",
+  },
+  {
+    icon: IconBrandSlack,
+    title: "Slack updates",
+    text: "Connect a channel and send a project update from settings.",
+    href: "/pricing",
   },
 ];
 

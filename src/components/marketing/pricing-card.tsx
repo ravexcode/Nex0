@@ -14,7 +14,7 @@ interface Props {
 export default function PricingCard(props: Props) {
   return (
     <article
-    className="flex h-auto min-h-120 w-90 max-w-full flex-col items-start justify-start gap-2 rounded-xl border border-border bg-[#0a0a0a] p-5 shadow-[0_1px_0_rgb(255_255_255_/_0.04),0_12px_32px_rgb(0_0_0_/_0.28)]">
+    className="flex h-auto min-h-120 w-90 max-w-full flex-col items-start justify-start gap-2 rounded-xl border border-border bg-surface p-5 shadow-[0_1px_0_rgb(255_255_255_/_0.04),0_12px_32px_rgb(0_0_0_/_0.28)]">
       <h2
       className="w-full text-start text-xl font-semibold tracking-tight text-text">
         {props.tier}
@@ -46,9 +46,9 @@ export default function PricingCard(props: Props) {
           onClick={props.action}
           disabled={props.loading}
           aria-busy={props.loading || undefined}
-          className="mt-2 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-[#ededed] p-2 text-sm font-medium text-[#0a0a0a] transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60">
+          className="mt-2 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-stone-100 p-2 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60">
             {props.loading && (
-              <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0a0a0a]/30 border-t-[#0a0a0a]" aria-hidden />
+              <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-background/30 border-t-[#010101]" aria-hidden />
             )}
             Get {props.tier}
           </button>

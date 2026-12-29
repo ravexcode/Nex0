@@ -103,7 +103,7 @@ export default function TicketPage(){
             setLoading(false);
           }}
           title="Edit your ticket"
-          bgColor="bg-neutral-950"
+          bgColor="bg-surface"
           actionIsDisabled={loading || !ticket.title || !ticket.message || !ticketPrev || (ticketPrev.title === ticket.title && ticketPrev.message === ticket.message && ticketPrev.importance === importance)}
           confirmMessage="Edit" >
 
@@ -122,7 +122,7 @@ export default function TicketPage(){
               )
             }}
             required
-            bgColor="bg-neutral-900" />
+            bgColor="bg-surface" />
 
             <CreatorInput
             value={ticket.message}
@@ -139,7 +139,7 @@ export default function TicketPage(){
               )
             }}
             required
-            bgColor="bg-neutral-900"
+            bgColor="bg-surface"
             type="textarea" />
 
             <OptionsInput
@@ -147,7 +147,7 @@ export default function TicketPage(){
             value={importance}
             options={IMPORTANCE_OPTIONS}
             onChange={setImportance}
-            bgColor="bg-neutral-900" />
+            bgColor="bg-surface" />
 
             <span className="block w-full h-6" />
 
@@ -164,7 +164,7 @@ export default function TicketPage(){
             {/* Back Button */}
             <Link
             href={`/projects/${params.id}/tickets`}
-            className="inline-flex items-center gap-2 mb-8 px-3 py-2 rounded-lg hover:bg-neutral-800 transition-colors duration-200">
+            className="inline-flex items-center gap-2 mb-8 px-3 py-2 rounded-lg hover:bg-surface-hover transition-colors duration-200">
               <IconArrowLeft
               size={15} />
               <span className="text-sm font-medium">
@@ -245,7 +245,7 @@ export default function TicketPage(){
             className="mb-2 text-lg font-medium tracking-wide px-2">
               Content
             </p>
-            <section className="rounded-md border border-border bg-neutral-950 p-3 z-5 duration-300 hover:border-neutral-600 cursor-default select-none">
+            <section className="rounded-md border border-border bg-surface p-3 z-5 duration-300 hover:border-neutral-600 cursor-default select-none">
               <ReactMarkdown
               content={ticket.message} />
             </section>

@@ -53,7 +53,7 @@ export default function OAuthCallback(){
       className="flex flex-col justify-center items-center min-h-130 animate-fade-in relative w-full overflow-hidden">
 
         <section
-        className="px-6 py-10 bg-neutral-950 shadow-xl shadow-blue-900/20 min-w-90 rounded-md flex flex-col justify-center items-center gap-2 border border-border text-center show-element text-zinc-50 z-2">
+        className="px-6 py-10 bg-surface shadow-xl shadow-blue-900/20 min-w-90 rounded-md flex flex-col justify-center items-center gap-2 border border-border text-center show-element text-zinc-50 z-2">
 
           <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-ultramarine-900/20">
             <div className="absolute inset-0 rounded-full bg-ultramarine-300/50 blur-xl animate-pulse" />

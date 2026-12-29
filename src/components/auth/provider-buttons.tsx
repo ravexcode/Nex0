@@ -26,7 +26,7 @@ export default function ProviderButton(props: {
       goToProviderAuth();
     }}
     disabled={props.toggled ? false : true}
-    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-[#111] py-2 text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60">
+    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-surface-hover py-2 text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60">
       {
         props.provider === "Github" ? (
           <IconBrandGithubFilled

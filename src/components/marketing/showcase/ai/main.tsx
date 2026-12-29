@@ -63,7 +63,7 @@ export default function AiShowcase() {
 
   return (
     <div
-    className="w-full aspect-video rounded-md border border-border bg-neutral-950 flex flex-col overflow-hidden">
+    className="w-full aspect-video rounded-md border border-border bg-surface flex flex-col overflow-hidden">
       <div
       className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p
@@ -94,7 +94,7 @@ export default function AiShowcase() {
                 {message.role === "user" ? "you" : "assistant"}
               </p>
               <div
-              className={"rounded-md px-3 py-2 text-sm " + (message.role === "user" ? "bg-main text-white" : "bg-neutral-800 text-text/90")}>
+              className={"rounded-md px-3 py-2 text-sm " + (message.role === "user" ? "bg-main text-white" : "bg-surface-hover text-text/90")}>
                 {message.content}
               </div>
             </div>
@@ -104,7 +104,7 @@ export default function AiShowcase() {
         {
           thinking && (
             <div
-            className="w-max max-w-80% self-start flex items-center gap-2 rounded-md bg-neutral-800 px-3 py-2 text-sm text-text/50">
+            className="w-max max-w-80% self-start flex items-center gap-2 rounded-md bg-surface-hover px-3 py-2 text-sm text-text/50">
               <span
               className="h-1.5 w-1.5 rounded-full bg-main animate-pulse" />
               Thinking...
@@ -122,7 +122,7 @@ export default function AiShowcase() {
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && send()}
         placeholder="Ask about your project..."
-        className="w-full rounded-sm bg-neutral-900 border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
+        className="w-full rounded-sm bg-surface border border-border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus:border-main" />
         <button
         type="button"
         onClick={send}

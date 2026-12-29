@@ -73,14 +73,14 @@ export default function ReactMarkdown(props: Props){
 
       code: (props) => (
         <code
-          className="bg-neutral-800 text-blue-400 px-1.5 py-0.5 rounded text-sm"
+          className="bg-surface-hover text-blue-400 px-1.5 py-0.5 rounded text-sm"
           {...props}
         />
       ),
 
       pre: (props) => (
         <pre
-          className="bg-neutral-900 border border-border rounded-lg p-4 overflow-x-auto"
+          className="bg-surface border border-border rounded-lg p-4 overflow-x-auto"
           {...props}
         />
       ),

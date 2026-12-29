@@ -12,7 +12,7 @@ export default function List(props: Props) {
 
   return (
     <section
-    className="min-w-90 bg-neutral-950 h-full border border-border flex flex-col">
+    className="min-w-90 bg-surface h-full border border-border flex flex-col">
       <header
       className="text-center w-full p-2 uppercase font-medium tracking-wide"
       style={{
@@ -33,7 +33,7 @@ export default function List(props: Props) {
 
       <main
       className={`p-2 flex flex-col gap-3 items-center justify-start flex-1 w-full transition-colors ${
-        isDraggingOver ? "bg-neutral-900" : ""
+        isDraggingOver ? "bg-surface" : ""
       }`}
       onDragOver={(e) => {
         e.preventDefault();

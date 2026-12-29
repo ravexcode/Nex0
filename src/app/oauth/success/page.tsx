@@ -18,7 +18,7 @@ export default function AuthSuccess(){
       <main className="flex flex-col justify-center items-center h-full py-20 relative">
 
         <section
-        className="z-2 flex w-full max-w-100 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-neutral-950 py-8 text-center animate-fade-in-up">
+        className="z-2 flex w-full max-w-100 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface py-8 text-center animate-fade-in-up">
           <IconMail
           size={40}
           stroke={2}

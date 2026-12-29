@@ -30,7 +30,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<UserData | null>(null);
 
   //Constraints
-  const cardClasses = "w-full rounded-md bg-neutral-950 border border-border p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
+  const cardClasses = "w-full rounded-md bg-surface border border-border p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
   
   //Gets user data
   useEffect(() => {
@@ -154,7 +154,7 @@ export default function ProfilePage() {
                   {
                     user.teams.map((team) => 
                       <div
-                      className="w-full rounded-md bg-neutral-900 flex flex-col gap-1 p-2"
+                      className="w-full rounded-md bg-surface flex flex-col gap-1 p-2"
                       key={team.team_id}>
                         <p className="text-lg font-medium tracking-wide"> {team.name} </p>
                         <p

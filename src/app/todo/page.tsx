@@ -348,7 +348,7 @@ export default function ToDoListPage() {
               </label>
               <input
               type="text"
-              className="w-full rounded-sm px-3 py-2 bg-neutral-800 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-3 text-text/80 border border-transparent focus:border-main duration-400"
+              className="w-full rounded-sm px-3 py-2 bg-surface-hover text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-3 text-text/80 border border-transparent focus:border-main duration-400"
               value={currentTag || ""}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 setCurrentTag(e.target.value)
@@ -377,7 +377,7 @@ export default function ToDoListPage() {
                 { tags && tags.length > 0 && tags.map((tag, index) => (
                   <div
                   key={index}
-                  className="w-max px-2 py-1 rounded-md bg-neutral-800 text-sm font-light cursor-default hover:bg-red-700 duration-400"
+                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-400"
                   onClick={() => { setTags(tags.toSpliced(index, 1)); }}>
                     {tag}
                   </div>
@@ -419,7 +419,7 @@ export default function ToDoListPage() {
               </label>
               <input
               type="text"
-              className="w-full rounded-sm px-3 py-2 bg-neutral-800 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-3 text-text/80 border border-transparent focus:border-main duration-400"
+              className="w-full rounded-sm px-3 py-2 bg-surface-hover text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-3 text-text/80 border border-transparent focus:border-main duration-400"
               value={listCurrentTag || ""}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                 setListCurrentTag(e.target.value)
@@ -448,7 +448,7 @@ export default function ToDoListPage() {
                 { listTags && listTags.length > 0 && listTags.map((tag, index) => (
                   <div
                   key={index}
-                  className="w-max px-2 py-1 rounded-md bg-neutral-800 text-sm font-light cursor-default hover:bg-red-700 duration-400"
+                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-400"
                   onClick={() => { setListTags(listTags.toSpliced(index, 1)); }}>
                     {tag}
                   </div>
@@ -468,7 +468,7 @@ export default function ToDoListPage() {
               e.preventDefault();
               e.nativeEvent.preventDefault();
             }}
-            className="rounded-md bg-neutral-950 border border-border p-5 w-120 flex flex-col items-center">
+            className="rounded-md bg-surface border border-border p-5 w-120 flex flex-col items-center">
               <p
               className="text-lg font-medium text-center">
                 Are you shure to you want to delete this list?
@@ -483,7 +483,7 @@ export default function ToDoListPage() {
                 <button
                 type="button"
                 onClick={toggleWarn}
-                className="border border-transparent p-2 rounded-sm duration-400 cursor-pointer hover:bg-neutral-800">
+                className="border border-transparent p-2 rounded-sm duration-400 cursor-pointer hover:bg-surface-hover">
                   Cancel
                 </button>
                 <button
@@ -509,7 +509,7 @@ export default function ToDoListPage() {
                 <div
                 className="my-5 flex w-full items-center justify-end">
                   <span
-                  className="cursor-default rounded-md border border-border bg-[#111] px-3 py-1 text-sm text-text">
+                  className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
                     { user.plan }
                   </span>
                 </div>
@@ -575,7 +575,7 @@ export default function ToDoListPage() {
                     user.to_do_list.map((list, index) => (
                       <section
                       key={index}
-                      className="group relative w-full flex flex-col rounded-xl border border-border cursor-pointer duration-500 hover:border-main hover:-translate-y-1 bg-neutral-950 p-5"
+                      className="group relative w-full flex flex-col rounded-xl border border-border cursor-pointer duration-500 hover:border-main hover:-translate-y-1 bg-surface p-5"
                       onContextMenu={(e) => {
                         e.preventDefault();
                         e.nativeEvent.stopImmediatePropagation();
@@ -593,7 +593,7 @@ export default function ToDoListPage() {
                           </h3>
                           
                           <button 
-                            className="flex h-8 w-8 -mr-2 -mt-2 items-center justify-center rounded-full text-text hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
+                            className="flex h-8 w-8 -mr-2 -mt-2 items-center justify-center rounded-full text-text hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                             onClick={(e) => {
                               e.nativeEvent.stopImmediatePropagation(); 
                               e.stopPropagation();
@@ -606,7 +606,7 @@ export default function ToDoListPage() {
                           </button>
 
                           { openMenuIndex === index && (
-                            <div className="absolute right-2 top-10 z-20 w-36 overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900 shadow-xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
+                            <div className="absolute right-2 top-10 z-20 w-36 overflow-hidden rounded-lg border border-border bg-surface shadow-xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
                               <button
                               onClick={(e) => {
                                 e.nativeEvent.stopImmediatePropagation(); 
@@ -666,22 +666,22 @@ export default function ToDoListPage() {
                         {/* Ghost card */}
 
                         <section
-                        className="rounded-xl bg-neutral-950 p-4 flex flex-col items-start justify-center gap-3 w-120 cursor-default select-none">
+                        className="rounded-xl bg-surface p-4 flex flex-col items-start justify-center gap-3 w-120 cursor-default select-none">
                           <p
-                          className="text-transparent bg-neutral-900 p-1 rounded-md text-sm">
+                          className="text-transparent bg-surface p-1 rounded-md text-sm">
                             Lorem, ipsum dolor sit amet
                           </p>
                           <p
-                          className="text-transparent bg-neutral-900 p-1 rounded-md text-sm">
+                          className="text-transparent bg-surface p-1 rounded-md text-sm">
                             Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum, sit totam placeat asperiores pariatur consequuntur? Quae voluptatum vitae provident quibusdam totam eos temporibus facilis similique! Nam nobis illum dolores nihil?
                           </p>
                           
                           <div
                           className="flex gap-2">
-                            <span className="text-transparent rounded-full text-sm bg-neutral-900 p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-neutral-900 p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-neutral-900 p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-neutral-900 p-1"> Lorem ipsum </span>
+                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
+                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
+                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
+                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
                           </div>
                         </section>
 

@@ -31,7 +31,7 @@ export function saveSession(token: string) {
     `token=${encodeURIComponent(token)}`,
     `Expires=${expires.toUTCString()}`,
     "Path=/",
-    "Secure",
+    ...(window.location.protocol === "https:" ? ["Secure"] : []),
     "SameSite=Lax"
   ].join("; ");
 

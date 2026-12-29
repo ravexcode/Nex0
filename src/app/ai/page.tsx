@@ -63,7 +63,7 @@ function ModeToggle({
         onClick={() => onChange(false)}
         className={
           "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (!buildMode ? "bg-main text-white" : "hover:bg-neutral-800")
+          (!buildMode ? "bg-main text-white" : "hover:bg-surface-hover")
         }>
         <IconMessage size={14} />
         Chat
@@ -73,7 +73,7 @@ function ModeToggle({
         onClick={() => onChange(true)}
         className={
           "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (buildMode ? "bg-main text-white" : "hover:bg-neutral-800")
+          (buildMode ? "bg-main text-white" : "hover:bg-surface-hover")
         }>
         <IconBuildingSkyscraper size={14} />
         Build
@@ -526,7 +526,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isSending && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-neutral-900 border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
                     Thinking...
                   </div>
                 </div>
@@ -534,7 +534,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isBuilding && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-neutral-900 border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
                     Building project...
                   </div>
                 </div>
@@ -554,7 +554,7 @@ export default function AiPage({ initialSession }: Props) {
               </div>
             )}
 
-            <section className="w-full mt-auto p-3 px-5 rounded-xl border border-border bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
+            <section className="w-full mt-auto p-3 px-5 rounded-xl border border-border bg-surface flex flex-col gap-2 animate-fade-in-up">
               <div className="w-full flex items-center gap-3">
                 <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
                 {buildMode && (
@@ -605,7 +605,7 @@ export default function AiPage({ initialSession }: Props) {
               </div>
             </section>
 
-            <section className="w-full p-3 px-5 rounded-xl border border-border bg-neutral-950 flex flex-col gap-2 animate-fade-in-up">
+            <section className="w-full p-3 px-5 rounded-xl border border-border bg-surface flex flex-col gap-2 animate-fade-in-up">
               <div className="w-full flex items-center gap-3">
                 <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
                 {buildMode && (
@@ -657,7 +657,7 @@ export default function AiPage({ initialSession }: Props) {
                     <button
                       type="button"
                       onClick={() => setShowModelPicker((p) => !p)}
-                      className="flex items-center gap-1.5 cursor-pointer transition duration-200 py-1.5 px-4 rounded-sm hover:bg-neutral-800">
+                      className="flex items-center gap-1.5 cursor-pointer transition duration-200 py-1.5 px-4 rounded-sm hover:bg-surface-hover">
                       <span>
                         {selectedModel
                           ? selectedModel.displayName
@@ -667,7 +667,7 @@ export default function AiPage({ initialSession }: Props) {
                     </button>
 
                     {showModelPicker && (
-                      <div className="absolute bottom-full left-0 mb-1 rounded-md border border-border bg-neutral-900 text-sm flex flex-col w-72 max-h-60 overflow-y-auto z-20">
+                      <div className="absolute bottom-full left-0 mb-1 rounded-md border border-border bg-surface text-sm flex flex-col w-72 max-h-60 overflow-y-auto z-20">
                         {flatModels.map((m) => (
                           <button
                             key={m.displayName}
@@ -679,8 +679,8 @@ export default function AiPage({ initialSession }: Props) {
                             className={
                               "w-full text-left px-3 py-2 duration-200 flex items-center justify-between " +
                               (selectedModel?.displayName === m.displayName
-                                ? "bg-neutral-800 text-main"
-                                : "hover:bg-neutral-800")
+                                ? "bg-surface-hover text-main"
+                                : "hover:bg-surface-hover")
                             }>
                             <span className="truncate">{m.displayName}</span>
                             {selectedModel?.displayName === m.displayName && (
@@ -694,7 +694,7 @@ export default function AiPage({ initialSession }: Props) {
                 ) : (
                   <Link
                     href="/ai/providers"
-                    className="flex items-center gap-1.5 cursor-pointer hover:text-main transition duration-200 px-1 py-0.5 rounded-sm hover:bg-neutral-800">
+                    className="flex items-center gap-1.5 cursor-pointer hover:text-main transition duration-200 px-1 py-0.5 rounded-sm hover:bg-surface-hover">
                     <IconCloudCog size={15} />
                     <span>Connect a provider</span>
                   </Link>
@@ -702,7 +702,7 @@ export default function AiPage({ initialSession }: Props) {
 
                 <Link
                   href="/ai/providers"
-                  className="text-neutral-500 hover:text-neutral-300 transition duration-200 px-1 py-0.5 rounded-sm hover:bg-neutral-800">
+                  className="text-neutral-500 hover:text-neutral-300 transition duration-200 px-1 py-0.5 rounded-sm hover:bg-surface-hover">
                   Providers
                 </Link>
               </div>

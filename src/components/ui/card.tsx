@@ -4,7 +4,7 @@ export default function Card(props: {
 }) {
   return (
     <section
-    className="flex w-full max-w-5xl flex-col items-start justify-center gap-1 rounded-xl border border-border bg-[#0a0a0a] px-6 py-4 text-start">
+    className="flex w-full max-w-5xl flex-col items-start justify-center gap-1 rounded-xl border border-border bg-surface px-6 py-4 text-start">
       <h2
       className="w-full text-lg font-medium text-text">
         {props.title}

@@ -11,7 +11,7 @@ interface Props {
 export default function ProjectCard(props : Props) {
   return (
     <article
-    className="group relative flex h-full w-full flex-col rounded-lg border border-border bg-[#0a0a0a] p-5 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-[#111]">
+    className="group relative flex h-full w-full flex-col rounded-lg border border-border bg-surface p-5 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-surface-hover">
       <button
       type="button"
       onClick={() => {

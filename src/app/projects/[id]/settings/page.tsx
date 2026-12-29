@@ -38,6 +38,7 @@ import {
 } from "@tabler/icons-react";
 import MainButton from "@/components/ui/buttons/main";
 import HazardButton from "@/components/ui/buttons/hazard";
+import SlackSettings from "@/components/project/slack-settings";
 
 export default function SettingsPage(){
   //Next setup
@@ -112,7 +113,7 @@ export default function SettingsPage(){
           onClick={() => toggleOverlay(warnCard)}>
 
             <section
-            className="p-3 rounded-md border border-border bg-neutral-900 w-120 text-center flex flex-col gap-4 items-center justify-center"
+            className="p-3 rounded-md border border-border bg-surface w-120 text-center flex flex-col gap-4 items-center justify-center"
             onClick={(e) => {
               e.stopPropagation();
               e.nativeEvent.stopPropagation();
@@ -136,7 +137,7 @@ export default function SettingsPage(){
                   value={confirmationText}
                   onChange={(e) => setConfirmationText(e.target.value)}
                   placeholder="Set your confimation text"
-                  className="w-full p-2 rounded-md bg-neutral-900 border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main" />
+                  className="w-full p-2 rounded-md bg-surface border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main" />
                 </div>
               }
 
@@ -152,7 +153,7 @@ export default function SettingsPage(){
               className="mt-2 grid grid-cols-2 items-center justify-center gap-3 w-full">
                 <button
                 type="button"
-                className="h-full rounded-md bg-neutral-800 duration-500 hover:bg-neutral-950 cursor-pointer text-sm"
+                className="h-full rounded-md bg-surface-hover duration-500 hover:bg-surface cursor-pointer text-sm"
                 onClick={() => toggleOverlay(warnCard)}>
                   Cancel
                 </button>
@@ -206,7 +207,7 @@ export default function SettingsPage(){
                 )
               }}
               type="text"
-              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main bg-neutral-950 rounded-sm p-3 duration-300 border border-border focus:border-main w-full"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main bg-surface rounded-sm p-3 duration-300 border border-border focus:border-main w-full"
               placeholder="e.g. Project apollo" />
             </div>
 
@@ -226,7 +227,7 @@ export default function SettingsPage(){
                   } : team
                 )
               }}
-              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main bg-neutral-950 rounded-sm p-3 duration-300 border border-border focus:border-main w-full min-h-30 h-30 max-h-100"
+              className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main bg-surface rounded-sm p-3 duration-300 border border-border focus:border-main w-full min-h-30 h-30 max-h-100"
               placeholder="e.g. Project apollo" />
             </div>
 
@@ -246,7 +247,7 @@ export default function SettingsPage(){
 
                   setIsStatusOpen(!isStatusOpen);
                 }}
-                className="w-full flex items-center justify-between bg-neutral-950 rounded-sm p-2 text-text/80 hover:bg-neutral-800 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200" >
+                className="w-full flex items-center justify-between bg-surface rounded-sm p-2 text-text/80 hover:bg-surface-hover transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200" >
                   <div className="flex items-center gap-3">
                     <span className={`w-2 h-2 rounded-full ${
                       STATUS_OPTIONS.find(opt => opt.value === team.status)?.color || "bg-zinc-500"
@@ -261,7 +262,7 @@ export default function SettingsPage(){
               {isStatusOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setIsStatusOpen(false)} />
-                  <div className="absolute top-[calc(100%+4px)] left-0 w-full bg-neutral-950 border border-border rounded-md shadow-xl overflow-hidden z-20 animate-in fade-in zoom-in-95 duration-200">
+                  <div className="absolute top-[calc(100%+4px)] left-0 w-full bg-surface border border-border rounded-md shadow-xl overflow-hidden z-20 animate-in fade-in zoom-in-95 duration-200">
                     <div className="p-1">
                       {STATUS_OPTIONS.map((option) => (
                         <button
@@ -278,8 +279,8 @@ export default function SettingsPage(){
                           }}
                           className={`w-full flex items-center gap-3 px-3 py-2 rounded-sm text-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] ${
                             team.status === option.value
-                            ? 'bg-neutral-800 text-white'
-                            : 'text-text/60 hover:bg-neutral-800/50 hover:text-text/90'
+                            ? 'bg-surface-hover text-white'
+                            : 'text-text/60 hover:bg-surface-hover/50 hover:text-text/90'
                           }`}
                         >
                           <span className={`w-2 h-2 rounded-full ${option.color}`} />
@@ -316,14 +317,14 @@ export default function SettingsPage(){
                   return;
                 }}
                 type="text"
-                className="w-full px-3 py-2 pr-10 rounded-sm bg-neutral-950 border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main"
+                className="w-full px-3 py-2 pr-10 rounded-sm bg-surface border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main"
                 placeholder="e.g. NextJS, TypeScript, NodeJS" />
 
                 <div
                 className="flex gap-1 absolute right-2 top-1/2 -translate-y-1/2 w-max items-center justify-end">
                   <IconSpace
                   size={20}
-                  className="rounded-md p-1 bg-zinc-800 h-6 w-6 text-neutral-500" />
+                  className="rounded-md p-1 bg-stone-800 h-6 w-6 text-neutral-500" />
                 </div>
               </div>
 
@@ -353,6 +354,33 @@ export default function SettingsPage(){
               Apply changes
             </MainButton>
           </form>
+
+          <section className="flex w-full max-w-200 flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+            <h2 className="text-lg font-medium">Privacy</h2>
+            <p className="text-sm text-text-secondary">
+              Private projects stay off public profiles and do not accept new members. Pro and Enterprise.
+            </p>
+            <button
+              type="button"
+              className="min-h-10 w-max rounded-md border border-border px-3 text-sm hover:bg-surface-hover"
+              onClick={async () => {
+                const token = (await import("@/services/session.service")).getSessionStr();
+                if (!token || !team) return;
+                const { setProjectPrivacyRequest } = await import("@/client/features");
+                const response = await setProjectPrivacyRequest(token, Number(params.id), !team.is_private);
+                if (response.status >= 400) return;
+                setTeam({ ...team, is_private: !team.is_private });
+              }}>
+              {team.is_private ? "Make project visible" : "Make project private"}
+            </button>
+            <p className="text-sm text-text-secondary">{team.is_private ? "This project is private." : "This project is visible on member profiles."}</p>
+          </section>
+
+          <section className="flex w-full max-w-200 flex-col gap-3 rounded-lg border border-border bg-surface p-4">
+            <h2 className="text-lg font-medium">Slack</h2>
+            <p className="text-sm text-text-secondary">Enterprise. Connect a channel and send a project update.</p>
+            <SlackSettings teamId={Number(params.id)} />
+          </section>
 
           <div
           className="flex gap-2 justify-center items-center w-full max-w-250">
