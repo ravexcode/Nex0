@@ -54,7 +54,15 @@ export default function FlowchartPage() {
         setStatus(response.data.message || "Could not load the flowchart");
         return;
       }
-      setNodes(response.data.flowchart?.nodes ?? []);
+      setNodes((response.data.flowchart?.nodes ?? []).map((node: { style?: Record<string, string> }) => ({
+        ...node,
+        style: {
+          ...(node.style ?? {}),
+          background: "#0c0b0a",
+          color: "#f5f5f4",
+          border: "1px solid #3a3633",
+        },
+      })));
       setEdges(response.data.flowchart?.edges ?? []);
       setStatus("Drag nodes, connect them, then save.");
     }
@@ -76,9 +84,9 @@ export default function FlowchartPage() {
         position: { x: 80 + current.length * 36, y: 80 + current.length * 28 },
         data: { label: `${kind}: ${label.trim() || kind}` },
         style: {
-          background: "#1c1917",
+          background: "#0c0b0a",
           color: "#f5f5f4",
-          border: "1px solid #44403c",
+          border: "1px solid #3a3633",
           borderRadius: 8,
           padding: 8,
           minWidth: 140,
@@ -141,7 +149,7 @@ export default function FlowchartPage() {
             onConnect={onConnect}
             fitView
             colorMode="dark">
-            <Background color="#44403c" gap={20} />
+            <Background color="#3a3633" gap={20} />
             <Controls />
           </ReactFlow>
         </div>

@@ -1,6 +1,6 @@
 * {
   scrollbar-width: thin;
-  scrollbar-color: #78716c #010101;
+  scrollbar-color: #5c5854 #010101;
 }
 
 *::-webkit-scrollbar {
@@ -13,7 +13,7 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #78716c;
+  background: #5c5854;
   border: 2px solid #010101;
   border-radius: 999px;
 }

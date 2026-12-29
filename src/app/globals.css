@@ -7,22 +7,22 @@
   --color-sidebar: #010101;
   --color-sidebar-hover: #121110;
   --color-sidebar-active: #1a1816;
-  --color-surface: #1c1917;
-  --color-surface-hover: #292524;
-  --color-surface-active: #44403c;
+  --color-surface: #0c0b0a;
+  --color-surface-hover: #161412;
+  --color-surface-active: #221f1c;
   --color-text: #f5f5f4;
   --color-text-secondary: #a8a29e;
-  --color-border: #44403c;
-  --color-border-hover: #78716c;
+  --color-border: #3a3633;
+  --color-border-hover: #5c5854;
   --color-stone-100: #f5f5f4;
   --color-stone-200: #e7e5e4;
   --color-stone-300: #d6d3d1;
   --color-stone-400: #a8a29e;
-  --color-stone-500: #78716c;
-  --color-stone-600: #57534e;
-  --color-stone-700: #44403c;
-  --color-stone-800: #292524;
-  --color-stone-900: #1c1917;
+  --color-stone-500: #5c5854;
+  --color-stone-600: #45413e;
+  --color-stone-700: #3a3633;
+  --color-stone-800: #161412;
+  --color-stone-900: #0c0b0a;
   --color-main: #0070f3;
   --color-main-hover: #0060df;
   --color-focus: #0070f3;
@@ -136,7 +136,7 @@ textarea {
 }
 
 select {
-  background-color: #1c1917;
+  background-color: #0c0b0a;
   color: #f5f5f4;
 }
 
