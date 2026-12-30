@@ -5,6 +5,7 @@ import Image from "next/image";
 import { memo, useState, useEffect } from "react";
 
 import SidebarProfile from "@/components/layouts/sidebar-profile";
+import { rememberSidebarUser } from "@/components/layouts/sidebar-cache";
 import type { UserData } from "@/types/user.types";
 
 import { PanelLeftCloseIcon, PanelLeftOpenIcon, ZapIcon } from "lucide-react";
@@ -40,6 +41,10 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     if (typeof window === "undefined") return false;
     return window.matchMedia("(min-width: 768px)").matches;
   });
+
+  useEffect(() => {
+    rememberSidebarUser(user);
+  }, [user]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 768px)");

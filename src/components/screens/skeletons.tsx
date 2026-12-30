@@ -3,14 +3,23 @@
 /**
  * Page-shaped loading skeletons. Each keeps the app shell (sidebar + framed main)
  * so client data loads and route chunk loads don't flash to a blank dark screen.
+ * Once a page has rendered the real sidebar, later skeletons reuse it (see
+ * layouts/sidebar-cache), so a tab switch only skeletons the tab content.
+ * Placeholders are sample components (cards, inputs, buttons, nodes with ghost
+ * text), not bare grey blocks.
  * They also surface account load errors, like the old LoadingScreen did.
  */
 
 import Image from "next/image";
+import { useParams } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import Sidebar from "@/components/dashboard/sidebar";
+import TeamSidebar from "@/components/dashboard/team-sidebar";
+import { getServerSidebarCache, getSidebarCache, subscribeSidebarCache } from "@/components/layouts/sidebar-cache";
+
 import { LoadErrorScreen, useUserLoadError } from "@/components/screens/loading-screen";
-import { Skeleton, SkeletonCard, SkeletonCircle, SkeletonLines, SkeletonText } from "@/components/ui/skeleton";
+import { GhostAvatar, GhostButton, GhostChip, GhostInput, Skeleton, SkeletonCard, SkeletonCircle, SkeletonLines, SkeletonText } from "@/components/ui/skeleton";
 
 /* ---------------------------------------------------------------- shell */
 
@@ -40,7 +49,8 @@ function LoadingStatus({ label }: { label: string }) {
   return <p role="status" className="sr-only">{message}</p>;
 }
 
-type SidebarVariant = "personal" | "project";
+/** "skeleton" always draws the placeholder (pages whose sidebar isn't the app one, like AI chat). */
+type SidebarVariant = "personal" | "project" | "skeleton";
 
 function SidebarItemSkeleton({ expanded, width }: { expanded: boolean; width: string }) {
   return (
@@ -65,7 +75,7 @@ function SidebarSectionSkeleton({ expanded }: { expanded: boolean }) {
 }
 
 /** Mirrors components/layouts/sidebar.tsx so the swap to the real sidebar doesn't shift. */
-export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVariant }) {
+export function SidebarSkeleton({ variant = "personal" }: { variant?: "personal" | "project" }) {
   const expanded = useSidebarExpanded();
   const widths = ["58%", "64%", "52%", "46%", "70%", "40%", "62%", "56%", "48%"];
 
@@ -102,7 +112,7 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
 
       <div className="flex shrink-0 flex-row items-center gap-1 px-2 md:mt-3 md:flex-col md:items-stretch md:px-0">
         <span className={"flex min-h-9 w-full items-center gap-2 rounded-md px-2 " + (expanded ? "" : "md:justify-center")}>
-          <SkeletonCircle className="size-6" />
+          <GhostAvatar className="size-6" />
           {expanded && (
             <span className="flex min-w-0 flex-1 flex-col gap-1.5">
               <Skeleton className="h-2.5 w-24 rounded-full" />
@@ -113,6 +123,18 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
       </div>
     </aside>
   );
+}
+
+/** The real sidebar when this session already rendered it for the same user/project; else the placeholder. */
+function ShellSidebar({ variant }: { variant: SidebarVariant }) {
+  const { user, team } = useSyncExternalStore(subscribeSidebarCache, getSidebarCache, getServerSidebarCache);
+  const params = useParams<{ id?: string }>();
+
+  if (variant === "personal" && user) return <Sidebar user={user} />;
+  if (variant === "project" && user && team && params?.id !== undefined && String(team.project_id) === String(params.id)) {
+    return <TeamSidebar user={user} team={team} />;
+  }
+  return <SidebarSkeleton variant={variant === "project" ? "project" : "personal"} />;
 }
 
 /*
@@ -177,7 +199,7 @@ export function AppShellSkeleton({ label = "Loading", sidebar = "personal", main
   const shell = (
     <>
       <LoadingStatus label={label} />
-      <SidebarSkeleton variant={sidebar} />
+      <ShellSidebar variant={sidebar} />
       {framed ? (
         <main id="content" aria-busy="true" className={mainClassName}>
           {content}
@@ -199,7 +221,7 @@ function TopBarSkeleton({ action = true }: { action?: boolean }) {
   return (
     <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border px-4 md:px-6">
       <Skeleton className="h-3 w-24 rounded-full" />
-      {action && <Skeleton className="h-8 w-28" />}
+      {action && <GhostButton primary icon className="h-8 w-28" />}
     </div>
   );
 }
@@ -207,7 +229,7 @@ function TopBarSkeleton({ action = true }: { action?: boolean }) {
 function PageHeadingSkeleton({ className = "" }: { className?: string }) {
   return (
     <div className={"flex flex-col gap-2 " + className}>
-      <Skeleton className="h-7 w-64 max-w-full" />
+      <SkeletonText className="text-2xl" width="16rem" />
       <Skeleton className="h-3 w-80 max-w-full rounded-full" />
     </div>
   );
@@ -247,15 +269,36 @@ function CardGridSkeleton({ count = 6, className = "grid-cols-1 md:grid-cols-2 x
         <SkeletonCard key={index} className="flex flex-col gap-3 p-4">
           <div className="flex items-center justify-between">
             <Skeleton className="h-4 w-1/2 rounded-full" />
-            <Skeleton className="h-5 w-14 rounded-full" />
+            <GhostChip className="w-14" tone="main" />
           </div>
           <SkeletonLines lines={2} className="text-sm" />
           <div className="mt-1 flex gap-2">
-            <Skeleton className="h-5 w-12 rounded-full" />
-            <Skeleton className="h-5 w-16 rounded-full" />
+            <GhostChip className="w-12" />
+            <GhostChip className="w-16" />
           </div>
         </SkeletonCard>
       ))}
+    </div>
+  );
+}
+
+/** A diagram node: header strip plus field rows, like an ERD table / flowchart block. */
+function NodeSkeleton({ className = "", rows = 3 }: { className?: string; rows?: number }) {
+  const widths = ["70%", "55%", "62%", "48%"];
+  return (
+    <div className={"absolute overflow-hidden rounded-lg border border-border bg-surface shadow-card " + className}>
+      <div className="flex h-8 items-center gap-2 border-b border-border bg-main/15 px-3">
+        <Skeleton className="size-3 rounded" />
+        <Skeleton className="h-2 w-1/2 rounded-full" />
+      </div>
+      <div className="flex flex-col gap-2.5 p-3">
+        {Array.from({ length: rows }, (_, index) => (
+          <span key={index} className="flex items-center justify-between gap-3">
+            <Skeleton className="h-2 rounded-full" style={{ width: widths[index % widths.length] }} />
+            <Skeleton className="h-2 w-8 rounded-full" />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -268,7 +311,7 @@ export function DashboardSkeleton() {
       <TopBarSkeleton />
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 md:px-6">
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-7 w-56" />
+          <SkeletonText className="text-2xl" width="14rem" />
           <Skeleton className="h-3 w-72 max-w-full rounded-full" />
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -276,9 +319,9 @@ export function DashboardSkeleton() {
             <SkeletonCard key={index} className="flex items-center justify-between p-4">
               <span className="flex flex-col gap-2">
                 <Skeleton className="h-2.5 w-16 rounded-full" />
-                <Skeleton className="h-6 w-10" />
+                <SkeletonText className="text-2xl" width="2.5rem" />
               </span>
-              <Skeleton className="size-9 rounded-lg" />
+              <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-hover"><Skeleton className="size-4 rounded" /></span>
             </SkeletonCard>
           ))}
         </div>
@@ -300,12 +343,12 @@ export function ProjectOverviewSkeleton() {
     <AppShellSkeleton label="Loading project" sidebar="project">
       <div className="flex flex-1 flex-col gap-5 overflow-hidden px-4 py-5 md:px-10">
         <div className="flex flex-col gap-3 py-2">
-          <Skeleton className="h-9 w-72 max-w-full md:h-12" />
+          <SkeletonText className="text-3xl md:text-5xl" width="18rem" />
           <Skeleton className="h-3 w-96 max-w-full rounded-full" />
           <div className="mt-3 flex gap-2">
-            <Skeleton className="h-7 w-16 rounded-full" />
-            <Skeleton className="h-7 w-20 rounded-full" />
-            <Skeleton className="h-7 w-14 rounded-full" />
+            <GhostChip className="h-7 w-16" tone="main" />
+            <GhostChip className="h-7 w-20" tone="main" />
+            <GhostChip className="h-7 w-14" tone="main" />
           </div>
           <Skeleton className="h-2.5 w-28 rounded-full" />
         </div>
@@ -322,8 +365,8 @@ export function TicketsSkeleton() {
   return (
     <AppShellSkeleton label="Loading tickets" sidebar="project" framed={false}>
       <div className="flex items-center justify-between px-8 py-4">
-        <Skeleton className="h-6 w-48" />
-        <Skeleton className="h-9 w-35" />
+        <SkeletonText className="text-xl" width="12rem" />
+        <GhostButton primary icon className="h-9 w-35" />
       </div>
       <div className="flex-1 overflow-hidden p-10 pt-4">
         <CardGridSkeleton count={6} className="grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3" />
@@ -336,15 +379,15 @@ export function KanbanSkeleton() {
   return (
     <AppShellSkeleton label="Loading board" sidebar="project" mainClassName="flex h-dvh min-w-0 flex-col overflow-hidden">
       <div className="flex items-center justify-between gap-4 border-b border-border p-4">
-        <Skeleton className="h-7 w-56" />
-        <Skeleton className="h-9 w-28" />
+        <SkeletonText className="text-2xl" width="14rem" />
+        <GhostButton primary icon className="h-9 w-28" />
       </div>
       <div className="flex min-h-0 flex-1 gap-4 overflow-hidden p-4">
         {[3, 2, 4, 1].map((cards, column) => (
           <SkeletonCard key={column} className="flex w-72 shrink-0 flex-col gap-3 p-3">
             <div className="flex items-center justify-between">
               <Skeleton className="h-3 w-20 rounded-full" />
-              <Skeleton className="h-5 w-6 rounded" />
+              <span className="flex h-5 w-6 items-center justify-center rounded border border-border text-[10px] text-text-tertiary">{cards}</span>
             </div>
             {Array.from({ length: cards }, (_, index) => (
               <div key={index} className="flex flex-col gap-2 rounded-lg border border-border bg-background-secondary p-3">
@@ -369,22 +412,22 @@ export function CalendarSkeleton() {
     <div className="app-shell h-screen bg-background text-text">
       <LoadingStatus label="Loading calendar" />
       <aside aria-hidden inert className={contentClass + " flex h-full w-80 shrink-0 flex-col gap-4 border-r border-border bg-sidebar p-4"}>
-        <Skeleton className="h-7 w-20" />
-        <Skeleton className="h-7 w-40" />
-        <Skeleton className="h-9 w-full" />
+        <SkeletonText className="text-xl" width="5rem" />
+        <SkeletonText className="text-xl" width="10rem" />
+        <GhostButton primary icon className="h-9 w-full" />
         <div className="mt-4 flex items-center justify-between">
           <Skeleton className="h-4 w-28 rounded-full" />
-          <Skeleton className="h-7 w-16" />
+          <GhostButton className="h-7 w-16" />
         </div>
         <div className="grid grid-cols-7 gap-1.5">
           {Array.from({ length: 35 }, (_, index) => (
-            <Skeleton key={index} className="aspect-square w-full rounded" />
+            <span key={index} className="flex aspect-square w-full items-center justify-center rounded text-[10px] text-text-tertiary">{(index % 31) + 1}</span>
           ))}
         </div>
       </aside>
       <main id="content" aria-busy="true" className="flex h-full w-full flex-col overflow-hidden">
         <div aria-hidden inert className={contentClass + " flex flex-col gap-4 p-5 px-10"}>
-          <Skeleton className="h-7 w-48" />
+          <SkeletonText className="text-2xl" width="12rem" />
           {[0, 1, 2].map((index) => (
             <SkeletonCard key={index} className="flex flex-col gap-2 p-4">
               <Skeleton className="h-4 w-1/3 rounded-full" />
@@ -405,12 +448,12 @@ export function MembersSkeleton() {
         <SkeletonCard className="flex flex-col divide-y divide-border">
           {Array.from({ length: 6 }, (_, index) => (
             <div key={index} className="flex items-center gap-3 px-4 py-3">
-              <SkeletonCircle className="size-8" />
+              <GhostAvatar className="size-8" />
               <span className="flex flex-1 flex-col gap-1.5">
                 <Skeleton className="h-3 w-32 rounded-full" />
                 <Skeleton className="h-2.5 w-48 max-w-full rounded-full" />
               </span>
-              <Skeleton className="h-7 w-20" />
+              <GhostButton className="h-7 w-20" />
             </div>
           ))}
         </SkeletonCard>
@@ -425,7 +468,7 @@ export function SettingsSkeleton({ sidebar = "personal" }: { sidebar?: SidebarVa
     <AppShellSkeleton label="Loading settings" sidebar={sidebar} mainClassName="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-hidden md:h-dvh">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row md:items-start md:gap-10 md:px-8 md:py-8">
         <div className="flex flex-col md:w-52 md:shrink-0">
-          <Skeleton className="h-6 w-28" />
+          <SkeletonText className="text-xl" width="7rem" />
           <Skeleton className="mt-2 h-3 w-48 rounded-full" />
           <div className="mt-4 flex gap-1 md:mt-6 md:flex-col">
             {[88, 64, 76, 56, 70].map((width, index) => (
@@ -446,7 +489,7 @@ export function SettingsSkeleton({ sidebar = "personal" }: { sidebar?: SidebarVa
                 <Skeleton className="h-3 w-28 rounded-full" />
                 <Skeleton className="h-3 w-52 rounded-full" />
               </span>
-              <Skeleton className="h-10 w-full md:w-72" />
+              <GhostInput className="h-10 w-full md:w-72" />
             </div>
           ))}
         </SkeletonCard>
@@ -465,19 +508,19 @@ export function CanvasSkeleton({
     <AppShellSkeleton label={label} sidebar="project" framed={framed}>
       {toolbar && <div className="flex flex-col gap-3 border-b border-border px-4 py-3">
         <span className="flex flex-col gap-2">
-          <Skeleton className="h-5 w-32" />
+          <SkeletonText className="text-lg" width="8rem" />
           <Skeleton className="h-3 w-24 rounded-full" />
         </span>
         <div className="flex gap-3">
-          <Skeleton className="h-10 w-32" />
-          <Skeleton className="h-10 w-44" />
-          <Skeleton className="h-10 w-24" />
+          <GhostInput className="h-10 w-32" />
+          <GhostInput className="h-10 w-44" />
+          <GhostButton primary icon className="h-10 w-24" />
         </div>
       </div>}
       <div className="dotted-background relative flex-1">
-        <Skeleton className="absolute left-[12%] top-[18%] h-28 w-48 rounded-lg" />
-        <Skeleton className="absolute left-[44%] top-[34%] h-36 w-52 rounded-lg" />
-        <Skeleton className="absolute left-[22%] top-[60%] h-24 w-44 rounded-lg" />
+        <NodeSkeleton className="left-[12%] top-[18%] w-48" rows={3} />
+        <NodeSkeleton className="left-[44%] top-[34%] w-52" rows={4} />
+        <NodeSkeleton className="left-[22%] top-[60%] w-44" rows={2} />
       </div>
     </AppShellSkeleton>
   );
@@ -489,9 +532,9 @@ export function GithubSkeleton() {
       <div className="flex flex-col gap-4">
         <PageHeadingSkeleton />
         <SkeletonCard className="flex flex-col gap-3 p-4 shadow-none sm:flex-row sm:items-end">
-          <Skeleton className="h-10 flex-1" />
-          <Skeleton className="h-10 flex-1" />
-          <Skeleton className="h-10 w-24" />
+          <GhostInput className="h-10 flex-1" />
+          <GhostInput className="h-10 flex-1" />
+          <GhostButton primary className="h-10 w-24" />
         </SkeletonCard>
         <PanelSkeleton rows={5} />
       </div>
@@ -503,13 +546,13 @@ function ProfileBody() {
   return (
     <div className="mx-auto flex w-full max-w-250 flex-col gap-3 p-2">
       <SkeletonCard className="flex flex-col gap-4 p-6 md:flex-row md:items-center">
-        <SkeletonCircle className="size-20" />
+        <GhostAvatar className="size-20" />
         <span className="flex flex-1 flex-col gap-2">
-          <Skeleton className="h-6 w-48" />
+          <SkeletonText className="text-xl" width="12rem" />
           <Skeleton className="h-3 w-64 max-w-full rounded-full" />
           <div className="mt-2 flex gap-2">
-            <Skeleton className="h-6 w-16 rounded-full" />
-            <Skeleton className="h-6 w-20 rounded-full" />
+            <GhostChip className="w-16" tone="main" />
+            <GhostChip className="w-20" tone="main" />
           </div>
         </span>
       </SkeletonCard>
@@ -549,7 +592,7 @@ export function TodoSkeleton({ bare = false }: { bare?: boolean }) {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:px-8">
         <div className="flex items-end justify-between gap-4">
           <PageHeadingSkeleton />
-          <Skeleton className="h-9 w-28" />
+          <GhostButton primary icon className="h-9 w-28" />
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {[4, 3, 5, 2, 3, 4].map((rows, index) => (
@@ -576,12 +619,12 @@ export function TodoSkeleton({ bare = false }: { bare?: boolean }) {
 function DetailBody() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-8 md:p-12">
-      <Skeleton className="h-9 w-24" />
+      <GhostButton icon className="h-9 w-24" />
       <div className="flex flex-col gap-3">
-        <Skeleton className="h-8 w-80 max-w-full" />
+        <SkeletonText className="text-3xl" width="20rem" />
         <div className="flex gap-2">
-          <Skeleton className="h-6 w-16 rounded-full" />
-          <Skeleton className="h-6 w-24 rounded-full" />
+          <GhostChip className="w-16" tone="main" />
+          <GhostChip className="w-24" />
         </div>
       </div>
       <SkeletonCard className="p-5">
@@ -618,16 +661,16 @@ export function FormSkeleton({ label = "Loading", sidebar = "personal" }: { labe
   return (
     <AppShellSkeleton label={label} sidebar={sidebar}>
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-10">
-        <Skeleton className="h-9 w-24" />
+        <GhostButton icon className="h-9 w-24" />
         <PageHeadingSkeleton />
         <SkeletonCard className="flex flex-col gap-5 p-5">
           {[0, 1, 2].map((index) => (
             <span key={index} className="flex flex-col gap-2">
               <Skeleton className="h-3 w-24 rounded-full" />
-              <Skeleton className={index === 1 ? "h-24 w-full" : "h-10 w-full"} />
+              <GhostInput area={index === 1} className={index === 1 ? "h-24 w-full" : "h-10 w-full"} />
             </span>
           ))}
-          <Skeleton className="ml-auto h-9 w-28" />
+          <GhostButton primary className="ml-auto h-9 w-28" />
         </SkeletonCard>
       </div>
     </AppShellSkeleton>

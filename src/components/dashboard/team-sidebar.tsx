@@ -1,9 +1,10 @@
 //React imports
-import { memo } from "react";
+import { memo, useEffect } from "react";
 
 //Prebuilt UI imports
 import Icon from "./icon";
 import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
+import { rememberSidebarTeam } from "@/components/layouts/sidebar-cache";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
@@ -19,6 +20,10 @@ interface Props {
 }
 
 function TeamSideBar({ user, team }: Props) {
+  useEffect(() => {
+    rememberSidebarTeam(team);
+  }, [team]);
+
   return (
     <SidebarLayout user={user}>
       {(expanded) => (
