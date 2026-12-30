@@ -272,15 +272,6 @@ export default function LandingStage() {
             <div
             data-hero-copy
             className="pointer-events-auto relative flex w-full max-w-4xl flex-col items-center pt-16 text-center sm:pt-24">
-              <Link
-              data-hero-in
-              href="/mcp-docs"
-              className="mb-8 inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface/60 pl-1 pr-3 text-xs text-text-secondary shadow-card backdrop-blur transition-colors duration-150 hover:border-border-hover hover:text-text">
-                <span className="rounded-full bg-white/10 px-2 py-0.5 font-medium text-text">New</span>
-                Use NexZero from your AI agent with MCP
-                <ArrowRightIcon size={14} strokeWidth={2} aria-hidden />
-              </Link>
-
               <h1
               data-hero-in
               className="text-balance bg-linear-to-b from-text via-text to-text/55 bg-clip-text text-5xl font-semibold leading-[1.05] tracking-[-0.035em] text-transparent sm:text-6xl md:text-7xl">

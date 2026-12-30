@@ -45,6 +45,7 @@ export default function Header(){
     { href: "/product", label: "Product" },
     { href: "/pricing", label: "Pricing" },
     { href: "/insiders", label: "Docs" },
+    { href: "/insiders/mcp", label: "MCP" },
     { href: "/support", label: "Support" },
     ...(signed ? [] : [{ href: "/auth/signin", label: "Sign in" }]),
   ];
@@ -66,6 +67,7 @@ export default function Header(){
         <OptionsButton link="/product">Product</OptionsButton>
         <OptionsButton link="/pricing">Pricing</OptionsButton>
         <OptionsButton link="/insiders">Docs</OptionsButton>
+        <OptionsButton link="/insiders/mcp">MCP</OptionsButton>
         <OptionsButton link="/support">Support</OptionsButton>
       </ul>
 
