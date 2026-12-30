@@ -144,7 +144,7 @@ export default function CreatorPage() {
                   } : project
               )
             }}
-            label="Set project description"
+            label="Set project description (optional)"
             bgColor="bg-surface"
             placeholder="Make a description about your project"
             type="textarea" />

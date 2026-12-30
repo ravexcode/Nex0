@@ -195,11 +195,13 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
     return this;
   }
 
-  contains(column: string, value: unknown[]) {
+  contains(column: string, value: unknown[] | string) {
+    // Callers pass a JSON string for jsonb columns, as Supabase expects.
+    const list: unknown[] = typeof value === "string" ? JSON.parse(value) : value;
     this.filters.push((row) => {
       const current = row[column];
       if (!Array.isArray(current)) return false;
-      return value.every((item) => current.map(String).includes(String(item)));
+      return list.every((item) => current.map(String).includes(String(item)));
     });
     return this;
   }

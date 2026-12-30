@@ -20,8 +20,8 @@ export async function POST(req: NextRequest) {
     const token = (await headers()).get("Authorization");
     const { name, description, tags, status } = await req.json();
 
-    //Verifies if the data is OK
-    if(!name || !description || !tags || !status) return badRequestErrorHandler();
+    //Verifies if the data is OK. The description is optional.
+    if(!name || !tags || !status) return badRequestErrorHandler();
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -46,7 +46,8 @@ export async function POST(req: NextRequest) {
       const { data: teams } = await supabase
       .from("teams")
       .select("team_id")
-      .contains("integrants_id", [user.id]);
+      // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
+      .contains("integrants_id", JSON.stringify([user.id]));
 
       if(teams && teams.length >= 2) return unauthorizedErrorHandler("Projects limit reached");
     }
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
     //Creates the team
     const team = {
       name,
-      description,
+      description: typeof description === "string" ? description.trim() : "",
       integrants,
       integrants_id: [user.id],
       owner_id: user.id,

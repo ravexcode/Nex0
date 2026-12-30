@@ -45,7 +45,8 @@ export async function POST(req: NextRequest) {
       const { data: teams } = await supabase
         .from("teams")
         .select("team_id")
-        .contains("integrants_id", [user.id]);
+        // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
+        .contains("integrants_id", JSON.stringify([user.id]));
 
       if (teams && teams.length >= 2) {
         return unauthorizedErrorHandler("Projects limit reached");

@@ -97,9 +97,8 @@ export default function GetStarted() {
   // Estado para controlar si el dropdown está abierto
   const [isStatusOpen, setIsStatusOpen] = useState(false);
 
-  //The API rejects empty names and descriptions
+  //The API rejects empty names; the description is optional
   const nameValid = newProjectName.trim().length > 0;
-  const descriptionValid = newProjectDescription.trim().length > 0;
 
   //Function when users press "skip for now"
   const handleSkip = () => {
@@ -109,7 +108,7 @@ export default function GetStarted() {
 
   //Function when users press "launch"
   const handleCreateProject = async() => {
-    if(!user || !nameValid || !descriptionValid) return;
+    if(!user || !nameValid) return;
 
     //Disable button during process
     setDisabled(true);
@@ -234,14 +233,15 @@ export default function GetStarted() {
 
       {/* Screen 3: Description */}
       <section className={"flex-col justify-center items-center w-full min-h-screen text-center animate-fade-in px-6 py-2 relative z-10 " + (screenSelected === 3 ? "flex" : "hidden")}>
-        <h1 className="text-3xl xl:text-5xl font-medium tracking-tight text-text mb-10">
+        <h1 className="text-3xl xl:text-5xl font-medium tracking-tight text-text mb-3">
           Describe your vision
         </h1>
+        <p className="text-sm text-text-secondary mb-10">Optional. You can add or change it later.</p>
 
         <textarea
           value={newProjectDescription}
           onChange={(e) => setNewProjectDescription(e.target.value)}
-          placeholder="Briefly explain the core objective of this project..."
+          placeholder="Briefly explain the core objective of this project (optional)"
           className="w-full max-w-2xl bg-surface border border-border rounded-xl px-6 py-4 text-base xl:text-lg text-text placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus-visible:border-main transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300 shadow-inner min-h-40 resize-none"
         />
 
@@ -256,7 +256,7 @@ export default function GetStarted() {
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-on-main hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             type="button"
-            disabled={!nameValid || !descriptionValid}
+            disabled={!nameValid}
             onClick={() => setScreenSelected(4)}
           >
             Continue
@@ -390,7 +390,7 @@ export default function GetStarted() {
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-on-main hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             type="button"
-            disabled={!nameValid || !descriptionValid}
+            disabled={!nameValid}
             onClick={() => setScreenSelected(5)}
           >
             Review your project
@@ -415,7 +415,7 @@ export default function GetStarted() {
             </div>
             
             <p className="text-text-secondary text-sm leading-relaxed mb-8 pb-8 border-b border-border">
-              {newProjectDescription}
+              {newProjectDescription.trim() || "No description"}
             </p>
 
             <div>

@@ -26,10 +26,14 @@ export async function GET() {
     if(!user) return Handler.unauthorizedErrorHandler("User not found");
 
     //Gets the user's extra data
-    const { data: teams } = await supabase
+    const { data: teams, error: teamsError } = await supabase
     .from("teams")
     .select("*")
-    .contains("integrants_id", [ user.id ]);
+    // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
+    .contains("integrants_id", JSON.stringify([user.id]));
+
+    //Logs a failed projects read instead of silently returning no projects
+    if(teamsError) console.error("[users/me] teams read failed:", teamsError.message);
 
     const { data: payments } = await supabase
     .from("payments")

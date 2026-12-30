@@ -135,7 +135,7 @@ export default function Composer({
       ref={formRef}
       onSubmit={handleSubmit}
       aria-busy={busy || undefined}
-      className="group/composer flex w-full flex-col gap-2 rounded-2xl border border-border-hover bg-surface p-2 shadow-raised transition-[border-color,box-shadow] duration-150 focus-within:border-text-tertiary">
+      className="group/composer flex w-full flex-col gap-2 rounded-2xl border border-border-hover bg-surface p-2 shadow-raised transition-[border-color,box-shadow] duration-150 focus-within:border-main">
       {toolbar && <div className="flex flex-wrap items-center gap-3 px-1 pt-0.5">{toolbar}</div>}
 
       <label htmlFor="ai-composer" className="sr-only">
