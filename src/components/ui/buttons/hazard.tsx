@@ -18,7 +18,7 @@ export default function HazardButton(props: Props) {
       }
       return ;
     }}
-    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md bg-danger p-2 text-sm font-medium text-white transition-[background-color,opacity] duration-150 hover:bg-red-600 disabled:opacity-50 " + (props.className ?? "") + " " + (props.size ?? "") + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading ? "disabled:cursor-wait" : "")}>
+    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md bg-red-600 p-2 text-sm font-medium text-white transition-[background-color,opacity] duration-150 hover:bg-red-700 disabled:opacity-50 " + (props.className ?? "") + " " + (props.size ?? "") + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading ? "disabled:cursor-wait" : "")}>
       { props.children }
     </button>
   )
