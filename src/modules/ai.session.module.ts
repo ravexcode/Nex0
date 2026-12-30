@@ -3,6 +3,7 @@ import {
   listSessionsService,
   getSessionService,
   deleteSessionService,
+  renameSessionService,
   addMessageService
 } from "@/services/ai.session.service";
 
@@ -39,6 +40,15 @@ export async function deleteSession(
   snackbarRef?: React.RefObject<null>
 ) {
   return deleteSessionService(router, sessionId, snackbarRef);
+}
+
+export async function renameSession(
+  router: AppRouterInstance,
+  sessionId: string,
+  title: string,
+  snackbarRef?: React.RefObject<null>
+) {
+  return renameSessionService(router, sessionId, title, snackbarRef);
 }
 
 export async function addMessage(

@@ -19,7 +19,7 @@ import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.
 import AiSidebar from "./sidebar";
 import SessionList from "./session-list";
 import SnackBar from "@/components/ui/snackbar";
-import { deleteSession } from "@/modules/ai.session.module";
+import { deleteSession, renameSession } from "@/modules/ai.session.module";
 import { getUser } from "@/modules/user.module";
 
 interface Props {
@@ -27,6 +27,8 @@ interface Props {
   children?: ReactNode;
   router: AppRouterInstance;
   onNewChat?: () => void;
+  /** Called after a chat is renamed, so the open chat can update its title. */
+  onSessionRenamed?: (id: string, title: string) => void;
 }
 
 type AiShell = { openHistory: () => void; sessionCount: number };
@@ -48,10 +50,27 @@ export default function AiLayout(props: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Sessions removed this visit, hidden right away instead of waiting for a reload.
   const [deletedIds, setDeletedIds] = useState<string[]>([]);
+  // Titles renamed this visit, shown right away.
+  const [renamed, setRenamed] = useState<Record<string, string>>({});
 
   const sessions = useMemo(
-    () => (props.user.ai_sessions ?? []).filter((s) => !deletedIds.includes(s.id)),
-    [props.user.ai_sessions, deletedIds],
+    () =>
+      (props.user.ai_sessions ?? [])
+        .filter((s) => !deletedIds.includes(s.id))
+        .map((s) => (renamed[s.id] ? { ...s, title: renamed[s.id] } : s)),
+    [props.user.ai_sessions, deletedIds, renamed],
+  );
+
+  const { onSessionRenamed } = props;
+  const handleRenameSession = useCallback(
+    async (sessionId: string, title: string) => {
+      const result = await renameSession(router, sessionId, title, snackbarRef);
+      if (!result.success) return false;
+      setRenamed((current) => ({ ...current, [sessionId]: title }));
+      onSessionRenamed?.(sessionId, title);
+      return true;
+    },
+    [router, onSessionRenamed],
   );
 
   const activeId = pathname.startsWith("/ai/") ? pathname.slice(4) : null;
@@ -101,6 +120,7 @@ export default function AiLayout(props: Props) {
           sessions={sessions}
           onNewChat={handleNewChat}
           onDeleteSession={handleDeleteSession}
+          onRenameSession={handleRenameSession}
         />
 
         {props.children}
@@ -138,6 +158,7 @@ export default function AiLayout(props: Props) {
             activeId={activeId}
             expanded
             onDelete={handleDeleteSession}
+            onRename={handleRenameSession}
             onNavigate={closeHistory}
           />
         </div>

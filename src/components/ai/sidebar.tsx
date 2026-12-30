@@ -14,6 +14,7 @@ interface Props {
   sessions: AiChatSession[];
   onNewChat: () => void;
   onDeleteSession: (id: string) => Promise<void>;
+  onRenameSession: (id: string, title: string) => Promise<boolean>;
 }
 
 const focusRing =
@@ -67,6 +68,7 @@ export default function AiSidebar(props: Props) {
               activeId={activeId}
               expanded={expanded}
               onDelete={props.onDeleteSession}
+              onRename={props.onRenameSession}
             />
           </div>
         </>

@@ -70,7 +70,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
         "relative z-40 scrollbar-hide flex min-h-14 w-full flex-row items-center border-b border-border bg-sidebar text-sm text-text " +
         "md:h-dvh md:flex-col md:items-stretch md:overflow-y-auto md:border-b-0 md:px-2 md:py-3 " +
         "transition-[width] duration-200 ease-out " +
-        (showExpanded ? "md:w-60" : "md:w-14")
+        (showExpanded ? "md:w-68" : "md:w-14")
       }>
 
       {/* Workspace header */}

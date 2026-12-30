@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BotMessageSquareIcon, CheckIcon, Trash2Icon, XIcon } from "lucide-react";
+import { BotMessageSquareIcon, CheckIcon, PencilIcon, Trash2Icon, XIcon } from "lucide-react";
 
 import type { AiChatSession } from "@/types/ai.types";
 
@@ -45,12 +45,46 @@ interface RowProps {
   active: boolean;
   expanded: boolean;
   onDelete: (id: string) => Promise<void> | void;
+  onRename?: (id: string, title: string) => Promise<boolean>;
   onNavigate?: () => void;
 }
 
-function SessionRow({ session, active, expanded, onDelete, onNavigate }: RowProps) {
+const iconButton =
+  "flex size-7 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-[opacity,color,background-color] duration-150 hover:bg-surface-active md:size-6 ";
+const revealOnHover =
+  "focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 ";
+
+function SessionRow({ session, active, expanded, onDelete, onRename, onNavigate }: RowProps) {
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const [draft, setDraft] = useState(session.title);
+  const [saving, setSaving] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!renaming) return;
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, [renaming]);
+
+  const startRename = () => {
+    setDraft(session.title);
+    setRenaming(true);
+  };
+
+  const commitRename = async () => {
+    const title = draft.trim();
+    if (!onRename || saving) return;
+    if (!title || title === session.title) {
+      setRenaming(false);
+      return;
+    }
+    setSaving(true);
+    const ok = await onRename(session.id, title);
+    setSaving(false);
+    if (ok) setRenaming(false);
+  };
 
   const confirmDelete = async () => {
     setDeleting(true);
@@ -71,6 +105,31 @@ function SessionRow({ session, active, expanded, onDelete, onNavigate }: RowProp
       {active && expanded && (
         <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-main" aria-hidden />
       )}
+      {renaming && expanded ? (
+        <form
+          className="flex h-9 min-w-0 flex-1 items-center gap-1 px-1 md:h-8"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void commitRename();
+          }}>
+          <input
+            ref={inputRef}
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={() => void commitRename()}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                setRenaming(false);
+              }
+            }}
+            maxLength={100}
+            disabled={saving}
+            aria-label="Chat name"
+            className="h-7 min-w-0 flex-1 rounded-md border border-border bg-surface px-2 text-sm text-text disabled:opacity-60 md:h-6"
+          />
+        </form>
+      ) : (
       <Link
         href={`/ai/${session.id}`}
         onClick={onNavigate}
@@ -81,7 +140,7 @@ function SessionRow({ session, active, expanded, onDelete, onNavigate }: RowProp
           "flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 text-sm md:h-8 " +
           focusRing +
           " " +
-          (expanded ? "justify-start pr-9" : "justify-center")
+          (expanded ? "justify-start pr-16" : "justify-center")
         }>
         <BotMessageSquareIcon
           size={16}
@@ -91,8 +150,9 @@ function SessionRow({ session, active, expanded, onDelete, onNavigate }: RowProp
         />
         {expanded && <span className="truncate">{session.title}</span>}
       </Link>
+      )}
 
-      {expanded &&
+      {expanded && !renaming &&
         (confirming ? (
           <div className="absolute right-1 flex items-center gap-0.5 rounded-md bg-sidebar-active pl-1">
             <button
@@ -115,17 +175,26 @@ function SessionRow({ session, active, expanded, onDelete, onNavigate }: RowProp
             </button>
           </div>
         ) : (
-          <button
-            type="button"
-            aria-label={`Delete chat ${session.title}`}
-            title="Delete chat"
-            onClick={() => setConfirming(true)}
-            className={
-              "absolute right-1 flex size-7 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-[opacity,color,background-color] duration-150 hover:bg-surface-active hover:text-danger focus-visible:opacity-100 md:size-6 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 " +
-              focusRing
-            }>
-            <Trash2Icon size={14} aria-hidden />
-          </button>
+          <div className="absolute right-1 flex items-center gap-0.5">
+            {onRename && (
+              <button
+                type="button"
+                aria-label={`Rename chat ${session.title}`}
+                title="Rename chat"
+                onClick={startRename}
+                className={iconButton + revealOnHover + "hover:text-text " + focusRing}>
+                <PencilIcon size={13} aria-hidden />
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label={`Delete chat ${session.title}`}
+              title="Delete chat"
+              onClick={() => setConfirming(true)}
+              className={iconButton + revealOnHover + "hover:text-danger " + focusRing}>
+              <Trash2Icon size={14} aria-hidden />
+            </button>
+          </div>
         ))}
     </li>
   );
@@ -136,10 +205,11 @@ interface Props {
   activeId: string | null;
   expanded: boolean;
   onDelete: (id: string) => Promise<void> | void;
+  onRename?: (id: string, title: string) => Promise<boolean>;
   onNavigate?: () => void;
 }
 
-export default function SessionList({ sessions, activeId, expanded, onDelete, onNavigate }: Props) {
+export default function SessionList({ sessions, activeId, expanded, onDelete, onRename, onNavigate }: Props) {
   if (sessions.length === 0) {
     return expanded ? (
       <p className="px-2 py-2 text-xs leading-relaxed text-text-tertiary">
@@ -180,6 +250,7 @@ export default function SessionList({ sessions, activeId, expanded, onDelete, on
                 active={session.id === activeId}
                 expanded
                 onDelete={onDelete}
+                onRename={onRename}
                 onNavigate={onNavigate}
               />
             ))}

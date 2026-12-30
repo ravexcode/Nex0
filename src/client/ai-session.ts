@@ -50,3 +50,11 @@ export async function addMessageRequest(
     body: data,
   });
 }
+
+export async function renameSessionRequest(token: string, sessionId: string, title: string) {
+  return apiFetch(`/api/ai/sessions/${sessionId}`, {
+    method: "PATCH",
+    token,
+    body: { title },
+  });
+}

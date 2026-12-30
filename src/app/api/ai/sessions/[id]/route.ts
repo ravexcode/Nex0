@@ -75,3 +75,52 @@ export async function DELETE(_req: NextRequest, { params }: RouteParams) {
     return Handler.serverErrorHandler(e);
   }
 }
+
+export async function PATCH(req: NextRequest, { params }: RouteParams) {
+  try {
+    const { id } = await params;
+    const token = (await headers()).get("Authorization");
+
+    if (!token) return Handler.unauthorizedErrorHandler("Authorization token not inserted");
+
+    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
+
+    if (!user) return Handler.notFoundErrorHandler("User not found");
+    if (getUserError) return Handler.unauthorizedErrorHandler(getUserError.message);
+
+    //Validates the new title
+    const { title } = await req.json().catch(() => ({}));
+    const trimmed = typeof title === "string" ? title.trim().slice(0, 100) : "";
+    if (!trimmed) return Handler.badRequestErrorHandler();
+
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("ai_sessions")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const sessions = profile?.ai_sessions ?? [];
+    const session = sessions.find((s: { id: string }) => s.id === id);
+
+    if (!session) return Handler.notFoundErrorHandler("Session not found");
+
+    //Renames only this session
+    const updated = sessions.map((s: { id: string }) =>
+      s.id === id ? { ...s, title: trimmed, updated_at: new Date().toISOString() } : s
+    );
+
+    const { error: updateError } = await supabase
+      .from("profiles")
+      .update({ ai_sessions: updated })
+      .eq("id", user.id);
+
+    if (updateError) return Handler.supabaseErrorHandler(updateError);
+
+    return NextResponse.json({
+      message: "Session renamed",
+      session: { ...session, title: trimmed },
+    });
+  } catch (e) {
+    return Handler.serverErrorHandler(e);
+  }
+}

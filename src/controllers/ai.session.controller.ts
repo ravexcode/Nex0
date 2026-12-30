@@ -3,6 +3,7 @@ import {
   listSessionsRequest,
   getSessionRequest,
   deleteSessionRequest,
+  renameSessionRequest,
   addMessageRequest,
 } from "@/client/ai-session";
 
@@ -83,6 +84,18 @@ export async function deleteSessionController(data: DeleteSessionData): Promise<
   message: string;
 }> {
   const req = await deleteSessionRequest(data.token, data.sessionId);
+
+  return {
+    message: req.data.message,
+    status: req.status,
+  };
+}
+
+export async function renameSessionController(data: DeleteSessionData & { title: string }): Promise<{
+  status: number;
+  message: string;
+}> {
+  const req = await renameSessionRequest(data.token, data.sessionId, data.title);
 
   return {
     message: req.data.message,

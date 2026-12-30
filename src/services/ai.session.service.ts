@@ -8,6 +8,7 @@ import {
   listSessionsController,
   getSessionController,
   deleteSessionController,
+  renameSessionController,
   addMessageController
 } from "@/controllers/ai.session.controller";
 
@@ -117,6 +118,34 @@ export async function deleteSessionService(
   }
 
   const res = await deleteSessionController({ token, sessionId });
+
+  if (res.status === 401) {
+    logOut(router);
+    return { success: false, message: "Unauthorized" };
+  }
+
+  if (res.status >= 205) {
+    if (snackbarRef) showSnackbar(res.message, checkStatus(res.status), snackbarRef);
+    return { success: false, message: res.message };
+  }
+
+  return { success: true };
+}
+
+export async function renameSessionService(
+  router: AppRouterInstance,
+  sessionId: string,
+  title: string,
+  snackbarRef?: React.RefObject<null>
+): Promise<ServiceResponse> {
+  const token = getSessionStr();
+
+  if (!token) {
+    logOut(router);
+    return { success: false, message: "No session" };
+  }
+
+  const res = await renameSessionController({ token, sessionId, title });
 
   if (res.status === 401) {
     logOut(router);

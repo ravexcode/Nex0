@@ -75,7 +75,7 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
       className={
         "relative z-40 scrollbar-hide flex min-h-14 w-full flex-row items-center border-b border-border bg-sidebar text-sm " +
         "md:h-dvh md:flex-col md:items-stretch md:overflow-hidden md:border-b-0 md:px-2 md:py-3 " +
-        (expanded ? "md:w-60" : "md:w-14")
+        (expanded ? "md:w-68" : "md:w-14")
       }>
       <div className={"flex shrink-0 items-center gap-1 px-2 md:mb-2 md:px-0 " + (expanded ? "md:justify-between" : "md:flex-col")}>
         <span className="flex min-h-9 items-center gap-2 px-2">
