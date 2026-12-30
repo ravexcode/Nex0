@@ -364,7 +364,19 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isSending || !user) return;
-    if (!selectedModel) {
+    // An existing chat keeps its own provider and model; a new chat uses the picker.
+    const activeModel: FlatModel | null = session
+      ? {
+          providerKey: session.provider,
+          providerName:
+            providers[session.provider as keyof typeof providers]?.name ?? session.provider,
+          model: session.model,
+          displayName: session.model,
+          group: session.provider,
+        }
+      : selectedModel;
+
+    if (!activeModel) {
       showSnackbar("Select a model first", "warn", snackbarRef);
       return;
     }
@@ -384,8 +396,8 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
       const createResult = await createSession(
         router,
         title,
-        selectedModel.providerKey,
-        selectedModel.model,
+        activeModel.providerKey,
+        activeModel.model,
         snackbarRef
       );
 
@@ -398,9 +410,14 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
       targetSessionId = createResult.data.id;
       targetSession = createResult.data;
 
-      // Optimistic update: show session immediately
+      // Optimistic update: show session immediately. The URL changes through the
+      // History API so this page stays mounted while the reply is on its way
+      // (router.push would remount it and drop the reply until a reload).
       setSession(targetSession);
-      router.push(`/ai/${targetSessionId}`, { scroll: false });
+      window.history.pushState(null, "", `/ai/${targetSessionId}`);
+
+      // Refresh the user so the new chat shows in the sidebar
+      void getUser(router).then((data) => data && setUser(data));
     } else {
       targetSessionId = session.id;
       targetSession = session;
@@ -454,8 +471,8 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
       const spec = await generateProjectSpec({
         router,
         snackbar: snackbarRef,
-        provider: selectedModel.providerKey,
-        model: selectedModel.model,
+        provider: activeModel.providerKey,
+        model: activeModel.model,
         messages: chatMessages,
       });
       setIsBuilding(false);
@@ -489,7 +506,7 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
 
     let aiContent: string | null = null;
 
-    if (selectedModel.providerKey === "openrouter") {
+    if (activeModel.providerKey === "openrouter") {
       // Built-in provider: app key lives server-side, paid plans only
       const token = getSessionStr();
       if (!token) {
@@ -500,7 +517,7 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
 
       const res = await openRouterChatRequest(
         token,
-        selectedModel.model,
+        activeModel.model,
         chatMessages
       );
 
@@ -524,7 +541,7 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
     } else {
       // User-connected provider
       const providerConfig = user.ai.find(
-        (p) => p.name === selectedModel.providerKey
+        (p) => p.name === activeModel.providerKey
       );
 
       if (!providerConfig) {
@@ -533,12 +550,12 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
         return;
       }
 
-      if (selectedModel.providerKey === "ollama") {
+      if (activeModel.providerKey === "ollama") {
         // Ollama needs no key and usually runs on the user's own machine,
         // so the browser calls it directly.
         const chatRequest = buildChatRequest({
-          provider: selectedModel.providerKey,
-          model: selectedModel.model,
+          provider: activeModel.providerKey,
+          model: activeModel.model,
           messages: chatMessages,
           url: providerConfig.url,
         });
@@ -558,7 +575,7 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
         }
 
         const aiData = await aiRes.json();
-        aiContent = parseChatResponse(selectedModel.providerKey, aiData);
+        aiContent = parseChatResponse(activeModel.providerKey, aiData);
       } else {
         // Keyed providers go through the server, which holds the decrypted key.
         const token = getSessionStr();
@@ -570,8 +587,8 @@ export default function AiPage({ initialSession, sessionLoading }: Props) {
 
         const res = await userProviderChatRequest(
           token,
-          selectedModel.providerKey,
-          selectedModel.model,
+          activeModel.providerKey,
+          activeModel.model,
           chatMessages
         );
 
