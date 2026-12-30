@@ -9,7 +9,16 @@ type ChatRequestInput = {
   messages: ChatMessage[];
   apiKey?: string;
   url?: string;
+  /** System prompt, sent the way each provider expects it. */
+  system?: string;
 };
+
+type WireMessage = { role: "system" | "user" | "assistant"; content: string };
+
+/** Puts the system prompt first, for APIs that take it as a message. */
+function withSystem(messages: ChatMessage[], system?: string): WireMessage[] {
+  return system ? [{ role: "system", content: system }, ...messages] : messages;
+}
 
 type ChatRequest = {
   url: string;
@@ -21,7 +30,9 @@ type ChatRequest = {
  * Returns the request ready to execute.
  */
 export function buildChatRequest(input: ChatRequestInput): ChatRequest | null {
-  const { provider, model, messages, apiKey, url } = input;
+  const { provider, model, apiKey, url, system } = input;
+  // Claude and Google take the system prompt in its own field; the rest as a message.
+  const messages = withSystem(input.messages, provider === "claude" || provider === "claude-code" || provider === "google" ? undefined : system);
 
   switch (provider) {
     case "ollama":
@@ -36,10 +47,10 @@ export function buildChatRequest(input: ChatRequestInput): ChatRequest | null {
 
     case "claude":
     case "claude-code":
-      return buildClaudeRequest(model, messages, apiKey);
+      return buildClaudeRequest(model, input.messages, apiKey, system);
 
     case "google":
-      return buildGoogleRequest(model, messages, apiKey);
+      return buildGoogleRequest(model, input.messages, apiKey, system);
 
     case "groq":
       return buildOpenAIRequest(model, messages, apiKey, "https://api.groq.com/openai/v1");
@@ -85,7 +96,7 @@ export function buildChatRequest(input: ChatRequestInput): ChatRequest | null {
 
 function buildOllamaRequest(
   model: string,
-  messages: ChatMessage[],
+  messages: WireMessage[],
   url?: string
 ): ChatRequest {
   const baseUrl = url?.replace(/\/+$/, "") || "http://localhost:11434";
@@ -106,7 +117,7 @@ function buildOllamaRequest(
 
 function buildOpenAIRequest(
   model: string,
-  messages: ChatMessage[],
+  messages: WireMessage[],
   apiKey?: string,
   baseUrl: string = "https://api.openai.com"
 ): ChatRequest {
@@ -137,7 +148,7 @@ function buildOpenAIRequest(
 
 function buildCohereRequest(
   model: string,
-  messages: ChatMessage[],
+  messages: WireMessage[],
   apiKey?: string
 ): ChatRequest {
   return {
@@ -159,7 +170,8 @@ function buildCohereRequest(
 function buildClaudeRequest(
   model: string,
   messages: ChatMessage[],
-  apiKey?: string
+  apiKey?: string,
+  system?: string
 ): ChatRequest {
   return {
     url: "https://api.anthropic.com/v1/messages",
@@ -173,6 +185,7 @@ function buildClaudeRequest(
       body: JSON.stringify({
         model,
         max_tokens: 4096,
+        ...(system ? { system } : {}),
         messages,
       }),
     },
@@ -182,7 +195,8 @@ function buildClaudeRequest(
 function buildGoogleRequest(
   model: string,
   messages: ChatMessage[],
-  apiKey?: string
+  apiKey?: string,
+  system?: string
 ): ChatRequest {
   const contents = messages.map((m) => ({
     role: m.role === "assistant" ? "model" : "user",
@@ -194,7 +208,10 @@ function buildGoogleRequest(
     options: {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents }),
+      body: JSON.stringify({
+        ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+        contents,
+      }),
     },
   };
 }

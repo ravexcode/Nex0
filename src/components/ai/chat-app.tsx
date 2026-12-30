@@ -28,21 +28,22 @@ import AiLayout, { useAiShell } from "@/components/ai/layout";
 import Composer, { AutoBuildSwitch, ModeToggle } from "@/components/ai/composer";
 import ChatMessage, { MessagesSkeleton, TypingIndicator } from "@/components/ai/chat-message";
 import ModelSelector, {
+  ProviderMark,
   type SelectorModel,
 } from "@/components/ai/model-selector";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import ProjectBuildCard from "@/components/ai/project-build-card";
 
 import { rng } from "@/utils/rng";
+import { buildChatSystemPrompt } from "@/utils/ai-system-prompt";
 import { providers } from "@/utils/getURL";
 
 import {
   BookOpenIcon,
   BugIcon,
   CalendarRangeIcon,
-  HistoryIcon,
   LayoutTemplateIcon,
-  ListChecksIcon,
+  PanelLeftIcon,
   RocketIcon,
   ShoppingBagIcon,
   SparklesIcon,
@@ -56,54 +57,51 @@ import type { AiProjectSpec } from "@/types/ai-project.types";
 
 type FlatModel = SelectorModel;
 
-type Suggestion = { title: string; prompt: string; Icon: LucideIcon };
+type Suggestion = { title: string; subtitle: string; prompt: string; Icon: LucideIcon };
 
 const chatSuggestions: Suggestion[] = [
   {
-    title: "Plan a sprint",
+    title: "Plan",
+    subtitle: "A two-week sprint",
     prompt: "Help me plan a two-week sprint for a small team. Ask me about our goals first.",
     Icon: CalendarRangeIcon,
   },
   {
-    title: "Debug an error",
+    title: "Debug",
+    subtitle: "Find an error's cause",
     prompt: "I'm getting an error in my code. I'll paste it below, help me find the cause:\n\n",
     Icon: BugIcon,
   },
   {
-    title: "Write a spec",
+    title: "Write",
+    subtitle: "Specs & task breakdowns",
     prompt: "Write a short product spec for a feature that lets users export their data as CSV.",
     Icon: BookOpenIcon,
-  },
-  {
-    title: "Break down a task",
-    prompt: "Break this task down into small, actionable steps: ",
-    Icon: ListChecksIcon,
   },
 ];
 
 const buildSuggestions: Suggestion[] = [
   {
-    title: "SaaS landing page",
+    title: "Website",
+    subtitle: "SaaS landing & pricing",
     prompt: "Build a project for a SaaS marketing website with a landing page, pricing and a blog.",
     Icon: LayoutTemplateIcon,
   },
   {
-    title: "Mobile app MVP",
+    title: "Mobile app",
+    subtitle: "MVP with auth & streaks",
     prompt: "Create a project for a habit tracking mobile app MVP with auth, streaks and reminders.",
     Icon: RocketIcon,
   },
   {
-    title: "E-commerce store",
+    title: "Store",
+    subtitle: "Catalog, cart & admin",
     prompt: "Build a project for an e-commerce store with a catalog, cart, checkout and admin panel.",
     Icon: ShoppingBagIcon,
   },
-  {
-    title: "Internal tool",
-    prompt: "Create a project for an internal tool that tracks customer support tickets and SLAs.",
-    Icon: ListChecksIcon,
-  },
 ];
 
+/** Suggestion cards under the empty-state composer. They fill the composer, they don't send. */
 function SuggestionGrid({
   suggestions,
   onPick,
@@ -114,20 +112,24 @@ function SuggestionGrid({
   disabled?: boolean;
 }) {
   return (
-    <ul className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Suggested prompts">
-      {suggestions.map(({ title, prompt, Icon }) => (
+    <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Suggested prompts">
+      {suggestions.map(({ title, subtitle, prompt, Icon }) => (
         <li key={title}>
           <button
             type="button"
             disabled={disabled}
             onClick={() => onPick(prompt)}
-            className="group flex h-full w-full cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-3 text-left shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background-secondary text-text-tertiary transition-colors duration-150 group-hover:text-text">
-              <Icon size={15} strokeWidth={2} aria-hidden />
-            </span>
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-sm font-medium text-text">{title}</span>
-              <span className="line-clamp-2 text-xs leading-relaxed text-text-tertiary">{prompt.trim()}</span>
+            title={prompt.trim()}
+            className="group flex h-full w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-surface p-4 text-left transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50 sm:flex-col sm:items-start sm:gap-6 sm:p-5">
+            <Icon
+              size={22}
+              strokeWidth={1.5}
+              aria-hidden
+              className="shrink-0 text-text-tertiary transition-colors duration-150 group-hover:text-text"
+            />
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="text-[15px] font-semibold text-text">{title}</span>
+              <span className="truncate text-sm text-text-tertiary">{subtitle}</span>
             </span>
           </button>
         </li>
@@ -136,6 +138,7 @@ function SuggestionGrid({
   );
 }
 
+/** Thin top bar: history toggle (mobile), divider, chat title, new chat. */
 function ChatHeader({
   title,
   meta,
@@ -147,18 +150,19 @@ function ChatHeader({
 }) {
   const { openHistory, sessionCount } = useAiShell();
   const iconButton =
-    "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+    "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-text-tertiary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
   return (
-    <header className="z-20 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-background-secondary/80 px-2 backdrop-blur md:px-4">
+    <header className="z-20 flex h-12 shrink-0 items-center gap-2 bg-background-secondary/80 px-2 backdrop-blur md:px-4">
       <button
         type="button"
         onClick={openHistory}
         aria-label={`Chat history (${sessionCount})`}
         title="Chat history"
         className={iconButton + " md:hidden"}>
-        <HistoryIcon size={18} strokeWidth={1.75} aria-hidden />
+        <PanelLeftIcon size={18} strokeWidth={1.75} aria-hidden />
       </button>
+      <span className="h-5 w-px shrink-0 bg-border-hover md:hidden" aria-hidden />
       <div className="flex min-w-0 flex-1 items-baseline gap-2 px-1">
         <h1 className="truncate text-sm font-medium text-text">{title}</h1>
         {meta && (
@@ -170,8 +174,9 @@ function ChatHeader({
         onClick={onNewChat}
         aria-label="New chat"
         title="New chat"
-        className={iconButton}>
-        <SquarePenIcon size={17} strokeWidth={1.75} aria-hidden />
+        className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-border-hover bg-surface px-2.5 text-xs font-medium text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+        <SquarePenIcon size={14} strokeWidth={2} aria-hidden />
+        <span className="hidden sm:inline">New chat</span>
       </button>
     </header>
   );
@@ -582,6 +587,17 @@ export default function AiChatApp() {
           model: activeModel.model,
           messages: chatMessages,
           url: providerConfig.url,
+          // Same NexZero context the server adds for keyed providers
+          system: buildChatSystemPrompt({
+            userName: user.name,
+            plan: user.plan,
+            projects: (user.teams ?? []).map((team) => ({
+              name: team.name,
+              status: team.status,
+              description: team.description,
+              tickets: Array.isArray(team.tickets) ? team.tickets.length : undefined,
+            })),
+          }),
         });
 
         if (!chatRequest) {
@@ -678,8 +694,41 @@ export default function AiChatApp() {
   const placeholder = !hasModels
     ? "Connect a model provider in Settings to start chatting"
     : buildMode
-      ? "Describe the project to build"
-      : "Ask anything";
+      ? "Describe the project to build..."
+      : showConversation
+        ? "What's on your mind?"
+        : "Ask anything...";
+
+  // An existing chat keeps its own model, so it shows as a label instead of a picker.
+  const modelControl = visibleSession ? (
+    <span
+      title={`${visibleSession.provider} / ${visibleSession.model}`}
+      className="flex h-8 min-w-0 max-w-full items-center gap-1.5 px-2 text-sm text-text-tertiary sm:max-w-64">
+      <ProviderMark
+        name={providers[visibleSession.provider as keyof typeof providers]?.name ?? visibleSession.provider}
+      />
+      <span className="truncate">{visibleSession.model}</span>
+    </span>
+  ) : hasModels ? (
+    <ModelSelector models={flatModels} selected={selectedModel} onSelect={setSelectedModel} />
+  ) : (
+    <span className="px-2 text-xs text-text-tertiary">No models</span>
+  );
+
+  const composer = (variant: "hero" | "docked") => (
+    <Composer
+      variant={variant}
+      value={input}
+      onChange={setInput}
+      onSubmit={handleSend}
+      busy={busy}
+      disabled={!hasModels || sessionLoading || sessionMissing}
+      placeholder={placeholder}
+      textareaRef={textareaRef}
+      toolbar={toolbar}
+      footer={modelControl}
+    />
+  );
 
   return (
     <AiLayout
@@ -704,11 +753,18 @@ export default function AiChatApp() {
               role="log"
               aria-label="Conversation"
               aria-busy={busy || sessionLoading || undefined}
-              className="mx-auto flex w-full max-w-180 flex-col gap-8 px-4 pt-8 pb-6 md:px-6">
+              className="mx-auto flex w-full max-w-180 flex-col gap-6 px-4 pt-6 pb-6 md:px-6">
               {sessionLoading ? (
                 <MessagesSkeleton />
               ) : (
-                session?.messages.map((msg) => <ChatMessage key={msg.id} message={msg} />)
+                session?.messages.map((msg) => (
+                  <ChatMessage
+                    key={msg.id}
+                    message={msg}
+                    userName={user.name}
+                    avatarUrl={user.avatar_url}
+                  />
+                ))
               )}
 
               {isBuilding ? (
@@ -735,17 +791,15 @@ export default function AiChatApp() {
               <button
                 type="button"
                 onClick={resetChat}
-                className="mt-2 inline-flex min-h-10 cursor-pointer items-center rounded-md bg-main px-4 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover">
+                className="mt-2 inline-flex min-h-10 cursor-pointer items-center rounded-full bg-main px-4 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                 Start a new chat
               </button>
             </div>
           ) : (
-            <div className="mx-auto flex min-h-full w-full max-w-180 flex-col justify-center gap-8 px-4 py-10 md:px-6">
-              <div className="flex flex-col items-center gap-3 text-center animate-fade-in-up animate-duration-300">
-                <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface shadow-card">
-                  <SparklesIcon size={20} strokeWidth={1.75} className="text-text" aria-hidden />
-                </span>
-                <h2 className="text-2xl font-semibold tracking-tight text-balance text-text md:text-3xl">
+            <div className="mx-auto flex min-h-full w-full max-w-200 flex-col justify-center gap-6 px-4 py-10 md:px-6">
+              <div className="flex flex-col items-center gap-2 text-center animate-fade-in-up animate-duration-300 motion-reduce:animate-none">
+                <SparklesIcon size={26} strokeWidth={1.75} className="mb-1 text-text" aria-hidden />
+                <h2 className="max-w-2xl text-2xl font-medium tracking-tight text-balance text-text md:text-3xl">
                   {greetings[gIndex].replace("User", user.name)}
                 </h2>
                 <p className="max-w-md text-sm text-pretty text-text-tertiary">
@@ -755,6 +809,8 @@ export default function AiChatApp() {
                 </p>
               </div>
 
+              {composer("hero")}
+
               {hasModels ? (
                 <SuggestionGrid
                   suggestions={buildMode ? buildSuggestions : chatSuggestions}
@@ -762,14 +818,14 @@ export default function AiChatApp() {
                   disabled={busy}
                 />
               ) : (
-                <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-8 text-center">
+                <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border-hover px-6 py-8 text-center">
                   <p className="text-sm font-medium text-text">No models available</p>
                   <p className="max-w-sm text-sm text-text-tertiary">
                     Add an API key for a provider, or upgrade to use the built-in models.
                   </p>
                   <Link
                     href="/settings?section=providers"
-                    className="mt-1 inline-flex h-8 items-center rounded-md bg-main px-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                    className="mt-1 inline-flex h-8 items-center rounded-full bg-main px-3.5 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                     Connect a provider
                   </Link>
                 </div>
@@ -778,45 +834,21 @@ export default function AiChatApp() {
           )}
         </div>
 
-        <div className="relative shrink-0 px-3 pb-3 md:px-6 md:pb-5">
-          {/* Fade messages out under the composer. */}
-          <div
-            className="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-linear-to-t from-background md:from-background-secondary"
-            aria-hidden
-          />
-          <div className="mx-auto w-full max-w-180">
-            <Composer
-              value={input}
-              onChange={setInput}
-              onSubmit={handleSend}
-              busy={busy}
-              disabled={!hasModels || sessionLoading || sessionMissing}
-              placeholder={placeholder}
-              textareaRef={textareaRef}
-              toolbar={toolbar}
-              footer={
-                visibleSession ? (
-                  <span className="flex min-w-0 items-center gap-1.5 px-2 text-xs text-text-tertiary">
-                    <span className="truncate font-mono">
-                      {visibleSession.provider} / {visibleSession.model}
-                    </span>
-                  </span>
-                ) : hasModels ? (
-                  <ModelSelector
-                    models={flatModels}
-                    selected={selectedModel}
-                    onSelect={setSelectedModel}
-                  />
-                ) : (
-                  <span className="px-2 text-xs text-text-tertiary">No models available</span>
-                )
-              }
+        {showConversation && (
+          <div className="relative shrink-0 px-3 pb-3 md:px-6 md:pb-4">
+            {/* Fade messages out under the composer. */}
+            <div
+              className="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-linear-to-t from-background md:from-background-secondary"
+              aria-hidden
             />
-            <p className="mt-2 text-center text-[11px] text-text-tertiary">
-              AI can make mistakes. Check important information.
-            </p>
+            <div className="mx-auto w-full max-w-180">
+              {composer("docked")}
+              <p className="mt-2 text-center text-[11px] text-text-tertiary">
+                AI can make mistakes. Check important information.
+              </p>
+            </div>
           </div>
-        </div>
+        )}
       </main>
     </AiLayout>
   );

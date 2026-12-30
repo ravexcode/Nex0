@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
-import { CheckIcon, ChevronDownIcon, CpuIcon, SearchIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 
 export type SelectorModel = {
   providerKey: string;
@@ -32,6 +32,17 @@ type MenuPlacement = {
   top?: number;
   bottom?: number;
 };
+
+/** Small monochrome provider badge: its initial in a rounded square. */
+export function ProviderMark({ name }: { name?: string }) {
+  return (
+    <span
+      aria-hidden
+      className="flex size-5 shrink-0 items-center justify-center rounded-md border border-border-hover bg-surface-active text-[10px] font-semibold uppercase text-text">
+      {name ? name.trim().charAt(0) : "?"}
+    </span>
+  );
+}
 
 function modelKey(model: SelectorModel) {
   return `${model.providerKey}:${model.model}`;
@@ -183,7 +194,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
     : undefined;
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative min-w-0">
       <button
         ref={buttonRef}
         type="button"
@@ -193,16 +204,17 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
           if (!open) setQuery("");
           setOpen((value) => !value);
         }}
-        aria-label={selected ? `Model: ${selected.displayName}` : "Select model"}
-        className="inline-flex h-8 max-w-56 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:bg-surface-hover aria-expanded:text-text sm:max-w-72">
-        <CpuIcon size={14} strokeWidth={2} className="shrink-0 text-text-tertiary" aria-hidden />
+        aria-label={selected ? `Model: ${selected.displayName} (${selected.providerName})` : "Select model"}
+        title={selected ? `${selected.providerName} / ${selected.displayName}` : undefined}
+        className="inline-flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:bg-surface-hover aria-expanded:text-text sm:max-w-64">
+        <ProviderMark name={selected?.providerName} />
         <span className="truncate">
           {selected ? selected.displayName : "Select model"}
         </span>
         <ChevronDownIcon
           size={14}
           aria-hidden
-          className={"shrink-0 text-text-tertiary transition-transform duration-150 " + (open ? "rotate-180" : "")}
+          className={"shrink-0 text-text-tertiary transition-transform duration-150 motion-reduce:transition-none " + (open ? "rotate-180" : "")}
         />
       </button>
 
@@ -262,6 +274,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
                               ? "bg-surface-active font-medium text-text"
                               : "text-text-secondary hover:bg-surface-hover hover:text-text")
                           }>
+                          <ProviderMark name={model.providerName} />
                           <span className="min-w-0 flex-1 truncate">{model.displayName}</span>
                           {isSelected && (
                             <CheckIcon size={14} strokeWidth={2.25} className="shrink-0 text-text" aria-hidden />

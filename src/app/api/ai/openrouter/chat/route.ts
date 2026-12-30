@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 
 import supabase from "@/lib/server/db";
 import { OPENROUTER_MODELS } from "@/utils/openrouter-models";
+import { getChatSystemPrompt } from "@/lib/server/chat-context";
 
 import {
   serverErrorHandler,
@@ -63,7 +64,11 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({ model, messages }),
+      body: JSON.stringify({
+        model,
+        // Tells the model it runs inside NexZero and who it is helping
+        messages: [{ role: "system", content: await getChatSystemPrompt(user.id) }, ...messages],
+      }),
     });
 
     const data = await res.json();

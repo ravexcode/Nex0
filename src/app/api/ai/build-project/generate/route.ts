@@ -86,7 +86,8 @@ export async function POST(req: NextRequest) {
       content = data?.choices?.[0]?.message?.content ?? null;
     } else {
       // User-connected provider: key decrypted on the server only
-      const result = await runUserProviderChat(user.id, provider, model, promptedMessages);
+      // The build prompt asks for JSON only; the chat system prompt would compete with it
+      const result = await runUserProviderChat(user.id, provider, model, promptedMessages, { system: false });
       if (!result.ok) {
         return NextResponse.json({ message: result.message }, { status: result.status });
       }

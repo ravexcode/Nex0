@@ -120,7 +120,8 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
  * its data loads. Only the first one should wait-and-fade in; a skeleton that replaces
  * one that was just on screen appears immediately so there's no blink between them.
  */
-let lastSkeletonUnmount = 0;
+// -Infinity until a skeleton unmounts, so the first (hydrated) render matches the server.
+let lastSkeletonUnmount = Number.NEGATIVE_INFINITY;
 
 function useSkeletonContentClass() {
   const [instant] = useState(() => typeof window !== "undefined" && performance.now() - lastSkeletonUnmount < 400);

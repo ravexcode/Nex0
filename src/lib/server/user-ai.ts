@@ -2,6 +2,7 @@ import supabase from "@/lib/server/db";
 import { Decrypt } from "@/lib/server/crypto";
 import { checkOutboundUrl } from "@/lib/server/safe-url";
 import { buildChatRequest, parseChatResponse } from "@/utils/ai-chat";
+import { getChatSystemPrompt } from "@/lib/server/chat-context";
 
 import type { Provider } from "@/types/user.types";
 
@@ -19,7 +20,8 @@ export async function runUserProviderChat(
   userId: string,
   provider: string,
   model: string,
-  messages: ChatMessage[]
+  messages: ChatMessage[],
+  options: { system?: boolean } = { system: true }
 ): Promise<UserChatResult> {
   const { data: profile } = await supabase
     .from("profiles")
@@ -32,7 +34,9 @@ export async function runUserProviderChat(
   if (!config) return { ok: false, status: 404, message: "Provider not found" };
 
   const apiKey = config.api_key ? Decrypt(config.api_key) : "";
-  const chatRequest = buildChatRequest({ provider, model, messages, apiKey, url: config.url });
+  // Tells the model it runs inside NexZero and who it is helping
+  const system = options.system ? await getChatSystemPrompt(userId) : undefined;
+  const chatRequest = buildChatRequest({ provider, model, messages, apiKey, url: config.url, system });
   if (!chatRequest) return { ok: false, status: 400, message: "Unsupported provider" };
 
   // Only custom URLs (Ollama, OpenAI-compatible) can point somewhere arbitrary.
