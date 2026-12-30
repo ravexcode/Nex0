@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       { id: "retention", title: "Retention" },
       { id: "your-rights", title: "Your rights" },
       { id: "self-hosted-installs", title: "Self-hosted installs" },
-      { id: "children", title: "Children" },
+      { id: "minimum-age", title: "Minimum age" },
       { id: "changes", title: "Changes" },
       { id: "contact", title: "Contact" },
     ]}>
@@ -109,8 +109,8 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section>
-        <H2 id="children">Children</H2>
-        <p>NexZero is not meant for children under 13, and we do not knowingly collect their data.</p>
+        <H2 id="minimum-age">Minimum age</H2>
+        <p>NexZero is not meant for anyone under 16, and we do not knowingly collect their data. If you believe someone under 16 has an account, write to us and we will delete it.</p>
       </section>
 
       <section>

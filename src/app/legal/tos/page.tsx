@@ -30,7 +30,7 @@ export default function TermsPage() {
       <section>
         <H2 id="accounts">2. Accounts</H2>
         <p>
-          You must be at least 13 years old. Keep your password and MCP tokens private; you are responsible for activity in your account and in projects you own. You can delete your account at any time from Settings.
+          You must be at least 16 years old. Keep your password and MCP tokens private; you are responsible for activity in your account and in projects you own. You can delete your account at any time from Settings.
         </p>
       </section>
 
