@@ -25,7 +25,7 @@ export default function Card(props: Props) {
   const createDragImage = () => {
     const image = document.createElement("div");
     image.style.background = "#1a1b1f";
-    image.style.border = "1px solid #34363d";
+    image.style.border = "1px solid #2e2e2e";
     image.style.borderRadius = "0.375rem";
     image.style.padding = "0.5rem 1rem";
     image.style.color = "white";

@@ -11,7 +11,7 @@ import MiniCode from "@/components/marketing/mini-code";
 import SmoothProvider from "@/components/ui/smooth-provider";
 
 //Icons imports
-import { IconArrowDown } from "@tabler/icons-react";
+import { ArrowDownIcon } from "lucide-react";
 
 //Components
 
@@ -72,10 +72,10 @@ export default function DevsPage(){
             </p>
 
             <ArticleComponent  title="Frontend"   content="NextJS Client" />
-            <IconArrowDown
+            <ArrowDownIcon
             className="opacity-70" />
             <ArticleComponent  title="API"        content="NextJS Server" />
-            <IconArrowDown
+            <ArrowDownIcon
             className="opacity-70" />
             <ArticleComponent  title="Database"   content="Supabase" />
           </article>
@@ -100,7 +100,7 @@ export default function DevsPage(){
             <ArticleComponent  title="Backend (API)"   content="NextJS Server" />
             <ArticleComponent  title="Database"   content="Supabase" />
             <ArticleComponent  title="Auth"   content="Supabase Auth" />
-            <ArticleComponent  title="Providers"   content="Google, Github & Gitlab" />
+            <ArticleComponent  title="Providers"   content="GitHub and email" />
             <ArticleComponent  title="Infraestucture"   content="Vercel" />
           </article>
         </section>

@@ -113,7 +113,7 @@ export default function GithubPage() {
             Repository
             <input value={repo} onChange={(event) => setRepo(event.target.value)} className="min-h-10 rounded-md border border-border bg-background px-3" />
           </label>
-          <button type="submit" className="min-h-10 rounded-md bg-main px-4 text-sm font-medium text-white">
+          <button type="submit" className="min-h-10 rounded-md bg-main px-4 text-sm font-medium text-on-main">
             {connected ? "Update repository" : "Connect repository"}
           </button>
         </form>

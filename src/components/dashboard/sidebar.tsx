@@ -9,11 +9,7 @@ import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
 import type { UserData } from "@/types/user.types";
 
 //Icons imports
-import {
-  IconChecklist,
-  IconLayoutDashboard,
-  IconPointer,
-} from "@tabler/icons-react";
+import { LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon } from "lucide-react";
 
 interface Props {
   user: UserData;
@@ -28,9 +24,9 @@ function SideBar({ user }: Props) {
           action="/dashboard"
           name="Dashboard"
           isDisplayed={expanded}>
-            <IconLayoutDashboard
+            <LayoutDashboardIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
 
@@ -40,9 +36,9 @@ function SideBar({ user }: Props) {
           action="/todo"
           name="To Do lists"
           isDisplayed={expanded} >
-            <IconChecklist
+            <ListChecksIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
 
@@ -50,9 +46,9 @@ function SideBar({ user }: Props) {
           action="/ai"
           name="NexZero AI"
           isDisplayed={expanded} >
-            <IconPointer
+            <MousePointer2Icon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
         </>

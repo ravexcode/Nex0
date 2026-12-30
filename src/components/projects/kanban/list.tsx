@@ -22,7 +22,7 @@ export default function List(props: Props) {
             props.type === "todo" ? "#8a8f98" :
             props.type === "inprogress" ? "#f2c94c" :
             props.type === "done" ? "#4cb782" :
-            "#5e6ad2"
+            "#fafafa"
           )
         }}
         aria-hidden />

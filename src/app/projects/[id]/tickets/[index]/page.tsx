@@ -14,11 +14,7 @@ import LoadingScreen from "@/components/screens/loading-screen";
 import ReactMarkdown from "@/components/ui/react-markdown";
 
 //Icons imports
-import {
-  IconArrowLeft,
-  IconPencil,
-  IconTrash,
-} from "@tabler/icons-react";
+import { ArrowLeftIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 //Types setup
 import type { UserData } from "@/types/user.types";
@@ -157,7 +153,7 @@ export default function TicketPage(){
         <main
         className="w-full h-max min-h-screen bg-background relative animate-fade-in overflow-y-auto z-1">
           <div className="pointer-events-none absolute inset-0 -z-1 overflow-hidden">
-            <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
+            <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
           </div>
 
           <div className="p-8 md:p-12 max-w-5xl mx-auto z-2">
@@ -165,7 +161,7 @@ export default function TicketPage(){
             <Link
             href={`/projects/${params.id}/tickets`}
             className="inline-flex items-center gap-2 mb-8 px-3 py-2 rounded-lg hover:bg-surface-hover transition-colors duration-200">
-              <IconArrowLeft
+              <ArrowLeftIcon
               size={15} />
               <span className="text-sm font-medium">
                 Go back
@@ -210,11 +206,11 @@ export default function TicketPage(){
                 className="grid grid-cols-2 gap-5 p-2 w-70 ml-auto">
                   <button
                   type="button"
-                  className="p-2 w-full rounded-sm bg-main hover:bg-main-hover duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="p-2 w-full rounded-sm bg-main text-on-main hover:bg-main-hover duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
                   onClick={() => toggleOverlay(form)}>
-                    <IconPencil
+                    <PencilIcon
                     size={18}
-                    stroke={1.5} />
+                    strokeWidth={1.5} />
                     Edit
                   </button>
 
@@ -231,9 +227,9 @@ export default function TicketPage(){
 
                     return router.push(`/projects/${params.id}/tickets`);
                   }}>
-                    <IconTrash
+                    <Trash2Icon
                     size={18}
-                    stroke={1.5} />
+                    strokeWidth={1.5} />
                     Delete
                   </button>
                 </div>

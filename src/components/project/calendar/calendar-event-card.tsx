@@ -1,11 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  IconEdit,
-  IconTrash,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { CircleUserIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
 
 import HazardButton from "@/components/ui/buttons/hazard";
 
@@ -77,7 +73,7 @@ export default function CalendarEventCard({
               className="rounded-full aspect-square w-6 h-6 object-cover"
             />
           ) : (
-            <IconUserCircle size={24} className="text-text-tertiary" />
+            <CircleUserIcon size={24} className="text-text-tertiary" />
           )}
 
           <span className="text-sm opacity-70">
@@ -91,11 +87,11 @@ export default function CalendarEventCard({
             onClick={() => onEdit(event, index)}
             className="p-1.5 rounded-sm bg-surface-hover hover:bg-surface-hover duration-150 cursor-pointer text-text-secondary hover:text-text"
           >
-            <IconEdit size={14} />
+            <SquarePenIcon size={14} />
           </button>
 
           <HazardButton size="p-1.5" action={() => onDelete(event, index)}>
-            <IconTrash size={14} />
+            <Trash2Icon size={14} />
           </HazardButton>
         </div>
       </div>

@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 //Hooks imports
-import { IconPlus } from "@tabler/icons-react";
+import { PlusIcon } from "lucide-react";
 
 const columns = [
   { id: "todo", title: "To do", color: "bg-blue-400" },
@@ -78,9 +78,9 @@ export default function KanbanShowcase() {
                 type="button"
                 onClick={() => setAddingTo((prev) => prev === column.id ? null : column.id)}
                 className="rounded-sm bg-surface-hover p-0.5 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
-                  <IconPlus
+                  <PlusIcon
                   size={12}
-                  stroke={2.5} />
+                  strokeWidth={2.5} />
                 </button>
               </div>
 
@@ -97,7 +97,7 @@ export default function KanbanShowcase() {
                     <button
                     type="button"
                     onClick={() => addCard(column.id)}
-                    className="w-full rounded-sm bg-main px-2 py-1 text-xs duration-150 hover:bg-main-hover">
+                    className="w-full rounded-sm bg-main text-on-main px-2 py-1 text-xs duration-150 hover:bg-main-hover">
                       Add
                     </button>
                   </div>

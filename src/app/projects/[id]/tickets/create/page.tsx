@@ -16,7 +16,7 @@ import OptionsInput from "@/components/forms/options-input";
 import MainButton from "@/components/ui/buttons/main";
 
 //Icons imports
-import { IconArrowLeft } from "@tabler/icons-react";
+import { ArrowLeftIcon } from "lucide-react";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
@@ -87,7 +87,7 @@ export default function TicketsTeamPage(){
             type="button"
             onClick={() => router.back()}
             className="flex items-center justify-center gap-1 font-medium text-text duration-150 hover:bg-surface-hover cursor-pointer px-5 py-2 rounded-md">
-              <IconArrowLeft
+              <ArrowLeftIcon
               size={20} />
               Go back
             </button>

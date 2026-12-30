@@ -4,9 +4,7 @@ import HazardButton from "@components/ui/buttons/hazard";
 import AltButton from "@components/ui/buttons/alternate";
 
 //Icons imports
-import {
-  IconAlertCircle,
-} from "@tabler/icons-react";
+import { CircleAlertIcon } from "lucide-react";
 
 interface ConfirmationCardProps {
   isOpen: boolean;
@@ -52,9 +50,9 @@ export default function ConfirmationCard({
           <div
           className={`p-2 rounded-lg
           ${isDelete ? "bg-red-900/20" : "bg-blue-900/20"}`}>
-            <IconAlertCircle
+            <CircleAlertIcon
             size={24}
-            stroke={2}
+            strokeWidth={2}
             className={isDelete ? "text-red-500" : "text-blue-500"} />
           </div>
           <h3

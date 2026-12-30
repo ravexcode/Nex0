@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 //Hooks imports
-import { IconChevronLeft, IconChevronRight, IconPlus, IconX } from "@tabler/icons-react";
+import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, XIcon } from "lucide-react";
 
 const weekDays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
@@ -72,9 +72,9 @@ export default function CalendarShowcase() {
             else setViewMonth(newMonth);
           }}
           className="rounded-sm bg-surface-hover p-1 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
-            <IconChevronLeft
+            <ChevronLeftIcon
             size={14}
-            stroke={2} />
+            strokeWidth={2} />
           </button>
 
           <p
@@ -90,9 +90,9 @@ export default function CalendarShowcase() {
             else setViewMonth(newMonth);
           }}
           className="rounded-sm bg-surface-hover p-1 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
-            <IconChevronRight
+            <ChevronRightIcon
             size={14}
-            stroke={2} />
+            strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function CalendarShowcase() {
               type="button"
               disabled={!valid}
               onClick={() => key && setSelected(key)}
-              className={"h-7 rounded-sm text-[11px] duration-200 disabled:opacity-0 " + (isSelected ? "bg-main text-white font-bold" : "text-text/70 hover:bg-surface-hover " + (hasEvents && "border border-main/50"))}>
+              className={"h-7 rounded-sm text-[11px] duration-200 disabled:opacity-0 " + (isSelected ? "bg-main text-on-main font-bold" : "text-text/70 hover:bg-surface-hover " + (hasEvents && "border border-main/50"))}>
                 {day}
               </button>
             );
@@ -148,10 +148,10 @@ export default function CalendarShowcase() {
           <button
           type="button"
           onClick={addEvent}
-          className="flex items-center justify-center gap-1 w-full sm:w-auto rounded-sm bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
-            <IconPlus
+          className="flex items-center justify-center gap-1 w-full sm:w-auto rounded-sm bg-main text-on-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
+            <PlusIcon
             size={12}
-            stroke={2.5} />
+            strokeWidth={2.5} />
             Add
           </button>
         </div>
@@ -168,9 +168,9 @@ export default function CalendarShowcase() {
                 type="button"
                 onClick={() => deleteEvent(event)}
                 className="text-text-tertiary opacity-0 group-hover:opacity-100 duration-150 hover:text-red-400">
-                  <IconX
+                  <XIcon
                   size={12}
-                  stroke={2} />
+                  strokeWidth={2} />
                 </button>
               </div>
             ))

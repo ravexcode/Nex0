@@ -1,25 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import {
-  IconBrandGithub,
-  IconChecklist,
-  IconLayoutDashboard,
-  IconLayoutKanban,
-  IconSitemap,
-  IconPointer,
-  IconTicket,
-} from "@tabler/icons-react";
+import { LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon, NetworkIcon, SquareKanbanIcon, TicketIcon } from "lucide-react";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import type { Views } from "./main";
 
-const ITEMS: Array<{ id: Views; label: string; icon: typeof IconLayoutDashboard }> = [
-  { id: "dashboard", label: "Projects", icon: IconLayoutDashboard },
-  { id: "issues", label: "Issues", icon: IconTicket },
-  { id: "todo", label: "To-do", icon: IconChecklist },
-  { id: "kanban", label: "Kanban", icon: IconLayoutKanban },
-  { id: "flowchart", label: "Flowchart", icon: IconSitemap },
-  { id: "github", label: "GitHub", icon: IconBrandGithub },
-  { id: "ai", label: "AI", icon: IconPointer },
+const ITEMS: Array<{ id: Views; label: string; icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string; "aria-hidden"?: boolean }> }> = [
+  { id: "dashboard", label: "Projects", icon: LayoutDashboardIcon },
+  { id: "issues", label: "Issues", icon: TicketIcon },
+  { id: "todo", label: "To-do", icon: ListChecksIcon },
+  { id: "kanban", label: "Kanban", icon: SquareKanbanIcon },
+  { id: "flowchart", label: "Flowchart", icon: NetworkIcon },
+  { id: "github", label: "GitHub", icon: GithubIcon },
+  { id: "ai", label: "AI", icon: MousePointer2Icon },
 ];
 
 export default function MiniDashboardSidebar({
@@ -48,7 +41,7 @@ export default function MiniDashboardSidebar({
               aria-current={active ? "page" : undefined}
               onClick={() => onChange(item.id)}
               className={"flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm " + (active ? "border-border bg-sidebar-active text-text" : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text")}>
-              <item.icon size={16} stroke={2} aria-hidden />
+              <item.icon size={16} strokeWidth={2} aria-hidden />
               {item.label}
             </button>
           );

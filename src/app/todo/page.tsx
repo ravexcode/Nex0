@@ -26,11 +26,7 @@ import { createTodo, updateTodo, deleteTodo } from "@/modules/todo.module";
 import LoadingDashboard from "@/components/screens/loading-screen";
 
 //Icons imports
-import {
-  IconDotsVertical,
-  IconPencil,
-  IconTrash
-} from "@tabler/icons-react";
+import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import MainButton from "@/components/ui/buttons/main";
 
 export default function ToDoListPage() {
@@ -498,7 +494,7 @@ export default function ToDoListPage() {
           id="content"
           className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto px-4 md:h-dvh md:px-8">
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-              <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-main/10 blur-3xl" />
+              <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-white/[0.03] blur-3xl" />
             </div>
 
             {
@@ -558,10 +554,10 @@ export default function ToDoListPage() {
                               e.stopPropagation();
                               setOpenMenuIndex(prev => prev === index ? null : index);
                             }}>
-                            <IconDotsVertical
+                            <EllipsisVerticalIcon
                             size={16}
                             color="white"
-                            stroke={3}/>
+                            strokeWidth={3}/>
                           </button>
 
                           { openMenuIndex === index && (
@@ -575,7 +571,7 @@ export default function ToDoListPage() {
                               }}
                               className="flex w-full items-center px-4 py-2.5 text-sm text-text transition-colors hover:bg-surface-hover">
 
-                              <IconPencil
+                              <PencilIcon
                               size={20}
                               color="white" />
 
@@ -592,9 +588,9 @@ export default function ToDoListPage() {
                             }}
                             className="flex w-full items-center px-4 py-2.5 text-sm text-red-400 transition-colors hover:bg-red-500/10 hover:text-red-300">
 
-                              <IconTrash
+                              <Trash2Icon
                               size={20}
-                              stroke={1} />
+                              strokeWidth={1} />
                               
                               Delete
                             </button>

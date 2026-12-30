@@ -2,29 +2,30 @@
 @import "tailwind-animations";
 
 @theme {
-  /* Layered dark palette: canvas < panel < card < raised. Indigo accent. */
-  --color-background: #08090a;
-  --color-background-secondary: #0f1011;
-  --color-sidebar: #08090a;
-  --color-sidebar-hover: #15161a;
-  --color-sidebar-active: #1c1d22;
-  --color-surface: #141518;
-  --color-surface-hover: #1a1b1f;
-  --color-surface-active: #212227;
-  --color-text: #f7f8f8;
-  --color-text-secondary: #b4b8bf;
-  --color-text-tertiary: #8a8f98;
-  --color-border: #23252a;
-  --color-border-hover: #34363d;
-  --color-main: #5e6ad2;
-  --color-main-hover: #6f7ae0;
-  --color-link: #9ba3ff;
-  --color-focus: #7c85f0;
-  --color-danger: #eb5757;
-  --color-success: #4cb782;
-  --color-warning: #f2c94c;
+  /* Near-black layered palette with a white accent: canvas < panel < card. */
+  --color-background: #000000;
+  --color-background-secondary: #070707;
+  --color-sidebar: #000000;
+  --color-sidebar-hover: #111111;
+  --color-sidebar-active: #1a1a1a;
+  --color-surface: #0c0c0c;
+  --color-surface-hover: #141414;
+  --color-surface-active: #1c1c1c;
+  --color-text: #fafafa;
+  --color-text-secondary: #a3a3a3;
+  --color-text-tertiary: #808080;
+  --color-border: #1c1c1c;
+  --color-border-hover: #2e2e2e;
+  --color-main: #fafafa;
+  --color-main-hover: #d4d4d4;
+  --color-on-main: #0a0a0a;
+  --color-link: #fafafa;
+  --color-focus: #d4d4d4;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
 
-  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.03), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.025), 0 1px 2px 0 rgb(0 0 0 / 0.6);
   --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 8px 24px -8px rgb(0 0 0 / 0.6);
   --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 48px -12px rgb(0 0 0 / 0.75);
 
@@ -56,11 +57,11 @@ body {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgb(94 106 210 / 0.24);
+  -webkit-tap-highlight-color: rgb(255 255 255 / 0.12);
 }
 
 ::selection {
-  background: rgb(94 106 210 / 0.4);
+  background: rgb(255 255 255 / 0.2);
   color: #fff;
 }
 
@@ -84,7 +85,7 @@ body {
   z-index: 1000;
   border-radius: 6px;
   background: #f7f8f8;
-  color: #08090a;
+  color: #000000;
   padding: 8px 12px;
   font-size: 14px;
   font-weight: 500;
@@ -160,7 +161,7 @@ textarea {
 }
 
 select {
-  background-color: #141518;
+  background-color: #0c0c0c;
   color: #f7f8f8;
 }
 

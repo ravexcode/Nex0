@@ -32,11 +32,7 @@ import ProjectBuildCard from "@/components/ai/project-build-card";
 import { rng } from "@/utils/rng";
 import { providers } from "@/utils/getURL";
 
-import {
-  IconArrowUp,
-  IconMessage,
-  IconBuildingSkyscraper,
-} from "@tabler/icons-react";
+import { ArrowUpIcon, Building2Icon, MessageSquareIcon } from "lucide-react";
 
 import type { UserData } from "@/types/user.types";
 import type { AiChatSession, AiChatMessage } from "@/types/ai.types";
@@ -58,9 +54,9 @@ function ModeToggle({
         onClick={() => onChange(false)}
         className={
           "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (!buildMode ? "bg-main text-white" : "hover:bg-surface-hover")
+          (!buildMode ? "bg-main text-on-main" : "hover:bg-surface-hover")
         }>
-        <IconMessage size={14} />
+        <MessageSquareIcon size={14} />
         Chat
       </button>
       <button
@@ -68,9 +64,9 @@ function ModeToggle({
         onClick={() => onChange(true)}
         className={
           "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (buildMode ? "bg-main text-white" : "hover:bg-surface-hover")
+          (buildMode ? "bg-main text-on-main" : "hover:bg-surface-hover")
         }>
-        <IconBuildingSkyscraper size={14} />
+        <Building2Icon size={14} />
         Build
       </button>
     </div>
@@ -527,7 +523,7 @@ export default function AiPage({ initialSession }: Props) {
                     className={
                       "w-max max-w-250 rounded-xl px-4 py-2 " +
                       (msg.sent_by === "user"
-                        && "bg-main text-white px-6")
+                        && "bg-main text-on-main px-6")
                     }>
                     {msg.content}
                   </div>
@@ -598,9 +594,9 @@ export default function AiPage({ initialSession }: Props) {
                     isCommitting ||
                     !input.trim()
                   }
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-white transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-on-main transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   aria-label="Send message">
-                  <IconArrowUp size={18} aria-hidden />
+                  <ArrowUpIcon size={18} aria-hidden />
                 </button>
               </form>
 
@@ -659,9 +655,9 @@ export default function AiPage({ initialSession }: Props) {
                     !input.trim() ||
                     flatModels.length === 0
                   }
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-white transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-on-main transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   aria-label="Send message">
-                  <IconArrowUp size={18} aria-hidden />
+                  <ArrowUpIcon size={18} aria-hidden />
                 </button>
               </form>
 

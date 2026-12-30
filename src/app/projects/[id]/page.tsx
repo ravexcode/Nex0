@@ -24,7 +24,7 @@ import DashCard from "@/components/dashboard/dash-card";
 import { loadOverviewPage } from "@/client/projects/overview";
 import { getStatusColor, truncate } from "@/client/projects/shared";
 
-import { IconCircleDot, IconUserCircle } from "@tabler/icons-react";
+import { CircleDotIcon, CircleUserIcon } from "lucide-react";
 
 export default function TeamPage(){
   //NextJS Setup
@@ -142,7 +142,7 @@ export default function TeamPage(){
                           height={50}
                           className="rounded-full aspect-square block w-8" />
                         ) : (
-                          <IconUserCircle />
+                          <CircleUserIcon />
                         )
                       }
 
@@ -193,9 +193,9 @@ export default function TeamPage(){
                   :
                     <div
                     className="w-full h-full flex flex-col items-center justify-center text-text-secondary">
-                      <IconCircleDot
+                      <CircleDotIcon
                       size={50}
-                      stroke={1.5} />
+                      strokeWidth={1.5} />
                       <p
                       className="text-2xl font-medium">
                         No issues found!

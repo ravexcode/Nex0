@@ -4,7 +4,7 @@ export const PROJECT_STATUS_DOT: Record<string, string> = {
   "Planning": "bg-sky-400",
   "In progress": "bg-amber-400",
   "On Hold": "bg-red-400",
-  "Done": "bg-main",
+  "Done": "bg-main text-on-main",
 };
 
 export function statusDot(status: string | undefined) {

@@ -7,7 +7,7 @@ import { getSessionStr } from "@/services/session.service";
 
 import { useState, useSyncExternalStore } from "react";
 
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { MenuIcon, XIcon } from "lucide-react";
 
 function subscribeSigned(callback: () => void) {
   window.addEventListener("signin-change", callback);
@@ -78,7 +78,7 @@ export default function Header(){
         )}
         <Link
         href={signed ? "/dashboard" : "/auth/signup"}
-        className="inline-flex h-8 items-center justify-center rounded-md bg-main px-3 text-sm font-medium text-white shadow-card transition-colors duration-150 hover:bg-main-hover">
+        className="inline-flex h-8 items-center justify-center rounded-md bg-main px-3 text-sm font-medium text-on-main shadow-card transition-colors duration-150 hover:bg-main-hover">
           {signed ? "Open dashboard" : "Get started"}
         </Link>
 
@@ -90,7 +90,7 @@ export default function Header(){
         onClick={() => setMenuOpen((value) => !value)}
         className="flex h-11 w-11 items-center justify-center rounded-md text-text transition-colors duration-150 hover:bg-white/8 md:hidden">
           {
-            menuOpen ? <IconX size={22} aria-hidden /> : <IconMenu2 size={22} aria-hidden />
+            menuOpen ? <XIcon size={22} aria-hidden /> : <MenuIcon size={22} aria-hidden />
           }
         </button>
       </div>

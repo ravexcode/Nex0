@@ -79,7 +79,7 @@ export default function McpSettingsPage() {
             <p className="text-sm text-text-secondary">
               ChatGPT, Muse and Grok Bot can sign in with OAuth. Claude Code and Muse Code can also use a personal token in an Authorization header.
             </p>
-            <button className="w-max rounded-lg bg-main px-3 py-2 text-white" onClick={createToken}>
+            <button className="w-max rounded-lg bg-main px-3 py-2 text-on-main" onClick={createToken}>
               Create MCP token
             </button>
             {token ? (

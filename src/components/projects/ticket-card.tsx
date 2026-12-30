@@ -2,9 +2,7 @@
 import { ParamValue } from "next/dist/server/request/params";
 
 //Icons imports
-import {
-  IconCircleFilled,
-} from "@tabler/icons-react";
+import { CircleIcon } from "lucide-react";
 
 //Types setup
 //Imports
@@ -55,7 +53,7 @@ export default function TicketCard(props: Props) {
 
       <section
       className="w-full rounded-md py-2 px-4 text-sm bg-surface mt-auto flex gap-2 items-center">
-        <IconCircleFilled
+        <CircleIcon fill="currentColor"
         size={10}
         color={color} />
         <p> Importance: { importance.toLowerCase() } </p>

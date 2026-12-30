@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 
 //Hooks imports
-import { IconSend, IconPointer } from "@tabler/icons-react";
+import { MousePointer2Icon, SendIcon } from "lucide-react";
 
 interface Message {
   id: number;
@@ -68,9 +68,9 @@ export default function AiShowcase() {
       className="flex justify-between items-center px-5 py-3 border-b border-border">
         <p
         className="flex items-center gap-2 text-sm font-medium tracking-wide">
-          <IconPointer
+          <MousePointer2Icon
           size={16}
-          stroke={2}
+          strokeWidth={2}
           className="text-main" />
           NexZero AI
         </p>
@@ -94,7 +94,7 @@ export default function AiShowcase() {
                 {message.role === "user" ? "you" : "assistant"}
               </p>
               <div
-              className={"rounded-md px-3 py-2 text-sm " + (message.role === "user" ? "bg-main text-white" : "bg-surface-hover text-text/90")}>
+              className={"rounded-md px-3 py-2 text-sm " + (message.role === "user" ? "bg-main text-on-main" : "bg-surface-hover text-text/90")}>
                 {message.content}
               </div>
             </div>
@@ -127,11 +127,11 @@ export default function AiShowcase() {
         type="button"
         onClick={send}
         aria-label="Send message"
-        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md bg-main px-3 text-white transition-[filter,opacity] duration-150 hover:brightness-110 disabled:opacity-50"
+        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md bg-main px-3 text-on-main transition-[filter,opacity] duration-150 hover:brightness-110 disabled:opacity-50"
         disabled={thinking}>
-          <IconSend
+          <SendIcon
           size={16}
-          stroke={2}
+          strokeWidth={2}
           aria-hidden />
         </button>
       </div>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 //Hooks imports
-import { IconCheck, IconArrowUpRight } from "@tabler/icons-react";
+import { ArrowUpRightIcon, CheckIcon } from "lucide-react";
 
 interface Props {
   overline: string;
@@ -47,9 +47,9 @@ export default function FeatureShowcase(props: Props) {
                     <p
                     key={bullet}
                     className="flex gap-2 items-center text-sm opacity-90">
-                      <IconCheck
+                      <CheckIcon
                       size={18}
-                      stroke={2.5}
+                      strokeWidth={2.5}
                       className="text-main" />
                       {bullet}
                     </p>
@@ -63,11 +63,11 @@ export default function FeatureShowcase(props: Props) {
             props.link && (
               <Link
               href={props.link}
-              className="mt-2 group flex items-center gap-2 rounded-full bg-main px-8 py-2 duration-200 hover:bg-main-hover">
+              className="mt-2 group flex items-center gap-2 rounded-full bg-main text-on-main px-8 py-2 duration-200 hover:bg-main-hover">
                 {props.linkLabel ?? "Learn more"}
-                <IconArrowUpRight
+                <ArrowUpRightIcon
                 size={16}
-                stroke={2}
+                strokeWidth={2}
                 className="duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             )

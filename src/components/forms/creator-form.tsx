@@ -39,7 +39,7 @@ export default function CreatorForm(props: CreatorFormProps) {
         </button>
 
         <button type="submit"
-        className={"px-4 py-1 rounded-md text-white transition-[background-color,opacity] duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed " + (props.isDangerous ? "bg-danger hover:bg-red-600" : "bg-main hover:bg-main-hover")}
+        className={"px-4 py-1 rounded-md transition-[background-color,opacity] duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed " + (props.isDangerous ? "bg-danger text-white hover:bg-red-600" : "bg-main text-on-main hover:bg-main-hover")}
         disabled={props.actionIsDisabled}>
           { props.confirmMessage ?? "Create" }
         </button>

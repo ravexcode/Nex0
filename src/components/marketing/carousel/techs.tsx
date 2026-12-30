@@ -15,6 +15,8 @@ export default function TechCarousel() {
     { src: "/icons/nextjs.svg", alt: "Next.js", className: "h-8", url: "https://nextjs.org/" },
     { src: "/icons/resend.svg", alt: "Resend", className: "h-8", url: "https://resend.com/" },
     { src: "/icons/reactflow.svg", alt: "React flow", className: "h-10", url: "https://reactflow.dev/" },
+    { src: "/icons/github.svg", alt: "GitHub", className: "h-10", url: "https://github.com/" },
+    { src: "/icons/slack.svg", alt: "Slack", className: "h-10", url: "https://slack.com/" },
   ];
 
   const duplicatedIcons = [...icons, ...icons, ...icons, ...icons];

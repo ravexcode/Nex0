@@ -7,11 +7,7 @@ import { memo, useState, useEffect } from "react";
 import SidebarProfile from "@/components/layouts/sidebar-profile";
 import type { UserData } from "@/types/user.types";
 
-import {
-  IconBolt,
-  IconLayoutSidebarLeftCollapse,
-  IconLayoutSidebarLeftExpand,
-} from "@tabler/icons-react";
+import { PanelLeftCloseIcon, PanelLeftOpenIcon, ZapIcon } from "lucide-react";
 
 interface SidebarLayoutProps {
   user: UserData;
@@ -103,8 +99,8 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
           title={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
           className={"hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text md:flex " + focusRing}>
           {showExpanded
-            ? <IconLayoutSidebarLeftCollapse size={18} stroke={1.75} aria-hidden />
-            : <IconLayoutSidebarLeftExpand size={18} stroke={1.75} aria-hidden />}
+            ? <PanelLeftCloseIcon size={18} strokeWidth={1.75} aria-hidden />
+            : <PanelLeftOpenIcon size={18} strokeWidth={1.75} aria-hidden />}
         </button>
       </div>
 
@@ -122,7 +118,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               href="/pricing"
               className={"group mb-2 flex flex-col gap-1 rounded-lg border border-border bg-surface p-3 shadow-card transition-colors duration-150 hover:border-border-hover " + focusRing}>
               <span className="flex items-center gap-1.5 text-sm font-medium text-text">
-                <IconBolt size={16} stroke={2} className="text-main" aria-hidden />
+                <ZapIcon size={16} strokeWidth={2} className="text-main" aria-hidden />
                 Upgrade to {user.plan === "Free" ? "Pro" : "Enterprise"}
               </span>
               <span className="text-xs leading-relaxed text-text-tertiary">
@@ -135,7 +131,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               aria-label="Upgrade your plan"
               title="Upgrade your plan"
               className={"hidden h-9 w-full items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-sidebar-hover hover:text-main md:flex " + focusRing}>
-              <IconBolt size={18} stroke={1.75} aria-hidden />
+              <ZapIcon size={18} strokeWidth={1.75} aria-hidden />
             </Link>
           )
         )}

@@ -61,7 +61,7 @@ export default function ProductPage() {
             className="w-full sm:w-100 gap-3 mr-auto grid grid-cols-2 text-center">
               <Link
               href="/auth/signup"
-              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-main py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
+              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-main py-2 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover">
                 Start building
               </Link>
               <Link

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import MainButton from "@/components/ui/buttons/main";
 import CalendarMiniGrid from "./calendar-mini-grid";
 
-import { IconArrowLeft, IconArrowRight, IconPlus } from "@tabler/icons-react";
+import { ArrowLeftIcon, ArrowRightIcon, PlusIcon } from "lucide-react";
 
 import type { Months } from "./calendar";
 import type { CalendarDate } from "@/types/team.types";
@@ -56,7 +56,7 @@ export default function CalendarSidebar({
         onClick={() => router.back()}
         className="w-max mb-3 mr-auto py-1.5 px-3 rounded-sm hover:bg-sidebar-hover flex gap-2 items-center text-sm cursor-pointer duration-150"
       >
-        <IconArrowLeft size={14} aria-hidden />
+        <ArrowLeftIcon size={14} aria-hidden />
         Back
       </button>
 
@@ -69,7 +69,7 @@ export default function CalendarSidebar({
         className="mt-4 flex gap-1 items-center justify-center"
         action={onOpenCreator}
       >
-        <IconPlus size={14} stroke={3.5} />
+        <PlusIcon size={14} strokeWidth={3.5} />
         <span className="text-sm font-medium">New event</span>
       </MainButton>
 
@@ -93,7 +93,7 @@ export default function CalendarSidebar({
             onClick={goBack}
             aria-label="Previous month"
           >
-            <IconArrowLeft size={14} aria-hidden />
+            <ArrowLeftIcon size={14} aria-hidden />
           </button>
 
           <button
@@ -102,7 +102,7 @@ export default function CalendarSidebar({
             onClick={goForward}
             aria-label="Next month"
           >
-            <IconArrowRight size={14} aria-hidden />
+            <ArrowRightIcon size={14} aria-hidden />
           </button>
         </div>
       </div>

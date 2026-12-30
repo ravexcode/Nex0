@@ -19,7 +19,7 @@ export default function LandingGradient(
       <div
       className="absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/3 rounded-full"
       style={{
-        background: "radial-gradient(closest-side, rgb(94 106 210 / 0.28), transparent)",
+        background: "radial-gradient(closest-side, rgb(255 255 255 / 0.07), transparent)",
         transform: `translate(-50%, -33%) scale(${(scale ?? 100) / 100})`,
       }} />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-background to-transparent" />

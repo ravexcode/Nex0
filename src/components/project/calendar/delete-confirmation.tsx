@@ -5,7 +5,7 @@ import { useRef } from "react";
 import HazardButton from "@/components/ui/buttons/hazard";
 import AltButton from "@/components/ui/buttons/alternate";
 
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { TriangleAlertIcon } from "lucide-react";
 
 import animationClose from "@/utils/animation-close";
 
@@ -47,7 +47,7 @@ export default function DeleteConfirmation({
       >
         <div className="flex items-center gap-3 mb-4">
           <div className="p-2 rounded-sm bg-red-950/50">
-            <IconAlertTriangle size={22} className="text-red-500" />
+            <TriangleAlertIcon size={22} className="text-red-500" />
           </div>
           <h3 className="text-lg font-medium text-text">
             Delete event

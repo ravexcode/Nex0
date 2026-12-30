@@ -7,7 +7,7 @@ import { useState } from "react";
 import { DndContext, PointerSensor, useDraggable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 
 //Hooks imports
-import { IconPlus, IconTable } from "@tabler/icons-react";
+import { PlusIcon, TableIcon } from "lucide-react";
 
 interface TableRow {
   name: string;
@@ -74,9 +74,9 @@ function TableNode(props: {
     className={"absolute w-44 cursor-grab active:cursor-grabbing select-none rounded-md border overflow-hidden " + (isDragging ? "border-main shadow-lg shadow-main/20" : "border-border bg-surface")}>
       <p
       className="px-3 py-1.5 text-xs font-bold bg-main/20 border-b border-main/40 flex items-center gap-2">
-        <IconTable
+        <TableIcon
         size={12}
-        stroke={2} />
+        strokeWidth={2} />
         {props.table.title}
       </p>
 
@@ -159,10 +159,10 @@ export default function ErdShowcase() {
         <button
         type="button"
         onClick={addTable}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
-          <IconPlus
+        className="flex items-center gap-1 rounded-md bg-main text-on-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
+          <PlusIcon
           size={14}
-          stroke={2.5} />
+          strokeWidth={2.5} />
           Table
         </button>
       </div>

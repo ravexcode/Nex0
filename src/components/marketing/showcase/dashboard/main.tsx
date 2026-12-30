@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 //Hooks imports
-import { IconPlus } from "@tabler/icons-react";
+import { PlusIcon } from "lucide-react";
 
 //Status colors (matches mini-dashboard card)
 const statusColor: Record<string, string> = {
@@ -81,10 +81,10 @@ export default function DashboardShowcase() {
         <button
         type="button"
         onClick={() => setAdding((prev) => !prev)}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
-          <IconPlus
+        className="flex items-center gap-1 rounded-md bg-main text-on-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
+          <PlusIcon
           size={14}
-          stroke={2.5} />
+          strokeWidth={2.5} />
           New project
         </button>
       </div>
@@ -116,7 +116,7 @@ export default function DashboardShowcase() {
             <button
             type="button"
             onClick={addProject}
-            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
+            className="w-full sm:w-auto rounded-sm bg-main text-on-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
               Add
             </button>
           </div>

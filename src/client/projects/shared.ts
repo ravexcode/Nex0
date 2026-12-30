@@ -9,7 +9,7 @@ export const STATUS_OPTIONS: Array<{ value: Status; label: string; color: string
   { value: "Planning", label: "Planning", color: "bg-sky-400" },
   { value: "In progress", label: "In progress", color: "bg-amber-400" },
   { value: "On Hold", label: "On Hold", color: "bg-red-400" },
-  { value: "Done", label: "Done", color: "bg-main" },
+  { value: "Done", label: "Done", color: "bg-main text-on-main" },
 ];
 
 export function getStatusColor(status: Status | undefined) {

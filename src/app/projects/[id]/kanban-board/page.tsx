@@ -118,7 +118,7 @@ export default function KanBanBoard() {
 
             <button
             type="button"
-            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"
             disabled={isLoading}
             onClick={handleSave}>
               {isLoading ? "Saving…" : "Update"}

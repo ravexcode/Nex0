@@ -76,7 +76,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Se
                 type="submit"
                 name="decision"
                 value="allow"
-                className="min-h-11 rounded-lg bg-main px-4 py-2 text-white"
+                className="min-h-11 rounded-lg bg-main px-4 py-2 text-on-main"
               >
                 Allow access
               </button>

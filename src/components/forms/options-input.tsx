@@ -1,4 +1,4 @@
-import { IconAssembly } from "@tabler/icons-react";
+import { BoxesIcon } from "lucide-react";
 import { useState } from "react";
 
 interface Props {
@@ -32,7 +32,7 @@ export default function OptionsInput(props: Props) {
       onClick={() => setVisible(p => p ? false : true)}>
         { props.value }
 
-        <IconAssembly
+        <BoxesIcon
         size={15}
         className="ml-auto" />
       </div>

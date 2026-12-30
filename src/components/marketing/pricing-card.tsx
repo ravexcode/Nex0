@@ -1,4 +1,4 @@
-import { IconCheck } from "@tabler/icons-react";
+import { CheckIcon } from "lucide-react";
 
 interface Props {
   tier: string;
@@ -16,9 +16,9 @@ export default function PricingCard(props: Props) {
 
   return (
     <article
-    className={"relative flex h-auto w-80 max-w-full flex-col items-start justify-start gap-2 rounded-xl border p-6 " + (featured ? "border-main/50 bg-surface shadow-raised" : "border-border bg-background-secondary shadow-card")}>
+    className={"relative flex h-auto w-80 max-w-full flex-col items-start justify-start gap-2 rounded-xl border p-6 " + (featured ? "border-white/20 bg-surface shadow-raised" : "border-border bg-background-secondary shadow-card")}>
       {featured && (
-        <span className="absolute right-4 top-4 rounded-full bg-main/15 px-2 py-0.5 text-xs font-medium text-link">Popular</span>
+        <span className="absolute right-4 top-4 rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-text">Popular</span>
       )}
       <h2
       className="w-full text-start text-base font-medium text-text">
@@ -51,7 +51,7 @@ export default function PricingCard(props: Props) {
           onClick={props.action}
           disabled={props.loading}
           aria-busy={props.loading || undefined}
-          className={"mt-4 inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-lg text-sm font-medium transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 " + (featured ? "bg-main text-white hover:bg-main-hover" : "border border-border bg-surface text-text hover:border-border-hover hover:bg-surface-hover")}>
+          className={"mt-4 inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-lg text-sm font-medium transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 " + (featured ? "bg-main text-on-main hover:bg-main-hover" : "border border-border bg-surface text-text hover:border-border-hover hover:bg-surface-hover")}>
             {props.loading && (
               <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current/30 border-t-current" aria-hidden />
             )}
@@ -67,9 +67,9 @@ export default function PricingCard(props: Props) {
             <li
             key={index}
             className="flex w-full items-center gap-2 text-sm text-text-secondary">
-              <IconCheck
+              <CheckIcon
               size={15}
-              stroke={2.25}
+              strokeWidth={2.25}
               className="shrink-0 text-main"
               aria-hidden />
               {content}

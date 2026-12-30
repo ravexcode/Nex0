@@ -35,7 +35,7 @@ export default function LoadingScreen() {
             <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-main px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
+            className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-main px-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover">
               Retry
             </button>
             <button

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { PlusIcon, Trash2Icon } from "lucide-react";
 
 import CreatorForm from "@/components/forms/creator-form";
 import CreatorInput from "@/components/forms/creator-inputs";
@@ -129,7 +129,7 @@ export default function AiProvidersSettings({
             type="button"
             onClick={openModal}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-border px-3 text-sm text-text hover:bg-surface-hover">
-            <IconPlus size={16} aria-hidden />
+            <PlusIcon size={16} aria-hidden />
             Connect
           </button>
         </SettingsRow>
@@ -169,7 +169,7 @@ export default function AiProvidersSettings({
                     type="button"
                     onClick={() => void handleDelete(provider.name)}
                     className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm text-danger hover:bg-surface-hover">
-                    <IconTrash size={14} aria-hidden />
+                    <Trash2Icon size={14} aria-hidden />
                     Disconnect
                   </button>
                 </div>

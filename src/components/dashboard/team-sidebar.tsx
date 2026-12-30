@@ -10,20 +10,8 @@ import type { UserData } from "@/types/user.types";
 import type Team from "@/types/team.types";
 
 //Icons imports
-import {
-  IconAppWindow,
-  IconCalendar,
-  IconChecklist,
-  IconDatabase,
-  IconFolder,
-  IconLayoutDashboard,
-  IconBrandGithub,
-  IconSitemap,
-  IconLayoutKanban,
-  IconPointer,
-  IconSettings,
-  IconUsers
-} from "@tabler/icons-react";
+import { AppWindowIcon, CalendarIcon, DatabaseIcon, FolderIcon, LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon, NetworkIcon, SettingsIcon, SquareKanbanIcon, UsersIcon } from "lucide-react";
+import { GithubIcon } from "@/components/ui/brand-icons";
 
 interface Props {
   user: UserData;
@@ -39,9 +27,9 @@ function TeamSideBar({ user, team }: Props) {
           action="/dashboard"
           name="Dashboard"
           isDisplayed={expanded}>
-            <IconLayoutDashboard
+            <LayoutDashboardIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
 
@@ -51,9 +39,9 @@ function TeamSideBar({ user, team }: Props) {
           action="/todo"
           name="To Do lists"
           isDisplayed={expanded} >
-            <IconChecklist
+            <ListChecksIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
 
@@ -61,9 +49,9 @@ function TeamSideBar({ user, team }: Props) {
           action="/ai"
           name="NexZero AI"
           isDisplayed={expanded} >
-            <IconPointer
+            <MousePointer2Icon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden />
           </Icon>
 
@@ -73,9 +61,9 @@ function TeamSideBar({ user, team }: Props) {
           action={`/projects/${team.team_id}`}
           name="Project dashboard"
           isDisplayed={expanded}>
-            <IconAppWindow
+            <AppWindowIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -83,9 +71,9 @@ function TeamSideBar({ user, team }: Props) {
           action={`/projects/${team.team_id}/integrants`}
           name="Integrants"
           isDisplayed={expanded}>
-            <IconUsers
+            <UsersIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -93,9 +81,9 @@ function TeamSideBar({ user, team }: Props) {
           action={`/projects/${team.team_id}/tickets`}
           name="Issue Tracking"
           isDisplayed={expanded}>
-            <IconFolder
+            <FolderIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -104,9 +92,9 @@ function TeamSideBar({ user, team }: Props) {
           name="Database diagram"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
-            <IconDatabase
+            <DatabaseIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -115,9 +103,9 @@ function TeamSideBar({ user, team }: Props) {
           name="Kanban board"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
-            <IconLayoutKanban
+            <SquareKanbanIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -126,9 +114,9 @@ function TeamSideBar({ user, team }: Props) {
           name="Calendar"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
-            <IconCalendar
+            <CalendarIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -136,9 +124,9 @@ function TeamSideBar({ user, team }: Props) {
           action={`/projects/${team.team_id}/flowchart`}
           name="Flowchart builder"
           isDisplayed={expanded}>
-            <IconSitemap
+            <NetworkIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -147,9 +135,9 @@ function TeamSideBar({ user, team }: Props) {
           name="GitHub repository"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
-            <IconBrandGithub
+            <GithubIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
 
@@ -157,9 +145,9 @@ function TeamSideBar({ user, team }: Props) {
           action={`/projects/${team.team_id}/settings`}
           name="Project settings"
           isDisplayed={expanded}>
-            <IconSettings
+            <SettingsIcon
             size={18}
-            stroke={2}
+            strokeWidth={2}
             aria-hidden/>
           </Icon>
         </>

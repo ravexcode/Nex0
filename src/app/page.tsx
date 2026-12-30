@@ -21,12 +21,12 @@ import MiniCode from "@/components/marketing/mini-code";
 import LandingScroll from "@/components/marketing/landing-scroll";
 
 //Hooks imports
-import { IconPointer, IconCheck, IconRocket, IconCode, IconBrandGithub, IconArrowRight } from "@tabler/icons-react";
+import { ArrowRightIcon, CheckIcon, CodeIcon, MousePointer2Icon, RocketIcon } from "lucide-react";
+import { GithubIcon } from "@/components/ui/brand-icons";
 
 //Lazy loading
 //Carousel consumes many resources because it renders images
 const TechCarousel = lazy(() => import("@/components/marketing/carousel/techs"));
-const ProvCarousel = lazy(() => import("@/components/marketing/carousel/providers"));
 //Mini dashboard has too many components/animations
 const MiniDashboard = lazy(() => import("@/components/marketing/mini-dashboard/main"));
 
@@ -79,9 +79,9 @@ const pricingPlans = [
 ];
 
 const values = [
-  { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
-  { icon: IconPointer, title: "AI powered", text: "Generate projects and workflows from a prompt, with your own models or ours." },
-  { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and work from your editor through MCP." },
+  { icon: RocketIcon, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
+  { icon: MousePointer2Icon, title: "AI powered", text: "Generate projects and workflows from a prompt, with your own models or ours." },
+  { icon: CodeIcon, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and work from your editor through MCP." },
 ];
 
 const sectionClass = "w-full max-w-6xl flex scroll-mt-24 flex-col px-4 md:px-8";
@@ -114,9 +114,9 @@ export default function HomePage(){
             <Link
             href="/mcp-docs"
             className="mb-8 inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface/60 pl-1 pr-3 text-xs text-text-secondary shadow-card backdrop-blur transition-colors duration-150 hover:border-border-hover hover:text-text animate-fade-in-down">
-              <span className="rounded-full bg-main/15 px-2 py-0.5 font-medium text-link">New</span>
+              <span className="rounded-full bg-white/10 px-2 py-0.5 font-medium text-text">New</span>
               Use NexZero from your AI agent with MCP
-              <IconArrowRight size={14} stroke={2} aria-hidden />
+              <ArrowRightIcon size={14} strokeWidth={2} aria-hidden />
             </Link>
 
             <h1
@@ -133,9 +133,9 @@ export default function HomePage(){
             className="mt-10 flex flex-wrap items-center justify-center gap-3 animate-fade-in-up animate-delay-200">
               <Link
               href="/auth/signup"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-white shadow-raised transition-colors duration-150 hover:bg-main-hover">
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-on-main shadow-raised transition-colors duration-150 hover:bg-main-hover">
                 Start for free
-                <IconArrowRight size={16} stroke={2} aria-hidden />
+                <ArrowRightIcon size={16} strokeWidth={2} aria-hidden />
               </Link>
               <Link
               href="/product"
@@ -148,7 +148,7 @@ export default function HomePage(){
           <div
           data-hero-preview
           className="relative z-2 mt-20 w-full max-w-6xl [perspective:2000px]">
-            <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-1/2 rounded-full bg-main/20 blur-3xl" aria-hidden />
+            <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-1/2 rounded-full bg-white/[0.04] blur-3xl" aria-hidden />
             <div className="relative max-h-[620px] overflow-hidden rounded-xl border border-white/10 bg-background-secondary p-1.5 shadow-pop [transform:rotateX(8deg)] origin-top">
               <Suspense
               fallback={
@@ -165,9 +165,6 @@ export default function HomePage(){
         <div className="flex w-full flex-col gap-4 opacity-80 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
           <Suspense fallback={null}>
             <TechCarousel />
-          </Suspense>
-          <Suspense fallback={null}>
-            <ProvCarousel />
           </Suspense>
         </div>
 
@@ -188,7 +185,7 @@ export default function HomePage(){
                 key={value.title}
                 className="flex flex-col gap-3 bg-background-secondary p-6 transition-colors duration-150 hover:bg-surface">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-main shadow-card">
-                    <value.icon size={18} stroke={1.75} aria-hidden />
+                    <value.icon size={18} strokeWidth={1.75} aria-hidden />
                   </span>
                   <p className="text-base font-medium text-text">
                     {value.title}
@@ -238,9 +235,9 @@ export default function HomePage(){
                     <li
                     key={benefit}
                     className="flex items-center gap-2.5 text-sm text-text-secondary">
-                      <IconCheck
+                      <CheckIcon
                       size={16}
-                      stroke={2.25}
+                      strokeWidth={2.25}
                       className="shrink-0 text-main"
                       aria-hidden />
                       {benefit}
@@ -253,7 +250,7 @@ export default function HomePage(){
               href="/product"
               className="inline-flex h-9 items-center gap-1.5 text-sm font-medium text-link transition-colors duration-150 hover:text-text">
                 Explore product
-                <IconArrowRight size={16} stroke={2} aria-hidden />
+                <ArrowRightIcon size={16} strokeWidth={2} aria-hidden />
               </Link>
             </div>
 
@@ -296,7 +293,7 @@ export default function HomePage(){
           <div className="relative overflow-hidden rounded-2xl border border-border bg-background-secondary px-6 py-16 text-center shadow-raised sm:px-12">
             <div
             className="pointer-events-none absolute left-1/2 top-0 h-64 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: "radial-gradient(closest-side, rgb(94 106 210 / 0.35), transparent)" }}
+            style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.08), transparent)" }}
             aria-hidden />
             <div className="relative flex flex-col items-center gap-6">
               <SectionHeading
@@ -306,14 +303,14 @@ export default function HomePage(){
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                 href="/auth/signup"
-                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-white shadow-raised transition-colors duration-150 hover:bg-main-hover">
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-on-main shadow-raised transition-colors duration-150 hover:bg-main-hover">
                   Create an account
-                  <IconArrowRight size={16} stroke={2} aria-hidden />
+                  <ArrowRightIcon size={16} strokeWidth={2} aria-hidden />
                 </Link>
                 <a
                 href="https://github.com/ravexcode/nexzero"
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
-                  <IconBrandGithub size={16} aria-hidden />
+                  <GithubIcon size={16} aria-hidden />
                   Star on GitHub
                 </a>
               </div>

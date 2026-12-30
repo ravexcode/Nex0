@@ -4,12 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  IconLogout,
-  IconReceipt2,
-  IconSettings,
-  IconUserCircle,
-} from "@tabler/icons-react";
+import { CircleUserIcon, LogOutIcon, ReceiptIcon, SettingsIcon } from "lucide-react";
 
 import { logOut } from "@/services/session.service";
 
@@ -88,7 +83,7 @@ export default function SidebarProfile({
             loading="eager"
           />
         ) : (
-          <IconUserCircle size={23} stroke={2} aria-hidden />
+          <CircleUserIcon size={23} strokeWidth={2} aria-hidden />
         )}
 
         {showExpanded && (
@@ -112,7 +107,7 @@ export default function SidebarProfile({
             href="/settings"
             onClick={() => setMenuOpen(false)}
             className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
-            <IconSettings size={18} aria-hidden />
+            <SettingsIcon size={18} aria-hidden />
             Settings
           </Link>
           <Link
@@ -120,7 +115,7 @@ export default function SidebarProfile({
             href="/settings?section=billing"
             onClick={() => setMenuOpen(false)}
             className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
-            <IconReceipt2 size={18} aria-hidden />
+            <ReceiptIcon size={18} aria-hidden />
             Billing
           </Link>
           <Link
@@ -128,7 +123,7 @@ export default function SidebarProfile({
             href="/users/me"
             onClick={() => setMenuOpen(false)}
             className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
-            <IconUserCircle size={18} aria-hidden />
+            <CircleUserIcon size={18} aria-hidden />
             My profile
           </Link>
           <span className="my-1 h-px bg-border" aria-hidden />
@@ -137,7 +132,7 @@ export default function SidebarProfile({
             role="menuitem"
             onClick={() => { setMenuOpen(false); logOut(router); }}
             className="flex h-8 cursor-pointer text-left w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
-            <IconLogout size={18} aria-hidden />
+            <LogOutIcon size={18} aria-hidden />
             Sign out
           </button>
         </section>

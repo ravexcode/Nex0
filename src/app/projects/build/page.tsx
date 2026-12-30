@@ -30,7 +30,7 @@ import {
 } from "@/client/projects/build";
 
 //Icons imports
-import { IconArrowLeft } from "@tabler/icons-react";
+import { ArrowLeftIcon } from "lucide-react";
 
 export default function CreatorPage() {
   const router = useRouter();
@@ -86,7 +86,7 @@ export default function CreatorPage() {
         <Link
         href="/dashboard"
         className="w-30 p-1.5 duration-150 rounded-sm hover:bg-surface-hover text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
-          <IconArrowLeft size={15} />
+          <ArrowLeftIcon size={15} />
           Go back
         </Link>
 
@@ -203,7 +203,7 @@ export default function CreatorPage() {
             <button
             type="submit"
             disabled={loading || !user}
-            className={"mt-5 w-full cursor-pointer rounded-md bg-main p-2 text-sm text-white transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"}>
+            className={"mt-5 w-full cursor-pointer rounded-md bg-main p-2 text-sm text-on-main transition-colors duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"}>
               {loading ? "Creating…" : "Create"}
             </button>
           </form>

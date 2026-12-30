@@ -4,7 +4,7 @@
 import { useState } from "react";
 
 //Hooks imports
-import { IconPlus, IconTrash, IconMarkdown } from "@tabler/icons-react";
+import { FileTextIcon, PlusIcon, Trash2Icon } from "lucide-react";
 
 type Priority = "High" | "Medium" | "Low";
 
@@ -75,10 +75,10 @@ export default function TicketsShowcase() {
         <button
         type="button"
         onClick={() => setAdding((prev) => !prev)}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
-          <IconPlus
+        className="flex items-center gap-1 rounded-md bg-main text-on-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
+          <PlusIcon
           size={14}
-          stroke={2.5} />
+          strokeWidth={2.5} />
           New issue
         </button>
       </div>
@@ -96,7 +96,7 @@ export default function TicketsShowcase() {
             <button
             type="button"
             onClick={addIssue}
-            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
+            className="w-full sm:w-auto rounded-sm bg-main text-on-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
               Create
             </button>
           </div>
@@ -139,9 +139,9 @@ export default function TicketsShowcase() {
                 onClick={() => deleteIssue(issue.id)}
                 title="Delete issue"
                 className="rounded-sm bg-surface-hover px-2 py-1 text-text-secondary duration-150 hover:bg-red-600 hover:text-white">
-                  <IconTrash
+                  <Trash2Icon
                   size={12}
-                  stroke={2} />
+                  strokeWidth={2} />
                 </button>
               </div>
             </div>
@@ -151,9 +151,9 @@ export default function TicketsShowcase() {
 
       <p
       className="mt-auto flex items-center gap-1 text-[10px] text-text/40">
-        <IconMarkdown
+        <FileTextIcon
         size={12}
-        stroke={2} />
+        strokeWidth={2} />
         Markdown supported in issue descriptions
       </p>
     </div>

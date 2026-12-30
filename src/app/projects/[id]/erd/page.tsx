@@ -24,18 +24,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useParams, useRouter } from "next/navigation";
 
 //Icons imports
-import {
-  IconCheck,
-  IconCopy,
-  IconDatabaseEdit,
-  IconDatabaseMinus,
-  IconDatabaseOff,
-  IconDatabasePlus,
-  IconGripVertical,
-  IconHandStop,
-  IconMouse,
-  IconTrash,
-} from "@tabler/icons-react";
+import { CheckIcon, CopyIcon, DatabaseMinusIcon, DatabasePlusIcon, DatabaseXIcon, DatabaseZapIcon, GripVerticalIcon, HandIcon, MouseIcon, Trash2Icon } from "lucide-react";
 
 //Prebuilt ui imports
 import SnackBar from "@/components/ui/snackbar";
@@ -125,7 +114,7 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
         aria-label="Reorder"
         {...attributes}
         {...listeners}>
-        <IconGripVertical size={16} aria-hidden />
+        <GripVerticalIcon size={16} aria-hidden />
       </button>
 
       <div className="flex flex-col items-center justify-center gap-1">
@@ -154,7 +143,7 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
         type="button"
         className="bg-surface/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-150 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main hover:border-main focus:border-main"
         onClick={() => removeColumn(table_id, column.key)}>
-        <IconTrash color="red" />
+        <Trash2Icon color="red" />
       </button>
     </div>
   );
@@ -358,13 +347,13 @@ export default function Page(){
               onClick={copySql}>
                 {
                   sqlCopied ? (
-                    <IconCheck
+                    <CheckIcon
                     size={18}
-                    stroke={2} />
+                    strokeWidth={2} />
                   ) : (
-                    <IconCopy
+                    <CopyIcon
                     size={18}
-                    stroke={2} />
+                    strokeWidth={2} />
                   )
                 }
               </button>
@@ -401,13 +390,13 @@ export default function Page(){
               onClick={copyJson}>
                 {
                   jsonCopied ? (
-                    <IconCheck
+                    <CheckIcon
                     size={18}
-                    stroke={2} />
+                    strokeWidth={2} />
                   ) : (
-                    <IconCopy
+                    <CopyIcon
                     size={18}
-                    stroke={2} />
+                    strokeWidth={2} />
                   )
                 }
               </button>
@@ -476,9 +465,9 @@ export default function Page(){
                       )
                     }}
                     className="cursor-pointer">
-                      <IconTrash
+                      <Trash2Icon
                       size={18}
-                      stroke={2}
+                      strokeWidth={2}
                       color="red" />
                     </button>
                   </div>
@@ -567,7 +556,7 @@ export default function Page(){
                       { table.data.tableName as string }
                     </p>
 
-                    <IconDatabaseMinus
+                    <DatabaseMinusIcon
                     size={20}
                     color="red"
                     className="cursor-pointer" />
@@ -615,9 +604,9 @@ export default function Page(){
               )) : (
                 <div
                 className="flex flex-col items-center justify-start py-10">
-                  <IconDatabaseOff
+                  <DatabaseXIcon
                   size={50}
-                  stroke={1} />
+                  strokeWidth={1} />
                   <p
                   className="text-xl font-medium tracking-wide mt-2">
                     You don&apos;t have tables yet
@@ -629,7 +618,7 @@ export default function Page(){
 
                   <button
                   type="button"
-                  className="mt-4 rounded-lg bg-main py-2 px-6 duration-150 hover:bg-main/60 cursor-pointer"
+                  className="mt-4 rounded-lg bg-main text-on-main py-2 px-6 duration-150 hover:bg-main-hover cursor-pointer"
                   onClick={() => {
                     toggleCreatorForm();
                     toggleEditor();
@@ -667,14 +656,14 @@ export default function Page(){
         {nodes.length === 0 && !isCreatorOpen && (
           <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center px-4">
             <div className="pointer-events-auto flex max-w-md flex-col items-center rounded-xl border border-border bg-surface px-6 py-8 text-center">
-              <IconDatabaseOff size={40} stroke={1.5} aria-hidden />
+              <DatabaseXIcon size={40} strokeWidth={1.5} aria-hidden />
               <h1 className="mt-3 text-2xl font-medium tracking-tight">No tables yet</h1>
               <p className="mt-2 text-sm leading-6 text-text-secondary">
                 Create a table to start the database diagram for this project.
               </p>
               <button
                 type="button"
-                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-main px-4 text-sm font-medium text-white hover:bg-main-hover"
+                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-main px-4 text-sm font-medium text-on-main hover:bg-main-hover"
                 onClick={() => {
                   toggleCreatorForm();
                 }}>
@@ -694,7 +683,7 @@ export default function Page(){
             setCursor("mouse");
           }}
           active={cursor === "mouse"}>
-            <IconMouse
+            <MouseIcon
             size={20} />
           </ButtonControl>
 
@@ -705,7 +694,7 @@ export default function Page(){
             setCursor(prev => prev === "drag" ? "mouse" : "drag");
           }}
           active={cursor === "drag"}>
-            <IconHandStop
+            <HandIcon
             size={20} />
           </ButtonControl>
 
@@ -714,7 +703,7 @@ export default function Page(){
           content="Create new table"
           action={toggleCreatorForm}
           active={cursor === "create"}>
-            <IconDatabasePlus
+            <DatabasePlusIcon
             size={20} />
           </ButtonControl>
 
@@ -723,7 +712,7 @@ export default function Page(){
           content="Edit tables"
           action={toggleEditor}
           active={cursor === "edit"}>
-            <IconDatabaseEdit
+            <DatabaseZapIcon
             size={20} />
           </ButtonControl>
 

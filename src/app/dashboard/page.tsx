@@ -1,6 +1,6 @@
 "use client";
 
-import { IconChecklist, IconCircleDot, IconFolder, IconMessageChatbot, IconPlus } from "@tabler/icons-react";
+import { BotMessageSquareIcon, CircleDotIcon, FolderIcon, ListChecksIcon, PlusIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -70,9 +70,9 @@ export default function Dashboard() {
   })();
 
   const stats = [
-    { label: "Projects", value: teams.length, href: "#projects", icon: IconFolder },
-    { label: "Open tasks", value: openTasks.length, href: "/todo", icon: IconChecklist },
-    { label: "Open issues", value: openIssues.length, href: "#issues", icon: IconCircleDot },
+    { label: "Projects", value: teams.length, href: "#projects", icon: FolderIcon },
+    { label: "Open tasks", value: openTasks.length, href: "/todo", icon: ListChecksIcon },
+    { label: "Open issues", value: openIssues.length, href: "#issues", icon: CircleDotIcon },
   ];
 
   return (
@@ -97,9 +97,9 @@ export default function Dashboard() {
                     </Link>
                   )}
                   <Link
-                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-white shadow-card transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-on-main shadow-card transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     href="/projects/build">
-                    <IconPlus size={16} stroke={2.25} aria-hidden />
+                    <PlusIcon size={16} strokeWidth={2.25} aria-hidden />
                     New project
                   </Link>
                 </div>
@@ -126,7 +126,7 @@ export default function Dashboard() {
                         <span className="text-2xl font-semibold tabular-nums tracking-tight text-text">{stat.value}</span>
                       </span>
                       <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background-secondary text-text-tertiary transition-colors duration-150 group-hover:text-main">
-                        <stat.icon size={18} stroke={1.75} aria-hidden />
+                        <stat.icon size={18} strokeWidth={1.75} aria-hidden />
                       </span>
                     </Link>
                   ))}
@@ -160,7 +160,7 @@ export default function Dashboard() {
                     ) : (
                       <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-12 text-center">
                         <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-text-tertiary">
-                          <IconFolder size={20} stroke={1.75} aria-hidden />
+                          <FolderIcon size={20} strokeWidth={1.75} aria-hidden />
                         </span>
                         <div className="flex flex-col gap-1">
                           <p className="text-sm font-medium text-text">No projects yet</p>
@@ -168,8 +168,8 @@ export default function Dashboard() {
                         </div>
                         <Link
                           href="/projects/build"
-                          className="mt-1 inline-flex h-8 items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
-                          <IconPlus size={16} stroke={2.25} aria-hidden />
+                          className="mt-1 inline-flex h-8 items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover">
+                          <PlusIcon size={16} strokeWidth={2.25} aria-hidden />
                           New project
                         </Link>
                       </div>
@@ -211,7 +211,7 @@ export default function Dashboard() {
                               <Link
                                 href={`/projects/${issue.teamId}/tickets`}
                                 className={rowClass}>
-                                <IconCircleDot size={15} stroke={2} className="shrink-0 text-amber-400" aria-hidden />
+                                <CircleDotIcon size={15} strokeWidth={2} className="shrink-0 text-amber-400" aria-hidden />
                                 <span className="min-w-0 flex-1 truncate text-sm text-text">{issue.title}</span>
                                 {issue.importance && (
                                   <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[12px] leading-none text-text-tertiary">{issue.importance}</span>
@@ -237,7 +237,7 @@ export default function Dashboard() {
                             <Link
                               href={`/ai/${session.id}`}
                               className={rowClass}>
-                              <IconMessageChatbot size={15} stroke={1.75} className="shrink-0 text-text-tertiary" aria-hidden />
+                              <BotMessageSquareIcon size={15} strokeWidth={1.75} className="shrink-0 text-text-tertiary" aria-hidden />
                               <span className="min-w-0 flex-1 truncate text-sm text-text">{session.title}</span>
                               <span className="shrink-0 truncate font-mono text-xs text-text-tertiary">{session.model}</span>
                             </Link>

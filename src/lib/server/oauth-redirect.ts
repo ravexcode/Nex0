@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createAuthClient } from "@/lib/server/db";
 import * as Handler from "@/app/api/handlers";
 
-type OAuthProvider = "github" | "gitlab" | "google";
+type OAuthProvider = "github";
 
 // The callback must be on the domain the user is on (production, preview or
 // localhost), so it comes from the request itself. Each domain's

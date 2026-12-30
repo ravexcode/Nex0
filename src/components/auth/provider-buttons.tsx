@@ -1,10 +1,10 @@
-import { IconBrandGithubFilled, IconBrandGitlab, IconBrandGoogleFilled, IconZoomCancel } from "@tabler/icons-react";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { oauthRedirectRequest } from "@/client/auth";
 import { rememberLoginNext } from "@/utils/safe-path";
 import { showSnackbar } from "@/components/ui/snackbar";
 
-export default function ProviderButton(props: {
-  provider: string;
+// GitHub is the only OAuth provider.
+export default function GithubButton(props: {
   toggler: React.Dispatch<React.SetStateAction<boolean>>;
   toggled: boolean;
   snackbar?: React.RefObject<null>;
@@ -12,18 +12,17 @@ export default function ProviderButton(props: {
   const goToProviderAuth = async() => {
     props.toggler(false);
     rememberLoginNext();
-    const res = await oauthRedirectRequest(props.provider).catch(() => null);
+    const res = await oauthRedirectRequest("Github").catch(() => null);
 
     if(!res || res.status !== 200 || !res.data?.url) {
       props.toggler(true);
       if(props.snackbar) {
-        showSnackbar(res?.data?.message ?? `Sign in with ${props.provider} is not available`, "warn", props.snackbar);
+        showSnackbar(res?.data?.message ?? "Sign in with GitHub is not available", "warn", props.snackbar);
       }
       return;
     }
 
-    const data = res.data;
-    window.location.href = data.url;
+    window.location.href = res.data.url;
   }
 
   return (
@@ -32,31 +31,10 @@ export default function ProviderButton(props: {
     onClick={() => {
       goToProviderAuth();
     }}
-    disabled={props.toggled ? false : true}
-    className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-transparent py-2 text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60">
-      {
-        props.provider === "Github" ? (
-          <IconBrandGithubFilled
-          size={18}
-          aria-hidden />
-        ) : props.provider === "Google" ? (
-          <IconBrandGoogleFilled
-          size={18}
-          aria-hidden />
-        ) : props.provider === "Gitlab" ? (
-          <IconBrandGitlab
-          size={18}
-          aria-hidden />
-        ) : (
-          <IconZoomCancel
-          size={18}
-          aria-hidden />
-        )
-      }
-
-      <span>
-        { props.provider }
-      </span>
+    disabled={!props.toggled}
+    className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-surface text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-wait disabled:opacity-60">
+      <GithubIcon size={16} />
+      Continue with GitHub
     </button>
   )
 }

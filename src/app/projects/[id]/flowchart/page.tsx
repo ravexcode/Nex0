@@ -58,9 +58,9 @@ export default function FlowchartPage() {
         ...node,
         style: {
           ...(node.style ?? {}),
-          background: "#141518",
+          background: "#0c0c0c",
           color: "#f7f8f8",
-          border: "1px solid #23252a",
+          border: "1px solid #1c1c1c",
         },
       })));
       setEdges(response.data.flowchart?.edges ?? []);
@@ -84,9 +84,9 @@ export default function FlowchartPage() {
         position: { x: 80 + current.length * 36, y: 80 + current.length * 28 },
         data: { label: `${kind}: ${label.trim() || kind}` },
         style: {
-          background: "#141518",
+          background: "#0c0c0c",
           color: "#f7f8f8",
-          border: "1px solid #23252a",
+          border: "1px solid #1c1c1c",
           borderRadius: 8,
           padding: 8,
           minWidth: 140,
@@ -134,7 +134,7 @@ export default function FlowchartPage() {
           <button type="button" onClick={addNode} className="min-h-10 rounded-md border border-border px-3 text-sm hover:bg-surface-hover">
             Add step
           </button>
-          <button type="button" onClick={save} className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-white">
+          <button type="button" onClick={save} className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-on-main">
             Save flowchart
           </button>
           </div>
@@ -149,7 +149,7 @@ export default function FlowchartPage() {
             onConnect={onConnect}
             fitView
             colorMode="dark">
-            <Background color="#23252a" gap={20} />
+            <Background color="#1c1c1c" gap={20} />
             <Controls />
           </ReactFlow>
         </div>

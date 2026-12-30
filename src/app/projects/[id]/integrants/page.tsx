@@ -32,14 +32,7 @@ import CreatorForm from "@/components/forms/creator-form";
 import MainButton from "@/components/ui/buttons/main";
 
 //Icons imports
-import {
-  IconUsers,
-  IconUserPlus,
-  IconTrash,
-  IconShieldCheck,
-  IconShield,
-  IconUserCircle
-} from "@tabler/icons-react";
+import { CircleUserIcon, ShieldCheckIcon, ShieldIcon, Trash2Icon, UserPlusIcon, UsersIcon } from "lucide-react";
 
 //Types imports
 import type Team from "@/types/team.types";
@@ -333,7 +326,7 @@ export default function Page(){
         <main
         className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-4 md:px-10 bg-background relative flex flex-col justify-start items-start">
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
+            <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
           </div>
 
           {/* Team header section */}
@@ -356,9 +349,9 @@ export default function Page(){
               className="flex flex-row justify-center items-center gap-2"
               isDisabled={!canManageTeam(team, user.id)}
               action={() => toggleOverlay(addIntgForm)}>
-                <IconUserPlus
+                <UserPlusIcon
                 size={20}
-                stroke={2} />
+                strokeWidth={2} />
                 Add a new integrant
               </MainButton>
             </div>
@@ -392,9 +385,9 @@ export default function Page(){
                         className="h-9 w-9 shrink-0 rounded-full object-cover"
                         loading="eager" />
                         ) : (
-                          <IconUserCircle
+                          <CircleUserIcon
                           size={30}
-                          stroke={1.5}
+                          strokeWidth={1.5}
                           className="shrink-0" />
                         )
                       }
@@ -406,17 +399,17 @@ export default function Page(){
                       <div className="flex shrink-0 items-center gap-2">
                         {member.type === "owner" || member.type === "admin" ? (
                           <>
-                            <IconShieldCheck
+                            <ShieldCheckIcon
                             size={16}
-                            stroke={2}
+                            strokeWidth={2}
                             className="text-success" />
                             <span className="text-xs font-semibold uppercase text-success">{member.type === "owner" ? "Owner" : "Admin"}</span>
                           </>
                         ) : (
                           <>
-                            <IconShield
+                            <ShieldIcon
                             size={16}
-                            stroke={2}
+                            strokeWidth={2}
                             className="text-text-secondary" />
                             <span className="text-xs font-semibold uppercase text-text-secondary">Member</span>
                           </>
@@ -433,9 +426,9 @@ export default function Page(){
                             disabled={!canManageTeam(team, user.id)}
                             className="p-1 rounded-md bg-surface-hover text-text transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? `Change role to ${member.type === "admin" ? "member" : "admin"}` : "Only admins can change roles"}>
-                              <IconUsers
+                              <UsersIcon
                               size={16}
-                              stroke={2} />
+                              strokeWidth={2} />
                             </button>
 
                             <button
@@ -444,9 +437,9 @@ export default function Page(){
                             disabled={!canManageTeam(team, user.id)}
                             className="p-1 rounded-md bg-surface-hover text-text transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? "Remove member" : "Only admins can remove members"}>
-                              <IconTrash
+                              <Trash2Icon
                               size={16}
-                              stroke={2} />
+                              strokeWidth={2} />
                             </button>
                           </div>
                         ) : (
@@ -462,9 +455,9 @@ export default function Page(){
               ) : (
                 <div
                 className="flex flex-col text-text-secondary justify-center items-center py-16">
-                  <IconUsers
+                  <UsersIcon
                   size={48}
-                  stroke={1}
+                  strokeWidth={1}
                   className="mb-4 opacity-50" />
                   <p className="text-center text-lg font-medium mb-4">No team members yet</p>
                   <p className="text-center text-sm opacity-70 mb-6 max-w-xs">
@@ -474,9 +467,9 @@ export default function Page(){
                   size="w-auto"
                   className="flex items-center gap-2"
                   action={() => toggleOverlay(addIntgForm)}>
-                    <IconUserPlus
+                    <UserPlusIcon
                     size={18}
-                    stroke={2} />
+                    strokeWidth={2} />
                     Invite Member
                   </MainButton>
                 </div>

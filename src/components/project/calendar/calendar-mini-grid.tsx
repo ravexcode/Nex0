@@ -81,7 +81,7 @@ export default function CalendarMiniGrid({
                   aspect-square w-8 flex items-center justify-center
                   rounded-sm text-sm transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer
                   ${day.isOff ? "text-text-tertiary" : "text-text"}
-                  ${selected ? "bg-main hover:bg-main-hover" : today ? "ring-1 ring-main/50 hover:bg-surface-hover" : "hover:bg-surface-hover"}
+                  ${selected ? "bg-main text-on-main hover:bg-main-hover" : today ? "ring-1 ring-main/50 hover:bg-surface-hover" : "hover:bg-surface-hover"}
                 `}
                 onClick={() => onSelect(new Date(year, monthNumber, day.num))}
               >

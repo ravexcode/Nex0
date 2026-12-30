@@ -1,4 +1,4 @@
-import { IconCircleDot, IconUsers } from "@tabler/icons-react";
+import { CircleDotIcon, UsersIcon } from "lucide-react";
 import { statusDot } from "@/utils/project-status";
 
 interface Props {
@@ -66,14 +66,14 @@ export default function ProjectCard(props : Props) {
         <div className="flex shrink-0 items-center gap-3 text-xs text-text-tertiary tabular-nums">
           {typeof props.openIssues === "number" && (
             <span className="flex items-center gap-1" title={`${props.openIssues} open issues`}>
-              <IconCircleDot size={14} stroke={1.75} aria-hidden />
+              <CircleDotIcon size={14} strokeWidth={1.75} aria-hidden />
               {props.openIssues}
               <span className="sr-only">open issues</span>
             </span>
           )}
           {typeof props.members === "number" && (
             <span className="flex items-center gap-1" title={`${props.members} members`}>
-              <IconUsers size={14} stroke={1.75} aria-hidden />
+              <UsersIcon size={14} strokeWidth={1.75} aria-hidden />
               {props.members}
               <span className="sr-only">members</span>
             </span>

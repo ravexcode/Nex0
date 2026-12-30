@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import CalendarEventCard from "./calendar-event-card";
 
-import { IconCalendarPlus } from "@tabler/icons-react";
+import { CalendarPlusIcon } from "lucide-react";
 
 import type { CalendarDate } from "@/types/team.types";
 import type { Months } from "./calendar";
@@ -49,7 +49,7 @@ export default function CalendarDayEvents({
           onClick={onOpenCreator}
           className="flex items-center gap-2 px-4 py-2 rounded-sm bg-main/20 border border-main/30 text-sm font-medium hover:bg-main/30 duration-150 cursor-pointer"
         >
-          <IconCalendarPlus size={16} />
+          <CalendarPlusIcon size={16} />
           Add event
         </button>
       </div>
@@ -57,7 +57,7 @@ export default function CalendarDayEvents({
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <div className="w-16 h-16 rounded-full bg-surface flex items-center justify-center border border-border">
-            <IconCalendarPlus size={28} className="text-text-tertiary" />
+            <CalendarPlusIcon size={28} className="text-text-tertiary" />
           </div>
           <div className="text-center">
             <p className="text-lg text-text-secondary">No events for this day</p>

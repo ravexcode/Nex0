@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
-import { IconChevronDown } from "@tabler/icons-react";
+import { ChevronDownIcon } from "lucide-react";
 
 export type SelectorModel = {
   providerKey: string;
@@ -179,7 +179,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
         <span className="truncate">
           {selected ? selected.displayName : "Select model"}
         </span>
-        <IconChevronDown size={14} className="shrink-0 text-text-secondary" />
+        <ChevronDownIcon size={14} className="shrink-0 text-text-secondary" />
       </button>
 
       {open &&

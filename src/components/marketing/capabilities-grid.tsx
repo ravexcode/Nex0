@@ -2,7 +2,8 @@
 import Link from "next/link";
 
 //Hooks imports
-import { IconPointer, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashboard, IconTicket, IconChecklist, IconUsers, IconArrowUpRight, IconSitemap, IconBrandGithub, IconLock, IconBrandSlack } from "@tabler/icons-react";
+import { ArrowUpRightIcon, CalendarIcon, LayoutDashboardIcon, ListChecksIcon, LockIcon, MousePointer2Icon, NetworkIcon, SquareKanbanIcon, TableIcon, TicketIcon, UsersIcon } from "lucide-react";
+import { GithubIcon, SlackIcon } from "@/components/ui/brand-icons";
 
 //Shared tile classes
 const tileClasses =
@@ -18,72 +19,72 @@ export interface Capability {
 //Product capabilities data
 export const capabilities: Capability[] = [
   {
-    icon: IconLayoutDashboard,
+    icon: LayoutDashboardIcon,
     title: "Project dashboards",
     text: "Overview your projects, track status and jump back into work.",
   },
   {
-    icon: IconTicket,
+    icon: TicketIcon,
     title: "Issue tracking",
     text: "Markdown tickets with priorities and assignees, tied to your build.",
     href: "/product",
   },
   {
-    icon: IconLayoutKanban,
+    icon: SquareKanbanIcon,
     title: "Kanban board",
     text: "Drag-and-drop workflow across four stages, from backlog to verified.",
     href: "/product",
   },
   {
-    icon: IconTable,
+    icon: TableIcon,
     title: "Database diagrams",
     text: "Design your schema visually and export live SQL or JSON.",
     href: "/product",
   },
   {
-    icon: IconCalendar,
+    icon: CalendarIcon,
     title: "Team calendar",
     text: "Plan sprints and meetings with your whole team.",
     href: "/product",
   },
   {
-    icon: IconChecklist,
+    icon: ListChecksIcon,
     title: "To-do lists",
     text: "Personal checklists with autosave, nested tasks and tags.",
     href: "/todo",
   },
   {
-    icon: IconPointer,
+    icon: MousePointer2Icon,
     title: "NexZero AI",
     text: "Chat with your workflow using OpenAI, Claude or your own models.",
     href: "/ai",
   },
   {
-    icon: IconUsers,
+    icon: UsersIcon,
     title: "Team management",
     text: "Add members, assign roles and control permissions per project.",
     href: "/product",
   },
   {
-    icon: IconSitemap,
+    icon: NetworkIcon,
     title: "Flowchart builder",
     text: "Map a workflow with start, process, decision and end steps.",
     href: "/product",
   },
   {
-    icon: IconBrandGithub,
+    icon: GithubIcon,
     title: "GitHub repositories",
     text: "Connect a repository and read its issues from the project.",
     href: "/pricing",
   },
   {
-    icon: IconLock,
+    icon: LockIcon,
     title: "Private projects",
     text: "Keep a project off public profiles and closed to new members.",
     href: "/pricing",
   },
   {
-    icon: IconBrandSlack,
+    icon: SlackIcon,
     title: "Slack updates",
     text: "Connect a channel and send a project update from settings.",
     href: "/pricing",
@@ -101,7 +102,7 @@ export default function CapabilitiesGrid() {
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-text-secondary shadow-card transition-colors duration-150 group-hover:text-main">
                 <capability.icon
                 size={18}
-                stroke={1.75}
+                strokeWidth={1.75}
                 aria-hidden />
               </span>
 
@@ -120,9 +121,9 @@ export default function CapabilitiesGrid() {
                   <span
                   className="mt-auto flex items-center gap-1 text-sm font-medium text-link opacity-0 -translate-x-1 transition-[opacity,translate] duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                     Learn more
-                    <IconArrowUpRight
+                    <ArrowUpRightIcon
                     size={16}
-                    stroke={2} />
+                    strokeWidth={2} />
                   </span>
                 )
               }

@@ -329,7 +329,7 @@ export default function MiniDashboard() {
                   onChange={(event) => setTodoDraft(event.target.value)}
                   className="min-h-10 flex-1 rounded-md border border-border bg-surface px-3 text-sm"
                   placeholder="Add a task" />
-                <button type="submit" className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-white">Add</button>
+                <button type="submit" className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-on-main">Add</button>
               </form>
             </section>
           )}
@@ -467,7 +467,7 @@ export default function MiniDashboard() {
                   onChange={(event) => setDraft(event.target.value)}
                   className="min-h-10 flex-1 rounded-md border border-border bg-surface px-3 text-sm"
                   placeholder="Ask about this workspace" />
-                <button type="submit" className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-white">Send</button>
+                <button type="submit" className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-on-main">Send</button>
               </form>
             </section>
           )}

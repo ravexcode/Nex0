@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 //Icons imports
-import { IconSparkleHighlight } from "@tabler/icons-react";
+import { SparklesIcon } from "lucide-react";
 
 //Services imports
 import { saveSession } from "@/services/session.service";
@@ -65,7 +65,7 @@ export default function OAuthCallback(){
             <p className="text-sm text-text-secondary">{error}</p>
             <Link
             href="/auth/signin"
-            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
+            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover">
               Back to sign in
             </Link>
           </section>
@@ -85,7 +85,7 @@ export default function OAuthCallback(){
         className="z-2 flex min-w-90 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-surface px-6 py-10 text-center text-text">
 
           <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-surface-hover">
-            <IconSparkleHighlight
+            <SparklesIcon
             size={50}
             className="text-main"
             aria-hidden />

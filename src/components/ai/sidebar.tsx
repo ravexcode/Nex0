@@ -6,12 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { UserData } from "@/types/user.types";
-import {
-  IconLayoutDashboard,
-  IconMessageChatbot,
-  IconPlus,
-  IconTrash,
-} from "@tabler/icons-react";
+import { BotMessageSquareIcon, LayoutDashboardIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import Icon from "../dashboard/icon";
 import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
@@ -65,7 +60,7 @@ export default function AiSidebar(props: Props) {
         {(expanded) => (
           <>
             <Icon action="/dashboard" name="Dashboard" isDisplayed={expanded}>
-              <IconLayoutDashboard size={18} stroke={2} aria-hidden />
+              <LayoutDashboardIcon size={18} strokeWidth={2} aria-hidden />
             </Icon>
 
             <SidebarSection label="Chats" expanded={expanded} />
@@ -83,7 +78,7 @@ export default function AiSidebar(props: Props) {
                   ? "bg-sidebar-active text-text"
                   : "text-text-secondary hover:bg-sidebar-hover hover:text-text")
               }>
-              <IconPlus size={16} stroke={2} aria-hidden className={newChatActive ? "text-text" : "text-text-tertiary group-hover:text-text-secondary"} />
+              <PlusIcon size={16} strokeWidth={2} aria-hidden className={newChatActive ? "text-text" : "text-text-tertiary group-hover:text-text-secondary"} />
               {expanded && <span>New chat</span>}
             </button>
 
@@ -107,7 +102,7 @@ export default function AiSidebar(props: Props) {
                       "flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 text-sm md:h-8 " + focusRing + " " +
                       (expanded ? "justify-start pr-8" : "justify-center")
                     }>
-                    <IconMessageChatbot size={16} stroke={1.75} aria-hidden className={"shrink-0 " + (isActive ? "text-text" : "text-text-tertiary")} />
+                    <BotMessageSquareIcon size={16} strokeWidth={1.75} aria-hidden className={"shrink-0 " + (isActive ? "text-text" : "text-text-tertiary")} />
                     {expanded && <span className="truncate">{session.title}</span>}
                   </Link>
 
@@ -117,7 +112,7 @@ export default function AiSidebar(props: Props) {
                       aria-label={`Delete session ${session.title}`}
                       onClick={() => handleDeleteSession(session.id)}
                       className={"absolute right-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-text-tertiary opacity-0 transition-[opacity,color,background-color] duration-150 hover:bg-surface-active hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 " + focusRing}>
-                      <IconTrash size={14} aria-hidden />
+                      <Trash2Icon size={14} aria-hidden />
                     </button>
                   )}
                 </div>

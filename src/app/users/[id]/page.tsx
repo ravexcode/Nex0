@@ -21,7 +21,7 @@ import { showSnackbar } from "@/components/ui/snackbar";
 import type { UserData } from "@/types/user.types";
 import Team from "@/types/team.types";
 import Link from "next/link";
-import { IconArrowLeft, IconUserCircle } from "@tabler/icons-react";
+import { ArrowLeftIcon, CircleUserIcon } from "lucide-react";
 
 export default function ProfilePage() {
   const params = useParams();
@@ -86,7 +86,7 @@ export default function ProfilePage() {
             <button
             onClick={() => router.back()}
             className="w-max p-1 px-4 rounded-full duration-150 hover:bg-surface-hover cursor-pointer flex gap-2 text-center items-center justify-center text-sm">
-              <IconArrowLeft size={12} stroke={3} />
+              <ArrowLeftIcon size={12} strokeWidth={3} />
               Go back
             </button>
 
@@ -104,9 +104,9 @@ export default function ProfilePage() {
                     height={50}
                     className="rounded-full aspect-square w-15" />
                   ) : (
-                    <IconUserCircle
+                    <CircleUserIcon
                     size={50}
-                    stroke={1}
+                    strokeWidth={1}
                     className="aspect-square w-15" />
                   )
                 }
@@ -118,7 +118,7 @@ export default function ProfilePage() {
                     <p className="font-medium tracking-wide"> {user.name} </p>
                     {
                       user.plan?.toLowerCase() !== "free" && (
-                        <span className="px-4 text-center rounded-full bg-main shadow-xl shadow-main/30 text-sm h-full flex justify-center items-center scale-75"> {user.plan} </span>
+                        <span className="px-4 text-center rounded-full bg-main text-on-main shadow-xl shadow-main/30 text-sm h-full flex justify-center items-center scale-75"> {user.plan} </span>
                       )
                     }
                   </div>

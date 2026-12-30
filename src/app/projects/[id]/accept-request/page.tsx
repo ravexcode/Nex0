@@ -77,7 +77,7 @@ export default function AcceptRequestPage(){
             </Link>
 
             <button
-            className="w-full rounded-md bg-main cursor-pointer duration-150 hover:bg-main/80 disabled:hover:bg-main disabled:opacity-50 disabled:cursor-wait p-2"
+            className="w-full rounded-md bg-main text-on-main cursor-pointer duration-150 hover:bg-main-hover disabled:hover:bg-main disabled:opacity-50 disabled:cursor-wait p-2"
             onClick={async() => {
               setIsDisabled(true);
               await handleSaveInTheTeam();

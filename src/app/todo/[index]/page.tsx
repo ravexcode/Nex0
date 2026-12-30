@@ -23,7 +23,7 @@ import { UserData, Task, ToDoList } from "@/types/user.types";
 //Services imports
 import { getUser } from "@/modules/user.module";
 import LoadingDashboard from "@/components/screens/loading-screen";
-import { IconArrowLeft, IconCheck, IconTrash } from "@tabler/icons-react";
+import { ArrowLeftIcon, CheckIcon, Trash2Icon } from "lucide-react";
 
 export default function ToDoListPage() {
   //Next settings
@@ -117,7 +117,7 @@ export default function ToDoListPage() {
           <main
           className="flex flex-col w-full min-h-screen items-center justify-start relative overflow-auto">
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-              <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-main/15 blur-3xl animate-pulse" />
+              <div className="absolute left-1/2 top-1/2 aspect-square block w-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
             </div>
 
 
@@ -127,9 +127,9 @@ export default function ToDoListPage() {
               type="button"
               onClick={() => router.back()}
               className="p-2 flex gap-2 rounded-md duration-150 hover:bg-surface-hover mt-10 mr-auto w-30 cursor-pointer items-center justify-center">
-                <IconArrowLeft
+                <ArrowLeftIcon
                 size={20}
-                stroke={2} />
+                strokeWidth={2} />
 
                 Go back
               </button>
@@ -145,17 +145,17 @@ export default function ToDoListPage() {
               <section
               className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 mb-10 animate-fade-in-up">
                 <button
-                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${taskCompleted && "bg-main"}`}
+                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${taskCompleted && "bg-main text-on-main"}`}
                 type="button"
                 onClick={() => {
                   setTaskCompleted(prev => prev ? false : true)
                 }}>
                   {
                     taskCompleted && (
-                      <IconCheck
+                      <CheckIcon
                       color="whitesmoke"
                       size={15}
-                      stroke={3}
+                      strokeWidth={3}
                       className="animate-fade-in animate-duration-200" />
                     )
                   }
@@ -186,7 +186,7 @@ export default function ToDoListPage() {
 
                 <button
                 type="button"
-                className="text-sm p-1 flex justify-center items-center bg-main duration-150 w-25 rounded-xl cursor-pointer hover:bg-main/80 disabled:hover:bg-main disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-sm p-1 flex justify-center items-center bg-main text-on-main duration-150 w-25 rounded-xl cursor-pointer hover:bg-main-hover disabled:hover:bg-main disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={!taskName || taskName.length < 1}
                 onClick={() => {
                   setTasks( prev => [
@@ -220,13 +220,13 @@ export default function ToDoListPage() {
                     )
                   }}>
                     <div
-                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${task.isCompleted && "bg-main"}`}>
+                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${task.isCompleted && "bg-main text-on-main"}`}>
                       {
                         task.isCompleted && (
-                          <IconCheck
+                          <CheckIcon
                           color="whitesmoke"
                           size={15}
-                          stroke={3}
+                          strokeWidth={3}
                           className="animate-fade-in animate-duration-200" />
                         )
                       }
@@ -248,10 +248,10 @@ export default function ToDoListPage() {
                         prev?.filter((_, i) => i !== index)
                       );
                     }}>
-                      <IconTrash
+                      <Trash2Icon
                       color="red"
                       size={22}
-                      stroke={1.5} />
+                      strokeWidth={1.5} />
                     </button>
                   </section>
                 )
@@ -259,7 +259,7 @@ export default function ToDoListPage() {
 
               <button
               type="button"
-              className={`w-30 p-2 bg-main rounded-xl cursor-pointer duration-150 hover:bg-main/80 hover:-translate-y-1 mt-10 disabled:opacity-50 hover:disabled:bg-main hover:disabled:translate-y-0 animate-fade-in-up mb-10 ${tasks === initialTasks ? "disabled:cursor-not-allowed" : "disabled:cursor-wait"}`}
+              className={`w-30 p-2 bg-main text-on-main rounded-xl cursor-pointer duration-150 hover:bg-main-hover hover:-translate-y-1 mt-10 disabled:opacity-50 hover:disabled:bg-main hover:disabled:translate-y-0 animate-fade-in-up mb-10 ${tasks === initialTasks ? "disabled:cursor-not-allowed" : "disabled:cursor-wait"}`}
               onClick={handleSaveToDoList}
               disabled={isLoading || tasks === initialTasks}>
                 Save

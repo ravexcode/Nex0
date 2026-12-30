@@ -21,7 +21,7 @@ import { useEffect, useState } from "react";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
-import { IconUserCircle } from "@tabler/icons-react";
+import { CircleUserIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function ProfilePage() {
@@ -112,9 +112,9 @@ export default function ProfilePage() {
                     height={50}
                     className="rounded-full aspect-square w-15" />
                   ) : (
-                    <IconUserCircle
+                    <CircleUserIcon
                     size={50}
-                    stroke={1}
+                    strokeWidth={1}
                     className="aspect-square w-15" />
                   )
                 }
@@ -126,7 +126,7 @@ export default function ProfilePage() {
                     <p className="font-medium tracking-wide"> {user.name} </p>
                     {
                       user.plan !== "free" && (
-                        <span className="px-4 text-center rounded-full bg-main shadow-xl shadow-main/30 text-sm h-full flex justify-center items-center scale-75"> {user.plan} </span>
+                        <span className="px-4 text-center rounded-full bg-main text-on-main shadow-xl shadow-main/30 text-sm h-full flex justify-center items-center scale-75"> {user.plan} </span>
                       )
                     }
                   </div>
