@@ -44,7 +44,10 @@ export async function GET() {
     .maybeSingle();
 
     //Verifies if there's an error
-    if(profileError) return Handler.supabaseErrorHandler(profileError);
+    if(profileError) {
+      console.error("[users/me] profile read failed:", profileError.message);
+      return Handler.supabaseErrorHandler(profileError);
+    }
 
     //Upserts the profile if the user doesn't have one yet
     let profile = fetchedProfile;
@@ -66,7 +69,10 @@ export async function GET() {
       .maybeSingle();
 
       //Verifies if there's an error
-      if(insertError) return Handler.supabaseErrorHandler(insertError);
+      if(insertError) {
+        console.error("[users/me] profile create failed:", insertError.message);
+        return Handler.supabaseErrorHandler(insertError);
+      }
 
       profile = created;
     } else if(profile.display_name === null) {

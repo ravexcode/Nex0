@@ -2,10 +2,31 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createLocalClient, localStoreEnabled } from "@/lib/server/local-db";
 
+// The server must use the secret (service_role) key: queries here run
+// without a user session, so a public key hits RLS and reads/writes fail.
+function warnIfPublicKey(key: string) {
+  let role: string | undefined;
+  if (key.startsWith("sb_publishable_")) role = "publishable";
+  else if (key.split(".").length === 3) {
+    try {
+      role = JSON.parse(Buffer.from(key.split(".")[1], "base64url").toString("utf8")).role;
+    } catch {
+      role = undefined;
+    }
+  }
+  if (role === "anon" || role === "publishable") {
+    console.error(
+      `[db] SUPABASE_KEY is the ${role} key. Server queries are blocked by RLS. ` +
+      "Set SUPABASE_KEY to the secret / service_role key (Supabase > Project Settings > API Keys)."
+    );
+  }
+}
+
 //Function that checks if we have URL and ANON KEY
 function getSupabaseData() {
   //If we have Supabase URL and ANON KEY we return success
   if(process.env.SUPABASE_URL && process.env.SUPABASE_KEY) {
+    warnIfPublicKey(process.env.SUPABASE_KEY);
     return {
       "url": process.env.SUPABASE_URL,
       "key": process.env.SUPABASE_KEY

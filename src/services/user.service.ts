@@ -10,6 +10,8 @@ import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.
 import { showSnackbar } from "@/components/ui/snackbar";
 import checkStatus from "@/utils/check-status";
 
+export const USER_LOAD_ERROR = "nexzero:user-load-error";
+
 type GetData = {
   router: AppRouterInstance;
 }
@@ -32,7 +34,14 @@ export async function getUserService(data: GetData) {
   const req = await fetchProfile({ token });
 
   if(req.status === 401) return logOut(router);
-  if(req.status >= 400) return undefined;
+  if(req.status >= 400) {
+    // Pages keep the loading screen while the user is undefined; it listens
+    // for this event and shows the error with a retry instead of spinning.
+    window.dispatchEvent(new CustomEvent(USER_LOAD_ERROR, {
+      detail: { status: req.status, message: req.message ?? "Could not load your account" },
+    }));
+    return undefined;
+  }
 
   let plan : string = "Free";
   let teams = [];

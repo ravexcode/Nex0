@@ -1,6 +1,55 @@
-import Image from "next/image"
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { USER_LOAD_ERROR } from "@/services/user.service";
+import { logOut } from "@/services/session.service";
+
+type LoadError = { status: number; message: string };
 
 export default function LoadingScreen() {
+  const router = useRouter();
+  const [error, setError] = useState<LoadError | null>(null);
+
+  // getUser announces a failed account load; show it instead of spinning forever.
+  useEffect(() => {
+    const onError = (event: Event) => setError((event as CustomEvent<LoadError>).detail);
+    window.addEventListener(USER_LOAD_ERROR, onError);
+    return () => window.removeEventListener(USER_LOAD_ERROR, onError);
+  }, []);
+
+  if (error) {
+    return (
+      <div
+      role="alert"
+      className="fixed left-0 top-0 z-999 flex h-screen w-screen items-center justify-center bg-background px-4">
+        <div className="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-surface p-6">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-base font-semibold text-text">Couldn&apos;t load your account</h1>
+            <p className="text-sm text-text-secondary">{error.message}</p>
+            <p className="font-mono text-xs text-text-tertiary">Error {error.status}</p>
+          </div>
+          <div className="flex gap-2">
+            <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-md bg-text px-3 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              Retry
+            </button>
+            <button
+            type="button"
+            onClick={() => logOut(router)}
+            className="inline-flex min-h-9 flex-1 cursor-pointer items-center justify-center rounded-md border border-border px-3 text-sm text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
     role="status"
