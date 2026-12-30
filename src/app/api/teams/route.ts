@@ -69,6 +69,7 @@ export async function POST(req: NextRequest) {
       description,
       integrants,
       integrants_id: [user.id],
+      owner_id: user.id,
       created_at: new Date(),
       tags,
       kanban_board: {

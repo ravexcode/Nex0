@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { Ticket } from "@/types/team.types";
 import { Decrypt } from "@/lib/server/crypto";
+import { isUserAdmin } from "@/utils/team-admin";
 
 //Handlers imports
 import {
@@ -111,6 +112,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ t
 
     //Verifies if the user is in the team
     if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You're not in the team");
+
+    //Only the owner or an admin can delete the team
+    if(team.owner_id !== user.id && !isUserAdmin(team, user.id)) return unauthorizedErrorHandler("Only the owner or an admin can delete the team");
 
     //If all is ok, deletes the team
     const { error: deleteTeamError } = await supabase
