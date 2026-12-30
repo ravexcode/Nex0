@@ -56,10 +56,13 @@ export function saveSession(token: string, refreshToken?: string) {
   }
 }
 
+// The router stays in the signature because every caller passes it.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function logOut(router: AppRouterInstance) {
   deleteSessionStr();
   window.localStorage.clear();
   clearSidebarCache();
 
-  return router.push("/");
+  // Full page load: the client router may have cached "/" as the signed-in redirect to /dashboard.
+  window.location.assign("/");
 }

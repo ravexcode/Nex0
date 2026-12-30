@@ -70,7 +70,7 @@ function ProjectsWidget({ user, size }: ContentProps) {
             src={team.image_url}
             alt=""
             size={24}
-            className="size-6 shrink-0 rounded-md border border-border bg-background-secondary object-cover"
+            className="size-6 shrink-0 rounded-md border border-border bg-background-secondary object-contain"
           />
           <RowTitle>{team.name}</RowTitle>
           <span className="flex shrink-0 items-center gap-2 text-xs text-text-tertiary">

@@ -36,7 +36,7 @@ export default function ProjectCard(props : Props) {
         src={props.image}
         alt=""
         size={32}
-        className="h-8 w-8 shrink-0 rounded-lg border border-border bg-background-secondary object-cover" />
+        className="h-8 w-8 shrink-0 rounded-lg border border-border bg-background-secondary object-contain" />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="truncate text-sm font-medium text-text">

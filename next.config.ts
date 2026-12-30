@@ -23,8 +23,17 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    // The onboarding screen was removed; old links go to the dashboard.
-    return [{ source: "/get-started", destination: "/dashboard", permanent: false }];
+    return [
+      // The onboarding screen was removed; old links go to the dashboard.
+      { source: "/get-started", destination: "/dashboard", permanent: false },
+      // Signed-in users skip the landing page. An invalid session is cleared by the dashboard.
+      {
+        source: "/",
+        has: [{ type: "cookie", key: "token", value: ".+" }],
+        destination: "/dashboard",
+        permanent: false,
+      },
+    ];
   },
   output: "standalone"
 };
