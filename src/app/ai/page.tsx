@@ -536,7 +536,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isSending && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-text-secondary">
                     Thinking...
                   </div>
                 </div>
@@ -544,7 +544,7 @@ export default function AiPage({ initialSession }: Props) {
 
               {isBuilding && (
                 <div className="w-full flex justify-start">
-                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-neutral-400">
+                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-text-secondary">
                     Building project...
                   </div>
                 </div>
@@ -598,9 +598,9 @@ export default function AiPage({ initialSession }: Props) {
                     isCommitting ||
                     !input.trim()
                   }
-                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-text text-background transition-[background-color,opacity] duration-150 hover:bg-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   aria-label="Send message">
-                  <IconArrowUp size={20} aria-hidden />
+                  <IconArrowUp size={18} aria-hidden />
                 </button>
               </form>
 
@@ -659,9 +659,9 @@ export default function AiPage({ initialSession }: Props) {
                     !input.trim() ||
                     flatModels.length === 0
                   }
-                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-text text-background transition-[background-color,opacity] duration-150 hover:bg-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   aria-label="Send message">
-                  <IconArrowUp size={20} aria-hidden />
+                  <IconArrowUp size={18} aria-hidden />
                 </button>
               </form>
 

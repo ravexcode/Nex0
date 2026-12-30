@@ -103,7 +103,7 @@ export default function TicketsTeamPage(){
                 </section>
               ) : (
                 <div
-                className="flex flex-col text-neutral-200 justify-start items-center py-10 w-full z-2 h-full">
+                className="flex flex-col text-text justify-start items-center py-10 w-full z-2 h-full">
                   <section
                   className="w-150 text-sm p-4 rounded-md bg-surface mt-10 flex flex-col gap-2 items-start justify-center select-none">
                     <p

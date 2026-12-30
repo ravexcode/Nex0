@@ -72,12 +72,12 @@ export default function AcceptRequestPage(){
           className="text-sm p-3 mt-4 w-full grid grid-cols-2 gap-2 items-center justify-center font-normal">
             <Link
             href="/"
-            className="w-full rounded-md duration-300 bg-surface-hover/80 hover:bg-neutral-700 p-2">
+            className="w-full rounded-md duration-150 bg-surface-hover/80 hover:bg-surface-hover p-2">
               Cancel
             </Link>
 
             <button
-            className="w-full rounded-md bg-main cursor-pointer duration-300 hover:bg-main/80 disabled:hover:bg-main disabled:grayscale disabled:cursor-wait p-2"
+            className="w-full rounded-md bg-main cursor-pointer duration-150 hover:bg-main/80 disabled:hover:bg-main disabled:opacity-50 disabled:cursor-wait p-2"
             onClick={async() => {
               setIsDisabled(true);
               await handleSaveInTheTeam();

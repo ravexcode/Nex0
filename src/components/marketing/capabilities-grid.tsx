@@ -116,7 +116,7 @@ export default function CapabilitiesGrid() {
               {
                 capability.href && (
                   <span
-                  className="mt-auto flex items-center gap-1 text-sm text-main/80 font-medium opacity-0 -translate-x-2 duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                  className="mt-auto flex items-center gap-1 text-sm text-main/80 font-medium opacity-0 -translate-x-2 duration-150 group-hover:opacity-100 group-hover:translate-x-0">
                     Learn more
                     <IconArrowUpRight
                     size={16}

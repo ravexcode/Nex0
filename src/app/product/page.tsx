@@ -61,7 +61,7 @@ export default function ProductPage() {
             className="w-full sm:w-100 gap-3 mr-auto grid grid-cols-2 text-center">
               <Link
               href="/auth/signup"
-              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-stone-100 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              className="flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-text py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
                 Start building
               </Link>
               <Link
@@ -212,14 +212,14 @@ export default function ProductPage() {
             <div
             className="flex flex-col items-center md:items-start gap-5">
               <p
-              className="text-center md:text-start font-medium italic text-neutral-200 text-lg select-none">
+              className="text-center md:text-start font-medium italic text-text text-lg select-none">
                 &quot;Every line of code, every interface and every decision is crafted with long-term quality in mind.&quot;
               </p>
 
               <p
               className="text-center md:text-start font-bold">
                 José Martinez
-                <span className="text-neutral-400 font-normal ml-5">@ravexcode</span>
+                <span className="text-text-secondary font-normal ml-5">@ravexcode</span>
               </p>
             </div>
           </div>

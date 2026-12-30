@@ -86,7 +86,7 @@ export default function TicketsTeamPage(){
             <button
             type="button"
             onClick={() => router.back()}
-            className="flex items-center justify-center gap-1 font-medium text-neutral-200 duration-300 hover:bg-surface-hover cursor-pointer px-5 py-2 rounded-md">
+            className="flex items-center justify-center gap-1 font-medium text-text duration-150 hover:bg-surface-hover cursor-pointer px-5 py-2 rounded-md">
               <IconArrowLeft
               size={20} />
               Go back

@@ -91,7 +91,7 @@ export default function TeamPage(){
                   team.tags && team.tags.length >= 1 && team.tags.map((tag: string, index: number) =>
                     <div
                     key={index}
-                    className="text-sm px-4 py-1 rounded-full border border-main/50 bg-main/30 duration-400 hover:bg-main/50">
+                    className="text-sm px-4 py-1 rounded-full border border-main/50 bg-main/30 duration-150 hover:bg-main/50">
                       {tag}
                     </div>
                   )
@@ -131,7 +131,7 @@ export default function TeamPage(){
                     <Link
                     href={`/users/${int.id}`}
                     key={int.id}
-                    className="w-full py-2 px-4 text-sm flex justify-start items-center hover:backdrop-brightness-200 rounded-sm duration-300 cursor-pointer"
+                    className="w-full py-2 px-4 text-sm flex justify-start items-center hover:backdrop-brightness-200 rounded-sm duration-150 cursor-pointer"
                     title={"Go to " + int.username + "'s profile" }>
                       {
                         int.avatar_url ? (
@@ -153,13 +153,13 @@ export default function TeamPage(){
                           { truncate(int.username, 20) }
                         </p>
                         <p
-                        className="text-neutral-300">
+                        className="text-text-secondary">
                           { truncate(int.email, 25) }
                         </p>
                       </div>
 
                       <p
-                      className="text-sky-500 uppercase font-medium tracking-widest">
+                      className="text-link uppercase font-medium tracking-widest">
                         { int.type ?? "Member" }
                       </p>
                     </Link>
@@ -192,7 +192,7 @@ export default function TeamPage(){
                     )
                   :
                     <div
-                    className="w-full h-full flex flex-col items-center justify-center text-neutral-300">
+                    className="w-full h-full flex flex-col items-center justify-center text-text-secondary">
                       <IconCircleDot
                       size={50}
                       stroke={1.5} />
@@ -202,7 +202,7 @@ export default function TeamPage(){
                       </p>
                       <Link
                       href={`/projects/${params.id}/tickets`}
-                      className="duration-400 text-neutral-400 hover:text-sky-600 hover:underline">
+                      className="duration-150 text-text-secondary hover:text-link hover:underline">
                         Try creating a new one...
                       </Link>
                     </div>

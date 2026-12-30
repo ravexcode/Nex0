@@ -65,7 +65,7 @@ export default function ConfirmationCard({
 
         {/* Message */}
         <p
-        className="text-neutral-400 text-sm mb-6">
+        className="text-text-secondary text-sm mb-6">
           {message}
         </p>
 

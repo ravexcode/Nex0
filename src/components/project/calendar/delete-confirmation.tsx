@@ -54,7 +54,7 @@ export default function DeleteConfirmation({
           </h3>
         </div>
 
-        <p className="text-sm text-neutral-400 mb-4">
+        <p className="text-sm text-text-secondary mb-4">
           Are you sure you want to delete &quot;{title}&quot;? This action
           cannot be undone.
         </p>

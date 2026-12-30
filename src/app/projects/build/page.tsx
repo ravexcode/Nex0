@@ -85,7 +85,7 @@ export default function CreatorPage() {
 
         <Link
         href="/dashboard"
-        className="w-30 p-1.5 duration-300 rounded-sm hover:bg-surface-hover text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
+        className="w-30 p-1.5 duration-150 rounded-sm hover:bg-surface-hover text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
           <IconArrowLeft size={15} />
           Go back
         </Link>
@@ -161,7 +161,7 @@ export default function CreatorPage() {
               Project tags
             </label>
             <input
-            className="w-full rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-300 bg-surface hover:border-main"
+            className="w-full rounded-sm px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main mb-1 text-text/80 border border-transparent duration-150 bg-surface hover:border-main"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
             onKeyDown={(e) => {

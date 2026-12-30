@@ -105,7 +105,7 @@ export default function Dashboard() {
                     </h2>
 
                     <Link
-                      className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-stone-100 px-4 py-1.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-text px-4 py-1.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       href="/projects/build">
                       <IconPlus size={16} stroke={2.5} aria-hidden />
                       Create new

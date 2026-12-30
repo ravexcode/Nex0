@@ -69,7 +69,7 @@ export default function SidebarProfile({
           "flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-md border p-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " +
           (menuVisible
             ? "border-border bg-white/10 text-text"
-            : "border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text") +
+            : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text") +
           (showExpanded ? " justify-start" : " justify-center")
         }>
         {user.avatar_url ? (
@@ -89,7 +89,7 @@ export default function SidebarProfile({
         {showExpanded && (
           <span className="flex min-w-0 flex-1 flex-col items-start">
             <span className="w-full truncate text-sm text-text">{user.name}</span>
-            <span className="w-full truncate text-xs text-stone-300">{user.email}</span>
+            <span className="w-full truncate text-xs text-text-secondary">{user.email}</span>
           </span>
         )}
       </button>

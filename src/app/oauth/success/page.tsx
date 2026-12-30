@@ -16,7 +16,7 @@ export default function AuthSuccess() {
           <p className="text-sm leading-6 text-text-secondary">
             If the account needs confirmation, open the message we sent. You can also sign in if the account is already active.
           </p>
-          <Link href="/auth/signin" className="mt-3 inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background hover:bg-white">
+          <Link href="/auth/signin" className="mt-3 inline-flex min-h-11 items-center rounded-md bg-text px-5 text-sm font-medium text-background hover:bg-white">
             Sign in
           </Link>
         </section>

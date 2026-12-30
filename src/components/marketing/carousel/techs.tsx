@@ -21,7 +21,7 @@ export default function TechCarousel() {
 
   return (
     <section className="mt-20 w-full py-10 relative flex flex-col items-center timeline-view-y animate-zoom-in animate-range-[entry_0%_cover_30%]">
-      <p className="text-sm font-medium text-zinc-400 uppercase tracking-widest mb-8 text-center antialiased">
+      <p className="text-sm font-medium text-text-secondary uppercase tracking-widest mb-8 text-center antialiased">
         Powered by the best technologies
       </p>
       
@@ -37,7 +37,7 @@ export default function TechCarousel() {
             <Link 
               href={icon.url}
               key={`carousel-${icon.alt}-${index}`}
-              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
+              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150"
             >
               <Image
                 src={icon.src}

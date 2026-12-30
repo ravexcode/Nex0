@@ -12,7 +12,7 @@ const TOKEN_PATTERN = /(`[^`]*`|"[^"]*"|'[^']*'|\/\/.*|\/\*[\s\S]*?\*\/|\b(?:con
 
 function getTokenClassName(token: string) {
   if (token.startsWith('//')) {
-    return 'text-zinc-500';
+    return 'text-text-tertiary';
   }
 
   if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
@@ -24,10 +24,10 @@ function getTokenClassName(token: string) {
   }
 
   if (/^(const|let|var|function|return|if|else|for|while|import|export|from|class|new|try|catch|async|await|true|false|null|undefined|interface|type|extends|implements|public|private|protected|readonly|switch|case|default)$/i.test(token)) {
-    return 'text-sky-400';
+    return 'text-link';
   }
 
-  return 'text-slate-200';
+  return 'text-text';
 }
 
 function highlightText(text: string): ReactNode[] {

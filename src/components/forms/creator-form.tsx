@@ -34,12 +34,12 @@ export default function CreatorForm(props: CreatorFormProps) {
         onClick={() => {
           if (props.hideAction) props.hideAction();
         }}
-        className="px-4 py-1 rounded-md bg-surface-hover duration-200 hover:brightness-80 cursor-pointer">
+        className="px-4 py-1 rounded-md bg-surface-hover transition-colors duration-150 hover:bg-surface-active cursor-pointer">
           Cancel
         </button>
 
         <button type="submit"
-        className={"px-4 py-1 rounded-md duration-200 hover:brightness-80 cursor-pointer disabled:brightness-50 disabled:cursor-not-allowed disabled:hover:brightness-50 " + (props.isDangerous ? "bg-red-600" : "bg-main")}
+        className={"px-4 py-1 rounded-md text-white transition-[background-color,opacity] duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed " + (props.isDangerous ? "bg-danger hover:bg-red-600" : "bg-main hover:bg-main-hover")}
         disabled={props.actionIsDisabled}>
           { props.confirmMessage ?? "Create" }
         </button>

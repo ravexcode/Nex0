@@ -27,7 +27,7 @@ export function TableContainerNode({ data }: TableContainerNodeProps) {
             key={`${data.tableName}-${index}`}
             className="h-9 border-b border-border last:border-0 hover:bg-surface">
               <td
-              className="text-slate-300 lowercase pl-4">
+              className="text-text-secondary lowercase pl-4">
                 {col.name || "Unnamed"}
               </td>
               <td

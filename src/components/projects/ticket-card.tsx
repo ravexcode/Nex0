@@ -27,7 +27,7 @@ export default function TicketCard(props: Props) {
 
   return (
     <section
-    className="rounded-md min-h-max md:h-65 xl:h-60 bg-surface border border-border duration-400 hover:border-main hover:-translate-y-1 p-4 relative cursor-pointer flex flex-col"
+    className="rounded-md min-h-max md:h-65 xl:h-60 bg-surface border border-border duration-150 hover:border-main hover:-translate-y-1 p-4 relative cursor-pointer flex flex-col"
     onClick={() => {
       props.router.push(`/projects/${props.teamId}/tickets/${props.index}`);
       return;
@@ -43,13 +43,13 @@ export default function TicketCard(props: Props) {
       </div>
 
       <p>
-        Asigned to <span className="text-sky-600"> {props.content.to} </span> <br />
-        By <span className="text-sky-600"> {props.content.creator} </span>
+        Asigned to <span className="text-link"> {props.content.to} </span> <br />
+        By <span className="text-link"> {props.content.creator} </span>
       </p>
       
       <p
-      className="text-neutral-400 mt-2 font-light mb-2">
-        <span className="text-neutral-200"> Message: </span> <br />
+      className="text-text-secondary mt-2 font-light mb-2">
+        <span className="text-text"> Message: </span> <br />
         {props.content.message.trim().replace(/\r?\n/g, " ").replace(/\s+/g, " ").slice(0, 140) + (props.content.message.length > 140 ? "..." : "")}
       </p>
 

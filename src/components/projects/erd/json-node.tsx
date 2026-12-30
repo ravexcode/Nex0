@@ -11,7 +11,7 @@ export function JsonNode({ data }: JNProps) {
       <Handle
         type="target"
         position={Position.Left}
-        className="bg-neutral-700! w-2! h-2! border-border! pointer-events-auto"
+        className="bg-surface-active! w-2! h-2! border-border! pointer-events-auto"
       />
 
       {String(data.content)}
@@ -19,7 +19,7 @@ export function JsonNode({ data }: JNProps) {
       <Handle
         type="source"
         position={Position.Right}
-        className="bg-neutral-700! w-2! h-2! border-border! pointer-events-auto"
+        className="bg-surface-active! w-2! h-2! border-border! pointer-events-auto"
       />
     </div>
   )

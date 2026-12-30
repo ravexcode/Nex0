@@ -33,7 +33,7 @@ export default function CalendarEventCard({
   onDelete,
 }: Props) {
   return (
-    <section className="w-full rounded-sm bg-surface border border-border p-4 animate-fade-in-down animate-duration-200 hover:border-border duration-300">
+    <section className="w-full rounded-sm bg-surface border border-border p-4 animate-fade-in-down animate-duration-200 hover:border-border duration-150">
       <div className="w-full flex gap-3 items-start">
         <div
           className="w-1 h-12 rounded-full shrink-0 mt-0.5"
@@ -77,7 +77,7 @@ export default function CalendarEventCard({
               className="rounded-full aspect-square w-6 h-6 object-cover"
             />
           ) : (
-            <IconUserCircle size={24} className="text-neutral-500" />
+            <IconUserCircle size={24} className="text-text-tertiary" />
           )}
 
           <span className="text-sm opacity-70">
@@ -89,7 +89,7 @@ export default function CalendarEventCard({
           <button
             type="button"
             onClick={() => onEdit(event, index)}
-            className="p-1.5 rounded-sm bg-surface-hover hover:bg-neutral-700 duration-300 cursor-pointer text-neutral-400 hover:text-text"
+            className="p-1.5 rounded-sm bg-surface-hover hover:bg-surface-hover duration-150 cursor-pointer text-text-secondary hover:text-text"
           >
             <IconEdit size={14} />
           </button>

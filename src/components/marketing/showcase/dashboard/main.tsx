@@ -8,7 +8,7 @@ import { IconPlus } from "@tabler/icons-react";
 
 //Status colors (matches mini-dashboard card)
 const statusColor: Record<string, string> = {
-  "Backlog": "bg-zinc-500",
+  "Backlog": "bg-text-tertiary",
   "Planning": "bg-blue-400",
   "In Progress": "bg-orange-400",
   "On Hold": "bg-red-400",
@@ -81,7 +81,7 @@ export default function DashboardShowcase() {
         <button
         type="button"
         onClick={() => setAdding((prev) => !prev)}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-300 hover:brightness-80">
+        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
           <IconPlus
           size={14}
           stroke={2.5} />
@@ -116,7 +116,7 @@ export default function DashboardShowcase() {
             <button
             type="button"
             onClick={addProject}
-            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-300 hover:brightness-80">
+            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
               Add
             </button>
           </div>
@@ -129,7 +129,7 @@ export default function DashboardShowcase() {
           projects.map((project) => (
             <div
             key={project.title}
-            className="rounded-md bg-surface border border-border p-3 flex flex-col duration-300 hover:border-main">
+            className="rounded-md bg-surface border border-border p-3 flex flex-col duration-150 hover:border-main">
               <p
               className="text-sm font-medium tracking-wide">
                 {project.title}
@@ -138,7 +138,7 @@ export default function DashboardShowcase() {
               <p
               className="mt-1 flex gap-2 text-xs items-center">
                 <span
-                className={"h-1.5 w-1.5 rounded-full block " + (statusColor[project.status] ?? "bg-zinc-500")} />
+                className={"h-1.5 w-1.5 rounded-full block " + (statusColor[project.status] ?? "bg-text-tertiary")} />
                 {project.status}
               </p>
 

@@ -117,7 +117,7 @@ export default function HomePage(){
           className="w-full md:w-[50%] flex justify-center items-center mt-5 z-2 animate-fade-in-up">
             <Link
             href="/product"
-            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-6 py-2.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+            className="inline-flex min-h-11 items-center rounded-md bg-text px-6 py-2.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
               Take a look
             </Link>
           </div>
@@ -238,7 +238,7 @@ export default function HomePage(){
 
               <Link
               href="/product"
-              className="inline-flex min-h-10 w-max items-center rounded-md bg-stone-100 px-5 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              className="inline-flex min-h-10 w-max items-center rounded-md bg-text px-5 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
                 Explore product
               </Link>
             </div>
@@ -285,7 +285,7 @@ export default function HomePage(){
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
             href="/auth/signup"
-            className="inline-flex min-h-11 items-center rounded-md bg-stone-100 px-5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+            className="inline-flex min-h-11 items-center rounded-md bg-text px-5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
               Create an account
             </Link>
             <Link
@@ -305,9 +305,9 @@ export default function HomePage(){
             <div
             className="aspect-square block absolute left-1/2 top-1/3 -translate-x-1/2 h-200 bg-main rounded-full animate-pulse blur-3xl brightness-50 animate-duration-[4s]">
               <div
-              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-sky-600 rounded-full" />
+              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-main rounded-full" />
               <div
-              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-sky-300 rounded-full" />
+              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-link rounded-full" />
             </div>
 
             <div className="bg-linear-to-t to-transparent from-background w-screen h-30 left-0 bottom-0 absolute z-3 pointer-events-none" />

@@ -8,7 +8,7 @@ import type { Status } from "@/types/team.types";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
 export const STATUS_OPTIONS = [
-  { value: "Backlog", label: "Backlog", color: "bg-zinc-500" },
+  { value: "Backlog", label: "Backlog", color: "bg-text-tertiary" },
   { value: "Planning", label: "Planning", color: "bg-blue-400" },
   { value: "In progress", label: "In progress", color: "bg-orange-400" },
   { value: "On Hold", label: "On Hold", color: "bg-red-400" },

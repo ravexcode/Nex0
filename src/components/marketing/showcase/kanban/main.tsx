@@ -77,7 +77,7 @@ export default function KanbanShowcase() {
                 <button
                 type="button"
                 onClick={() => setAddingTo((prev) => prev === column.id ? null : column.id)}
-                className="rounded-sm bg-surface-hover p-0.5 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
+                className="rounded-sm bg-surface-hover p-0.5 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
                   <IconPlus
                   size={12}
                   stroke={2.5} />
@@ -97,7 +97,7 @@ export default function KanbanShowcase() {
                     <button
                     type="button"
                     onClick={() => addCard(column.id)}
-                    className="w-full rounded-sm bg-main px-2 py-1 text-xs duration-300 hover:brightness-80">
+                    className="w-full rounded-sm bg-main px-2 py-1 text-xs duration-150 hover:bg-main-hover">
                       Add
                     </button>
                   </div>
@@ -111,7 +111,7 @@ export default function KanbanShowcase() {
                   draggable
                   onDragStart={() => setDragging(card)}
                   onDragEnd={() => setDragging(null)}
-                  className="cursor-grab active:cursor-grabbing rounded-sm bg-surface border border-border px-2.5 py-2 text-xs duration-300 hover:border-main">
+                  className="cursor-grab active:cursor-grabbing rounded-sm bg-surface border border-border px-2.5 py-2 text-xs duration-150 hover:border-main">
                     {card}
                   </div>
                 ))

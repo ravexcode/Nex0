@@ -70,7 +70,7 @@ export default function Header(){
       className="flex items-center gap-2">
         <Link
         href={signed ? "/dashboard" : "/auth/signup"}
-        className="inline-flex min-h-10 items-center justify-center rounded-md bg-stone-100 px-3 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white">
+        className="inline-flex min-h-10 items-center justify-center rounded-md bg-text px-3 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white">
           {signed ? "Dashboard" : "Get Started"}
         </Link>
 

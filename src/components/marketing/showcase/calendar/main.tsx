@@ -71,7 +71,7 @@ export default function CalendarShowcase() {
             if(newMonth < 0) { setViewMonth(11); setViewYear((year) => year - 1); }
             else setViewMonth(newMonth);
           }}
-          className="rounded-sm bg-surface-hover p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
+          className="rounded-sm bg-surface-hover p-1 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
             <IconChevronLeft
             size={14}
             stroke={2} />
@@ -89,7 +89,7 @@ export default function CalendarShowcase() {
             if(newMonth > 11) { setViewMonth(0); setViewYear((year) => year + 1); }
             else setViewMonth(newMonth);
           }}
-          className="rounded-sm bg-surface-hover p-1 text-neutral-400 duration-300 hover:bg-neutral-700 hover:text-white">
+          className="rounded-sm bg-surface-hover p-1 text-text-secondary duration-150 hover:bg-surface-hover hover:text-white">
             <IconChevronRight
             size={14}
             stroke={2} />
@@ -148,7 +148,7 @@ export default function CalendarShowcase() {
           <button
           type="button"
           onClick={addEvent}
-          className="flex items-center justify-center gap-1 w-full sm:w-auto rounded-sm bg-main px-3 py-1 text-xs duration-300 hover:brightness-80">
+          className="flex items-center justify-center gap-1 w-full sm:w-auto rounded-sm bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
             <IconPlus
             size={12}
             stroke={2.5} />
@@ -167,7 +167,7 @@ export default function CalendarShowcase() {
                 <button
                 type="button"
                 onClick={() => deleteEvent(event)}
-                className="text-neutral-500 opacity-0 group-hover:opacity-100 duration-300 hover:text-red-400">
+                className="text-text-tertiary opacity-0 group-hover:opacity-100 duration-150 hover:text-red-400">
                   <IconX
                   size={12}
                   stroke={2} />

@@ -159,7 +159,7 @@ export default function ErdShowcase() {
         <button
         type="button"
         onClick={addTable}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-300 hover:brightness-80">
+        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
           <IconPlus
           size={14}
           stroke={2.5} />

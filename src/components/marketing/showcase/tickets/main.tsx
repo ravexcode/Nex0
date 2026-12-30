@@ -11,7 +11,7 @@ type Priority = "High" | "Medium" | "Low";
 const priorityStyle: Record<Priority, string> = {
   "High": "bg-red-500/20 text-red-400 border-red-500/40",
   "Medium": "bg-orange-500/20 text-orange-400 border-orange-500/40",
-  "Low": "bg-zinc-500/20 text-zinc-400 border-zinc-500/40",
+  "Low": "bg-white/5 text-text-secondary border-border",
 };
 
 const priorityOrder: Priority[] = ["High", "Medium", "Low"];
@@ -75,7 +75,7 @@ export default function TicketsShowcase() {
         <button
         type="button"
         onClick={() => setAdding((prev) => !prev)}
-        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-300 hover:brightness-80">
+        className="flex items-center gap-1 rounded-md bg-main px-3 py-1 text-xs duration-150 hover:bg-main-hover">
           <IconPlus
           size={14}
           stroke={2.5} />
@@ -96,7 +96,7 @@ export default function TicketsShowcase() {
             <button
             type="button"
             onClick={addIssue}
-            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-300 hover:brightness-80">
+            className="w-full sm:w-auto rounded-sm bg-main px-4 py-1.5 text-sm duration-150 hover:bg-main-hover">
               Create
             </button>
           </div>
@@ -109,7 +109,7 @@ export default function TicketsShowcase() {
           issues.map((issue) => (
             <div
             key={issue.id}
-            className="group rounded-md bg-surface border border-border p-3 flex items-center gap-3 duration-300 hover:border-main">
+            className="group rounded-md bg-surface border border-border p-3 flex items-center gap-3 duration-150 hover:border-main">
               <span
               className={"text-[10px] font-medium px-2 py-0.5 rounded-full border w-max " + priorityStyle[issue.priority]}>
                 {issue.priority}
@@ -126,19 +126,19 @@ export default function TicketsShowcase() {
               </p>
 
               <div
-              className="flex items-center gap-1 opacity-0 group-hover:opacity-100 duration-300">
+              className="flex items-center gap-1 opacity-0 group-hover:opacity-100 duration-150">
                 <button
                 type="button"
                 onClick={() => cyclePriority(issue.id)}
                 title="Cycle priority"
-                className="rounded-sm bg-surface-hover px-2 py-1 text-[10px] duration-300 hover:bg-neutral-700">
+                className="rounded-sm bg-surface-hover px-2 py-1 text-[10px] duration-150 hover:bg-surface-hover">
                   Priority
                 </button>
                 <button
                 type="button"
                 onClick={() => deleteIssue(issue.id)}
                 title="Delete issue"
-                className="rounded-sm bg-surface-hover px-2 py-1 text-neutral-400 duration-300 hover:bg-red-600 hover:text-white">
+                className="rounded-sm bg-surface-hover px-2 py-1 text-text-secondary duration-150 hover:bg-red-600 hover:text-white">
                   <IconTrash
                   size={12}
                   stroke={2} />

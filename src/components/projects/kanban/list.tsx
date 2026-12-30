@@ -19,7 +19,7 @@ export default function List(props: Props) {
         className="h-2 w-2 rounded-full"
         style={{
           backgroundColor: (
-            props.type === "todo" ? "#a8a29e" :
+            props.type === "todo" ? "#a1a1a1" :
             props.type === "inprogress" ? "#f5a623" :
             props.type === "done" ? "#46a758" :
             "#0070f3"

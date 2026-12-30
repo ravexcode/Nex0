@@ -130,12 +130,12 @@ export default function ProfilePage() {
                       )
                     }
                   </div>
-                  <p className="text-neutral-400 text-sm"> {user.email} </p>
+                  <p className="text-text-secondary text-sm"> {user.email} </p>
                 </div>
               </div>
 
               <p
-              className="text-neutral-400 w-full text-sm">
+              className="text-text-secondary w-full text-sm">
                 Created at: {user.created_at && !Number.isNaN(new Date(user.created_at).getTime()) ? new Date(user.created_at).toDateString() : "Unknown"} <br />
                 UUID: {user.id}
               </p>
@@ -178,7 +178,7 @@ export default function ProfilePage() {
                           {team.status}
                         </p>
                         <p
-                        className="text-sm text-neutral-300">
+                        className="text-sm text-text-secondary">
                           {
                             team.description.length > 200 ?
                             team.description.slice(0, 200) + "..." :

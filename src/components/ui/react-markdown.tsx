@@ -10,7 +10,7 @@ export default function ReactMarkdown(props: Props){
     components={{
       hr: (props) => (
         <hr
-          className="my-6 border-0 min-h-px bg-neutral-700 w-full"
+          className="my-6 border-0 min-h-px bg-surface-active w-full"
           {...props}
         />
       ),
@@ -38,28 +38,28 @@ export default function ReactMarkdown(props: Props){
 
       p: (props) => (
         <p
-          className="text-neutral-300 leading-relaxed"
+          className="text-text-secondary leading-relaxed"
           {...props}
         />
       ),
 
       ul: (props) => (
         <ul
-          className="list-disc pl-6 space-y-1 text-neutral-300"
+          className="list-disc pl-6 space-y-1 text-text-secondary"
           {...props}
         />
       ),
 
       ol: (props) => (
         <ol
-          className="list-decimal pl-6 space-y-1 text-neutral-300"
+          className="list-decimal pl-6 space-y-1 text-text-secondary"
           {...props}
         />
       ),
 
       li: (props) => (
         <li
-          className="marker:text-neutral-500"
+          className="marker:text-text-tertiary"
           {...props}
         />
       ),

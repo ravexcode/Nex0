@@ -242,7 +242,7 @@ export default function Page(){
                 searchUsersHandler();
               }
             }}
-            className="w-full text-sm rounded-md bg-surface-hover p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-300 focus:border-main hover:bg-surface-hover/50 focus:hover:bg-surface-hover"
+            className="w-full text-sm rounded-md bg-surface-hover p-2 mt-1 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main duration-150 focus:border-main hover:bg-surface-hover/50 focus:hover:bg-surface-hover"
             placeholder="Crtl + Enter" />
 
             <label
@@ -431,7 +431,7 @@ export default function Page(){
                             type="button"
                             onClick={() => changeMemberRole(member.id, member.type || "member")}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                            className="p-1 rounded-md bg-surface-hover text-text transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? `Change role to ${member.type === "admin" ? "member" : "admin"}` : "Only admins can change roles"}>
                               <IconUsers
                               size={16}
@@ -442,7 +442,7 @@ export default function Page(){
                             type="button"
                             onClick={() => deleteMember(member.id)}
                             disabled={!canManageTeam(team, user.id)}
-                            className="p-1 rounded-md bg-surface-hover text-stone-200 transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                            className="p-1 rounded-md bg-surface-hover text-text transition-colors duration-200 hover:bg-surface-active hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                             title={canManageTeam(team, user.id) ? "Remove member" : "Only admins can remove members"}>
                               <IconTrash
                               size={16}

@@ -5,7 +5,7 @@ import type { Status } from "@/types/team.types";
 
 //-------- Project status --------
 export const STATUS_OPTIONS: Array<{ value: Status; label: string; color: string }> = [
-  { value: "Backlog", label: "Backlog", color: "bg-zinc-500" },
+  { value: "Backlog", label: "Backlog", color: "bg-text-tertiary" },
   { value: "Planning", label: "Planning", color: "bg-blue-400" },
   { value: "In progress", label: "In progress", color: "bg-orange-400" },
   { value: "On Hold", label: "On Hold", color: "bg-red-400" },
@@ -14,7 +14,7 @@ export const STATUS_OPTIONS: Array<{ value: Status; label: string; color: string
 
 export function getStatusColor(status: Status | undefined) {
   return (
-    STATUS_OPTIONS.find((option) => option.value === status)?.color ?? "bg-zinc-500"
+    STATUS_OPTIONS.find((option) => option.value === status)?.color ?? "bg-text-tertiary"
   );
 }
 

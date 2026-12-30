@@ -133,7 +133,7 @@ export default function AiSidebar(props: Props) {
           aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
           onClick={() => setExpandedPreference(!expanded)}
           className={
-            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md border border-transparent p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " +
+            "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md border border-transparent p-2 text-text-secondary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " +
             (showExpanded ? "justify-start" : "justify-center")
           }>
           <IconLayoutSidebar size={18} stroke={2} aria-hidden />
@@ -149,7 +149,7 @@ export default function AiSidebar(props: Props) {
         </Icon>
 
         {showExpanded && (
-          <span className="w-full px-2 text-stone-300">Sessions</span>
+          <span className="w-full px-2 text-text-secondary">Sessions</span>
         )}
 
         <button
@@ -161,7 +161,7 @@ export default function AiSidebar(props: Props) {
             (showExpanded ? "justify-start" : "justify-center") +
             (newChatActive
               ? " border-border bg-white/10 text-text"
-              : " border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text")
+              : " border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text")
           }>
           <IconMessageChatbot size={18} stroke={2} aria-hidden />
           {showExpanded && (

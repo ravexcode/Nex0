@@ -24,8 +24,8 @@ export default function Card(props: Props) {
 
   const createDragImage = () => {
     const image = document.createElement("div");
-    image.style.background = "#1f2937";
-    image.style.border = "1px solid #4b5563";
+    image.style.background = "#0a0a0a";
+    image.style.border = "1px solid #454545";
     image.style.borderRadius = "0.375rem";
     image.style.padding = "0.5rem 1rem";
     image.style.color = "white";
@@ -43,7 +43,7 @@ export default function Card(props: Props) {
   return (
     <div
     ref={cardRef}
-    className={`border rounded-md w-full duration-300 ${
+    className={`border rounded-md w-full duration-150 ${
       props.isDraggingOver 
         ? "border-main bg-surface-hover scale-95" 
         : "border-border bg-surface hover:border-main"
@@ -95,7 +95,7 @@ export default function Card(props: Props) {
         className="text-sm">
           Made by {" "}
           <span
-          className="text-sky-600">
+          className="text-link">
             {props.content.created_by}
           </span>
         </p>

@@ -33,7 +33,7 @@ export default function ProjectCard(props : Props) {
           <p
           className="flex items-center gap-2 text-sm font-medium text-text-secondary">
             <span
-            className={"block h-2 w-2 rounded-full " + ( props.status === "Backlog" ? "bg-zinc-500" : props.status === "Planning" ? "bg-blue-400" : props.status === "In progress" ? "bg-orange-400" : props.status === "On Hold" ? "bg-red-400" : "bg-purple-500" )}
+            className={"block h-2 w-2 rounded-full " + ( props.status === "Backlog" ? "bg-text-tertiary" : props.status === "Planning" ? "bg-blue-400" : props.status === "In progress" ? "bg-orange-400" : props.status === "On Hold" ? "bg-red-400" : "bg-purple-500" )}
             aria-hidden></span>
             {props.status}
           </p>
@@ -61,7 +61,7 @@ export default function ProjectCard(props : Props) {
             </div>
           )) :
           <p
-          className="text-sm text-[#878787]">
+          className="text-sm text-text-tertiary">
             No project tags…
           </p>
         }

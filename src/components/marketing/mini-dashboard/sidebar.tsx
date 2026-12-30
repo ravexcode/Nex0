@@ -47,7 +47,7 @@ export default function MiniDashboardSidebar({
               type="button"
               aria-current={active ? "page" : undefined}
               onClick={() => onChange(item.id)}
-              className={"flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm " + (active ? "border-border bg-sidebar-active text-text" : "border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text")}>
+              className={"flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm " + (active ? "border-border bg-sidebar-active text-text" : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text")}>
               <item.icon size={16} stroke={2} aria-hidden />
               {item.label}
             </button>

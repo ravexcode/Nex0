@@ -47,7 +47,7 @@ export default function CalendarDayEvents({
         <button
           type="button"
           onClick={onOpenCreator}
-          className="flex items-center gap-2 px-4 py-2 rounded-sm bg-main/20 border border-main/30 text-sm font-medium hover:bg-main/30 duration-300 cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2 rounded-sm bg-main/20 border border-main/30 text-sm font-medium hover:bg-main/30 duration-150 cursor-pointer"
         >
           <IconCalendarPlus size={16} />
           Add event
@@ -57,10 +57,10 @@ export default function CalendarDayEvents({
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <div className="w-16 h-16 rounded-full bg-surface flex items-center justify-center border border-border">
-            <IconCalendarPlus size={28} className="text-neutral-500" />
+            <IconCalendarPlus size={28} className="text-text-tertiary" />
           </div>
           <div className="text-center">
-            <p className="text-lg text-neutral-400">No events for this day</p>
+            <p className="text-lg text-text-secondary">No events for this day</p>
             <p className="text-sm text-text-secondary mt-1">
               Click &quot;Add event&quot; to create one
             </p>

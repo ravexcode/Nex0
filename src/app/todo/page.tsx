@@ -374,7 +374,7 @@ export default function ToDoListPage() {
                 { tags && tags.length > 0 && tags.map((tag, index) => (
                   <div
                   key={index}
-                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-400"
+                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-150"
                   onClick={() => { setTags(tags.toSpliced(index, 1)); }}>
                     {tag}
                   </div>
@@ -445,7 +445,7 @@ export default function ToDoListPage() {
                 { listTags && listTags.length > 0 && listTags.map((tag, index) => (
                   <div
                   key={index}
-                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-400"
+                  className="w-max px-2 py-1 rounded-md bg-surface-hover text-sm font-light cursor-default hover:bg-red-700 duration-150"
                   onClick={() => { setListTags(listTags.toSpliced(index, 1)); }}>
                     {tag}
                   </div>
@@ -480,14 +480,14 @@ export default function ToDoListPage() {
                 <button
                 type="button"
                 onClick={toggleWarn}
-                className="border border-transparent p-2 rounded-sm duration-400 cursor-pointer hover:bg-surface-hover">
+                className="border border-transparent p-2 rounded-sm duration-150 cursor-pointer hover:bg-surface-hover">
                   Cancel
                 </button>
                 <button
                 type="button"
                 onClick={async() => await handleDeleteList()}
                 disabled={deleteDisabled}
-                className="p-2 rounded-sm duration-400 cursor-pointer bg-red-600 hover:bg-red-800 disabled:grayscale disabled:cursor-wait disabled:hover:bg-red-600">
+                className="p-2 rounded-sm duration-150 cursor-pointer bg-red-600 hover:bg-red-800 disabled:opacity-50 disabled:cursor-wait disabled:hover:bg-red-600">
                   Confirm
                 </button>
               </div>
@@ -534,7 +534,7 @@ export default function ToDoListPage() {
                     user.to_do_list.map((list, index) => (
                       <section
                       key={index}
-                      className="group relative w-full flex flex-col rounded-xl border border-border cursor-pointer duration-500 hover:border-main hover:-translate-y-1 bg-surface p-5"
+                      className="group relative w-full flex flex-col rounded-xl border border-border cursor-pointer duration-150 hover:border-main hover:-translate-y-1 bg-surface p-5"
                       onContextMenu={(e) => {
                         e.preventDefault();
                         e.nativeEvent.stopImmediatePropagation();
@@ -573,7 +573,7 @@ export default function ToDoListPage() {
                                 setListEditorData(index);
                                 setOpenMenuIndex(null);
                               }}
-                              className="flex w-full items-center px-4 py-2.5 text-sm text-text transition-colors hover:bg-neutral-700">
+                              className="flex w-full items-center px-4 py-2.5 text-sm text-text transition-colors hover:bg-surface-hover">
 
                               <IconPencil
                               size={20}
@@ -650,7 +650,7 @@ export default function ToDoListPage() {
                           The way to get order in your projects
                         </p>
                         <p
-                        className="text-neutral-400 max-w-120 text-center">
+                        className="text-text-secondary max-w-120 text-center">
                           NexZero gives you a way to get a better organization in your projects using to  do lists. Try creating a new one!
                         </p>
 

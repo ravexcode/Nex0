@@ -86,7 +86,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
           onClick={toggleExpanded}
           aria-expanded={showExpanded}
           aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md border border-transparent p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " + (showExpanded ? "justify-start" : "justify-center")}>
+          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md border border-transparent p-2 text-text-secondary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " + (showExpanded ? "justify-start" : "justify-center")}>
           <IconLayoutSidebar
           size={18}
           stroke={2}
@@ -121,7 +121,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                     Upgrade your projects workflow with a monthly subscription
                   </p>
                   <span
-                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-stone-100 px-2 py-1 text-center text-sm font-medium text-background">
+                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-text px-2 py-1 text-center text-sm font-medium text-background">
                     Look pricing
                   </span>
                 </Link>
@@ -129,7 +129,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
                 <Link
                 href="/pricing"
                 aria-label="Upgrade your plan"
-                className="flex items-center justify-center gap-2 rounded-md p-2 text-stone-300 transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
+                className="flex items-center justify-center gap-2 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
                   <IconBolt
                   size={18}
                   stroke={2}

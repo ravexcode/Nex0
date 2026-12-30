@@ -126,7 +126,7 @@ export default function ToDoListPage() {
               <button
               type="button"
               onClick={() => router.back()}
-              className="p-2 flex gap-2 rounded-md duration-400 hover:bg-surface-hover mt-10 mr-auto w-30 cursor-pointer items-center justify-center">
+              className="p-2 flex gap-2 rounded-md duration-150 hover:bg-surface-hover mt-10 mr-auto w-30 cursor-pointer items-center justify-center">
                 <IconArrowLeft
                 size={20}
                 stroke={2} />
@@ -145,7 +145,7 @@ export default function ToDoListPage() {
               <section
               className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 mb-10 animate-fade-in-up">
                 <button
-                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-neutral-600 ${taskCompleted && "bg-main"}`}
+                className={`aspect-square w-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${taskCompleted && "bg-main"}`}
                 type="button"
                 onClick={() => {
                   setTaskCompleted(prev => prev ? false : true)
@@ -186,7 +186,7 @@ export default function ToDoListPage() {
 
                 <button
                 type="button"
-                className="text-sm p-1 flex justify-center items-center bg-main duration-300 w-25 rounded-xl cursor-pointer hover:bg-main/80 disabled:hover:bg-main disabled:grayscale disabled:cursor-not-allowed"
+                className="text-sm p-1 flex justify-center items-center bg-main duration-150 w-25 rounded-xl cursor-pointer hover:bg-main/80 disabled:hover:bg-main disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={!taskName || taskName.length < 1}
                 onClick={() => {
                   setTasks( prev => [
@@ -208,7 +208,7 @@ export default function ToDoListPage() {
                 tasks && tasks.length > 0 && tasks.map((task: Task, index: number) => 
                   <section
                   key={index}
-                  className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 border border-transparent duration-300 hover:border-main hover:-translate-y-1 cursor-pointer animate-fade-in-up"
+                  className="w-full rounded-md bg-surface flex justify-center items-center p-4 max-w-3xl my-1 gap-3 border border-transparent duration-150 hover:border-main hover:-translate-y-1 cursor-pointer animate-fade-in-up"
                   onClick={() => {
                     setTasks(prev => 
                       prev?.map((prev_task, i) => 
@@ -220,7 +220,7 @@ export default function ToDoListPage() {
                     )
                   }}>
                     <div
-                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-neutral-600 ${task.isCompleted && "bg-main"}`}>
+                    className={`aspect-square w-7 h-7 flex items-center justify-center rounded-full border border-border cursor-pointer duration-200 hover:border-border-hover ${task.isCompleted && "bg-main"}`}>
                       {
                         task.isCompleted && (
                           <IconCheck
@@ -259,7 +259,7 @@ export default function ToDoListPage() {
 
               <button
               type="button"
-              className={`w-30 p-2 bg-main rounded-xl cursor-pointer duration-300 hover:bg-main/80 hover:-translate-y-1 mt-10 disabled:grayscale hover:disabled:bg-main hover:disabled:translate-y-0 animate-fade-in-up mb-10 ${tasks === initialTasks ? "disabled:cursor-not-allowed" : "disabled:cursor-wait"}`}
+              className={`w-30 p-2 bg-main rounded-xl cursor-pointer duration-150 hover:bg-main/80 hover:-translate-y-1 mt-10 disabled:opacity-50 hover:disabled:bg-main hover:disabled:translate-y-0 animate-fade-in-up mb-10 ${tasks === initialTasks ? "disabled:cursor-not-allowed" : "disabled:cursor-wait"}`}
               onClick={handleSaveToDoList}
               disabled={isLoading || tasks === initialTasks}>
                 Save

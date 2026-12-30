@@ -63,7 +63,7 @@ export default function FeatureShowcase(props: Props) {
             props.link && (
               <Link
               href={props.link}
-              className="mt-2 group flex items-center gap-2 rounded-full bg-main px-8 py-2 duration-200 hover:brightness-80">
+              className="mt-2 group flex items-center gap-2 rounded-full bg-main px-8 py-2 duration-200 hover:bg-main-hover">
                 {props.linkLabel ?? "Learn more"}
                 <IconArrowUpRight
                 size={16}

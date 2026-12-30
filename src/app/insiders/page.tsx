@@ -22,7 +22,7 @@ function ArticleComponent(props: {
 }){
   return (
     <p
-    className="w-full max-w-7xl rounded-xl bg-surface p-5 text-lg flex flex-col md:flex-row justify-center items-center border border-transparent hover:border-main duration-300 hover:-translate-y-1 cursor-default timeline-view-y animate-fade-in animate-range-[entry_0%_cover_10%]">
+    className="w-full max-w-7xl rounded-xl bg-surface p-5 text-lg flex flex-col md:flex-row justify-center items-center border border-transparent hover:border-main duration-150 hover:-translate-y-1 cursor-default timeline-view-y animate-fade-in animate-range-[entry_0%_cover_10%]">
       { props.title }
       <span
       className="text-text-secondary md:ml-auto"> {  props.content } </span>

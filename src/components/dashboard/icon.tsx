@@ -38,7 +38,7 @@ export default function Icon(props: IconProps) {
         (props.isDisplayed ? "w-full justify-start " : "w-10 justify-center md:w-full ") +
         (active
           ? "border-border bg-white/10 text-text"
-          : "border-transparent text-stone-300 hover:bg-sidebar-hover hover:text-text")
+          : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text")
       }>
       {props.children}
       {props.isDisplayed && <span className="text-sm">{props.name}</span>}

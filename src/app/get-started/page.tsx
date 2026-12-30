@@ -76,7 +76,7 @@ export default function GetStarted() {
   };
 
   const statusOptions = [
-    { value: "Backlog", label: "Backlog", color: "bg-stone-400" },
+    { value: "Backlog", label: "Backlog", color: "bg-text-secondary" },
     { value: "Planning", label: "Planning", color: "bg-blue-400" },
     { value: "In progress", label: "In progress", color: "bg-orange-400" },
     { value: "On Hold", label: "On Hold", color: "bg-red-400" },
@@ -152,7 +152,7 @@ export default function GetStarted() {
         </p>
 
         <button
-          className="min-h-11 cursor-pointer rounded-md bg-stone-100 px-8 py-3 text-sm font-medium text-background transition-colors duration-150 hover:bg-white"
+          className="min-h-11 cursor-pointer rounded-md bg-text px-8 py-3 text-sm font-medium text-background transition-colors duration-150 hover:bg-white"
           onClick={() => setScreenSelected(2)}
         >
           Start a new project
@@ -184,7 +184,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-stone-100 text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(3)}
           >
@@ -214,7 +214,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-stone-100 text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(4)}
           >
@@ -243,7 +243,7 @@ export default function GetStarted() {
               <div className="flex items-center gap-3">
                 {/* Dynamic Status Icon */}
                 <span className={`w-2 h-2 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.1)] ${
-                  statusOptions.find(opt => opt.value === status)?.color || "bg-stone-400"
+                  statusOptions.find(opt => opt.value === status)?.color || "bg-text-secondary"
                 }`} />
                 <span className="text-sm font-medium">{status}</span>
               </div>
@@ -336,7 +336,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-stone-100 text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(5)}
           >
@@ -379,14 +379,14 @@ export default function GetStarted() {
 
           <div className="flex justify-center gap-4 mt-10">
             <button
-              className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-surface-hover disabled:hover:text-text disabled:brightness-70 disabled:grayscale disabled:cursor-wait"
+              className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-surface-hover disabled:hover:text-text disabled:brightness-70 disabled:opacity-50 disabled:cursor-wait"
               disabled={disabled}
               onClick={() => setScreenSelected(4)}
             >
               Go Back
             </button>
             <button
-              className="text-sm font-medium px-8 py-2.5 rounded-full text-text bg-main cursor-pointer hover:brightness-80 disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 flex items-center gap-2"
+              className="text-sm font-medium px-8 py-2.5 rounded-full text-text bg-main cursor-pointer hover:bg-main-hover disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 flex items-center gap-2"
               disabled={disabled}
               onClick={handleCreateProject}
             >

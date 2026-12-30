@@ -1,6 +1,6 @@
 * {
   scrollbar-width: thin;
-  scrollbar-color: #4c4844 #010101;
+  scrollbar-color: #454545 #000000;
 }
 
 *::-webkit-scrollbar {
@@ -9,17 +9,17 @@
 }
 
 *::-webkit-scrollbar-track {
-  background: #010101;
+  background: #000000;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #4c4844;
-  border: 2px solid #010101;
+  background: #454545;
+  border: 2px solid #000000;
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #a1a1a1;
 }
 
 .scrollbar-hide {

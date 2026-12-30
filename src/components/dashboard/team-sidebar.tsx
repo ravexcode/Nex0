@@ -45,7 +45,7 @@ function TeamSideBar({ user, team }: Props) {
             aria-hidden />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> User </span> ) }
+          { expanded && ( <span className="w-full px-2 text-text-secondary animate-fade-in-right"> User </span> ) }
 
           <Icon
           action="/todo"
@@ -67,7 +67,7 @@ function TeamSideBar({ user, team }: Props) {
             aria-hidden />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 text-stone-300 animate-fade-in-right"> Project </span> ) }
+          { expanded && ( <span className="w-full px-2 text-text-secondary animate-fade-in-right"> Project </span> ) }
 
           <Icon
           action={`/projects/${team.team_id}`}

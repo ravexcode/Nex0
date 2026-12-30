@@ -71,9 +71,9 @@ export default function PricingPage() {
           <div
           className="aspect-square block absolute left-1/2 top-0 -translate-y-6/10 -translate-x-1/2 h-200 bg-main rounded-full animate-pulse blur-3xl brightness-50 animate-duration-[4s] scale-150">
             <div
-            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-sky-600 rounded-full" />
+            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-main rounded-full" />
             <div
-            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-sky-300 rounded-full" />
+            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-link rounded-full" />
           </div>
 
           <div className="bg-linear-to-b from-background to-transparent w-screen h-10 left-0 top-0 absolute z-3 pointer-events-none" />

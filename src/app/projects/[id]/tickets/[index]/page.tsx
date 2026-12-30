@@ -195,22 +195,22 @@ export default function TicketPage(){
               <div className="flex justify-center items-center gap-4 py-6 border-t border-border cursor-default w-full"
               title={"Ticket: " + ticket.title + "\nCreated by: " + ticket.creator_id}>
                 <p
-                className="border-r-2 border-neutral-600 pr-4">
-                  Made by <span className="text-sky-500"> {ticket.creator} </span>
+                className="border-r-2 border-border-hover pr-4">
+                  Made by <span className="text-link"> {ticket.creator} </span>
                 </p>
                 <p
-                className="border-r-2 border-neutral-600 pr-4">
-                  For <span className="text-sky-500"> {ticket.to} </span>
+                className="border-r-2 border-border-hover pr-4">
+                  For <span className="text-link"> {ticket.to} </span>
                 </p>
                 <p>
-                  At <span className="text-sky-500"> {(new Date(ticket.created_at!)).toDateString()} </span>
+                  At <span className="text-link"> {(new Date(ticket.created_at!)).toDateString()} </span>
                 </p>
 
                 <div
                 className="grid grid-cols-2 gap-5 p-2 w-70 ml-auto">
                   <button
                   type="button"
-                  className="p-2 w-full rounded-sm bg-main hover:brightness-75 duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="p-2 w-full rounded-sm bg-main hover:bg-main-hover duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
                   onClick={() => toggleOverlay(form)}>
                     <IconPencil
                     size={18}
@@ -220,7 +220,7 @@ export default function TicketPage(){
 
                   <button
                   type="button"
-                  className="p-2 w-full rounded-sm bg-red-600 hover:brightness-75 duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="p-2 w-full rounded-sm bg-danger hover:bg-red-600 transition-colors duration-150 flex items-center justify-center gap-1.5 cursor-pointer"
                   onClick={async() => {
                     await removeTicket(
                       Number(params.id),
@@ -245,7 +245,7 @@ export default function TicketPage(){
             className="mb-2 text-lg font-medium tracking-wide px-2">
               Content
             </p>
-            <section className="rounded-md border border-border bg-surface p-3 z-5 duration-300 hover:border-neutral-600 cursor-default select-none">
+            <section className="rounded-md border border-border bg-surface p-3 z-5 duration-150 hover:border-border-hover cursor-default select-none">
               <ReactMarkdown
               content={ticket.message} />
             </section>

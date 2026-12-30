@@ -84,7 +84,7 @@ export default function ProfilePage() {
 
             <button
             onClick={() => router.back()}
-            className="w-max p-1 px-4 rounded-full duration-400 hover:bg-neutral-700 cursor-pointer flex gap-2 text-center items-center justify-center text-sm">
+            className="w-max p-1 px-4 rounded-full duration-150 hover:bg-surface-hover cursor-pointer flex gap-2 text-center items-center justify-center text-sm">
               <IconArrowLeft size={12} stroke={3} />
               Go back
             </button>
@@ -121,12 +121,12 @@ export default function ProfilePage() {
                       )
                     }
                   </div>
-                  <p className="text-neutral-400 text-sm"> {user.email} </p>
+                  <p className="text-text-secondary text-sm"> {user.email} </p>
                 </div>
               </div>
 
               <p
-              className="text-neutral-400 w-full text-sm">
+              className="text-text-secondary w-full text-sm">
                 Created at: {(new Date(user.created_at ?? "")).toDateString()} <br />
                 UUID: {user.id}
               </p>
@@ -153,7 +153,7 @@ export default function ProfilePage() {
                         className="flex gap-2 items-center text-sm">
                           <span
                           className={"aspect-square w-1.5 rounded-full block " + (
-                            team.status === "Backlog" ? "bg-zinc-500" :
+                            team.status === "Backlog" ? "bg-text-tertiary" :
                             team.status === "Planning" ? "bg-blue-400" :
                             team.status === "In progress" ? "bg-orange-400" :
                             team.status === "On Hold" ? "bg-red-400" :
@@ -166,7 +166,7 @@ export default function ProfilePage() {
                           {team.status}
                         </p>
                         <p
-                        className="text-sm text-neutral-300">
+                        className="text-sm text-text-secondary">
                           {
                             team.description.length > 200 ?
                             team.description.slice(0, 200) + "..." :
@@ -220,7 +220,7 @@ export default function ProfilePage() {
 
           <Link
           href="/"
-          className="mt-5 duration-400 hover:bg-neutral-100/20 z-2 py-2 px-6 rounded-xl">
+          className="mt-5 duration-150 hover:bg-white/10 z-2 py-2 px-6 rounded-xl">
             Go back to home
           </Link>
         </main>

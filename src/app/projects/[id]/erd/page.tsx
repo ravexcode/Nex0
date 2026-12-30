@@ -152,7 +152,7 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
 
       <button
         type="button"
-        className="bg-surface/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-400 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main hover:border-main focus:border-main"
+        className="bg-surface/50 flex items-center justify-center p-2 rounded-md cursor-pointer duration-150 border border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main hover:border-main focus:border-main"
         onClick={() => removeColumn(table_id, column.key)}>
         <IconTrash color="red" />
       </button>
@@ -523,7 +523,7 @@ export default function Page(){
             }
 
             <button
-            className="text-sm my-3 p-2 w-full rounded-md bg-surface-hover opacity-50 border border-dashed border-neutral-600 cursor-pointer duration-400 hover:opacity-80"
+            className="text-sm my-3 p-2 w-full rounded-md bg-surface-hover opacity-50 border border-dashed border-border-hover cursor-pointer duration-150 hover:opacity-80"
             type="button"
             onClick={() =>{
               setNewRows(prev => [
@@ -605,7 +605,7 @@ export default function Page(){
 
                   <button
                   type="button"
-                  className="w-full rounded-xl opacity-60 bg-surface text-center p-2 border border-neutral-600 border-dashed cursor-pointer duration-300 hover:opacity-80"
+                  className="w-full rounded-xl opacity-60 bg-surface text-center p-2 border border-border-hover border-dashed cursor-pointer duration-150 hover:opacity-80"
                   onClick={() => {
                     addNewNode(table);
                   }}>
@@ -623,13 +623,13 @@ export default function Page(){
                     You don&apos;t have tables yet
                   </p>
                   <p
-                  className="text-neutral-400">
+                  className="text-text-secondary">
                     Create a new table for this database!
                   </p>
 
                   <button
                   type="button"
-                  className="mt-4 rounded-lg bg-main py-2 px-6 duration-400 hover:bg-main/60 cursor-pointer"
+                  className="mt-4 rounded-lg bg-main py-2 px-6 duration-150 hover:bg-main/60 cursor-pointer"
                   onClick={() => {
                     toggleCreatorForm();
                     toggleEditor();
@@ -674,7 +674,7 @@ export default function Page(){
               </p>
               <button
                 type="button"
-                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-stone-100 px-4 text-sm font-medium text-background hover:bg-white"
+                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-text px-4 text-sm font-medium text-background hover:bg-white"
                 onClick={() => {
                   toggleCreatorForm();
                 }}>

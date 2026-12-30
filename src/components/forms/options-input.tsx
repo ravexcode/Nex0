@@ -45,7 +45,7 @@ export default function OptionsInput(props: Props) {
               props.options.map(opt =>
                 <p
                 key={opt}
-                className="w-full px-3 py-2 duration-300 hover:bg-surface-hover flex gap-2 items-center justify-between"
+                className="w-full px-3 py-2 duration-150 hover:bg-surface-hover flex gap-2 items-center justify-between"
                 onClick={() => {
                   props.onChange(opt);
                   setVisible(false);

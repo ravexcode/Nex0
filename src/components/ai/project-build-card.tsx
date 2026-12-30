@@ -28,7 +28,7 @@ export default function ProjectBuildCard({
   return (
     <section className="w-full rounded-xl border border-border bg-surface p-4 animate-fade-in-up">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xl text-sky-600 truncate">{project.name}</h3>
+        <h3 className="text-xl text-link truncate">{project.name}</h3>
         <span
           className={
             "px-2 py-0.5 rounded-full text-xs text-white shrink-0 " +
@@ -38,14 +38,14 @@ export default function ProjectBuildCard({
         </span>
       </div>
 
-      <p className="text-sm text-neutral-400 mt-2">{project.description}</p>
+      <p className="text-sm text-text-secondary mt-2">{project.description}</p>
 
       {project.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-3">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-2 py-0.5 rounded-full bg-surface-hover text-neutral-300">
+              className="text-xs px-2 py-0.5 rounded-full bg-surface-hover text-text-secondary">
               {tag}
             </span>
           ))}
@@ -78,7 +78,7 @@ export default function ProjectBuildCard({
       {tickets.length > 0 && (
         <ul className="mt-3 space-y-1">
           {tickets.slice(0, 3).map((ticket) => (
-            <li key={ticket.title} className="text-sm text-neutral-400 truncate">
+            <li key={ticket.title} className="text-sm text-text-secondary truncate">
               <span className="text-text-secondary">- </span>
               {ticket.title}
             </li>

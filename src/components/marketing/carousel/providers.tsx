@@ -32,7 +32,7 @@ export default function ProvCarousel() {
             <Link 
               href={icon.url}
               key={`carousel-${icon.alt}-${index}`}
-              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
+              className="flex items-center justify-center grayscale opacity-70 hover:opacity-100 transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-150"
             >
               <Image
                 src={icon.src}
@@ -47,7 +47,7 @@ export default function ProvCarousel() {
         </div>
       </div>
 
-      <p className="text-sm font-medium text-zinc-400 uppercase tracking-widest mb-8 text-center antialiased mt-10">
+      <p className="text-sm font-medium text-text-secondary uppercase tracking-widest mb-8 text-center antialiased mt-10">
         Using safe providers
       </p>
     </section>

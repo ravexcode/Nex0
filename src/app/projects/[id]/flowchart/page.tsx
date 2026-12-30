@@ -58,9 +58,9 @@ export default function FlowchartPage() {
         ...node,
         style: {
           ...(node.style ?? {}),
-          background: "#080706",
-          color: "#f5f5f4",
-          border: "1px solid #34302d",
+          background: "#0a0a0a",
+          color: "#ededed",
+          border: "1px solid #2e2e2e",
         },
       })));
       setEdges(response.data.flowchart?.edges ?? []);
@@ -84,9 +84,9 @@ export default function FlowchartPage() {
         position: { x: 80 + current.length * 36, y: 80 + current.length * 28 },
         data: { label: `${kind}: ${label.trim() || kind}` },
         style: {
-          background: "#080706",
-          color: "#f5f5f4",
-          border: "1px solid #34302d",
+          background: "#0a0a0a",
+          color: "#ededed",
+          border: "1px solid #2e2e2e",
           borderRadius: 8,
           padding: 8,
           minWidth: 140,
@@ -149,7 +149,7 @@ export default function FlowchartPage() {
             onConnect={onConnect}
             fitView
             colorMode="dark">
-            <Background color="#34302d" gap={20} />
+            <Background color="#2e2e2e" gap={20} />
             <Controls />
           </ReactFlow>
         </div>
