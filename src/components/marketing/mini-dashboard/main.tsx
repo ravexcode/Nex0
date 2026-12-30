@@ -2,6 +2,9 @@
 
 import { useMemo, useState, type KeyboardEvent } from "react";
 import MiniDashboardSidebar from "./sidebar";
+import KanbanView from "./views/kanban";
+import FlowchartView, { type FlowStep } from "./views/flowchart";
+import AiView, { type ChatMessage } from "./views/ai";
 
 export type Views = "dashboard" | "issues" | "todo" | "kanban" | "flowchart" | "github" | "ai";
 
@@ -116,14 +119,24 @@ const GITHUB_ISSUES = [
   { id: "#9", title: "Document the workspace setup", state: "closed" },
 ];
 
-const COLUMNS: Array<{ id: IssueState; label: string }> = [
-  { id: "Backlog", label: "Backlog" },
-  { id: "In progress", label: "In progress" },
-  { id: "Done", label: "Done" },
-];
 
-export default function MiniDashboard() {
-  const [view, setView] = useState<Views>("issues");
+export default function MiniDashboard({
+  view: controlledView,
+  onViewChange,
+  highlight = null,
+  fill = false,
+}: {
+  view?: Views;
+  onViewChange?: (view: Views) => void;
+  highlight?: Views | null;
+  fill?: boolean;
+} = {}) {
+  const [localView, setLocalView] = useState<Views>("issues");
+  const view = controlledView ?? localView;
+  const setView = (next: Views) => {
+    setLocalView(next);
+    onViewChange?.(next);
+  };
   const [projectId, setProjectId] = useState("nova");
   const [issuesByProject, setIssuesByProject] = useState(INITIAL_ISSUES);
   const [issueId, setIssueId] = useState<string | null>("NV-12");
@@ -134,12 +147,16 @@ export default function MiniDashboard() {
     { id: "t3", title: "Send the Slack update", done: false },
   ]);
   const [todoDraft, setTodoDraft] = useState("");
-  const [steps, setSteps] = useState(["Start", "Check plan", "Ship"]);
-  const [stepIndex, setStepIndex] = useState(0);
+  const [steps, setSteps] = useState<FlowStep[]>([
+    { id: "s1", label: "Ticket opened", kind: "start" },
+    { id: "s2", label: "Triage and estimate", kind: "process" },
+    { id: "s3", label: "Needs review?", kind: "decision" },
+    { id: "s4", label: "Merge and deploy", kind: "process" },
+    { id: "s5", label: "Shipped", kind: "end" },
+  ]);
+  const [stepId, setStepId] = useState("s2");
   const [githubId, setGithubId] = useState<string | null>("#12");
-  const [draft, setDraft] = useState("");
-  const [messages, setMessages] = useState<string[]>(["Ask about a project, a ticket, or the flowchart."]);
-  const [dragging, setDragging] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
 
   const project = PROJECTS.find((item) => item.id === projectId) ?? PROJECTS[0];
   const issues = issuesByProject[project.id] ?? [];
@@ -156,6 +173,24 @@ export default function MiniDashboard() {
     if (view === "github") return "GitHub";
     return "AI";
   }, [view]);
+
+  function answerQuestion(question: string) {
+    const text = question.toLowerCase();
+    const open = issues.filter((item) => item.state === "In progress");
+    if (text.includes("progress")) {
+      return open.length
+        ? `${open.length} in progress in ${project.title}: ${open.map((item) => `${item.id} ${item.title}`).join("; ")}.`
+        : `Nothing is in progress in ${project.title} right now.`;
+    }
+    if (text.includes("slack")) {
+      const done = issues.filter((item) => item.state === "Done").length;
+      return `Update for ${project.title}: ${done} done, ${open.length} in progress, ${issues.length - done - open.length} in backlog. Next up: ${open[0]?.title ?? issues[0]?.title ?? "planning"}.`;
+    }
+    if (text.includes("summar")) {
+      return `${project.title}: ${project.description} It has ${issues.length} issues and a ${steps.length}-step flowchart.`;
+    }
+    return `I checked ${project.title}. It has ${issues.length} issues; ask me what is in progress or for a Slack update.`;
+  }
 
   function openProject(id: string) {
     const nextIssues = issuesByProject[id] ?? [];
@@ -196,12 +231,12 @@ export default function MiniDashboard() {
 
   return (
     <div
-      className="z-2 mt-6 flex w-full max-w-300 flex-col overflow-hidden rounded-lg border border-border bg-background text-left shadow-[0_16px_40px_rgb(0_0_0_/_0.35)] outline-none focus-visible:ring-2 focus-visible:ring-focus lg:aspect-[16/10] lg:flex-row"
+      className={"z-2 flex w-full flex-col overflow-hidden rounded-lg border border-border bg-background text-left shadow-[0_16px_40px_rgb(0_0_0_/_0.35)] outline-none focus-visible:ring-2 focus-visible:ring-focus lg:flex-row " + (fill ? "h-full" : "mt-6 max-w-300 lg:aspect-[16/10]")}
       tabIndex={0}
       onKeyDown={onKeyDown}
       aria-label="Interactive NexZero workspace">
-      <MiniDashboardSidebar view={view} projectName={project.title} onChange={setView} />
-      <main className="flex min-h-[32rem] min-w-0 flex-1 flex-col bg-background">
+      <MiniDashboardSidebar view={view} highlight={highlight} projectName={project.title} onChange={setView} />
+      <main className={"flex min-w-0 flex-1 flex-col bg-background " + (fill ? "min-h-0" : "min-h-[32rem]")}>
         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
           <div className="min-w-0">
             <p className="truncate text-sm text-text">{project.title}</p>
@@ -335,83 +370,30 @@ export default function MiniDashboard() {
           )}
 
           {view === "kanban" && (
-            <section className="grid gap-3 p-4 md:grid-cols-3">
-              {COLUMNS.map((column) => (
-                <div
-                  key={column.id}
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={() => {
-                    if (!dragging) return;
-                    setIssueState(dragging, column.id);
-                    setDragging(null);
-                  }}
-                  className="rounded-lg border border-border bg-surface p-3">
-                  <h2 className="text-sm font-medium">{column.label}</h2>
-                  <div className="mt-3 flex flex-col gap-2">
-                    {issues.filter((item) => item.state === column.id).map((item) => (
-                      <div
-                        key={item.id}
-                        draggable
-                        onDragStart={() => setDragging(item.id)}
-                        className="rounded-md border border-border bg-background px-3 py-2 text-left text-sm">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIssueId(item.id);
-                            setView("issues");
-                          }}
-                          className="w-full text-left hover:text-text">
-                          <span className="text-xs text-text-secondary">{item.id}</span>
-                          <span className="mt-1 block">{item.title}</span>
-                        </button>
-                        <label className="mt-2 flex items-center gap-2 text-xs text-text-secondary">
-                          Move
-                          <select
-                            aria-label={`Move ${item.id}`}
-                            value={item.state}
-                            onChange={(event) => setIssueState(item.id, event.target.value as IssueState)}
-                            className="min-h-8 flex-1 rounded-md border border-border bg-surface px-2 text-xs text-text">
-                            {STATES.map((state) => (
-                              <option key={state} value={state}>{state}</option>
-                            ))}
-                          </select>
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </section>
+            <KanbanView
+              cards={issues}
+              onMove={setIssueState}
+              onOpen={(id) => {
+                setIssueId(id);
+                setView("issues");
+              }} />
           )}
 
           {view === "flowchart" && (
-            <section className="p-4">
-              <h2 className="text-xl font-semibold tracking-tight">Flowchart</h2>
-              <ol className="mt-4 flex flex-col gap-0">
-                {steps.map((step, index) => (
-                  <li key={step + index} className="flex flex-col items-start">
-                    {index > 0 && <span className="ml-4 h-4 w-px bg-border" aria-hidden />}
-                    <button
-                      type="button"
-                      aria-pressed={stepIndex === index}
-                      onClick={() => setStepIndex(index)}
-                      className={"min-h-10 rounded-md border px-3 text-sm " + (stepIndex === index ? "border-border-hover bg-surface-active" : "border-border bg-surface hover:bg-surface-hover")}>
-                      {step}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-3 text-sm text-text-secondary">Selected step: {steps[stepIndex]}</p>
-              <button
-                type="button"
-                className="mt-3 min-h-10 rounded-md border border-border px-3 text-sm hover:bg-surface-hover"
-                onClick={() => {
-                  setSteps((current) => [...current, `Step ${current.length + 1}`]);
-                  setStepIndex(steps.length);
-                }}>
-                Add step
-              </button>
-            </section>
+            <FlowchartView
+              steps={steps}
+              selected={stepId}
+              onSelect={setStepId}
+              onRename={(id, label) => setSteps((current) => current.map((step) => step.id === id ? { ...step, label } : step))}
+              onAdd={(kind) => {
+                const id = `s${Date.now()}`;
+                setSteps((current) => [
+                  ...current.slice(0, -1),
+                  { id, label: kind === "decision" ? "New decision?" : "New step", kind },
+                  ...current.slice(-1),
+                ]);
+                setStepId(id);
+              }} />
           )}
 
           {view === "github" && (
@@ -445,31 +427,11 @@ export default function MiniDashboard() {
           )}
 
           {view === "ai" && (
-            <section className="flex h-full min-h-72 flex-col p-4">
-              <h2 className="text-xl font-semibold tracking-tight">NexZero AI</h2>
-              <div className="mt-3 flex flex-1 flex-col gap-2">
-                {messages.map((message, index) => (
-                  <p key={`${index}-${message}`} className="rounded-md border border-border bg-surface px-3 py-2 text-sm">{message}</p>
-                ))}
-              </div>
-              <form
-                className="mt-3 flex gap-2"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (!draft.trim()) return;
-                  setMessages((current) => [...current, draft.trim(), `Noted for ${project.title}.`]);
-                  setDraft("");
-                }}>
-                <label className="sr-only" htmlFor="landing-ai">Ask NexZero</label>
-                <input
-                  id="landing-ai"
-                  value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
-                  className="min-h-10 flex-1 rounded-md border border-border bg-surface px-3 text-sm"
-                  placeholder="Ask about this workspace" />
-                <button type="submit" className="min-h-10 rounded-md bg-main px-3 text-sm font-medium text-on-main">Send</button>
-              </form>
-            </section>
+            <AiView
+              messages={messages}
+              projectTitle={project.title}
+              answer={answerQuestion}
+              onSend={(message) => setMessages((current) => [...current, message])} />
           )}
         </div>
       </main>
