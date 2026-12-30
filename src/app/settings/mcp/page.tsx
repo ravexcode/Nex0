@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import SideBar from "@/components/dashboard/sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { FormSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { getUser } from "@/modules/user.module";
 import { getSessionStr } from "@/services/session.service";
@@ -40,7 +40,7 @@ export default function McpSettingsPage() {
     setToken(response.data.token);
   }
 
-  if (!user) return <LoadingDashboard />;
+  if (!user) return <FormSkeleton label="Loading MCP settings" />;
 
   const claude = `claude mcp add --transport http nexzero ${mcpUrl} --header "Authorization: Bearer ${token || "YOUR_NEXZERO_MCP_TOKEN"}"`;
   const muse = `{

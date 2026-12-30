@@ -23,7 +23,7 @@ import type { UserData, ToDoList } from "@/types/user.types";
 //Services imports
 import { getUser } from "@/modules/user.module";
 import { createTodo, updateTodo, deleteTodo } from "@/modules/todo.module";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { TodoSkeleton } from "@/components/screens/skeletons";
 
 //Icons imports
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
@@ -667,7 +667,7 @@ export default function ToDoListPage() {
           </main>
         </>
       ) : (
-        <LoadingDashboard />
+        <TodoSkeleton bare />
       ) }
     </div>
   );

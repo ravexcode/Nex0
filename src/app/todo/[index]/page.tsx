@@ -22,7 +22,7 @@ import { UserData, Task, ToDoList } from "@/types/user.types";
 
 //Services imports
 import { getUser } from "@/modules/user.module";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { TodoListSkeleton } from "@/components/screens/skeletons";
 import { ArrowLeftIcon, CheckIcon, Trash2Icon } from "lucide-react";
 
 export default function ToDoListPage() {
@@ -268,7 +268,7 @@ export default function ToDoListPage() {
           </main>
       </div>
     ) : (
-      <LoadingDashboard />
+      <TodoListSkeleton />
     )
   )
 }

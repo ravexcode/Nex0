@@ -13,7 +13,7 @@ import type { UserData } from "@/types/user.types";
 //Prebuild ui imports
 import TeamSideBar from "@/components/dashboard/team-sidebar";
 import SnackBar from "@/components/ui/snackbar";
-import LoadingScreen from "@/components/screens/loading-screen";
+import { KanbanSkeleton } from "@/components/screens/skeletons";
 
 //Board components imports
 import Card from "@components/projects/kanban/card";
@@ -169,7 +169,7 @@ export default function KanBanBoard() {
         </main>
       </div>
     ) : (
-      <LoadingScreen />
+      <KanbanSkeleton />
     )
   )
 }

@@ -34,7 +34,12 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     if (typeof window === "undefined") return false;
     return !!window.localStorage.getItem("expanded");
   });
-  const [isDesktop, setIsDesktop] = useState(false);
+  // Read the breakpoint up front so an expanded sidebar doesn't render collapsed for a frame
+  // (that frame showed as a width jump after the expanded loading skeleton).
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(min-width: 768px)").matches;
+  });
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 768px)");

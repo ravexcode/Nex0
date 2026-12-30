@@ -9,7 +9,7 @@ import { useParams, useRouter } from "next/navigation";
 
 //Prebuild UI imports
 import SnackBar from "@/components/ui/snackbar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { TicketsSkeleton } from "@/components/screens/skeletons";
 import TeamSidebar from "@/components/dashboard/team-sidebar";
 import MainButton from "@/components/ui/buttons/main";
 import BgGradient from "@/components/ui/bg-gradient";
@@ -64,7 +64,7 @@ export default function TicketsTeamPage(){
         team={team} />
 
         <div
-        className="grid grid-rows-[auto_1fr] relative h-max md:h-auto overflow-auto">
+        className="page-enter grid grid-rows-[auto_1fr] relative h-max md:h-auto overflow-auto">
           <BgGradient />
 
           <header
@@ -146,7 +146,7 @@ export default function TicketsTeamPage(){
 
       </div>
     ) : (
-      <LoadingDashboard />
+      <TicketsSkeleton />
     )
   )
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 import TeamSideBar from "@/components/dashboard/team-sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { GithubSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { loadOverviewPage } from "@/client/projects/overview";
 import { connectGithubRequest, disconnectGithubRequest, loadGithubRequest } from "@/client/features";
@@ -86,7 +86,7 @@ export default function GithubPage() {
     setStatus("Repository disconnected.");
   }
 
-  if (!user || !team) return <LoadingDashboard />;
+  if (!user || !team) return <GithubSkeleton />;
 
   return (
     <div className="app-shell min-h-screen bg-background text-text">

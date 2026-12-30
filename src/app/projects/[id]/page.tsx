@@ -16,7 +16,7 @@ import type Team from "@/types/team.types";
 //Prebuild ui imports
 import TeamSidebar from "@/components/dashboard/team-sidebar";
 import SnackBar from "@/components/ui/snackbar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { ProjectOverviewSkeleton } from "@/components/screens/skeletons";
 import BgGradient from "@/components/ui/bg-gradient";
 import DashCard from "@/components/dashboard/dash-card";
 
@@ -213,7 +213,7 @@ export default function TeamPage(){
           </main>
         </div>
       ) : (
-        <LoadingDashboard />
+        <ProjectOverviewSkeleton />
       )
   )
 }

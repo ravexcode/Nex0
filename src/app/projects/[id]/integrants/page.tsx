@@ -25,7 +25,7 @@ import { toggleOverlay } from "@/client/projects/shared";
 
 //Prebuilt ui imports
 import TeamSideBar from "@/components/dashboard/team-sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { MembersSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import ConfirmationCard from "@/components/ui/confirmation-card";
 import CreatorForm from "@/components/forms/creator-form";
@@ -479,7 +479,7 @@ export default function Page(){
         </main>
       </div>
     ) : (
-      <LoadingDashboard />
+      <MembersSkeleton />
     )
   )
 };

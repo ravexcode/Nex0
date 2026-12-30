@@ -29,7 +29,7 @@ import { CheckIcon, CopyIcon, DatabaseMinusIcon, DatabasePlusIcon, DatabaseXIcon
 //Prebuilt ui imports
 import SnackBar from "@/components/ui/snackbar";
 import TeamSideBar from "@/components/dashboard/team-sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { CanvasSkeleton } from "@/components/screens/skeletons";
 import ColumnNode from "@/components/projects/erd/column-node";
 import ButtonControl from "@/components/projects/erd/button-control";
 import { TableContainerNode } from "@/components/projects/erd/table-node";
@@ -738,7 +738,7 @@ export default function Page(){
 
       </div>
     ) : (
-      <LoadingDashboard />
+      <CanvasSkeleton label="Loading ERD" framed={false} toolbar={false} />
     )
   )
 };

@@ -6,12 +6,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import Sidebar from "@/components/dashboard/sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { DashboardSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import ProjectCard from "@/components/dashboard/project-card";
 import { UserData } from "@/types/user.types";
 import Team, { Ticket } from "@/types/team.types";
 import { getUser } from "@/modules/user.module";
+import { needsOnboarding } from "@/utils/onboarding";
 
 type OpenIssue = Ticket & { teamId: number; teamName: string };
 
@@ -23,6 +24,13 @@ export default function Dashboard() {
   useEffect(() => {
     async function update() {
       const got = await getUser(router);
+
+      //First-time users with no projects start with the onboarding flow
+      if (got && needsOnboarding(got)) {
+        router.replace("/get-started");
+        return;
+      }
+
       setUser(got!);
     }
 
@@ -76,7 +84,8 @@ export default function Dashboard() {
   ];
 
   return (
-    !user ? <LoadingDashboard />
+    // No email yet means the account is still resolving; keep the skeleton (one app shell, not nested).
+    !user?.email ? <DashboardSkeleton />
       :
     <div className="app-shell overflow-hidden">
       <SnackBar ref={snackbar} />
@@ -255,7 +264,7 @@ export default function Dashboard() {
             </main>
           </>
         ) : (
-          <LoadingDashboard />
+          <DashboardSkeleton />
         )
       }
     </div>

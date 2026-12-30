@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import SideBar from "@/components/dashboard/sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { SettingsSkeleton } from "@/components/screens/skeletons";
 import AiProvidersSettings from "@/components/settings/ai-providers-settings";
 import {
   SettingsActions,
@@ -99,7 +99,7 @@ export default function ConfigurationPage() {
     logOut(router);
   }
 
-  if (!user) return <LoadingDashboard />;
+  if (!user) return <SettingsSkeleton />;
 
   const nameDirty = username.trim() !== user.name;
 

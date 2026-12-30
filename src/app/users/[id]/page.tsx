@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 
 //Prebuilt UI imports
-import LoadingScreen from "@/components/screens/loading-screen";
+import { PublicProfileSkeleton } from "@/components/screens/skeletons";
 import PageLayout from "@/components/layouts/page";
 import BgGradient from "@/components/ui/bg-gradient";
 
@@ -220,6 +220,6 @@ export default function ProfilePage() {
           </Link>
         </main>
       </PageLayout>
-    ) : <LoadingScreen />
+    ) : <PublicProfileSkeleton />
   )
 }

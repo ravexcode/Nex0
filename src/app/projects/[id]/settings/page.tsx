@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
-import LoadingScreen from "@/components/screens/loading-screen";
+import { SettingsSkeleton } from "@/components/screens/skeletons";
 import TeamSideBar from "@/components/dashboard/team-sidebar";
 import SlackSettings from "@/components/project/slack-settings";
 import {
@@ -312,6 +312,6 @@ export default function SettingsPage() {
       </main>
     </div>
   ) : (
-    <LoadingScreen />
+    <SettingsSkeleton sidebar="project" />
   );
 }

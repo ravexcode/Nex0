@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import SnackBar from "@/components/ui/snackbar";
-import LoadingScreen from "@/components/screens/loading-screen";
+import { CalendarSkeleton } from "@/components/screens/skeletons";
 
 import CalendarSidebar from "./calendar-sidebar";
 import CalendarDayEvents from "./calendar-day-events";
@@ -182,7 +182,7 @@ export default function Calendar({ projectId }: Props) {
     setDeletingEvent({ event, index });
   }
 
-  if (isLoading || !team || !user) return <LoadingScreen />;
+  if (isLoading || !team || !user) return <CalendarSkeleton />;
 
   return (
     <div className="bg-background text-text h-screen app-shell">

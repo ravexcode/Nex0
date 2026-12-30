@@ -10,7 +10,7 @@ import { useState, useRef, useEffect } from "react";
 
 //Prebuilt ui imports
 import SnackBar from "@/components/ui/snackbar";
-import LoadingScreen from "@/components/screens/loading-screen";
+import { TicketDetailSkeleton } from "@/components/screens/skeletons";
 import ReactMarkdown from "@/components/ui/react-markdown";
 
 //Icons imports
@@ -250,7 +250,7 @@ export default function TicketPage(){
 
       </div>
     ) : (
-      <LoadingScreen />
+      <TicketDetailSkeleton />
     )
   )
 }

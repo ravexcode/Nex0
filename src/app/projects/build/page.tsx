@@ -12,7 +12,7 @@ import SideBar from "@/components/dashboard/sidebar";
 import CreatorInput from "@/components/forms/creator-inputs";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import ProjectCard from "@/components/dashboard/project-card";
-import LoadingScreen from "@/components/screens/loading-screen";
+import { FormSkeleton } from "@/components/screens/skeletons";
 import OptionsInput from "@/components/forms/options-input";
 
 //Types imports
@@ -61,7 +61,7 @@ export default function CreatorPage() {
 
   return (
     !user || !project ?
-    <LoadingScreen /> :
+    <FormSkeleton label="Loading project builder" /> :
     <div
     className="app-shell overflow-hidden select-none" >
       <SideBar

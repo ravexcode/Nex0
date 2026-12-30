@@ -16,7 +16,7 @@ import {
 import "@xyflow/react/dist/style.css";
 
 import TeamSideBar from "@/components/dashboard/team-sidebar";
-import LoadingDashboard from "@/components/screens/loading-screen";
+import { CanvasSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { loadOverviewPage } from "@/client/projects/overview";
 import { loadFlowchartRequest, saveFlowchartRequest } from "@/client/features";
@@ -102,7 +102,7 @@ export default function FlowchartPage() {
     setStatus(response.status < 400 ? "Flowchart saved." : response.data.message || "Could not save the flowchart");
   }
 
-  if (!user || !team) return <LoadingDashboard />;
+  if (!user || !team) return <CanvasSkeleton label="Loading flowchart" />;
 
   return (
     <div className="app-shell min-h-screen bg-background text-text">

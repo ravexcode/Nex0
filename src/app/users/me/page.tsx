@@ -6,10 +6,10 @@ import Image from "next/image";
 
 //Hooks imports
 import { getCached } from "@/utils/cache";
-import { deleteSessionStr, getSessionStr } from "@/services/session.service";
+import { getSessionStr } from "@/services/session.service";
 
 //Prebuilt UI imports
-import LoadingScreen from "@/components/screens/loading-screen";
+import { ProfileSkeleton } from "@/components/screens/skeletons";
 import SideBar from "@/components/dashboard/sidebar";
 import BgGradient from "@/components/ui/bg-gradient";
 
@@ -58,25 +58,11 @@ export default function ProfilePage() {
 
       //Updates the user's data
       if(!cached) user_data = await getUser(router);
-      //Created at to Date
-      const created_at = new Date(user_data!.created_at ?? "");
-      //Date now
-      const now = new Date();
 
-      if(user_data && (created_at.getDay() === now.getDay() && (user_data.teams?.length ?? 0) <= 0)) {
-        router.push("/get-started");
-
-        return;
-      } else if(user_data) {
-        setUser(user_data);
-
-        return;
-      }
-
-      deleteSessionStr();
-      localStorage.clear();
-      window.localStorage.clear();
-      return router.push("/auth/signin");
+      //The profile never redirects to onboarding, only the dashboard does.
+      //When the load fails getUser already logs out (401) or emits the load
+      //error event that the loading screen shows, so there is nothing to do.
+      if(user_data) setUser(user_data);
     }
 
     //Executes the function
@@ -209,7 +195,7 @@ export default function ProfilePage() {
         </main>
       </div>
     ) : (
-      <LoadingScreen />
+      <ProfileSkeleton />
     )
   )
 }
