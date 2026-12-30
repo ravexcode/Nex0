@@ -2,11 +2,42 @@
   <img src="public/logos/large.svg" alt="Ravexzero" width="400">
 </p>
 
+<p align="center">
+  <a href="https://nex0.ravexcode.com">Website</a> ·
+  <a href="https://nex0.ravexcode.com/insiders">Docs</a> ·
+  <a href="https://nex0.ravexcode.com/insiders/getting-started">Getting started</a> ·
+  <a href="https://nex0.ravexcode.com/insiders/self-hosting">Self-hosting</a> ·
+  <a href="https://nex0.ravexcode.com/insiders/mcp">MCP</a> ·
+  <a href="https://nex0.ravexcode.com/insiders/changelog">Changelog</a> ·
+  <a href="https://nex0.ravexcode.com/pricing">Pricing</a> ·
+  <a href="https://nex0.ravexcode.com/support">Support</a>
+</p>
+
 > **Note:** this project is source-available. Learn more in [LICENSE.md](LICENSE.md).
 
 # Ravexzero
 
 Ravexzero is a project workspace for developers. It covers projects and teams, tickets, kanban, calendar, ERD diagrams, flowcharts, to-do lists, AI chat, and a remote MCP server.
+
+![Ravexzero dashboard](public/images/dashboard-screenshot.webp)
+
+## Links
+
+| Resource | Link |
+| --- | --- |
+| Website | [nex0.ravexcode.com](https://nex0.ravexcode.com) |
+| Docs | [/insiders](https://nex0.ravexcode.com/insiders) |
+| Getting started | [/insiders/getting-started](https://nex0.ravexcode.com/insiders/getting-started) |
+| Concepts | [/insiders/concepts](https://nex0.ravexcode.com/insiders/concepts) |
+| Self-hosting | [/insiders/self-hosting](https://nex0.ravexcode.com/insiders/self-hosting) |
+| MCP docs | [/insiders/mcp](https://nex0.ravexcode.com/insiders/mcp) |
+| Changelog | [/insiders/changelog](https://nex0.ravexcode.com/insiders/changelog) and [CHANGELOG.MD](CHANGELOG.MD) |
+| Pricing | [/pricing](https://nex0.ravexcode.com/pricing) |
+| Support and bug reports | [/support](https://nex0.ravexcode.com/support) |
+| Contact | [contact@ravexcode.com](mailto:contact@ravexcode.com) |
+| Terms of service | [/legal/tos](https://nex0.ravexcode.com/legal/tos) |
+| Privacy policy | [/legal/privacy-policy](https://nex0.ravexcode.com/legal/privacy-policy) |
+| License | [LICENSE.md](LICENSE.md) |
 
 ## Stack
 
@@ -85,6 +116,6 @@ The image serves the standalone server on port 7000. Pass the same environment t
 
 Ravexzero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code, and Grok Bot.
 
-Users can connect from Settings → MCP. Public docs are at `/mcp-docs`.
+Users can connect from Settings → MCP. Public docs are at [`/insiders/mcp`](https://nex0.ravexcode.com/insiders/mcp).
 
 For long-lived MCP sessions, create the optional `mcp_sessions` table (`id text primary key`, `access_token text`, `refresh_token text`, `updated_at timestamptz`).

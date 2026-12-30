@@ -57,8 +57,8 @@ export default function Header(){
       className="relative rounded-md transition-opacity duration-150 hover:opacity-80"
       aria-label="Ravexzero home">
         <Image src="/logos/large.svg" alt="Ravexzero"
-        width={100}
-        height={24}
+        width={109}
+        height={20}
         className="h-5 w-auto"/>
       </Link>
 
