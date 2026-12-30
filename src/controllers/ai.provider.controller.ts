@@ -160,6 +160,10 @@ export async function validateProviderController(
     };
   }
 
+  // A custom URL only applies to providers that need one (Ollama, OpenAI-compatible).
+  // For fixed providers it is ignored so the API key never goes to another host.
+  if (!provider.requiresCustomUrl) customUrl = undefined;
+
   if (provider.requiresCustomUrl && !customUrl) {
     return {
       status: 400,

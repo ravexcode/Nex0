@@ -8,6 +8,7 @@ export interface Provider {
   api_key: string;
   models: string[];
   url?: string;
+  has_key?: boolean;
 }
 
 export interface Task {

@@ -26,36 +26,50 @@ export async function GET(
 
     if(!id) return badRequestErrorHandler();
 
+    // Public profile: only expose non-sensitive fields. Never return AI keys,
+    // sessions, to-do lists or payment records here.
     const { data: user, error: getProfileError } = await supabase
     .from("profiles")
-    .select("*")
+    .select("id, email, display_name, avatar_url, created_at, plan")
     .eq("id", id)
     .maybeSingle();
 
-    if(!user) return notFoundErrorHandler("User not found");
     if(getProfileError) return supabaseErrorHandler(getProfileError);
+    if(!user) return notFoundErrorHandler("User not found");
 
     const { data: teams, error: getTeamsError } = await supabase
     .from("teams")
-    .select("*")
+    .select("team_id, name, status, description, tags, is_private, integrants_id")
     .contains( "integrants_id", [ id ] );
 
-    if( teams !== null && teams !== undefined && teams.length < 1 && getTeamsError ) return supabaseErrorHandler(getTeamsError)
+    if(getTeamsError) return supabaseErrorHandler(getTeamsError);
 
     const { data: payments, error: getPaymentsError } = await supabase
     .from("payments")
-    .select("*")
+    .select("plan, paid_at")
     .eq("user_id", id);
 
-    if( payments !== null && payments !== undefined && payments.length < 1 && getPaymentsError ) return supabaseErrorHandler(getPaymentsError)
+    if(getPaymentsError) return supabaseErrorHandler(getPaymentsError);
 
-    const visibleTeams = (teams || []).filter((team: { is_private?: boolean }) => !team.is_private);
+    // Plan shown on the profile: the last payment counts for 30 days.
+    let plan = String(user.plan || "free");
+    const lastPayment = Array.isArray(payments) ? payments[payments.length - 1] : null;
+    if(lastPayment?.paid_at && lastPayment?.plan) {
+      const expires = new Date(lastPayment.paid_at);
+      expires.setDate(expires.getDate() + 30);
+      if(new Date() <= expires) plan = String(lastPayment.plan).replaceAll('"', "");
+    }
+
+    const visibleTeams = (teams || [])
+    .filter((team: { is_private?: boolean }) => !team.is_private)
+    .map(({ team_id, name, status, description, tags }: { team_id: number, name: string, status: string, description: string, tags?: string[] }) => ({
+      team_id, name, status, description, tags
+    }));
 
     return NextResponse.json({
       message: "User data got",
-      user: user,
-      teams: visibleTeams,
-      payments: payments || []
+      user: { ...user, plan },
+      teams: visibleTeams
     })
   } catch(e) {
     return serverErrorHandler(e);

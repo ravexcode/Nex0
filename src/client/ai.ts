@@ -25,3 +25,17 @@ export async function openRouterChatRequest(
     body: { model, messages },
   });
 }
+
+// Chat with a user-connected provider through the server, which holds the key.
+export async function userProviderChatRequest(
+  token: string,
+  provider: string,
+  model: string,
+  messages: ChatMessage[]
+) {
+  return apiFetch("/api/ai/chat", {
+    method: "POST",
+    token,
+    body: { provider, model, messages },
+  });
+}

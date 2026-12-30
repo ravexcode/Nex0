@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { validateProviderController, listProvidersController } from "@/controllers/ai.provider.controller";
+import supabase from "@/lib/server/db";
+import { checkOutboundUrl } from "@/lib/server/safe-url";
 
 export async function GET() {
   try {
@@ -33,6 +35,14 @@ export async function POST() {
       );
     }
 
+    const { data: { user }, error: authError } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return NextResponse.json(
+        { message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
     if (!provider_api_key || !provider_name) {
       return NextResponse.json(
         { message: "Provider API key and name required" },
@@ -40,7 +50,18 @@ export async function POST() {
       );
     }
 
-    const response = await validateProviderController(provider_name, provider_api_key, custom_url || undefined);
+    const name = provider_name.toLowerCase();
+    const usesCustomUrl = name === "ollama" || name === "other";
+    const customUrl = usesCustomUrl ? custom_url || undefined : undefined;
+
+    if (customUrl) {
+      const check = await checkOutboundUrl(customUrl);
+      if (!check.ok) {
+        return NextResponse.json({ message: check.message }, { status: 400 });
+      }
+    }
+
+    const response = await validateProviderController(provider_name, provider_api_key, customUrl);
 
     return NextResponse.json(response, { status: response.status });
   } catch (error) {

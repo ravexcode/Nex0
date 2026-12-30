@@ -68,7 +68,7 @@ export async function GET(
       ticket: team.tickets[index],
     })
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }
 
@@ -130,6 +130,6 @@ export async function DELETE(
       message: "Ticket deleted successfully"
     });
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }

@@ -18,10 +18,10 @@ export async function POST(req: NextRequest) {
   try {
     //User data for log in
     const token = (await headers()).get("Authorization");
-    const { name, description, integrants, tags, status } = await req.json();
+    const { name, description, tags, status } = await req.json();
 
     //Verifies if the data is OK
-    if(!name || !description || !integrants || !tags || !status) return badRequestErrorHandler();
+    if(!name || !description || !tags || !status) return badRequestErrorHandler();
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     //Gets the data
     const { data: profile } = await supabase
     .from("profiles")
-    .select("id, plan")
+    .select("id, plan, email, display_name, avatar_url")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -51,12 +51,24 @@ export async function POST(req: NextRequest) {
       if(teams && teams.length >= 2) return unauthorizedErrorHandler("Projects limit reached");
     }
     
+    //The creator is the only initial member. Other people join through
+    //the invite flow, never from the request body.
+    const integrants = [
+      {
+        id: user.id,
+        email: profile?.email || user.email,
+        username: profile?.display_name || user.user_metadata?.display_name || user.email || "User",
+        type: "admin",
+        avatar_url: profile?.avatar_url ?? null,
+      },
+    ];
+
     //Creates the team
     const team = {
       name,
       description,
-      integrants: integrants,
-      integrants_id: integrants.map((integrant: {id: string}) => integrant.id),
+      integrants,
+      integrants_id: [user.id],
       created_at: new Date(),
       tags,
       kanban_board: {

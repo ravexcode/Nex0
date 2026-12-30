@@ -119,7 +119,7 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     //Success response
     return NextResponse.json({ message: "Request sent successfully!" });
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }
 
@@ -130,7 +130,7 @@ export async function DELETE(req: NextRequest, { params }: ParamsType) {
     const { request_index } = await req.json();
     const { teamId } = await params;
 
-    if(!request_index || !teamId) return badRequestErrorHandler();
+    if(typeof request_index !== "number" || !teamId) return badRequestErrorHandler();
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -156,7 +156,7 @@ export async function DELETE(req: NextRequest, { params }: ParamsType) {
     if(getRequestedError) return supabaseErrorHandler(getRequestedError);
 
     //Delete request
-    const updatedRequests = profile.request.filter(
+    const updatedRequests = (Array.isArray(profile.request) ? profile.request : []).filter(
       (
         _ : unknown,
         index : number
@@ -167,7 +167,7 @@ export async function DELETE(req: NextRequest, { params }: ParamsType) {
     const { error: updateUserError } = await supabase
     .from("profiles")
     .update({
-      requests: updatedRequests
+      request: updatedRequests
     })
     .eq("id", user.id);
 

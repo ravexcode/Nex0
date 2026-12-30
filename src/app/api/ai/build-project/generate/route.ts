@@ -3,19 +3,16 @@ import { headers } from "next/headers";
 
 import supabase from "@/lib/server/db";
 import { OPENROUTER_MODELS } from "@/utils/openrouter-models";
-import { buildChatRequest, parseChatResponse } from "@/utils/ai-chat";
+import { runUserProviderChat } from "@/lib/server/user-ai";
 import {
   buildProjectSpecMessages,
   extractProjectSpec,
 } from "@/utils/ai-project-spec";
 
-import type { Provider } from "@/types/user.types";
-
 import {
   serverErrorHandler,
   unauthorizedErrorHandler,
   badRequestErrorHandler,
-  notFoundErrorHandler,
 } from "@/app/api/handlers";
 
 const OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions";
@@ -88,31 +85,12 @@ export async function POST(req: NextRequest) {
 
       content = data?.choices?.[0]?.message?.content ?? null;
     } else {
-      // User-connected provider, key read from the user's own profile
-      const aiProviders = (profile?.ai ?? []) as Provider[];
-      const providerConfig = aiProviders.find((p) => p.name === provider);
-
-      if (!providerConfig) return notFoundErrorHandler("Provider not found");
-
-      const chatRequest = buildChatRequest({
-        provider,
-        model,
-        messages: promptedMessages,
-        apiKey: providerConfig.api_key,
-        url: providerConfig.url,
-      });
-
-      if (!chatRequest) return badRequestErrorHandler();
-
-      const res = await fetch(chatRequest.url, chatRequest.options);
-      const data = await res.json();
-
-      if (!res.ok) {
-        const message = data?.error?.message ?? "AI request failed";
-        return NextResponse.json({ message }, { status: res.status });
+      // User-connected provider: key decrypted on the server only
+      const result = await runUserProviderChat(user.id, provider, model, promptedMessages);
+      if (!result.ok) {
+        return NextResponse.json({ message: result.message }, { status: result.status });
       }
-
-      content = parseChatResponse(provider, data);
+      content = result.content;
     }
 
     if (!content) {

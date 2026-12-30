@@ -11,35 +11,35 @@ import {
   notFoundErrorHandler,
   supabaseErrorHandler,
   unauthorizedErrorHandler,
-  badRequestErrorHandler
+  badRequestErrorHandler,
+  errorTemplate
 } from "@/app/api/handlers";
 
 //Add the integrant
 export async function POST(
-  req: NextRequest,
+  _req: NextRequest,
   { params } : {
     params: Promise<{ teamId: string | number }>
   }
 ){
   try {
-    //Gets the data
-    const { id, email, username, type, avatar_url } = await req.json();
+    // Accepts a pending invite: the signed-in user joins the team as a member.
+    // Member data comes from the server, never from the request body, and the
+    // user must hold a pending request for this team (sent by a team member).
     const { teamId } = await params;
     const token = (await headers()).get("Authorization");
 
-    //Verifies if the data is OK
-    if(!teamId || !id || !email || !username || !type || avatar_url === undefined || avatar_url === null) return badRequestErrorHandler();
-
+    if(!teamId) return badRequestErrorHandler();
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
     //Gets the user from Supabase Auth
     const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
 
-    //Verifies if the user has been returned
-    if(!user) return notFoundErrorHandler("User not found");
-
     //Verifies if there's an error
     if(getUserError) return unauthorizedErrorHandler(getUserError.message);
+
+    //Verifies if the user has been returned
+    if(!user) return notFoundErrorHandler("User not found");
 
     //Gets the team data
     const { data: team, error: getTeamError } = await supabase
@@ -48,19 +48,37 @@ export async function POST(
     .eq("team_id", teamId)
     .maybeSingle();
 
-    //Verifies if the team data has been gotten
-    if(!team) return notFoundErrorHandler("Team not found");
-
     //Verifies if there's no error
     if(getTeamError) return supabaseErrorHandler(getTeamError);
 
+    //Verifies if the team data has been gotten
+    if(!team) return notFoundErrorHandler("Team not found");
+
+    const integrantsId: string[] = Array.isArray(team.integrants_id) ? team.integrants_id.map(String) : [];
+    if(integrantsId.includes(String(user.id))) {
+      return errorTemplate("You're already in the team", "Conflict", 409);
+    }
+
+    const { data: profile, error: getProfileError } = await supabase
+    .from("profiles")
+    .select("id, email, display_name, avatar_url, request")
+    .eq("id", user.id)
+    .maybeSingle();
+
+    if(getProfileError) return supabaseErrorHandler(getProfileError);
+    if(!profile) return notFoundErrorHandler("Profile not found");
+
+    const pending: Array<{ id?: string | number }> = Array.isArray(profile.request) ? profile.request : [];
+    const hasInvite = pending.some((item) => String(item.id) === String(teamId));
+    if(!hasInvite) return unauthorizedErrorHandler("You don't have an invite to this team");
+
     //Integrant
     const new_integrant = {
-      id,
-      email,
-      username,
-      type: type || "Member",
-      avatar_url: avatar_url
+      id: user.id,
+      email: profile.email || user.email,
+      username: profile.display_name || user.user_metadata?.display_name || user.email || "User",
+      type: "member",
+      avatar_url: profile.avatar_url ?? ""
     }
 
     //Save in the team
@@ -68,11 +86,11 @@ export async function POST(
     .from("teams")
     .update({
       integrants: [
-        ...team.integrants,
+        ...(team.integrants ?? []),
         new_integrant
       ],
       integrants_id: [
-        ...team.integrants_id,
+        ...(team.integrants_id ?? []),
         new_integrant.id
       ],
     })
@@ -81,12 +99,20 @@ export async function POST(
     //Supabase error handler
     if(saveIntegrantError) return supabaseErrorHandler(saveIntegrantError);
 
+    //The invite has been used
+    const { error: clearRequestError } = await supabase
+    .from("profiles")
+    .update({ request: pending.filter((item) => String(item.id) !== String(teamId)) })
+    .eq("id", user.id);
+
+    if(clearRequestError) return supabaseErrorHandler(clearRequestError);
+
     //Success
     return NextResponse.json({
       message: "Integrant saved"
     });
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }
 
@@ -163,6 +189,6 @@ export async function DELETE(
       message: "Integrant deleted"
     })
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }

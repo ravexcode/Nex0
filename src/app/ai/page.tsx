@@ -13,7 +13,7 @@ import {
   buildChatRequest,
   parseChatResponse,
 } from "@/utils/ai-chat";
-import { sendChatRequest, openRouterChatRequest } from "@/client/ai";
+import { sendChatRequest, openRouterChatRequest, userProviderChatRequest } from "@/client/ai";
 import { OPENROUTER_MODEL_OPTIONS } from "@/utils/openrouter-models";
 import { getSessionStr } from "@/services/session.service";
 import {
@@ -85,7 +85,7 @@ function AutoBuildCheckbox({
   onChange: () => void;
 }) {
   return (
-    <label className="flex items-center gap-1.5 text-xs text-neutral-500 cursor-pointer select-none">
+    <label className="flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer select-none">
       <input
         type="checkbox"
         checked={checked}
@@ -430,31 +430,56 @@ export default function AiPage({ initialSession }: Props) {
         return;
       }
 
-      const chatRequest = buildChatRequest({
-        provider: selectedModel.providerKey,
-        model: selectedModel.model,
-        messages: chatMessages,
-        apiKey: providerConfig.api_key,
-        url: providerConfig.url,
-      });
+      if (selectedModel.providerKey === "ollama") {
+        // Ollama needs no key and usually runs on the user's own machine,
+        // so the browser calls it directly.
+        const chatRequest = buildChatRequest({
+          provider: selectedModel.providerKey,
+          model: selectedModel.model,
+          messages: chatMessages,
+          url: providerConfig.url,
+        });
 
-      if (!chatRequest) {
-        showSnackbar("Unsupported provider", "critic", snackbarRef);
-        setIsSending(false);
-        return;
+        if (!chatRequest) {
+          showSnackbar("Unsupported provider", "critic", snackbarRef);
+          setIsSending(false);
+          return;
+        }
+
+        const aiRes = await sendChatRequest(chatRequest.url, chatRequest.options);
+
+        if (!aiRes.ok) {
+          showSnackbar("AI request failed", "critic", snackbarRef);
+          setIsSending(false);
+          return;
+        }
+
+        const aiData = await aiRes.json();
+        aiContent = parseChatResponse(selectedModel.providerKey, aiData);
+      } else {
+        // Keyed providers go through the server, which holds the decrypted key.
+        const token = getSessionStr();
+        if (!token) {
+          showSnackbar("Session expired", "critic", snackbarRef);
+          setIsSending(false);
+          return;
+        }
+
+        const res = await userProviderChatRequest(
+          token,
+          selectedModel.providerKey,
+          selectedModel.model,
+          chatMessages
+        );
+
+        if (res.status !== 200) {
+          showSnackbar(res.data?.message ?? "AI request failed", "critic", snackbarRef);
+          setIsSending(false);
+          return;
+        }
+
+        aiContent = res.data?.content ?? null;
       }
-
-      // 4. Call external AI
-      const aiRes = await sendChatRequest(chatRequest.url, chatRequest.options);
-
-      if (!aiRes.ok) {
-        showSnackbar("AI request failed", "critic", snackbarRef);
-        setIsSending(false);
-        return;
-      }
-
-      const aiData = await aiRes.json();
-      aiContent = parseChatResponse(selectedModel.providerKey, aiData);
     }
 
     if (!aiContent) {
@@ -560,6 +585,7 @@ export default function AiPage({ initialSession }: Props) {
                       ? "Describe the project to build"
                       : "Ask me anything"
                   }
+                  aria-label="Message"
                   className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                   disabled={isSending || isBuilding || isCommitting}
                 />
@@ -572,8 +598,9 @@ export default function AiPage({ initialSession }: Props) {
                     isCommitting ||
                     !input.trim()
                   }
-                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed">
-                  <IconArrowUp size={20} />
+                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed"
+                  aria-label="Send message">
+                  <IconArrowUp size={20} aria-hidden />
                 </button>
               </form>
 
@@ -613,6 +640,7 @@ export default function AiPage({ initialSession }: Props) {
                         : "Ask me anything"
                       : "No models available"
                   }
+                  aria-label="Message"
                   className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
                   disabled={
                     isSending ||
@@ -631,8 +659,9 @@ export default function AiPage({ initialSession }: Props) {
                     !input.trim() ||
                     flatModels.length === 0
                   }
-                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed">
-                  <IconArrowUp size={20} />
+                  className="bg-main rounded-full aspect-square block hover:brightness-75 duration-300 cursor-pointer p-2 disabled:grayscale disabled:cursor-not-allowed"
+                  aria-label="Send message">
+                  <IconArrowUp size={20} aria-hidden />
                 </button>
               </form>
 

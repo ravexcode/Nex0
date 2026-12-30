@@ -57,9 +57,27 @@ export async function POST(req: NextRequest) {
 
     if(getUserError) return unauthorizedErrorHandler(getUserError.message);
 
-    const encrypted = ai.map((p: { name: string; api_key: string; models: string[]; url?: string }) => ({
+    if(!auth.user) return unauthorizedErrorHandler("User not found");
+
+    // The browser never holds stored keys (they come back empty or masked).
+    // An empty or masked key keeps the stored encrypted key for that provider;
+    // a new key is encrypted once.
+    const { data: current } = await supabase
+    .from("profiles")
+    .select("ai")
+    .eq("id", auth.user.id)
+    .maybeSingle();
+
+    const stored = new Map<string, string>(
+      (Array.isArray(current?.ai) ? current.ai : [])
+      .map((p: { name: string; api_key?: string }) => [p.name, p.api_key ?? ""])
+    );
+
+    const isMasked = (key: unknown) => typeof key !== "string" || key === "" || /^•+$/.test(key);
+
+    const encrypted = ai.map((p: { name: string; api_key?: string; models: string[]; url?: string }) => ({
       name: p.name,
-      api_key: p.api_key ? Encrypt(p.api_key) : "",
+      api_key: isMasked(p.api_key) ? (stored.get(p.name) ?? "") : Encrypt(p.api_key as string),
       models: p.models,
       url: p.url || "",
     }));

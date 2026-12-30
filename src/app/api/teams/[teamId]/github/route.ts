@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
+import { isUserAdmin } from "@/utils/team-admin";
+import type Team from "@/types/team.types";
 import { hasProPlan } from "@/lib/server/plan";
 import { githubMode, listGithubIssues } from "@/lib/server/github";
 import {
@@ -52,6 +54,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ team
       return notFoundErrorHandler("Team not found");
     }
 
+    if (!isUserAdmin(access.team as Team, access.user.id)) {
+      return unauthorizedErrorHandler("Only project admins can change this setting");
+    }
+
     if (!hasProPlan(access.profile?.plan)) {
       return unauthorizedErrorHandler("GitHub integration needs a Pro or Enterprise plan");
     }
@@ -78,6 +84,10 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
       if (access.error === "missing-token" || access.error === "unauthorized") return unauthorizedErrorHandler("Authorization token not inserted");
       if (access.error === "not-member") return unauthorizedErrorHandler("You're not in the team");
       return notFoundErrorHandler("Team not found");
+    }
+
+    if (!isUserAdmin(access.team as Team, access.user.id)) {
+      return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
     const { error } = await supabase.from("teams").update({ github: null }).eq("team_id", teamId);

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
+import { isUserAdmin } from "@/utils/team-admin";
+import type Team from "@/types/team.types";
 import { hasEnterprisePlan } from "@/lib/server/plan";
 import { listSlackChannels, readSlackMessages, sendSlackMessage, slackMode } from "@/lib/server/slack";
 import {
@@ -46,6 +48,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ team
       if (access.error === "missing-token" || access.error === "unauthorized") return unauthorizedErrorHandler("Authorization token not inserted");
       if (access.error === "not-member") return unauthorizedErrorHandler("You're not in the team");
       return notFoundErrorHandler("Team not found");
+    }
+
+    if (!isUserAdmin(access.team as Team, access.user.id)) {
+      return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
     if (!hasEnterprisePlan(access.profile?.plan)) {

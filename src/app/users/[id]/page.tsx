@@ -50,20 +50,8 @@ export default function ProfilePage() {
 
       const user_fetched = data.user;
 
-      let plan = "Free";
-
-      if(data.payments && data.payments.length >= 1) {
-        const lastPayment = data.payments[data.payments.length - 1];
-        const expires = new Date(lastPayment.paid_at);
-        expires.setDate(expires.getDate() + 30);
-        const now = new Date();
-
-        if(now <= expires) {
-          plan = lastPayment.plan;
-          plan = plan.replaceAll('"', '');
-          plan = plan.charAt(0).toUpperCase() + plan.slice(1);
-        }
-      }
+      const rawPlan = String(user_fetched.plan || "free");
+      const plan = rawPlan.charAt(0).toUpperCase() + rawPlan.slice(1);
 
       const user_processed : UserData = {
         id: user_fetched.id,
@@ -128,7 +116,7 @@ export default function ProfilePage() {
                   className="flex w-full gap-2">
                     <p className="font-medium tracking-wide"> {user.name} </p>
                     {
-                      user.plan !== "free" && (
+                      user.plan?.toLowerCase() !== "free" && (
                         <span className="px-4 text-center rounded-full bg-main shadow-xl shadow-main/30 text-sm h-full flex justify-center items-center scale-75"> {user.plan} </span>
                       )
                     }
@@ -164,16 +152,14 @@ export default function ProfilePage() {
                         <p
                         className="flex gap-2 items-center text-sm">
                           <span
-                          className="aspect-square w-1.5 rounded-full block"
-                          style={{
-                            backgroundColor: (
-                              team.status === "Backlog" ? "gray" :
-                              team.status === "Planning" ? "sky" :
-                              team.status === "In progress" ? "orange" :
-                              team.status === "On Hold" ? "red" :
-                              "violet"
-                            )
-                          }}>
+                          className={"aspect-square w-1.5 rounded-full block " + (
+                            team.status === "Backlog" ? "bg-zinc-500" :
+                            team.status === "Planning" ? "bg-blue-400" :
+                            team.status === "In progress" ? "bg-orange-400" :
+                            team.status === "On Hold" ? "bg-red-400" :
+                            "bg-purple-500"
+                          )}
+                          aria-hidden>
 
                           </span>
 

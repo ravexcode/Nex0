@@ -84,6 +84,15 @@ export async function GET() {
       profile.display_name = display_name;
     }
 
+    // Never send stored AI keys to the browser: keep only whether one exists.
+    if(profile && Array.isArray(profile.ai)) {
+      profile.ai = profile.ai.map((provider: { api_key?: string }) => ({
+        ...provider,
+        api_key: "",
+        has_key: Boolean(provider.api_key),
+      }));
+    }
+
     //Returns the user's data
     return NextResponse.json({
       message: "User data got",

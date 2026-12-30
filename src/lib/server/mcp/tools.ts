@@ -1,9 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import supabase from "@/lib/server/db";
-import { Decrypt } from "@/lib/server/crypto";
-import { buildChatRequest, parseChatResponse } from "@/utils/ai-chat";
-import type { Provider } from "@/types/user.types";
+import { runUserProviderChat } from "@/lib/server/user-ai";
 import { callAppApi, redactProfile } from "./api";
 import { sessionTokenFromAuth } from "./verify";
 
@@ -175,19 +173,12 @@ export function registerNexZeroTools(server: McpServer) {
     "create_project",
     {
       title: "Create project",
-      description: "Create a NexZero project. Free plans can own up to two projects.",
+      description: "Create a NexZero project owned by the signed-in user. Invite other members afterwards. Free plans can own up to two projects.",
       inputSchema: z.object({
         name: z.string().min(1),
         description: z.string().min(1),
         status: z.string().min(1),
         tags: z.array(z.string()),
-        integrants: z.array(z.object({
-          id: z.string(),
-          email: z.string().optional(),
-          username: z.string().optional(),
-          type: z.string().optional(),
-          avatar_url: z.string().optional(),
-        })).min(1),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -415,23 +406,16 @@ export function registerNexZeroTools(server: McpServer) {
   );
 
   server.registerTool(
-    "add_member",
+    "accept_invite",
     {
-      title: "Add member",
-      description: "Add a member to a project.",
-      inputSchema: z.object({
-        team_id: teamId,
-        id: z.string(),
-        email: z.string(),
-        username: z.string(),
-        type: z.string(),
-        avatar_url: z.string(),
-      }),
+      title: "Accept invite",
+      description: "Join a project the signed-in user has a pending invite for. Use invite_member to invite someone else.",
+      inputSchema: z.object({ team_id: teamId }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, ...member }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants`, { method: "POST", body: member })
+    async ({ team_id }, ctx) =>
+      run(ctx as ToolContext, `/api/teams/${team_id}/integrants`, { method: "POST", body: {} })
   );
 
   server.registerTool(
@@ -814,33 +798,9 @@ export function registerNexZeroTools(server: McpServer) {
       const { data: { user }, error } = await supabase.auth.getUser(token);
       if (error || !user) return jsonResult({ message: "Unauthorized" }, true);
 
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("ai")
-        .eq("id", user.id)
-        .maybeSingle();
-
-      const providers = (profile?.ai ?? []) as Provider[];
-      const config = providers.find((item) => item.name === provider);
-      if (!config) return jsonResult({ message: "Provider not found" }, true);
-
-      const apiKey = config.api_key ? Decrypt(config.api_key) : "";
-      const chatRequest = buildChatRequest({
-        provider,
-        model,
-        messages,
-        apiKey,
-        url: config.url,
-      });
-      if (!chatRequest) return jsonResult({ message: "Unsupported provider" }, true);
-
-      const response = await fetch(chatRequest.url, chatRequest.options);
-      const data = await response.json();
-      if (!response.ok) {
-        return jsonResult({ message: data?.error?.message ?? "AI request failed" }, true);
-      }
-
-      return jsonResult({ content: parseChatResponse(provider, data) });
+      const result = await runUserProviderChat(user.id, provider, model, messages);
+      if (!result.ok) return jsonResult({ message: result.message }, true);
+      return jsonResult({ content: result.content });
     }
   );
 

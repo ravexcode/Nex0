@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
+import { isUserAdmin } from "@/utils/team-admin";
+import type Team from "@/types/team.types";
 import { hasProPlan } from "@/lib/server/plan";
 import {
   badRequestErrorHandler,
@@ -19,6 +21,10 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ team
       if (access.error === "not-member") return unauthorizedErrorHandler("You're not in the team");
       if (access.error === "team-read") return serverErrorHandler(new Error(access.message ?? "Team read failed"));
       return notFoundErrorHandler("Team not found");
+    }
+
+    if (!isUserAdmin(access.team as Team, access.user.id)) {
+      return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
     if (!hasProPlan(access.profile?.plan)) {

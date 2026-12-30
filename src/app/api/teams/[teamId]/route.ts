@@ -71,7 +71,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ team
       team: team
     });
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }
 
@@ -126,7 +126,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ t
       message: "Team deleted successfully"
     });
   } catch(e: unknown) {
-    serverErrorHandler(e);
+    return serverErrorHandler(e);
   }
 }
 
