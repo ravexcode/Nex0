@@ -1,3 +1,5 @@
+import { configuredOrigin } from "./origin";
+
 type ApiCallOptions = {
   method?: string;
   body?: unknown;
@@ -5,8 +7,17 @@ type ApiCallOptions = {
 };
 
 function internalBaseUrl() {
-  const port = process.env.PORT || "7000";
-  return process.env.MCP_INTERNAL_URL || `http://127.0.0.1:${port}`;
+  if (process.env.MCP_INTERNAL_URL) return process.env.MCP_INTERNAL_URL.replace(/\/$/, "");
+
+  // Vercel functions have no local server to call, so go through the public site.
+  // The origin comes from the environment, never from the request: it receives the session token.
+  if (process.env.VERCEL) {
+    const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const origin = configuredOrigin() || (productionHost ? `https://${productionHost}` : "");
+    if (origin) return origin;
+  }
+
+  return `http://127.0.0.1:${process.env.PORT || "7000"}`;
 }
 
 export async function callAppApi(

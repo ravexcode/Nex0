@@ -1,3 +1,5 @@
+- **0.120.1:** Bugfix: las herramientas del MCP fallaban en Vercel con "fetch failed" porque llamaban a localhost; ahora usan la URL publica del sitio.
+
 - **0.120.0:** Dashboard informativo con graficas y widgets que cada usuario acomoda; apartado /projects con las tarjetas de proyectos; imagenes de perfil y de proyecto solo por URL (se elimina la subida de archivos y la herramienta MCP upload_avatar); dictado por voz en el chat de IA; se elimina la pantalla de bienvenida y se agrega una animacion de carga al iniciar sesion; checkout propio en /checkout con Stripe Payment Element (Ravexzero nunca guarda datos bancarios).
 
 - **0.119.0:** MCP remoto para ChatGPT, Muse, Claude Code y Grok Bot: Streamable HTTP en /mcp, OAuth 2.1 con PKCE/DCR/CIMD, tokens personales y herramientas que cubren las funciones actuales de la app.
