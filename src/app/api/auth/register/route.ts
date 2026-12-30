@@ -2,6 +2,7 @@
 import supabase, { createAuthClient } from "@/lib/server/db";
 
 import { serverErrorHandler, badRequestErrorHandler, errorTemplate } from "@/app/api/handlers";
+import { appUrl } from "@/lib/server/oauth-redirect";
 
 //NextJS imports
 import { type NextRequest, NextResponse } from "next/server";
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
         data: {
           display_name: name.trim(),
         },
-        emailRedirectTo: `${process.env.API_URL || "http://localhost:7000"}/oauth/callback`,
+        emailRedirectTo: `${appUrl(req)}/oauth/callback`,
       }
     });
 

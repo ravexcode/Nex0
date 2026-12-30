@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import SkipTarget from "@/components/ui/skip-target";
+import AuthHashForwarder from "@/components/ui/auth-hash-forwarder";
 import "./globals.css";
 import "./animations.css";
 import "./config.css";
@@ -110,6 +111,7 @@ export default function RootLayout({
       <body className={`${GeistSans.className} bg-background text-text antialiased`}>
         <a href="#content" className="skip-link">Skip to content</a>
         <SkipTarget />
+        <AuthHashForwarder />
         <Analytics />
         <SpeedInsights />
         {children}

@@ -1,5 +1,5 @@
 import { oauthRedirect } from "@/lib/server/oauth-redirect";
 
-export async function GET() {
-  return oauthRedirect("github");
+export async function GET(req: Request) {
+  return oauthRedirect(req, "github");
 }
