@@ -14,6 +14,14 @@ import { getSessionStr } from "@/services/session.service";
 import { getUser } from "@/modules/user.module";
 import { createProject } from "@/modules/project/main.module";
 
+//Utils imports
+import { getCached } from "@/utils/cache";
+import { needsOnboarding, markOnboardingDone } from "@/utils/onboarding";
+
+//Types imports
+import type { UserData } from "@/types/user.types";
+import type { Status } from "@/types/team.types";
+
 //Next import
 import { useRouter } from "next/navigation";
 
@@ -29,7 +37,10 @@ export default function GetStarted() {
   //Tags & Status state
   const [tagInput, setTagInput] = useState<string>("");
   const [tags, setTags] = useState<string[]>([]);
-  const [status, setStatus] = useState<string>("Planning");
+  const [status, setStatus] = useState<Status>("Planning");
+
+  //Signed in user, loaded on mount
+  const [user, setUser] = useState<UserData | null>(null);
 
   //Form state
   const [ disabled, setDisabled ] = useState<boolean>(false);
@@ -46,18 +57,15 @@ export default function GetStarted() {
 
       if(!token) return window.location.href = "/auth/signin";
 
-      const user = await getUser(router);
+      const got = await getUser(router);
 
-      if(!user) return router.push("/");
-      
-      //Created at to Date
-      const created_at = new Date(user.created_at!);
-      //Date now
-      const now = new Date();
+      //getUser already logs out on 401 and reports other load errors
+      if(!got) return;
 
-      if(created_at.getDay() !== now.getDay() || (user.teams?.length ?? 0) > 0) {
-        return window.location.href = "dashboard";
-      }
+      //Users with projects, or who finished/skipped onboarding, go to the dashboard
+      if(!needsOnboarding(got)) return router.replace("/dashboard");
+
+      setUser(got);
     }
 
     validator();
@@ -65,17 +73,20 @@ export default function GetStarted() {
 
   //Handlers for arrays
   const addTag = () => {
-    if (tagInput.trim().length > 0 && !tags.includes(tagInput.trim())) {
-      setTags([...tags, tagInput.trim()]);
-      setTagInput("");
+    const tag = tagInput.trim().replace(/,+$/, "").trim();
+
+    if (tag.length > 0 && !tags.includes(tag)) {
+      setTags([...tags, tag]);
     }
+
+    setTagInput("");
   };
 
   const removeTag = (tagToRemove: string) => {
     setTags(tags.filter(tag => tag !== tagToRemove));
   };
 
-  const statusOptions = [
+  const statusOptions: { value: Status; label: string; color: string }[] = [
     { value: "Backlog", label: "Backlog", color: "bg-text-tertiary" },
     { value: "Planning", label: "Planning", color: "bg-sky-400" },
     { value: "In progress", label: "In progress", color: "bg-amber-400" },
@@ -86,12 +97,22 @@ export default function GetStarted() {
   // Estado para controlar si el dropdown está abierto
   const [isStatusOpen, setIsStatusOpen] = useState(false);
 
+  //The API rejects empty names and descriptions
+  const nameValid = newProjectName.trim().length > 0;
+  const descriptionValid = newProjectDescription.trim().length > 0;
+
+  //Function when users press "skip for now"
+  const handleSkip = () => {
+    if(user) markOnboardingDone(user);
+    router.replace("/dashboard");
+  }
+
   //Function when users press "launch"
   const handleCreateProject = async() => {
+    if(!user || !nameValid || !descriptionValid) return;
+
     //Disable button during process
     setDisabled(true);
-
-    const user = JSON.parse(localStorage.getItem("user")!);
 
     //Create the project using module
     const result = await createProject({
@@ -99,11 +120,11 @@ export default function GetStarted() {
       snackbar,
       user,
       project: {
-        name: newProjectName,
-        description: newProjectDescription,
+        name: newProjectName.trim(),
+        description: newProjectDescription.trim(),
         user,
         tags,
-        status: status as "Backlog" | "Planning" | "In progress" | "On Hold" | "Done",
+        status,
       }
     });
 
@@ -112,12 +133,18 @@ export default function GetStarted() {
       return;
     }
 
-    //If all is ok sets the data in cache
-    user.teams.push(result);
-    window.localStorage.setItem("user", JSON.stringify(user));
+    markOnboardingDone(user);
 
-    setDisabled(false);
-    window.location.href = "/dashboard";
+    //Adds the new project to the cached user, if the cache is still valid
+    const cached = getCached();
+    if(cached) {
+      window.localStorage.setItem("user", JSON.stringify({
+        ...cached,
+        teams: [...(cached.teams ?? []), result],
+      }));
+    }
+
+    router.replace("/dashboard");
   }
 
   return (
@@ -151,12 +178,22 @@ export default function GetStarted() {
           NexZero keeps your projects, tasks, and team in one workspace.
         </p>
 
-        <button
-          className="min-h-11 cursor-pointer rounded-md bg-main px-8 py-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover"
-          onClick={() => setScreenSelected(2)}
-        >
-          Start a new project
-        </button>
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            className="min-h-11 cursor-pointer rounded-md bg-main px-8 py-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover"
+            onClick={() => setScreenSelected(2)}
+          >
+            Start a new project
+          </button>
+          <button
+            type="button"
+            className="min-h-11 cursor-pointer rounded-md px-6 py-2 text-sm font-medium text-text-secondary transition-colors duration-150 hover:text-text"
+            onClick={handleSkip}
+          >
+            Skip for now
+          </button>
+        </div>
       </section>
 
       {/* Screen 2: Name */}
@@ -179,13 +216,15 @@ export default function GetStarted() {
         <div className="flex gap-4 mt-12">
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            type="button"
             onClick={() => setScreenSelected(1)}
           >
             Back
           </button>
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-on-main hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
-            disabled={newProjectName.trim().length <= 0}
+            type="button"
+            disabled={!nameValid}
             onClick={() => setScreenSelected(3)}
           >
             Continue
@@ -209,13 +248,15 @@ export default function GetStarted() {
         <div className="flex gap-4 mt-12">
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            type="button"
             onClick={() => setScreenSelected(2)}
           >
             Back
           </button>
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-on-main hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
-            disabled={newProjectName.trim().length <= 0}
+            type="button"
+            disabled={!nameValid || !descriptionValid}
             onClick={() => setScreenSelected(4)}
           >
             Continue
@@ -266,6 +307,7 @@ export default function GetStarted() {
                   <div className="p-1">
                     {statusOptions.map((option) => (
                       <button
+                        type="button"
                         key={option.value}
                         onClick={() => {
                           setStatus(option.value);
@@ -301,14 +343,23 @@ export default function GetStarted() {
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-                  if (e.key === 'Enter' || e.key === " ") addTag();
+                  //Enter or comma adds the tag; spaces stay so tags can be multi-word
+                  if (e.nativeEvent.isComposing) return;
+                  if (e.key === "Enter" || e.key === ",") {
+                    e.preventDefault();
+                    addTag();
+                  } else if (e.key === "Backspace" && tagInput.length === 0 && tags.length > 0) {
+                    removeTag(tags[tags.length - 1]);
+                  }
                 }}
                 placeholder="e.g. Frontend, Marketing"
                 className="flex-1 bg-surface border border-border rounded-lg px-4 py-3 text-white placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main focus-visible:border-main transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-300"
               />
-              <button 
+              <button
+                type="button"
                 onClick={addTag}
-                className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/5 text-white text-sm font-medium rounded-lg transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+                disabled={tagInput.trim().length === 0}
+                className="px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/5 text-white text-sm font-medium rounded-lg transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Add
               </button>
@@ -316,10 +367,10 @@ export default function GetStarted() {
             
             {/* Tag Pills */}
             <div className="flex flex-wrap gap-2 mt-2">
-              {tags.map((tag, idx) => (
-                <span key={idx} className="bg-surface-hover border border-border px-3 py-1.5 rounded-full text-xs font-medium text-text flex items-center gap-2 hover:bg-surface-active transition-colors">
+              {tags.map((tag) => (
+                <span key={tag} className="bg-surface-hover border border-border px-3 py-1.5 rounded-full text-xs font-medium text-text flex items-center gap-2 hover:bg-surface-active transition-colors">
                   {tag}
-                  <button onClick={() => removeTag(tag)} className="text-text-secondary hover:text-white transition-colors">
+                  <button type="button" aria-label={`Remove ${tag}`} onClick={() => removeTag(tag)} className="text-text-secondary hover:text-white transition-colors">
                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                   </button>
                 </span>
@@ -331,13 +382,15 @@ export default function GetStarted() {
         <div className="flex gap-4 mt-12">
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer"
+            type="button"
             onClick={() => setScreenSelected(3)}
           >
             Back
           </button>
           <button
             className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-on-main hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
-            disabled={newProjectName.trim().length <= 0}
+            type="button"
+            disabled={!nameValid || !descriptionValid}
             onClick={() => setScreenSelected(5)}
           >
             Review your project
@@ -380,14 +433,16 @@ export default function GetStarted() {
           <div className="flex justify-center gap-4 mt-10">
             <button
               className="text-sm font-medium px-6 py-2.5 rounded-md border border-border bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 cursor-pointer disabled:hover:bg-surface-hover disabled:hover:text-text disabled:brightness-70 disabled:opacity-50 disabled:cursor-wait"
+              type="button"
               disabled={disabled}
               onClick={() => setScreenSelected(4)}
             >
               Go Back
             </button>
             <button
-              className="text-sm font-medium px-8 py-2.5 rounded-full text-text bg-main text-on-main cursor-pointer hover:bg-main-hover disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 flex items-center gap-2"
-              disabled={disabled}
+              className="text-sm font-medium px-8 py-2.5 rounded-full bg-main text-on-main cursor-pointer hover:bg-main-hover disabled:hover:brightness-100 disabled:opacity-70 disabled:cursor-wait transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 flex items-center gap-2"
+              type="button"
+              disabled={disabled || !user}
               onClick={handleCreateProject}
             >
               {disabled ? (
