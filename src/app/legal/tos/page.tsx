@@ -68,7 +68,7 @@ export default function TermsPage() {
       <section>
         <H2 id="ai-mcp-and-connected-services">6. AI, MCP and connected services</H2>
         <p>
-          AI output can be wrong; review it before you rely on it. When you use your own provider key, that provider&apos;s terms also apply. AI clients you connect through MCP act with your permissions, and you are responsible for what they do in your workspace. GitHub and Slack receive the data their features need once you connect them.
+          AI output can be wrong; review it before you rely on it. Included AI models have a usage limit per 30-day period that depends on your plan; when you reach it you can upgrade or keep using your own provider key. When you use your own provider key, that provider&apos;s terms also apply. AI clients you connect through MCP act with your permissions, and you are responsible for what they do in your workspace. GitHub and Slack receive the data their features need once you connect them.
         </p>
       </section>
 

@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
           <li><strong>Account:</strong> email, display name, sign-in method (email or GitHub), plan, and a profile picture if you upload one.</li>
           <li><strong>Workspace:</strong> projects, members and roles, issues, kanban cards, calendar events, database diagrams, flowcharts and to-do lists.</li>
           <li><strong>Connections:</strong> the GitHub repository and Slack channel you connect to a project.</li>
-          <li><strong>AI:</strong> the providers and API keys you save, and your AI chat sessions.</li>
+          <li><strong>AI:</strong> the providers and API keys you save, your AI chat sessions, and for the included models a usage record per request (model, cost and time) used to apply your plan&apos;s limits.</li>
           <li><strong>MCP:</strong> the AI clients you authorize, their OAuth grants, and the personal MCP tokens you create.</li>
           <li><strong>Payments:</strong> plan, amount, payment date and, for teams, which members a payment covers. Card details are handled by Stripe and never reach our servers.</li>
           <li><strong>Support:</strong> bug reports and suggestions you send, including the optional email, screenshot link and browser details.</li>
