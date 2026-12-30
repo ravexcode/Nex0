@@ -1,5 +1,6 @@
 //Lib imports
 import supabase from "@/lib/server/db";
+import { projectLimitError, resolveUserPlan } from "@/lib/server/plan";
 
 //Next imports
 import { NextRequest, NextResponse } from "next/server";
@@ -41,16 +42,10 @@ export async function POST(req: NextRequest) {
     .eq("id", user.id)
     .maybeSingle();
 
-    //Verifies if the user can create projects
-    if(profile && (profile.plan || "free").toLowerCase() === "free") {
-      const { data: teams } = await supabase
-      .from("projects")
-      .select("project_id")
-      // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
-      .contains("integrants_id", JSON.stringify([user.id]));
-
-      if(teams && teams.length >= 2) return unauthorizedErrorHandler("Projects limit reached");
-    }
+    //Verifies the plan's project limit
+    const { plan } = await resolveUserPlan(user.id);
+    const limitError = await projectLimitError(user.id, plan);
+    if(limitError) return unauthorizedErrorHandler(limitError);
     
     //The creator is the only initial member. Other people join through
     //the invite flow, never from the request body.

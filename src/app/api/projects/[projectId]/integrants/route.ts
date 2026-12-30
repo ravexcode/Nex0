@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 
 //Lib imports
 import supabase from "@/lib/server/db";
+import { memberLimitError } from "@/lib/server/plan";
 
 //Handlers imports
 import {
@@ -71,6 +72,10 @@ export async function POST(
     const pending: Array<{ id?: string | number }> = Array.isArray(profile.request) ? profile.request : [];
     const hasInvite = pending.some((item) => String(item.id) === String(projectId));
     if(!hasInvite) return unauthorizedErrorHandler("You don't have an invite to this team");
+
+    //Verifies the owner's plan has room for one more member
+    const memberError = await memberLimitError(team);
+    if(memberError) return unauthorizedErrorHandler(memberError);
 
     //Integrant
     const new_integrant = {

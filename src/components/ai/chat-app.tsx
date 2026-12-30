@@ -16,7 +16,7 @@ import {
   parseChatResponse,
 } from "@/utils/ai-chat";
 import { sendChatRequest, openRouterChatRequest, userProviderChatRequest } from "@/client/ai";
-import { OPENROUTER_MODEL_OPTIONS } from "@/utils/openrouter-models";
+import { openRouterModelsFor } from "@/utils/openrouter-models";
 import { getSessionStr } from "@/services/session.service";
 import {
   generateProjectSpec,
@@ -294,16 +294,14 @@ export default function AiChatApp() {
   const flatModels = user
     ? [
         ...flattenModels(user),
-        // Built-in OpenRouter (app key, paid plans only — missing plan counts as free)
-        ...((user.plan || "free").toLowerCase() !== "free"
-          ? OPENROUTER_MODEL_OPTIONS.map((option) => ({
-              providerKey: "openrouter",
-              providerName: providers.openrouter.name,
-              model: option.id,
-              displayName: option.name,
-              group: option.group,
-            }))
-          : []),
+        // Built-in OpenRouter (app key): only the models the plan includes
+        ...openRouterModelsFor(user.plan).map((option) => ({
+          providerKey: "openrouter",
+          providerName: providers.openrouter.name,
+          model: option.id,
+          displayName: option.name,
+          group: option.group,
+        })),
       ]
     : [];
 
@@ -550,8 +548,9 @@ export default function AiChatApp() {
         chatMessages
       );
 
-      if (res.status === 403) {
-        showSnackbar("OpenRouter requires a paid plan", "warn", snackbarRef);
+      // 403: model not in the plan. 429: AI usage limit reached this period.
+      if (res.status === 403 || res.status === 429) {
+        showSnackbar(res.data?.message ?? "Your plan does not include this model", "warn", snackbarRef);
         setIsSending(false);
         return;
       }

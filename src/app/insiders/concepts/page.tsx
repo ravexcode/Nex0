@@ -30,7 +30,7 @@ export default function ConceptsPage() {
       <p>Everything in NexZero belongs to a project, except your personal to-do lists and AI sessions.</p>
 
       <H2 id="projects">Projects</H2>
-      <p>A project is the workspace for one product. It has a name, description, status, tags and members with roles. On Pro and above a project can be <strong>private</strong>: it is hidden from public profiles and does not accept new members.</p>
+      <p>A project is the workspace for one product. It has a name, description, status, tags and members with roles. On Plus and above a project can be <strong>private</strong>: it is hidden from public profiles and does not accept new members.</p>
 
       <H2 id="issues">Issues</H2>
       <p>Bugs, tasks and ideas. Each issue has a markdown description, a priority (high, medium or low), an author and an assignee. Issue text is encrypted at rest with AES-256-GCM and decrypted only for project members.</p>
@@ -48,11 +48,11 @@ export default function ConceptsPage() {
       <p>Personal lists outside of any project, for the work that does not need a ticket.</p>
 
       <H2 id="ai">AI</H2>
-      <p>The AI chat works with your own key or, on a paid plan, with the included models. Sessions are saved so you can come back to them.</p>
+      <p>The AI chat works with your own key or, on a paid plan, with the included models. Higher plans include more models and higher usage limits. Sessions are saved so you can come back to them.</p>
       <p>In <strong>Build</strong> mode the AI writes a project spec (name, description, status, tags, kanban cards, tickets and calendar events) and shows it as a card. <strong>Commit changes</strong> creates it; <strong>Auto-build</strong> skips the confirmation.</p>
 
       <H2 id="plans">Plans</H2>
-      <p>Free, Pro, Max and Ultra decide which features are available. Each payment lasts 30 days. See <Link href="/pricing">Pricing</Link> for the full comparison.</p>
+      <p>Free, Plus, Pro and Ultra decide which features are available. Each payment lasts 30 days. See <Link href="/pricing">Pricing</Link> for the full comparison.</p>
     </DocsShell>
   );
 }

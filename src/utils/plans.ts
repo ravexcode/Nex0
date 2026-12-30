@@ -2,7 +2,7 @@
  * Plan catalog shared by the pricing pages, Stripe checkout and plan checks.
  * Prices are USD per 30 days. A paid plan lasts 30 days from its payment.
  */
-export const PAID_PLANS = ["pro", "max", "ultra"] as const;
+export const PAID_PLANS = ["plus", "pro", "ultra"] as const;
 export type PaidPlan = (typeof PAID_PLANS)[number];
 export type PlanId = "free" | PaidPlan;
 
@@ -17,80 +17,116 @@ export interface PlanInfo {
   slogan: string;
   price: number;
   benefits: string[];
+  /** Projects a user can be in. null means unlimited. */
+  projectLimit: number | null;
+  /** Members a project owned by this plan can hold. null means unlimited. */
+  memberLimit: number | null;
+  /**
+   * USD of included AI (OpenRouter) usage per paid period. Internal only:
+   * the pricing pages show it as "higher limits", never as a dollar amount.
+   */
+  aiBudget: number;
 }
 
 export const PLANS: Record<PlanId, PlanInfo> = {
   free: {
     id: "free",
     name: "Free",
-    slogan: "Everything you need to start",
+    slogan: "Try NexZero on a single project",
     price: 0,
+    projectLimit: 1,
+    memberLimit: 3,
+    aiBudget: 0,
     benefits: [
-      "2 project limit",
-      "To-do list",
-      "Database diagram",
+      "1 project",
+      "Up to 3 members per project",
+      "Issue tracking",
       "Flowchart builder",
-      "AI workflow generation (BYO API Key)",
-      "Kanban board",
-      "Calendar",
-      "Issue Tracking",
+      "To-do lists",
+      "AI with your own provider key",
+    ],
+  },
+  plus: {
+    id: "plus",
+    name: "Plus",
+    slogan: "Every core tool for less than a coffee",
+    price: 5,
+    projectLimit: 5,
+    memberLimit: 10,
+    aiBudget: 3,
+    benefits: [
+      "Everything in Free",
+      "5 projects",
+      "Up to 10 members per project",
+      "Kanban board and calendar",
+      "Database diagrams",
+      "Included AI models",
+      "MCP server for AI clients",
+      "GitHub integration",
+      "Private projects",
+      "Custom profile picture",
     ],
   },
   pro: {
     id: "pro",
     name: "Pro",
-    slogan: "Unlock the full NexZero experience",
-    price: 8,
+    slogan: "For teams that ship every week",
+    price: 20,
+    projectLimit: null,
+    memberLimit: null,
+    aiBudget: 15,
     benefits: [
-      "Everything in Free",
+      "Everything in Plus",
       "Unlimited projects",
-      "Access to free AI models",
-      "GitHub integration",
-      "Private projects",
-      "Custom profile pictures",
-      "Pro badge",
-    ],
-  },
-  max: {
-    id: "max",
-    name: "Max",
-    slogan: "For projects that run with a team",
-    price: 14,
-    benefits: [
-      "Everything in Pro",
       "Unlimited project members",
+      "Higher AI usage limits",
+      "Advanced AI models (GPT, Gemini)",
       "Slack integration",
     ],
   },
   ultra: {
     id: "ultra",
     name: "Ultra",
-    slogan: "First in line for everything new",
-    price: 24,
+    slogan: "The most AI, and every new feature first",
+    price: 35,
+    projectLimit: null,
+    memberLimit: null,
+    aiBudget: 30,
     benefits: [
-      "Everything in Max",
+      "Everything in Pro",
+      "Highest AI usage limits",
+      "Frontier AI models (Claude Opus)",
       "Early access to new features",
       "Priority support",
     ],
   },
 };
 
-const RANK: Record<PlanId, number> = { free: 0, pro: 1, max: 2, ultra: 3 };
+export const PLAN_RANK: Record<PlanId, number> = { free: 0, plus: 1, pro: 2, ultra: 3 };
 
-/** Any stored plan value as a plan id. The old Enterprise plan counts as Max. */
+/**
+ * Any stored plan value as a plan id. The retired Max plan, and Enterprise
+ * before it, count as Pro.
+ */
 export function toPlanId(plan: unknown): PlanId {
   const value = String(plan || "free").replaceAll('"', "").trim().toLowerCase();
-  if (value === "enterprise") return "max";
-  return value in RANK ? (value as PlanId) : "free";
+  if (value === "max" || value === "enterprise") return "pro";
+  return value in PLAN_RANK ? (value as PlanId) : "free";
 }
 
 export function isPaidPlan(plan: unknown): plan is PaidPlan {
   return typeof plan === "string" && (PAID_PLANS as readonly string[]).includes(plan);
 }
 
+/** The next plan up, or null on the top plan. */
+export function nextPlan(plan: unknown): PaidPlan | null {
+  const rank = PLAN_RANK[toPlanId(plan)];
+  return PAID_PLANS.find((id) => PLAN_RANK[id] > rank) ?? null;
+}
+
 /** True when `plan` includes everything in `required`. */
 export function planAtLeast(plan: unknown, required: PlanId) {
-  return RANK[toPlanId(plan)] >= RANK[required];
+  return PLAN_RANK[toPlanId(plan)] >= PLAN_RANK[required];
 }
 
 export function planName(plan: unknown) {

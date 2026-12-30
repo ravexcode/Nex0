@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 
 import supabase from "@/lib/server/db";
 import { OPENROUTER_MODELS } from "@/utils/openrouter-models";
+import { checkAiAllowance, recordAiUsage } from "@/lib/server/ai-usage";
 import { runUserProviderChat } from "@/lib/server/user-ai";
 import {
   buildProjectSpecMessages,
@@ -39,27 +40,20 @@ export async function POST(req: NextRequest) {
       return badRequestErrorHandler();
     }
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("plan, ai")
-      .eq("id", user.id)
-      .maybeSingle();
-
     const promptedMessages = buildProjectSpecMessages(messages);
 
     let content: string | null = null;
 
     if (provider === "openrouter") {
-      // Built-in provider: app key lives server-side, paid plans only
-      if (!profile || (profile.plan || "free").toLowerCase() === "free") {
-        return NextResponse.json(
-          { message: "OpenRouter requires a paid plan" },
-          { status: 403 }
-        );
-      }
-
+      // Built-in provider: app key lives server-side
       if (!OPENROUTER_MODELS.includes(model)) {
         return NextResponse.json({ message: "Model not available" }, { status: 400 });
+      }
+
+      // Plan gate: paid plan, model included in it, AI budget left this period
+      const allowance = await checkAiAllowance(user.id, model);
+      if (!allowance.ok) {
+        return NextResponse.json({ message: allowance.message }, { status: allowance.status });
       }
 
       const apiKey = process.env.OPENROUTER_API_KEY;
@@ -73,10 +67,12 @@ export async function POST(req: NextRequest) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${apiKey}`,
         },
-        body: JSON.stringify({ model, messages: promptedMessages }),
+        // usage.cost is metered against the plan's AI budget
+        body: JSON.stringify({ model, messages: promptedMessages, usage: { include: true } }),
       });
 
       const data = await res.json();
+      if (res.ok) await recordAiUsage(user.id, model, data?.usage);
 
       if (!res.ok) {
         const message = data?.error?.message ?? "OpenRouter request failed";

@@ -129,7 +129,7 @@ export default function ConfigurationPage() {
               <SettingsPanel title="Profile" description="How you appear in NexZero.">
                 <SettingsRow
                   title="Profile photo"
-                  description="PNG, JPEG, or WebP. Available on Pro and higher."
+                  description="PNG, JPEG, or WebP. Available on Plus and higher."
                   htmlFor="profile-photo">
                   <div className="flex items-center gap-3">
                     {user.avatar_url ? (
@@ -163,7 +163,7 @@ export default function ConfigurationPage() {
                             window.localStorage.removeItem("user");
                             showSnackbar("Profile picture saved.", "valid", snackbar);
                           } else {
-                            showSnackbar(response.data?.message ?? "Profile pictures need a Pro plan or higher.", "warn", snackbar);
+                            showSnackbar(response.data?.message ?? "Profile pictures need a Plus plan or higher.", "warn", snackbar);
                           }
                         }}
                       />

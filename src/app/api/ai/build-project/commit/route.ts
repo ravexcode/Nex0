@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 
 import supabase from "@/lib/server/db";
+import { projectLimitError, resolveUserPlan } from "@/lib/server/plan";
 import { Encrypt } from "@/lib/server/crypto";
 import { sanitizeProjectSpec } from "@/utils/ai-project-spec";
 
@@ -40,18 +41,10 @@ export async function POST(req: NextRequest) {
       .eq("id", user.id)
       .maybeSingle();
 
-    // Free plan limit — same gate as POST /api/projects
-    if (profile && (profile.plan || "free").toLowerCase() === "free") {
-      const { data: teams } = await supabase
-        .from("projects")
-        .select("project_id")
-        // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
-        .contains("integrants_id", JSON.stringify([user.id]));
-
-      if (teams && teams.length >= 2) {
-        return unauthorizedErrorHandler("Projects limit reached");
-      }
-    }
+    //Verifies the plan's project limit
+    const { plan } = await resolveUserPlan(user.id);
+    const limitError = await projectLimitError(user.id, plan);
+    if(limitError) return unauthorizedErrorHandler(limitError);
 
     const username =
       profile?.display_name || user.user_metadata?.display_name || user.email || "User";

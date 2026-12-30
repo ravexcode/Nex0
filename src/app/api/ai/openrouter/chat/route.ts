@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 
 import supabase from "@/lib/server/db";
 import { OPENROUTER_MODELS } from "@/utils/openrouter-models";
+import { checkAiAllowance, recordAiUsage } from "@/lib/server/ai-usage";
 import { getChatSystemPrompt } from "@/lib/server/chat-context";
 
 import {
@@ -27,20 +28,6 @@ export async function POST(req: NextRequest) {
     if (authError) return unauthorizedErrorHandler(authError.message);
     if (!user) return unauthorizedErrorHandler("User not found");
 
-    // Paid plan gate — missing plan counts as free (plan normalized to lowercase)
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("plan")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (!profile || (profile.plan || "free").toLowerCase() === "free") {
-      return NextResponse.json(
-        { message: "OpenRouter requires a paid plan" },
-        { status: 403 }
-      );
-    }
-
     // Body
     const { model, messages } = await req.json();
     if (!model || !messages || !Array.isArray(messages)) {
@@ -50,6 +37,12 @@ export async function POST(req: NextRequest) {
     // Allowlist gate — only curated models
     if (!OPENROUTER_MODELS.includes(model)) {
       return NextResponse.json({ message: "Model not available" }, { status: 400 });
+    }
+
+    // Plan gate: paid plan, model included in it, AI budget left this period
+    const allowance = await checkAiAllowance(user.id, model);
+    if (!allowance.ok) {
+      return NextResponse.json({ message: allowance.message }, { status: allowance.status });
     }
 
     // App key, never exposed to client
@@ -68,6 +61,8 @@ export async function POST(req: NextRequest) {
         model,
         // Tells the model it runs inside NexZero and who it is helping
         messages: [{ role: "system", content: await getChatSystemPrompt(user.id) }, ...messages],
+        // Returns usage.cost, which is metered against the plan's AI budget
+        usage: { include: true },
       }),
     });
 
@@ -78,6 +73,8 @@ export async function POST(req: NextRequest) {
         data?.error?.message ?? "OpenRouter request failed";
       return NextResponse.json({ message }, { status: res.status });
     }
+
+    await recordAiUsage(user.id, model, data?.usage);
 
     const content = data?.choices?.[0]?.message?.content ?? null;
 

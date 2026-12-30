@@ -44,7 +44,7 @@ export default function TermsPage() {
       <section>
         <H2 id="plans-and-payments">4. Plans and payments</H2>
         <ul>
-          <li>Free, Pro, Max and Ultra plans unlock different features, listed on the <Link href="/pricing">pricing page</Link>.</li>
+          <li>Free, Plus, Pro and Ultra plans unlock different features, listed on the <Link href="/pricing">pricing page</Link>.</li>
           <li>Each payment unlocks a plan for 30 days. Plans do not renew automatically; when the period ends the account returns to Free unless you pay again.</li>
           <li>On a team, the lead pays every member&apos;s plan in one invoice with a 20% discount and is the only one who receives the invoice.</li>
           <li>Payments are processed by Stripe. Prices are in US dollars and may include taxes where required.</li>

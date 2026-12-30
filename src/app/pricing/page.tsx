@@ -20,27 +20,33 @@ import { getSessionStr } from "@/services/session.service";
 import { capture } from "@/modules/payments/capture.module";
 
 //Plans
-import { PAID_PLANS, PLANS, PLAN_DAYS, TEAM_DISCOUNT, type PaidPlan, type PlanId } from "@/utils/plans";
+import { PAID_PLANS, PLANS, PLAN_DAYS, PLAN_RANK, TEAM_DISCOUNT, type PaidPlan, type PlanId } from "@/utils/plans";
 
 const ORDER: PlanId[] = ["free", ...PAID_PLANS];
 const TEAM_OFF = Math.round(TEAM_DISCOUNT * 100);
-const RANK: Record<PlanId, number> = { free: 0, pro: 1, max: 2, ultra: 3 };
 
 // Comparison rows. `from` is the lowest plan that includes the feature;
 // `values` overrides the cell text per plan.
+const limit = (value: number | null) => (value === null ? "Unlimited" : String(value));
+
 const ROWS: { label: string; from?: PlanId; values?: Partial<Record<PlanId, string>> }[] = [
-  { label: "Projects", values: { free: "2", pro: "Unlimited", max: "Unlimited", ultra: "Unlimited" } },
-  { label: "Issues, kanban and calendar", from: "free" },
-  { label: "Database diagrams and flowcharts", from: "free" },
+  { label: "Projects", values: Object.fromEntries(ORDER.map((id) => [id, limit(PLANS[id].projectLimit)])) },
+  { label: "Members per project", values: Object.fromEntries(ORDER.map((id) => [id, limit(PLANS[id].memberLimit)])) },
+  { label: "Issue tracking", from: "free" },
+  { label: "Flowchart builder", from: "free" },
   { label: "To-do lists", from: "free" },
   { label: "AI with your own provider key", from: "free" },
-  { label: "MCP server for AI clients", from: "free" },
-  { label: "Included AI models", from: "pro" },
-  { label: "GitHub integration", from: "pro" },
-  { label: "Private projects", from: "pro" },
-  { label: "Custom profile picture", from: "pro" },
-  { label: "Unlimited project members", from: "max" },
-  { label: "Slack integration", from: "max" },
+  { label: "Kanban board and calendar", from: "plus" },
+  { label: "Database diagrams", from: "plus" },
+  { label: "MCP server for AI clients", from: "plus" },
+  { label: "GitHub integration", from: "plus" },
+  { label: "Private projects", from: "plus" },
+  { label: "Custom profile picture", from: "plus" },
+  { label: "Included AI usage", values: { plus: "Standard", pro: "Higher", ultra: "Highest" } },
+  { label: "Standard AI models (DeepSeek, MiniMax, MiMo, Step)", from: "plus" },
+  { label: "Advanced AI models (GPT, Gemini)", from: "pro" },
+  { label: "Slack integration", from: "pro" },
+  { label: "Frontier AI models (Claude Opus)", from: "ultra" },
   { label: "Early access to new features", from: "ultra" },
   { label: "Priority support", from: "ultra" },
 ];
@@ -52,15 +58,19 @@ const FAQ = [
   },
   {
     q: "What happens to my projects if I go back to Free?",
-    a: "Nothing is deleted. You cannot create new projects above the Free limit, and paid features such as GitHub, Slack and private projects need a paid plan again.",
+    a: "Nothing is deleted. You cannot create new projects or add members above the Free limits, and paid features such as kanban, GitHub, Slack and private projects need a paid plan again.",
+  },
+  {
+    q: "How do AI usage limits work?",
+    a: `Each paid plan includes an amount of AI usage with the built-in models for every ${PLAN_DAYS}-day period. Pro raises the limit and Ultra raises it again. When you reach it, you can upgrade or keep chatting with your own provider key, which has no limit from us.`,
   },
   {
     q: "Do I need a paid plan to use AI?",
-    a: "No. Every plan can use AI with your own key from OpenAI, Anthropic, Gemini, Ollama and other providers. Paid plans also include a set of models you can use without a key.",
+    a: "No. Every plan can use AI with your own key from OpenAI, Anthropic, Gemini, Ollama and other providers. Paid plans also include models you can use without a key: higher plans unlock more models and higher usage limits.",
   },
   {
     q: "How does Team billing work?",
-    a: `The team lead pays every member's plan in one invoice with ${TEAM_OFF}% off. Each member can be on Pro, Max or Ultra. Only the lead receives the invoice.`,
+    a: `The team lead pays every member's plan in one invoice with ${TEAM_OFF}% off. Each member can be on Plus, Pro or Ultra. Only the lead receives the invoice.`,
   },
   {
     q: "Can I self-host NexZero?",
@@ -71,7 +81,7 @@ const FAQ = [
 function Cell({ row, plan }: { row: (typeof ROWS)[number]; plan: PlanId }) {
   const text = row.values?.[plan];
   if (text) return <span className="text-text">{text}</span>;
-  const included = row.from !== undefined && RANK[plan] >= RANK[row.from];
+  const included = row.from !== undefined && PLAN_RANK[plan] >= PLAN_RANK[row.from];
   return included
     ? <CheckIcon size={15} className="text-text" aria-label="Included" />
     : <MinusIcon size={15} className="text-text-tertiary/60" aria-label="Not included" />;
@@ -157,7 +167,7 @@ export default function PricingPage() {
 
       <H2 id="team">Team billing</H2>
       <p>
-        One invoice for the whole team with {TEAM_OFF}% off every seat. Each member keeps the plan they need, Pro, Max or Ultra. The team lead pays all of them together and is the only one who receives the invoice. Members get their plan for {PLAN_DAYS} days once it is paid.
+        One invoice for the whole team with {TEAM_OFF}% off every seat. Each member keeps the plan they need, Plus, Pro or Ultra. The team lead pays all of them together and is the only one who receives the invoice. Members get their plan for {PLAN_DAYS} days once it is paid.
       </p>
       <p>
         <Link href="/settings?section=team">Set up a team in Settings</Link>

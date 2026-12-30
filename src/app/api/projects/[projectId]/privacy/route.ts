@@ -3,7 +3,7 @@ import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
 import { isUserAdmin } from "@/utils/team-admin";
 import type Team from "@/types/team.types";
-import { hasProPlan } from "@/lib/server/plan";
+import { hasPlusPlan } from "@/lib/server/plan";
 import {
   badRequestErrorHandler,
   notFoundErrorHandler,
@@ -27,8 +27,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ proj
       return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
-    if (!hasProPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("Private projects need a Pro plan or higher");
+    if (!hasPlusPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("Private projects need a Plus plan or higher");
     }
 
     const { is_private } = await req.json();

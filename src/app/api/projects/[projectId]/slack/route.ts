@@ -3,7 +3,7 @@ import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
 import { isUserAdmin } from "@/utils/team-admin";
 import type Team from "@/types/team.types";
-import { hasMaxPlan } from "@/lib/server/plan";
+import { hasProPlan } from "@/lib/server/plan";
 import { listSlackChannels, readSlackMessages, sendSlackMessage, slackMode } from "@/lib/server/slack";
 import {
   badRequestErrorHandler,
@@ -23,8 +23,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ pro
       return notFoundErrorHandler("Team not found");
     }
 
-    if (!hasMaxPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("Slack integration needs a Max plan or higher");
+    if (!hasProPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("Slack integration needs a Pro plan or higher");
     }
 
     const connection = access.team.slack as { channel: string } | null;
@@ -54,8 +54,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ proj
       return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
-    if (!hasMaxPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("Slack integration needs a Max plan or higher");
+    if (!hasProPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("Slack integration needs a Pro plan or higher");
     }
 
     const { channel } = await req.json();
@@ -80,8 +80,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pro
       return notFoundErrorHandler("Team not found");
     }
 
-    if (!hasMaxPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("Slack integration needs a Max plan or higher");
+    if (!hasProPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("Slack integration needs a Pro plan or higher");
     }
 
     const connection = access.team.slack as { channel: string } | null;

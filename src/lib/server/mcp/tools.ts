@@ -79,7 +79,7 @@ export function registerNexZeroTools(server: McpServer) {
     "upload_avatar",
     {
       title: "Upload avatar",
-      description: "Upload a custom profile picture. Requires Pro or higher. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
+      description: "Upload a custom profile picture. Requires Plus or higher. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
       inputSchema: z.object({
         content_base64: z.string().min(1),
         mime_type: z.enum(["image/png", "image/jpeg", "image/webp"]),
@@ -173,7 +173,7 @@ export function registerNexZeroTools(server: McpServer) {
     "create_project",
     {
       title: "Create project",
-      description: "Create a NexZero project owned by the signed-in user. Invite other members afterwards. Free plans can own up to two projects.",
+      description: "Create a NexZero project owned by the signed-in user. Invite other members afterwards. Free includes 1 project and Plus 5; Pro and Ultra are unlimited.",
       inputSchema: z.object({
         name: z.string().min(1),
         description: z.string().min(1),
@@ -220,7 +220,7 @@ export function registerNexZeroTools(server: McpServer) {
     "set_project_privacy",
     {
       title: "Set project privacy",
-      description: "Make a project private or visible. Requires a Pro plan or higher.",
+      description: "Make a project private or visible. Requires a Plus plan or higher.",
       inputSchema: z.object({ project_id: projectId, is_private: z.boolean() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -490,7 +490,7 @@ export function registerNexZeroTools(server: McpServer) {
     "get_github",
     {
       title: "Get GitHub integration",
-      description: "Load GitHub issues for a connected project repository. Requires Pro or higher.",
+      description: "Load GitHub issues for a connected project repository. Requires Plus or higher.",
       inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
@@ -527,7 +527,7 @@ export function registerNexZeroTools(server: McpServer) {
     "get_slack",
     {
       title: "Get Slack integration",
-      description: "Load Slack channels and messages for a project. Requires Max or higher.",
+      description: "Load Slack channels and messages for a project. Requires Pro or higher.",
       inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
@@ -763,7 +763,7 @@ export function registerNexZeroTools(server: McpServer) {
     "chat_openrouter",
     {
       title: "Chat with OpenRouter",
-      description: "Send a chat completion through the built-in OpenRouter provider. Paid plans only.",
+      description: "Send a chat completion through the built-in OpenRouter provider. Plus and higher; each plan includes its own models and usage limits.",
       inputSchema: z.object({
         model: z.string(),
         messages: z.array(z.object({
@@ -839,8 +839,8 @@ export function registerNexZeroTools(server: McpServer) {
     "start_checkout",
     {
       title: "Start checkout",
-      description: "Create a Stripe checkout link for the Pro, Max or Ultra plan.",
-      inputSchema: z.object({ plan: z.enum(["pro", "max", "ultra"]) }),
+      description: "Create a Stripe checkout link for the Plus, Pro or Ultra plan.",
+      inputSchema: z.object({ plan: z.enum(["plus", "pro", "ultra"]) }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },

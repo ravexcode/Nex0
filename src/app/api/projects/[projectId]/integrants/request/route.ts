@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 
 //Lib imports
 import supabase from "@/lib/server/db";
+import { memberLimitError } from "@/lib/server/plan";
 import { resend } from "@/lib/server/resend";
 
 //Resend templates
@@ -61,6 +62,10 @@ export async function POST(req: NextRequest, { params }: ParamsType) {
     if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You aren't in the team");
 
     if(team.is_private) return unauthorizedErrorHandler("Private projects do not accept new members");
+
+    //Verifies the owner's plan has room for one more member
+    const memberError = await memberLimitError(team);
+    if(memberError) return unauthorizedErrorHandler(memberError);
 
     //Searchs the user
     const { data: requested, error: getRequestedError } = await supabase

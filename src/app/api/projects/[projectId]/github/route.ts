@@ -3,7 +3,7 @@ import supabase from "@/lib/server/db";
 import { requireTeamMember } from "@/lib/server/team-access";
 import { isUserAdmin } from "@/utils/team-admin";
 import type Team from "@/types/team.types";
-import { hasProPlan } from "@/lib/server/plan";
+import { hasPlusPlan } from "@/lib/server/plan";
 import { githubMode, listGithubIssues } from "@/lib/server/github";
 import {
   badRequestErrorHandler,
@@ -23,8 +23,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ pro
       return notFoundErrorHandler("Team not found");
     }
 
-    if (!hasProPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("GitHub integration needs a Pro plan or higher");
+    if (!hasPlusPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("GitHub integration needs a Plus plan or higher");
     }
 
     const connection = access.team.github as { owner: string; repo: string } | null;
@@ -58,8 +58,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ proj
       return unauthorizedErrorHandler("Only project admins can change this setting");
     }
 
-    if (!hasProPlan(access.profile?.plan)) {
-      return unauthorizedErrorHandler("GitHub integration needs a Pro plan or higher");
+    if (!hasPlusPlan(access.profile?.plan)) {
+      return unauthorizedErrorHandler("GitHub integration needs a Plus plan or higher");
     }
 
     const { owner, repo } = await req.json();

@@ -27,7 +27,7 @@ export default function GettingStartedPage() {
       <p>NexZero works in the browser. There is nothing to install unless you want to <Link href="/insiders/self-hosting">run it yourself</Link>.</p>
 
       <H2 id="account">Create an account</H2>
-      <p><Link href="/auth/signup">Sign up</Link> with email and a password, or with GitHub. The Free plan includes two projects and every core tool.</p>
+      <p><Link href="/auth/signup">Sign up</Link> with email and a password, or with GitHub. The Free plan includes one project with up to 3 members, issue tracking, flowcharts, to-do lists and AI with your own key.</p>
 
       <H2 id="project">Create a project</H2>
       <ol>
@@ -38,10 +38,10 @@ export default function GettingStartedPage() {
       <p>You can also ask the AI chat in <strong>Build</strong> mode to create the project for you, with tickets, cards and events. See <Link href="/insiders/concepts#ai">AI</Link>.</p>
 
       <H2 id="members">Invite members</H2>
-      <p>Open <strong>Integrants</strong> inside the project and invite people by email. They join from the link in the invitation. Roles decide who can change the project settings. Max and Ultra include unlimited members.</p>
+      <p>Open <strong>Integrants</strong> inside the project and invite people by email. They join from the link in the invitation. Roles decide who can change the project settings. Free projects hold up to 3 members, Plus up to 10, and Pro and Ultra have no limit.</p>
 
       <H2 id="integrations">Connect GitHub and Slack</H2>
-      <p>From the project you can link a GitHub repository (Pro and above) to see its issues, and a Slack channel (Max and above) to send messages from NexZero.</p>
+      <p>From the project you can link a GitHub repository (Plus and above) to see its issues, and a Slack channel (Pro and above) to send messages from NexZero.</p>
 
       <H2 id="ai">Set up AI</H2>
       <p>In <strong>Settings → AI providers</strong>, add a key from OpenAI, Anthropic, Gemini, Ollama or another supported provider. Keys are encrypted before they are stored. Paid plans can also use the included models without a key.</p>

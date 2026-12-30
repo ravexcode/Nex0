@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const { email, plan } = await req.json();
     const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
     if (!cleanEmail) return Handler.errorTemplate("Enter the member's email", "Bad request", 400);
-    if (!isPaidPlan(plan)) return Handler.errorTemplate("Pick Pro, Max or Ultra", "Bad request", 400);
+    if (!isPaidPlan(plan)) return Handler.errorTemplate("Pick Plus, Pro or Ultra", "Bad request", 400);
 
     const { data: invited } = await supabase
       .from("profiles")
@@ -62,7 +62,7 @@ export async function PATCH(req: NextRequest) {
 
     const { user_id, plan } = await req.json();
     if (typeof user_id !== "string" || !user_id) return Handler.badRequestErrorHandler();
-    if (!isPaidPlan(plan)) return Handler.errorTemplate("Pick Pro, Max or Ultra", "Bad request", 400);
+    if (!isPaidPlan(plan)) return Handler.errorTemplate("Pick Plus, Pro or Ultra", "Bad request", 400);
 
     const { data: member } = await supabase
       .from("team_members")

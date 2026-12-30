@@ -51,7 +51,7 @@ export async function getUserService(data: GetData) {
   const profile = req.data.profile;
   const payments = req.data.payments;
 
-  // Display name of the current plan ("Free", "Pro", "Max", "Ultra").
+  // Display name of the current plan ("Free", "Plus", "Pro", "Ultra").
   plan = planName(currentPlan("free", payments));
   
   if(req.data.projects && req.data.projects.length >= 1) {

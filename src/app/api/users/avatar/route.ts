@@ -3,7 +3,7 @@ import path from "node:path";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import supabase from "@/lib/server/db";
-import { hasProPlan } from "@/lib/server/plan";
+import { hasPlusPlan } from "@/lib/server/plan";
 import { currentPlan } from "@/utils/plans";
 import {
   badRequestErrorHandler,
@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
       .eq("user_id", user.id);
     const plan = currentPlan(profile?.plan, payments);
 
-    if (!hasProPlan(plan)) {
-      return unauthorizedErrorHandler("Custom profile pictures need a Pro plan or higher");
+    if (!hasPlusPlan(plan)) {
+      return unauthorizedErrorHandler("Custom profile pictures need a Plus plan or higher");
     }
 
     const form = await req.formData();

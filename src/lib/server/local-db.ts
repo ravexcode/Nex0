@@ -21,6 +21,8 @@ type Store = {
   teams: Row[];
   team_members: Row[];
   payments: Row[];
+  /** Cost of each built-in AI call, summed against the plan's AI budget. */
+  ai_usage: Row[];
   reports: Row[];
   suggestions: Row[];
 };
@@ -100,6 +102,7 @@ function seedStore(): Store {
         paid_at: now,
       },
     ],
+    ai_usage: [],
     reports: [],
     suggestions: [],
   };
@@ -109,6 +112,7 @@ function readStore(): Store {
   try {
     const store = JSON.parse(readFileSync(STORE_PATH, "utf8")) as Store;
     store.reports ??= [];
+    store.ai_usage ??= [];
     store.suggestions ??= [];
     let changed = false;
     // Stores written before projects had their own table kept them under "teams".
@@ -160,7 +164,7 @@ function project(row: Row, columns: string | null) {
 }
 
 class LocalQuery implements PromiseLike<{ data: unknown; error: { message: string } | null }> {
-  private table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "reports" | "suggestions">;
+  private table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "ai_usage" | "reports" | "suggestions">;
   private action: "select" | "insert" | "update" | "delete" = "select";
   private columns: string | null = "*";
   private filters: Array<(row: Row) => boolean> = [];
@@ -169,7 +173,7 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
   private wantSingle: "single" | "maybe" | null = null;
   private returning = false;
 
-  constructor(table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "reports" | "suggestions">) {
+  constructor(table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "ai_usage" | "reports" | "suggestions">) {
     this.table = table;
   }
 
@@ -198,6 +202,12 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
 
   eq(column: string, value: unknown) {
     this.filters.push((row) => String(row[column]) === String(value));
+    return this;
+  }
+
+  gte(column: string, value: unknown) {
+    const bound = new Date(String(value)).getTime();
+    this.filters.push((row) => new Date(String(row[column])).getTime() >= bound);
     return this;
   }
 
@@ -259,7 +269,7 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
         }
         // Defaults the billing tables get from Postgres.
         if (this.table === "teams" && next.id == null) next.id = randomUUID();
-        if ((this.table === "teams" || this.table === "team_members") && next.created_at == null) {
+        if ((this.table === "teams" || this.table === "team_members" || this.table === "ai_usage") && next.created_at == null) {
           next.created_at = new Date().toISOString();
         }
         return next;
@@ -384,7 +394,7 @@ export function createLocalClient() {
       },
     },
     from(table: string) {
-      if (table !== "profiles" && table !== "projects" && table !== "teams" && table !== "team_members" && table !== "payments" && table !== "reports" && table !== "suggestions") {
+      if (table !== "profiles" && table !== "projects" && table !== "teams" && table !== "team_members" && table !== "payments" && table !== "ai_usage" && table !== "reports" && table !== "suggestions") {
         throw new Error(`Unknown local table ${table}`);
       }
       return new LocalQuery(table);

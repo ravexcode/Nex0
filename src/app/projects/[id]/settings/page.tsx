@@ -247,7 +247,7 @@ export default function SettingsPage() {
             <SettingsPanel title="Privacy" description="Control whether this project appears on member profiles.">
               <SettingsRow
                 title="Private project"
-                description="Private projects stay off public profiles and do not accept new members. Pro and higher.">
+                description="Private projects stay off public profiles and do not accept new members. Plus and higher.">
                 <p className="w-full text-sm text-text md:text-right">{team.is_private ? "This project is private." : "This project is visible."}</p>
                 <button
                   type="button"
@@ -271,7 +271,7 @@ export default function SettingsPage() {
           )}
 
           {section === "slack" && (
-            <SettingsPanel title="Slack" description="Max and higher. Connect a channel and send a project update.">
+            <SettingsPanel title="Slack" description="Pro and higher. Connect a channel and send a project update.">
               <div className="px-4 py-4 md:px-6">
                 <SlackSettings projectId={Number(params.id)} />
               </div>

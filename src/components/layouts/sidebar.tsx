@@ -7,6 +7,7 @@ import { memo, useState, useEffect } from "react";
 import SidebarProfile from "@/components/layouts/sidebar-profile";
 import { rememberSidebarUser } from "@/components/layouts/sidebar-cache";
 import type { UserData } from "@/types/user.types";
+import { PLANS, nextPlan } from "@/utils/plans";
 
 import { PanelLeftCloseIcon, PanelLeftOpenIcon, ZapIcon } from "lucide-react";
 
@@ -67,7 +68,14 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     });
   };
 
-  const showUpgrade = user.plan !== "Ultra";
+  const upgrade = nextPlan(user.plan);
+  const showUpgrade = upgrade !== null;
+  // One line on what the next plan adds
+  const upgradeHint = upgrade === "plus"
+    ? "Kanban, calendar, GitHub, MCP and included AI models."
+    : upgrade === "pro"
+      ? "Unlimited projects and members, Slack and higher AI limits."
+      : "Frontier AI models, the highest limits and early access.";
 
   return (
     <aside
@@ -129,10 +137,10 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               className={"group mb-2 flex flex-col gap-1 rounded-lg border border-border bg-surface p-3 shadow-card transition-colors duration-150 hover:border-border-hover " + focusRing}>
               <span className="flex items-center gap-1.5 text-sm font-medium text-text">
                 <ZapIcon size={16} strokeWidth={2} className="text-main" aria-hidden />
-                Upgrade to {user.plan === "Free" ? "Pro" : user.plan === "Pro" ? "Max" : "Ultra"}
+                Upgrade to {upgrade ? PLANS[upgrade].name : ""}
               </span>
               <span className="text-xs leading-relaxed text-text-tertiary">
-                More projects, GitHub and Slack integrations.
+                {upgradeHint}
               </span>
             </Link>
           ) : (
