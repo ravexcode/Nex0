@@ -67,6 +67,10 @@ export const providers = {
     name: "Hugging Face",
     url: "https://router.huggingface.co/v1/models",
   },
+  subq: {
+    name: "SubQ",
+    url: "https://api.subq.ai/v1/models",
+  },
   other: {
     name: "Other (OpenAI-compatible)",
     url: "",
@@ -90,6 +94,7 @@ export const providersArray = [
   "perplexity",
   "cohere",
   "huggingface",
+  "subq",
   "other"
 ];
 

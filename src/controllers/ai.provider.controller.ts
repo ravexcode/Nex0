@@ -128,6 +128,20 @@ const PROVIDERS: Record<string, ProviderConfig> = {
     modelsUrl: "https://router.huggingface.co/v1/models",
     method: "GET",
   },
+  // SubQ lists models without a key, so the key is checked with a 1-token
+  // chat request instead (an invalid key returns 401).
+  subq: {
+    name: "SubQ",
+    validateUrl: "https://api.subq.ai/v1/chat/completions",
+    modelsUrl: "https://api.subq.ai/v1/models",
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: {
+      model: "subq-savant-latest",
+      messages: [{ role: "user", content: "ping" }],
+      max_tokens: 1,
+    },
+  },
   other: {
     name: "Other (OpenAI-compatible)",
     validateUrl: "",
@@ -230,6 +244,11 @@ export async function validateProviderController(
           models = data.data
             .map((m: { id?: string }) => m.id)
             .filter((id: string | undefined): id is string => Boolean(id));
+
+          // SubQ Snap models are decision models and reject chat requests
+          if (provider.name === "SubQ") {
+            models = models.filter((id) => !id.startsWith("subq-snap"));
+          }
         } else if (Array.isArray(data.models)) {
           models = data.models
             .map((m: string | { name?: string; id?: string }) =>

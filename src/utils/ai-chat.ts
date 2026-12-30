@@ -68,6 +68,9 @@ export function buildChatRequest(input: ChatRequestInput): ChatRequest | null {
     case "huggingface":
       return buildOpenAIRequest(model, messages, apiKey, "https://router.huggingface.co/v1");
 
+    case "subq":
+      return buildOpenAIRequest(model, messages, apiKey, "https://api.subq.ai/v1");
+
     case "cohere":
       return buildCohereRequest(model, messages, apiKey);
 
@@ -221,6 +224,7 @@ export function parseChatResponse(
     case "fireworks":
     case "perplexity":
     case "huggingface":
+    case "subq":
     case "other": {
       const res = data as {
         choices?: Array<{ message?: { content?: string } }>;
