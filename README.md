@@ -44,9 +44,9 @@ The seeded local account is on the Enterprise plan, so project tools that the Fr
 | `SUPABASE_URL`, `SUPABASE_KEY` | Server database and auth. Placeholder `dburl` turns on the local store. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public Supabase pair listed for client config. |
 | `NEXZERO_LOCAL_STORE` | Set to `1` to force the local JSON store. |
-| `API_KEY`, `NEXT_PUBLIC_API_KEY` | Shared key checked on `/api/*`. |
-| `CRYPTO_SK` | Encrypts ticket messages and stored AI keys. |
-| `NEXT_PUBLIC_CRYPTO_PASS` | Listed for the client crypto helper. |
+| `CRYPTO_SK` | At least 32 characters. Encrypts ticket messages and stored AI keys with AES-256-GCM. |
+| `MCP_OAUTH_SECRET` | Optional. Signs MCP OAuth tokens; falls back to `CRYPTO_SK`. Production refuses to start MCP auth without one. |
+| `ALLOW_PRIVATE_AI_URLS` | Optional. Set to `true` to let custom AI provider URLs reach private networks in production (local Ollama). |
 | `IS_PRODUCTION` | Leave empty locally. |
 | `API_URL` | Optional. OAuth, signup, checkout, and invite links default to `http://localhost:7000`. |
 | `NEXT_PUBLIC_SITE_URL` | Optional public site URL for metadata, sitemap, and MCP docs. |

@@ -5,12 +5,6 @@ type ApiCallOptions = {
   headers?: Record<string, string>;
 };
 
-function apiKey() {
-  const key = process.env.API_KEY;
-  if (!key) throw new Error("API_KEY is not configured");
-  return key;
-}
-
 function internalBaseUrl() {
   const port = process.env.PORT || "7000";
   return process.env.MCP_INTERNAL_URL || `http://127.0.0.1:${port}`;
@@ -23,7 +17,6 @@ export async function callAppApi(
 ) {
   const headers: Record<string, string> = {
     Authorization: sessionToken,
-    "nexzero-api-key": apiKey(),
     ...(options.headers ?? {}),
   };
 

@@ -124,7 +124,7 @@ export default function DevsPage(){
             <ArticleComponent  title="Lenis"   content="A better scroll experience" />
             <ArticleComponent  title="Resend"   content="Emails gestor" />
             <ArticleComponent  title="Stripe"   content="Payments gestor" />
-            <ArticleComponent  title="CryptoJS"   content="Encrypt text" />
+            <ArticleComponent  title="Node crypto"   content="AES-256-GCM encryption for stored data" />
             <ArticleComponent  title="Tailwind Animations"   content="Animations that makes better your experience" />
           </article>
         </section>

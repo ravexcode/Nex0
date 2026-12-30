@@ -1,12 +1,9 @@
-const API_KEY = process.env.NEXT_PUBLIC_API_KEY!;
-
 export function buildHeaders(
   token?: string,
   extra?: Record<string, string>
 ) {
   return {
     "Content-Type": "application/json",
-    "nexzero-api-key": API_KEY,
     ...(token ? { Authorization: token } : {}),
     ...extra,
   };

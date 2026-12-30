@@ -21,7 +21,6 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "@xyflow/react": "12.10.2",
-    "crypto-js": "4.2.0",
     "geist": "^1.10.0",
     "gsap": "^3.15.1",
     "ioredis": "5.10.1",
@@ -40,7 +39,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.0",
-    "@types/crypto-js": "4.2.2",
     "@types/node": "20.19.41",
     "@types/react": "19.2.15",
     "@types/react-dom": "19.2.3",

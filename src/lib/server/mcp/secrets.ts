@@ -1,12 +1,15 @@
 import { createHmac, createCipheriv, createDecipheriv, randomBytes, timingSafeEqual } from "node:crypto";
 
 function secretMaterial() {
-  return (
-    process.env.MCP_OAUTH_SECRET ||
-    process.env.CRYPTO_SK ||
-    process.env.API_KEY ||
-    "nexzero-local-mcp-secret"
-  );
+  const secret = process.env.MCP_OAUTH_SECRET || process.env.CRYPTO_SK;
+  if (secret) return secret;
+
+  // A fixed fallback would let anyone forge OAuth tokens, so production
+  // refuses to run without a configured secret.
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("MCP_OAUTH_SECRET or CRYPTO_SK must be set");
+  }
+  return "nexzero-local-mcp-secret";
 }
 
 function keyBytes() {
