@@ -56,7 +56,7 @@ export default function CalendarSidebar({
         onClick={() => router.back()}
         className="w-max mb-3 mr-auto py-1.5 px-3 rounded-sm hover:bg-sidebar-hover flex gap-2 items-center text-sm cursor-pointer duration-300"
       >
-        <IconArrowLeft size={14} />
+        <IconArrowLeft size={14} aria-hidden />
         Back
       </button>
 
@@ -91,16 +91,18 @@ export default function CalendarSidebar({
             type="button"
             className="p-2 rounded-full duration-300 hover:bg-sidebar-hover cursor-pointer"
             onClick={goBack}
+            aria-label="Previous month"
           >
-            <IconArrowLeft size={14} />
+            <IconArrowLeft size={14} aria-hidden />
           </button>
 
           <button
             type="button"
             className="p-2 rounded-full duration-300 hover:bg-sidebar-hover cursor-pointer"
             onClick={goForward}
+            aria-label="Next month"
           >
-            <IconArrowRight size={14} />
+            <IconArrowRight size={14} aria-hidden />
           </button>
         </div>
       </div>

@@ -54,19 +54,19 @@ export default function ProjectBuildCard({
 
       <div className="grid grid-cols-3 gap-3 mt-4 text-sm">
         <div className="rounded-md bg-surface p-3">
-          <div className="text-neutral-500 text-xs uppercase tracking-wide">
+          <div className="text-text-secondary text-xs uppercase tracking-wide">
             Kanban
           </div>
           <div className="text-white font-medium mt-1">{kanbanTotal} cards</div>
         </div>
         <div className="rounded-md bg-surface p-3">
-          <div className="text-neutral-500 text-xs uppercase tracking-wide">
+          <div className="text-text-secondary text-xs uppercase tracking-wide">
             Tickets
           </div>
           <div className="text-white font-medium mt-1">{tickets.length}</div>
         </div>
         <div className="rounded-md bg-surface p-3">
-          <div className="text-neutral-500 text-xs uppercase tracking-wide">
+          <div className="text-text-secondary text-xs uppercase tracking-wide">
             Calendar
           </div>
           <div className="text-white font-medium mt-1">
@@ -79,12 +79,12 @@ export default function ProjectBuildCard({
         <ul className="mt-3 space-y-1">
           {tickets.slice(0, 3).map((ticket) => (
             <li key={ticket.title} className="text-sm text-neutral-400 truncate">
-              <span className="text-neutral-600">- </span>
+              <span className="text-text-secondary">- </span>
               {ticket.title}
             </li>
           ))}
           {tickets.length > 3 && (
-            <li className="text-xs text-neutral-600">
+            <li className="text-xs text-text-secondary">
               +{tickets.length - 3} more
             </li>
           )}

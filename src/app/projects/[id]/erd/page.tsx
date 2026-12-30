@@ -121,10 +121,11 @@ function SortableColumnRow({ column, table_id, updateColumn, removeColumn }: Sor
       className="flex gap-2 items-end justify-center">
       <button
         type="button"
-        className="cursor-grab active:cursor-grabbing p-1 text-neutral-500 hover:text-neutral-300"
+        className="cursor-grab active:cursor-grabbing p-1 text-text-secondary hover:text-text"
+        aria-label="Reorder"
         {...attributes}
         {...listeners}>
-        <IconGripVertical size={16} />
+        <IconGripVertical size={16} aria-hidden />
       </button>
 
       <div className="flex flex-col items-center justify-center gap-1">

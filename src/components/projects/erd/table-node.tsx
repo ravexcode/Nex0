@@ -31,7 +31,7 @@ export function TableContainerNode({ data }: TableContainerNodeProps) {
                 {col.name || "Unnamed"}
               </td>
               <td
-              className="text-right text-xs text-neutral-500 font-mono uppercase pr-4">
+              className="text-right text-xs text-text-secondary font-mono uppercase pr-4">
                 {col.type || "Undefined"}
               </td>
             </tr>

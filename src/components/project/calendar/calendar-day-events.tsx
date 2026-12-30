@@ -61,7 +61,7 @@ export default function CalendarDayEvents({
           </div>
           <div className="text-center">
             <p className="text-lg text-neutral-400">No events for this day</p>
-            <p className="text-sm text-neutral-600 mt-1">
+            <p className="text-sm text-text-secondary mt-1">
               Click &quot;Add event&quot; to create one
             </p>
           </div>

@@ -78,10 +78,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
   }, [filtered]);
 
   useLayoutEffect(() => {
-    if (!open) {
-      setPlacement(null);
-      return;
-    }
+    if (!open) return;
 
     const place = () => {
       const button = buttonRef.current;
@@ -144,10 +141,6 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
   }, [open]);
 
   useEffect(() => {
-    if (!open) setQuery("");
-  }, [open]);
-
-  useEffect(() => {
     if (!open || !placement) return;
     const list = listRef.current;
     const row = selectedRef.current;
@@ -178,7 +171,10 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (!open) setQuery("");
+          setOpen((value) => !value);
+        }}
         className="inline-flex max-w-72 items-center gap-1.5 rounded-full border border-border bg-surface-hover px-3 py-1 text-sm text-text cursor-pointer hover:border-border-hover">
         <span className="truncate">
           {selected ? selected.displayName : "Select model"}

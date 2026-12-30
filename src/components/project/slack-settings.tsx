@@ -29,7 +29,9 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
   }
 
   useEffect(() => {
-    refresh();
+    // Async load: state updates run after the request resolves, not synchronously in the effect.
+    const timer = setTimeout(() => void refresh(), 0);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teamId]);
 

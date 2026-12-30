@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 
 //React imports
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 //Prebuilt UI imports
 import PageLayout from "@/components/layouts/page";
@@ -52,18 +52,10 @@ export default function PricingPage() {
     ]
   };
 
-  const [ canPay, setCanPay ] = useState(false);
   const [ loading, setLoading ] = useState(false);
 
   const snackbar = useRef(null)
 
-  useEffect(() => {
-    const token = getSessionStr();
-
-    if(token) setCanPay(true);
-
-    return;
-  }, [])
 
   return (
     <PageLayout>
@@ -103,7 +95,7 @@ export default function PricingPage() {
             type="free"
             benefits={benefits.free}
             action={() => {
-              if(!canPay) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/login");
 
               router.push("/dashboard");
             }} />
@@ -116,7 +108,7 @@ export default function PricingPage() {
             benefits={benefits.pro}
             loading={loading}
             action={async () => {
-              if(!canPay) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/login");
 
               setLoading(true);
               const link = await capture(
@@ -139,7 +131,7 @@ export default function PricingPage() {
             benefits={benefits.enterprise}
             loading={loading} 
             action={async () => {
-              if(!canPay) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/login");
 
               setLoading(true);
               const link = await capture(

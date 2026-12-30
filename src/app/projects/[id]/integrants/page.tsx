@@ -461,7 +461,7 @@ export default function Page(){
                 </ul>
               ) : (
                 <div
-                className="flex flex-col text-neutral-500 justify-center items-center py-16">
+                className="flex flex-col text-text-secondary justify-center items-center py-16">
                   <IconUsers
                   size={48}
                   stroke={1}

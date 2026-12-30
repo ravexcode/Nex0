@@ -80,7 +80,7 @@ export default function ConfirmationCard({
             className="flex justify-between items-center">
 
               <span
-              className="text-xs text-neutral-500 uppercase">
+              className="text-xs text-text-secondary uppercase">
                 Member
               </span>
 
@@ -96,7 +96,7 @@ export default function ConfirmationCard({
               className="flex justify-between items-center">
 
                 <span
-                className="text-xs text-neutral-500 uppercase">
+                className="text-xs text-text-secondary uppercase">
                   New Role
                 </span>
 

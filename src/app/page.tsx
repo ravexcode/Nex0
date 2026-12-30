@@ -318,7 +318,7 @@ export default function HomePage(){
           title="We are OpenSource"
           subtitle="Explore about us and our projects" />
 
-          <a href="https://github.com/ravexcode/programmate"
+          <a href="https://github.com/ravexcode/nexzero"
           className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-surface p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
             <IconBrandGithub
               size={20} />
