@@ -83,20 +83,26 @@ export default function LandingStage() {
     window.addEventListener("touchmove", block, { capture: true, passive: false });
     window.addEventListener("keydown", blockKeys, { capture: true });
 
-    const q = gsap.utils.selector(scope);
-    const intro = gsap.timeline({
-      onComplete: () => {
-        unlock();
-        setLoading(false);
-        ScrollTrigger.refresh();
-      },
-    })
-      .fromTo(q("[data-loader-bar]"), { scaleX: 0 }, { scaleX: 1, duration: LOADER_SECONDS, ease: "power1.inOut" })
-      .to(q("[data-loader]"), { autoAlpha: 0, duration: 0.4, ease: "power2.out" })
-      .from(q("[data-hero-in]"), { y: 24, autoAlpha: 0, stagger: 0.1, duration: 0.7, ease: "power3.out" }, "-=0.3");
+    //A context so cleanup reverts the inline styles: when the effect runs twice (client navigation,
+    //Strict Mode), a killed .from() left the hero hidden and the next run animated from 0 to 0
+    const ctx = gsap.context((self) => {
+      const q = self.selector!;
+      gsap.timeline({
+        onComplete: () => {
+          unlock();
+          setLoading(false);
+          ScrollTrigger.refresh();
+        },
+      })
+        .fromTo(q("[data-loader-bar]"), { scaleX: 0 }, { scaleX: 1, duration: LOADER_SECONDS, ease: "power1.inOut" })
+        .to(q("[data-loader]"), { autoAlpha: 0, duration: 0.4, ease: "power2.out" })
+        .fromTo(q("[data-hero-in]"),
+          { y: 24, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, stagger: 0.1, duration: 0.7, ease: "power3.out" }, "-=0.3");
+    }, scope);
 
     return () => {
-      intro.kill();
+      ctx.revert();
       unlock();
     };
   }, []);
