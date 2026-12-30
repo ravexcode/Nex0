@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 
 //Actions imports
 import { fetchPublicProfileRequest } from "@/client/user";
+import { statusDot } from "@/utils/project-status";
 import { showSnackbar } from "@/components/ui/snackbar";
 
 //Types imports
@@ -152,13 +153,7 @@ export default function ProfilePage() {
                         <p
                         className="flex gap-2 items-center text-sm">
                           <span
-                          className={"aspect-square w-1.5 rounded-full block " + (
-                            team.status === "Backlog" ? "bg-text-tertiary" :
-                            team.status === "Planning" ? "bg-blue-400" :
-                            team.status === "In progress" ? "bg-orange-400" :
-                            team.status === "On Hold" ? "bg-red-400" :
-                            "bg-purple-500"
-                          )}
+                          className={"aspect-square w-1.5 rounded-full block " + statusDot(team.status)}
                           aria-hidden>
 
                           </span>

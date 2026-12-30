@@ -1,6 +1,6 @@
 "use client";
 
-import { IconPlus } from "@tabler/icons-react";
+import { IconChecklist, IconCircleDot, IconFolder, IconMessageChatbot, IconPlus } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -61,6 +61,20 @@ export default function Dashboard() {
       .slice(0, 4);
   }, [user]);
 
+  const firstName = (user?.name ?? "").split(" ")[0];
+  const greeting = (() => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 19) return "Good afternoon";
+    return "Good evening";
+  })();
+
+  const stats = [
+    { label: "Projects", value: teams.length, href: "#projects", icon: IconFolder },
+    { label: "Open tasks", value: openTasks.length, href: "/todo", icon: IconChecklist },
+    { label: "Open issues", value: openIssues.length, href: "#issues", icon: IconCircleDot },
+  ];
+
   return (
     !user ? <LoadingDashboard />
       :
@@ -71,161 +85,172 @@ export default function Dashboard() {
         user && user.email ? (
           <>
             <Sidebar user={user} />
-            <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto px-4 md:h-dvh md:px-8">
-              {
-                user.plan && (
-                  <div className="mt-4 mb-2 flex w-full items-center justify-end">
-                    <span className="cursor-default rounded-md border border-border bg-surface-hover px-3 py-1 text-sm text-text">
-                      {user.plan}
-                    </span>
-                  </div>
-                )
-              }
-
-              <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-                <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-main/10 blur-3xl" />
-              </div>
-
-              <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-8 pt-2 pb-10">
-                <header className="flex flex-col gap-3">
-                  <h1 className="text-2xl font-semibold tracking-tight text-text">Dashboard</h1>
-                  <p className="text-sm text-text-secondary">
-                    {teams.length} {teams.length === 1 ? "project" : "projects"}
-                    {" · "}
-                    {openTasks.length} open {openTasks.length === 1 ? "task" : "tasks"}
-                    {" · "}
-                    {openIssues.length} open {openIssues.length === 1 ? "issue" : "issues"}
-                  </p>
-                </header>
-
-                <section className="flex flex-col gap-6">
-                  <div className="flex w-full items-center justify-between">
-                    <h2 className="text-xl font-semibold tracking-tight text-text">
-                      Projects
-                    </h2>
-
+            <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto md:h-dvh">
+              <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-background-secondary/80 px-4 backdrop-blur md:px-6">
+                <h1 className="text-sm font-medium text-text">Dashboard</h1>
+                <div className="flex items-center gap-2">
+                  {user.plan && (
                     <Link
-                      className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-text px-4 py-1.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                      href="/projects/build">
-                      <IconPlus size={16} stroke={2.5} aria-hidden />
-                      Create new
+                      href="/settings?section=billing"
+                      className="hidden h-7 items-center rounded-md border border-border px-2 text-xs text-text-secondary transition-colors duration-150 hover:border-border-hover hover:text-text sm:inline-flex">
+                      {user.plan} plan
                     </Link>
-                  </div>
+                  )}
+                  <Link
+                    className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-white shadow-card transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    href="/projects/build">
+                    <IconPlus size={16} stroke={2.25} aria-hidden />
+                    New project
+                  </Link>
+                </div>
+              </header>
 
-                  <div className={teams.length > 0 ? "grid grid-cols-1 gap-6 lg:grid-cols-2" : "flex flex-col items-center justify-center"}>
-                    {
-                      teams.length >= 1 ? teams.map((team: Team, index: number) => (
-                        <ProjectCard
-                          key={team.team_id}
-                          id={team.team_id}
-                          title={team.name}
-                          description={team.description}
-                          index={index}
-                          status={team.status}
-                          tags={team.tags!}
-                          goToTeam={() => { return router.push(`/projects/${team.team_id}`) }}
-                        />
-                      )) : (
-                        <span className="w-full py-10 text-center text-base text-text-secondary">
-                          No projects yet. Create a project to get started.
-                        </span>
-                      )
-                    }
-                  </div>
+              <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-8 md:px-6">
+                <section className="flex flex-col gap-1">
+                  <p className="text-2xl font-semibold tracking-tight text-text">
+                    {greeting}{firstName ? `, ${firstName}` : ""}
+                  </p>
+                  <p className="text-sm text-text-tertiary">
+                    Here&apos;s what&apos;s happening across your workspace.
+                  </p>
                 </section>
 
-                <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <article className="flex flex-col rounded-lg border border-border bg-surface p-5">
-                    <div className="mb-4 flex items-center justify-between gap-3">
-                      <h2 className="text-lg font-semibold tracking-tight text-text">To do</h2>
-                      <Link
-                        href="/todo"
-                        className="text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-                        View all
-                      </Link>
-                    </div>
+                <section aria-label="Overview" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {stats.map((stat) => (
+                    <Link
+                      key={stat.label}
+                      href={stat.href}
+                      className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                      <span className="flex flex-col gap-1">
+                        <span className="text-xs font-medium text-text-tertiary">{stat.label}</span>
+                        <span className="text-2xl font-semibold tabular-nums tracking-tight text-text">{stat.value}</span>
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background-secondary text-text-tertiary transition-colors duration-150 group-hover:text-main">
+                        <stat.icon size={18} stroke={1.75} aria-hidden />
+                      </span>
+                    </Link>
+                  ))}
+                </section>
+
+                <section id="projects" className="flex scroll-mt-16 flex-col gap-4">
+                  <div className="flex items-baseline justify-between">
+                    <h2 className="text-sm font-medium text-text">
+                      Projects <span className="ml-1 text-text-tertiary tabular-nums">{teams.length}</span>
+                    </h2>
+                  </div>
+
+                  {
+                    teams.length >= 1 ? (
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                        {teams.map((team: Team, index: number) => (
+                          <ProjectCard
+                            key={team.team_id}
+                            id={team.team_id}
+                            title={team.name}
+                            description={team.description}
+                            index={index}
+                            status={team.status}
+                            tags={team.tags!}
+                            members={team.integrants?.length ?? 0}
+                            openIssues={(team.tickets ?? []).filter((ticket) => !ticket.is_completed).length}
+                            goToTeam={() => { return router.push(`/projects/${team.team_id}`) }}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-12 text-center">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-text-tertiary">
+                          <IconFolder size={20} stroke={1.75} aria-hidden />
+                        </span>
+                        <div className="flex flex-col gap-1">
+                          <p className="text-sm font-medium text-text">No projects yet</p>
+                          <p className="text-sm text-text-tertiary">Create a project to track issues, boards and schedules.</p>
+                        </div>
+                        <Link
+                          href="/projects/build"
+                          className="mt-1 inline-flex h-8 items-center gap-1.5 rounded-md bg-main px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
+                          <IconPlus size={16} stroke={2.25} aria-hidden />
+                          New project
+                        </Link>
+                      </div>
+                    )
+                  }
+                </section>
+
+                <section className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  <Panel title="To do" action={{ href: "/todo", label: "View all" }}>
                     {
                       openTasks.length > 0 ? (
-                        <ul className="flex flex-col gap-1">
+                        <ul className="flex flex-col">
                           {openTasks.slice(0, 6).map((task, index) => (
                             <li key={`${task.listIndex}-${task.title}-${index}`}>
                               <Link
                                 href={`/todo/${task.listIndex}`}
-                                className="flex min-h-10 flex-col justify-center rounded-md px-2 py-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-                                <span className="text-sm text-text">{task.title}</span>
-                                <span className="text-xs text-text-secondary">{task.listTitle}</span>
+                                className={rowClass}>
+                                <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-text-tertiary" aria-hidden />
+                                <span className="min-w-0 flex-1 truncate text-sm text-text">{task.title}</span>
+                                <span className="shrink-0 truncate text-xs text-text-tertiary">{task.listTitle}</span>
                               </Link>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="py-6 text-sm text-text-secondary">
-                          No open tasks. <Link href="/todo" className="text-text underline-offset-2 hover:underline">Create a list</Link>.
-                        </p>
+                        <EmptyRow>
+                          No open tasks. <Link href="/todo" className="text-link hover:underline">Create a list</Link>
+                        </EmptyRow>
                       )
                     }
-                  </article>
+                  </Panel>
 
-                  <article className="flex flex-col rounded-lg border border-border bg-surface p-5">
-                    <div className="mb-4 flex items-center justify-between gap-3">
-                      <h2 className="text-lg font-semibold tracking-tight text-text">Open issues</h2>
-                    </div>
+                  <Panel id="issues" title="Open issues">
                     {
                       openIssues.length > 0 ? (
-                        <ul className="flex flex-col gap-1">
+                        <ul className="flex flex-col">
                           {openIssues.slice(0, 6).map((issue, index) => (
                             <li key={`${issue.teamId}-${issue.title}-${index}`}>
                               <Link
                                 href={`/projects/${issue.teamId}/tickets`}
-                                className="flex min-h-10 flex-col justify-center rounded-md px-2 py-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-                                <span className="text-sm text-text">{issue.title}</span>
-                                <span className="text-xs text-text-secondary">
-                                  {issue.teamName}
-                                  {issue.importance ? ` · ${issue.importance}` : ""}
-                                </span>
+                                className={rowClass}>
+                                <IconCircleDot size={15} stroke={2} className="shrink-0 text-amber-400" aria-hidden />
+                                <span className="min-w-0 flex-1 truncate text-sm text-text">{issue.title}</span>
+                                {issue.importance && (
+                                  <span className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[12px] leading-none text-text-tertiary">{issue.importance}</span>
+                                )}
+                                <span className="hidden shrink-0 truncate text-xs text-text-tertiary sm:inline">{issue.teamName}</span>
                               </Link>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="py-6 text-sm text-text-secondary">
-                          No open issues across your projects.
-                        </p>
+                        <EmptyRow>No open issues across your projects.</EmptyRow>
                       )
                     }
-                  </article>
+                  </Panel>
                 </section>
 
-                <section className="flex flex-col rounded-lg border border-border bg-surface p-5">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-semibold tracking-tight text-text">Recent chats</h2>
-                    <Link
-                      href="/ai"
-                      className="text-sm text-text-secondary transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-                      Open AI
-                    </Link>
-                  </div>
+                <Panel title="Recent chats" action={{ href: "/ai", label: "Open AI" }}>
                   {
                     recentSessions.length > 0 ? (
-                      <ul className="grid grid-cols-1 gap-1 md:grid-cols-2">
+                      <ul className="grid grid-cols-1 md:grid-cols-2">
                         {recentSessions.map((session) => (
                           <li key={session.id}>
                             <Link
                               href={`/ai/${session.id}`}
-                              className="flex min-h-10 flex-col justify-center rounded-md px-2 py-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-                              <span className="truncate text-sm text-text">{session.title}</span>
-                              <span className="text-xs text-text-secondary">{session.model}</span>
+                              className={rowClass}>
+                              <IconMessageChatbot size={15} stroke={1.75} className="shrink-0 text-text-tertiary" aria-hidden />
+                              <span className="min-w-0 flex-1 truncate text-sm text-text">{session.title}</span>
+                              <span className="shrink-0 truncate font-mono text-xs text-text-tertiary">{session.model}</span>
                             </Link>
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="py-6 text-sm text-text-secondary">
-                        No chats yet. <Link href="/ai" className="text-text underline-offset-2 hover:underline">Start a conversation</Link>.
-                      </p>
+                      <EmptyRow>
+                        No chats yet. <Link href="/ai" className="text-link hover:underline">Start a conversation</Link>
+                      </EmptyRow>
                     )
                   }
-                </section>
+                </Panel>
               </div>
             </main>
           </>
@@ -235,4 +260,29 @@ export default function Dashboard() {
       }
     </div>
   )
+}
+
+const rowClass =
+  "flex min-h-10 items-center gap-3 rounded-md px-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus";
+
+function Panel(props: { id?: string; title: string; action?: { href: string; label: string }; children: React.ReactNode }) {
+  return (
+    <article id={props.id} className="flex scroll-mt-16 flex-col rounded-xl border border-border bg-surface shadow-card">
+      <div className="flex h-11 items-center justify-between gap-3 border-b border-border px-4">
+        <h2 className="text-sm font-medium text-text">{props.title}</h2>
+        {props.action && (
+          <Link
+            href={props.action.href}
+            className="text-xs text-text-tertiary transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+            {props.action.label}
+          </Link>
+        )}
+      </div>
+      <div className="p-2">{props.children}</div>
+    </article>
+  );
+}
+
+function EmptyRow({ children }: { children: React.ReactNode }) {
+  return <p className="px-2 py-6 text-center text-sm text-text-tertiary">{children}</p>;
 }

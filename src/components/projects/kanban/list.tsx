@@ -19,10 +19,10 @@ export default function List(props: Props) {
         className="h-2 w-2 rounded-full"
         style={{
           backgroundColor: (
-            props.type === "todo" ? "#a1a1a1" :
-            props.type === "inprogress" ? "#f5a623" :
-            props.type === "done" ? "#46a758" :
-            "#0070f3"
+            props.type === "todo" ? "#8a8f98" :
+            props.type === "inprogress" ? "#f2c94c" :
+            props.type === "done" ? "#4cb782" :
+            "#5e6ad2"
           )
         }}
         aria-hidden />

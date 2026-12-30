@@ -3,7 +3,7 @@ import { memo } from "react";
 
 //Prebuilt UI imports
 import Icon from "./icon";
-import SidebarLayout from "@/components/layouts/sidebar";
+import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
@@ -34,7 +34,7 @@ function SideBar({ user }: Props) {
             aria-hidden />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 text-text-secondary animate-fade-in-right"> User </span> ) }
+          <SidebarSection label="Personal" expanded={expanded} />
 
           <Icon
           action="/todo"
@@ -43,7 +43,7 @@ function SideBar({ user }: Props) {
             <IconChecklist
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
 
           <Icon

@@ -2,27 +2,31 @@
 @import "tailwind-animations";
 
 @theme {
-  /* Geist dark palette (vercel.com/geist/colors) */
-  --color-background: #000000;
-  --color-background-secondary: #0a0a0a;
-  --color-sidebar: #000000;
-  --color-sidebar-hover: #1a1a1a;
-  --color-sidebar-active: #1f1f1f;
-  --color-surface: #0a0a0a;
-  --color-surface-hover: #1a1a1a;
-  --color-surface-active: #1f1f1f;
-  --color-text: #ededed;
-  --color-text-secondary: #a1a1a1;
-  --color-text-tertiary: #8f8f8f;
-  --color-border: #2e2e2e;
-  --color-border-hover: #454545;
-  --color-main: #0070f3;
-  --color-main-hover: #0060df;
-  --color-link: #52a8ff;
-  --color-focus: #52a8ff;
-  --color-danger: #e5484d;
-  --color-success: #46a758;
-  --color-warning: #f5a623;
+  /* Layered dark palette: canvas < panel < card < raised. Indigo accent. */
+  --color-background: #08090a;
+  --color-background-secondary: #0f1011;
+  --color-sidebar: #08090a;
+  --color-sidebar-hover: #15161a;
+  --color-sidebar-active: #1c1d22;
+  --color-surface: #141518;
+  --color-surface-hover: #1a1b1f;
+  --color-surface-active: #212227;
+  --color-text: #f7f8f8;
+  --color-text-secondary: #b4b8bf;
+  --color-text-tertiary: #8a8f98;
+  --color-border: #23252a;
+  --color-border-hover: #34363d;
+  --color-main: #5e6ad2;
+  --color-main-hover: #6f7ae0;
+  --color-link: #9ba3ff;
+  --color-focus: #7c85f0;
+  --color-danger: #eb5757;
+  --color-success: #4cb782;
+  --color-warning: #f2c94c;
+
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.03), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 48px -12px rgb(0 0 0 / 0.75);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -52,11 +56,11 @@ body {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgb(0 112 243 / 0.24);
+  -webkit-tap-highlight-color: rgb(94 106 210 / 0.24);
 }
 
 ::selection {
-  background: rgb(0 112 243 / 0.35);
+  background: rgb(94 106 210 / 0.4);
   color: #fff;
 }
 
@@ -79,8 +83,8 @@ body {
   top: -48px;
   z-index: 1000;
   border-radius: 6px;
-  background: #ededed;
-  color: #000000;
+  background: #f7f8f8;
+  color: #08090a;
   padding: 8px 12px;
   font-size: 14px;
   font-weight: 500;
@@ -96,6 +100,18 @@ body {
   grid-template-columns: auto 1fr;
   background: var(--color-background);
   color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .app-shell > main {
+    margin: 8px 8px 8px 0;
+    max-width: none;
+    height: calc(100dvh - 16px) !important;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background-secondary);
+    box-shadow: var(--shadow-card);
+  }
 }
 
 @media (max-width: 767px) {
@@ -144,8 +160,8 @@ textarea {
 }
 
 select {
-  background-color: #0a0a0a;
-  color: #ededed;
+  background-color: #141518;
+  color: #f7f8f8;
 }
 
 .tabular-nums,

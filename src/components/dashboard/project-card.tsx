@@ -1,3 +1,6 @@
+import { IconCircleDot, IconUsers } from "@tabler/icons-react";
+import { statusDot } from "@/utils/project-status";
+
 interface Props {
   title: string;
   description: string;
@@ -5,67 +8,78 @@ interface Props {
   index: number;
   status: string;
   tags: Array<string>;
+  members?: number;
+  openIssues?: number;
   goToTeam: () => void
 }
 
 export default function ProjectCard(props : Props) {
+  const tags = props.tags ?? [];
+
   return (
     <article
-    className="group relative flex h-full w-full flex-col rounded-lg border border-border bg-surface p-5 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-surface-hover">
+    className="group relative flex h-full w-full flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-card transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-surface-hover">
       <button
       type="button"
       onClick={() => {
         props.goToTeam()
       }}
-      className="absolute inset-0 rounded-lg"
+      className="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       aria-label={`Open project ${props.title}`} />
 
-      <header
-      className="pointer-events-none relative mb-3 flex items-start justify-between">
+      <header className="pointer-events-none relative flex items-start gap-3">
+        <span
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background-secondary text-sm font-semibold text-text-secondary"
+        aria-hidden>
+          {props.title.trim().charAt(0).toUpperCase() || "P"}
+        </span>
 
-        <div
-        className="flex w-full flex-col gap-1">
-          <h3
-          className="text-lg font-semibold tracking-tight text-text">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h3 className="truncate text-sm font-medium text-text">
             {props.title}
           </h3>
-
-          <p
-          className="flex items-center gap-2 text-sm font-medium text-text-secondary">
-            <span
-            className={"block h-2 w-2 rounded-full " + ( props.status === "Backlog" ? "bg-text-tertiary" : props.status === "Planning" ? "bg-blue-400" : props.status === "In progress" ? "bg-orange-400" : props.status === "On Hold" ? "bg-red-400" : "bg-purple-500" )}
-            aria-hidden></span>
+          <p className="flex items-center gap-1.5 text-xs text-text-tertiary">
+            <span className={"block h-1.5 w-1.5 rounded-full " + statusDot(props.status)} aria-hidden />
             {props.status}
           </p>
         </div>
-
       </header>
 
-      <p
-      className="pointer-events-none relative line-clamp-3 max-h-18 text-sm leading-relaxed text-text-secondary">
-        {
-          props.description.length > 200 ?
-            props.description.slice(0, 200) + "…" :
-            props.description
-        }
+      <p className="pointer-events-none relative line-clamp-2 text-sm leading-relaxed text-text-secondary">
+        {props.description}
       </p>
 
-      <div
-      className="pointer-events-none relative mt-auto flex flex-wrap gap-2 pt-3">
-        {
-          props.tags && props.tags.length > 0 ? props.tags.map((tag: string, index) => (
-            <div
-            className="w-max rounded-md border border-border bg-surface-hover px-2.5 py-1 text-xs text-text-secondary"
-            key={ index }>
+      <footer className="pointer-events-none relative mt-auto flex items-center justify-between gap-3 pt-1">
+        <div className="flex min-w-0 flex-wrap gap-1.5">
+          {tags.slice(0, 3).map((tag: string, index) => (
+            <span
+            className="max-w-28 truncate rounded-md border border-border px-1.5 py-0.5 text-xs text-text-tertiary"
+            key={index}>
               {tag}
-            </div>
-          )) :
-          <p
-          className="text-sm text-text-tertiary">
-            No project tags…
-          </p>
-        }
-      </div>
+            </span>
+          ))}
+          {tags.length > 3 && (
+            <span className="px-1 py-0.5 text-xs text-text-tertiary">+{tags.length - 3}</span>
+          )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-3 text-xs text-text-tertiary tabular-nums">
+          {typeof props.openIssues === "number" && (
+            <span className="flex items-center gap-1" title={`${props.openIssues} open issues`}>
+              <IconCircleDot size={14} stroke={1.75} aria-hidden />
+              {props.openIssues}
+              <span className="sr-only">open issues</span>
+            </span>
+          )}
+          {typeof props.members === "number" && (
+            <span className="flex items-center gap-1" title={`${props.members} members`}>
+              <IconUsers size={14} stroke={1.75} aria-hidden />
+              {props.members}
+              <span className="sr-only">members</span>
+            </span>
+          )}
+        </div>
+      </footer>
     </article>
   )
 }

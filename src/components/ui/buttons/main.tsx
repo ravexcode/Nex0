@@ -21,7 +21,7 @@ export default function MainButton(props: Props) {
 
       return ;
     }}
-    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md bg-text p-2 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 " + (props.className ?? "") + " " + (props.size ?? "") + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading ? "disabled:cursor-wait" : "") }>
+    className={"inline-flex min-h-10 cursor-pointer items-center justify-center rounded-md bg-main p-2 text-sm font-medium text-white transition-[background-color,opacity] duration-150 hover:bg-main-hover disabled:cursor-not-allowed disabled:opacity-50 " + (props.className ?? "") + " " + (props.size ?? "") + " " + (props.isDisabled ? "disabled:cursor-not-allowed" : props.isLoading ? "disabled:cursor-wait" : "") }>
       {props.isLoading && (
         <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-background/30 border-t-background" aria-hidden />
       )}

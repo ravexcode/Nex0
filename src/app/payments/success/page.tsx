@@ -12,7 +12,7 @@ export default function SuccessPayment() {
           <p className="text-sm leading-6 text-text-secondary">
             Your plan is saved on this account. Open the dashboard to keep working, or review the payment in Settings.
           </p>
-          <Link href="/dashboard" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-text px-4 text-sm font-medium text-background hover:bg-white">
+          <Link href="/dashboard" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-white hover:bg-main-hover">
             Go to dashboard
           </Link>
           <Link href="/settings" className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-4 text-sm text-text hover:bg-surface-hover">

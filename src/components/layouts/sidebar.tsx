@@ -9,12 +9,28 @@ import type { UserData } from "@/types/user.types";
 
 import {
   IconBolt,
-  IconLayoutSidebar,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
 } from "@tabler/icons-react";
 
 interface SidebarLayoutProps {
   user: UserData;
   children: (expanded: boolean) => React.ReactNode;
+}
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus";
+
+/** Section label in the expanded sidebar; a thin divider when collapsed. */
+export function SidebarSection({ label, expanded }: { label: string; expanded: boolean }) {
+  if (!expanded) {
+    return <span className="hidden h-px w-6 shrink-0 bg-border md:my-2 md:block" aria-hidden />;
+  }
+  return (
+    <span className="mt-4 mb-1 w-full px-2 text-xs font-medium text-text-tertiary">
+      {label}
+    </span>
+  );
 }
 
 function SidebarLayout({ user, children }: SidebarLayoutProps) {
@@ -45,109 +61,93 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     });
   };
 
+  const showUpgrade = user.plan === "Free" || user.plan === "Pro";
+
   return (
     <aside
-      className={`relative z-40 scrollbar-hide flex min-h-14 w-full flex-row flex-wrap items-start justify-start border-b border-border bg-sidebar text-xs text-text md:h-full md:flex-nowrap md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:text-sm
-        ${showExpanded ? "md:w-64" : "md:w-16"}
-      `}>
+      className={
+        "relative z-40 scrollbar-hide flex min-h-14 w-full flex-row items-center border-b border-border bg-sidebar text-sm text-text " +
+        "md:h-dvh md:flex-col md:items-stretch md:overflow-y-auto md:border-b-0 md:px-2 md:py-3 " +
+        "transition-[width] duration-200 ease-out " +
+        (showExpanded ? "md:w-60" : "md:w-14")
+      }>
 
+      {/* Workspace header */}
       <div
-      className="flex shrink-0 flex-row items-center justify-start md:mt-1 md:mb-3 md:w-full md:flex-col md:justify-center">
+        className={
+          "flex shrink-0 items-center gap-1 px-2 md:mb-2 md:px-0 " +
+          (showExpanded ? "md:justify-between" : "md:flex-col")
+        }>
         <Link
-        href="/"
-        aria-label="NexZero home"
-        className="rounded-md p-3 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-          {
-            showExpanded ?
-              <Image
-              src="/logos/large.svg"
-              alt="Logo made by RavexCode"
-              width={200}
-              height={200}
-              preload
-              loading="eager"
-              className="animate-fade-in h-5 min-w-max w-auto"/>
-            :
-              <Image
-              src="/logos/logo.svg"
-              alt="Logo made by RavexCode"
-              width={200}
-              height={200}
-              preload
-              loading="eager"
-              className="animate-fade-in h-5 min-w-max w-auto"/>
-          }
+          href="/dashboard"
+          aria-label="NexZero dashboard"
+          className={"flex min-h-9 items-center gap-2 rounded-md px-2 transition-colors duration-150 hover:bg-sidebar-hover " + focusRing}>
+          <Image
+            src="/logos/logo.svg"
+            alt=""
+            width={20}
+            height={20}
+            preload
+            loading="eager"
+            className="h-5 w-5 shrink-0"/>
+          {showExpanded && (
+            <span className="truncate text-sm font-semibold tracking-tight text-text">NexZero</span>
+          )}
         </Link>
-      </div>
 
-      <div className="hidden w-full px-3 md:flex">
         <button
-        type="button"
+          type="button"
           onClick={toggleExpanded}
           aria-expanded={showExpanded}
           aria-label={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
-          className={"flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-md border border-transparent p-2 text-text-secondary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " + (showExpanded ? "justify-start" : "justify-center")}>
-          <IconLayoutSidebar
-          size={18}
-          stroke={2}
-          aria-hidden />
-
-          {showExpanded && <span className="text-sm">Collapse</span>}
+          title={showExpanded ? "Collapse sidebar" : "Expand sidebar"}
+          className={"hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text md:flex " + focusRing}>
+          {showExpanded
+            ? <IconLayoutSidebarLeftCollapse size={18} stroke={1.75} aria-hidden />
+            : <IconLayoutSidebarLeftExpand size={18} stroke={1.75} aria-hidden />}
         </button>
       </div>
 
-      <nav className="flex min-w-0 flex-1 flex-row flex-wrap items-center justify-start gap-1 px-1 py-2 md:h-full md:w-full md:flex-col md:flex-nowrap md:justify-center md:overflow-x-visible md:px-3 md:py-0" aria-label="Workspace">
-        {
-          children(showExpanded)
-        }
-
-        <div
-        className="ml-auto flex flex-row items-center justify-center gap-1 md:ml-0 md:mt-auto md:flex-col md:justify-end md:pb-3">
-          {
-            (user.plan === "Free" || user.plan === "Pro") ?
-              showExpanded ? (
-                <Link
-                href="/pricing"
-                className="mt-4 w-full rounded-lg border border-border bg-surface p-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-                  <div className="flex w-full items-center gap-1">
-                    <IconBolt
-                    size={18}
-                    stroke={2}
-                    className="text-main"
-                    aria-hidden />
-                    <p className="text-sm font-medium text-text">Upgrade your plan</p>
-                  </div>
-                  <p className="px-1 pb-2 text-sm text-text-secondary">
-                    Upgrade your projects workflow with a monthly subscription
-                  </p>
-                  <span
-                  className="flex min-h-9 w-full items-center justify-center rounded-md bg-text px-2 py-1 text-center text-sm font-medium text-background">
-                    Look pricing
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                href="/pricing"
-                aria-label="Upgrade your plan"
-                className="flex items-center justify-center gap-2 rounded-md p-2 text-text-secondary transition-colors duration-150 hover:bg-sidebar-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
-                  <IconBolt
-                  size={18}
-                  stroke={2}
-                  aria-hidden />
-                </Link>
-              )
-            : null
-          }
-
-          <SidebarProfile
-            key={showExpanded ? "expanded" : "collapsed"}
-            user={user}
-            showExpanded={showExpanded}
-            isDesktop={isDesktop}
-            onExpandSidebar={toggleExpanded}
-          />
-        </div>
+      <nav
+        className="flex min-w-0 flex-1 flex-row items-center gap-0.5 overflow-x-auto px-1 scrollbar-hide md:flex-col md:items-stretch md:overflow-x-visible md:px-0"
+        aria-label="Workspace">
+        {children(showExpanded)}
       </nav>
+
+      {/* Footer: upgrade + account */}
+      <div className="flex shrink-0 flex-row items-center gap-1 px-2 md:mt-3 md:flex-col md:items-stretch md:px-0">
+        {showUpgrade && (
+          showExpanded ? (
+            <Link
+              href="/pricing"
+              className={"group mb-2 flex flex-col gap-1 rounded-lg border border-border bg-surface p-3 shadow-card transition-colors duration-150 hover:border-border-hover " + focusRing}>
+              <span className="flex items-center gap-1.5 text-sm font-medium text-text">
+                <IconBolt size={16} stroke={2} className="text-main" aria-hidden />
+                Upgrade to {user.plan === "Free" ? "Pro" : "Enterprise"}
+              </span>
+              <span className="text-xs leading-relaxed text-text-tertiary">
+                More projects, GitHub and Slack integrations.
+              </span>
+            </Link>
+          ) : (
+            <Link
+              href="/pricing"
+              aria-label="Upgrade your plan"
+              title="Upgrade your plan"
+              className={"hidden h-9 w-full items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-sidebar-hover hover:text-main md:flex " + focusRing}>
+              <IconBolt size={18} stroke={1.75} aria-hidden />
+            </Link>
+          )
+        )}
+
+        <SidebarProfile
+          key={showExpanded ? "expanded" : "collapsed"}
+          user={user}
+          showExpanded={showExpanded}
+          isDesktop={isDesktop}
+          onExpandSidebar={toggleExpanded}
+        />
+      </div>
     </aside>
   )
 }

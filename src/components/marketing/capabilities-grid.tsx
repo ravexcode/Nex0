@@ -6,7 +6,7 @@ import { IconPointer, IconCalendar, IconLayoutKanban, IconTable, IconLayoutDashb
 
 //Shared tile classes
 const tileClasses =
-  "group flex w-full flex-col items-start justify-start gap-3 rounded-lg border border-border bg-surface p-6 transition-[border-color,background-color] duration-150 hover:border-border-hover hover:bg-surface-hover";
+  "group flex w-full flex-col items-start justify-start gap-3 bg-background-secondary p-6 transition-colors duration-150 hover:bg-surface";
 
 export interface Capability {
   icon: React.ElementType;
@@ -93,30 +93,32 @@ export const capabilities: Capability[] = [
 export default function CapabilitiesGrid() {
   return (
     <div
-    className="mt-15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 justify-center items-stretch w-full gap-6 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+    className="mt-12 grid w-full grid-cols-1 items-stretch gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
       {
         capabilities.map((capability) => {
           const content = (
             <>
-              <capability.icon
-              size={40}
-              stroke={1.5}
-              className="text-main" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-text-secondary shadow-card transition-colors duration-150 group-hover:text-main">
+                <capability.icon
+                size={18}
+                stroke={1.75}
+                aria-hidden />
+              </span>
 
               <p
-              className="font-bold text-lg">
+              className="text-base font-medium text-text">
                 {capability.title}
               </p>
 
               <p
-              className="text-sm opacity-80 leading-relaxed">
+              className="text-sm leading-relaxed text-text-tertiary">
                 {capability.text}
               </p>
 
               {
                 capability.href && (
                   <span
-                  className="mt-auto flex items-center gap-1 text-sm text-main/80 font-medium opacity-0 -translate-x-2 duration-150 group-hover:opacity-100 group-hover:translate-x-0">
+                  className="mt-auto flex items-center gap-1 text-sm font-medium text-link opacity-0 -translate-x-1 transition-[opacity,translate] duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                     Learn more
                     <IconArrowUpRight
                     size={16}

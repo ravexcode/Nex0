@@ -9,6 +9,8 @@ import { useState, useRef } from "react";
 //Prebuilt UI imports
 import PageLayout from "@/components/layouts/page";
 import PricingCard from "@/components/marketing/pricing-card";
+import LandingGradient from "@/components/marketing/gradients/landing";
+import SectionHeading from "@/components/marketing/section-heading";
 import SnackBar from "@/components/ui/snackbar";
 
 //Providers imports
@@ -66,28 +68,17 @@ export default function PricingPage() {
       id="content"
       className="relative flex items-start justify-center">
         <SmoothProvider />
-        <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden animate-fade-in-down">
-          <div
-          className="aspect-square block absolute left-1/2 top-0 -translate-y-6/10 -translate-x-1/2 h-200 bg-main rounded-full animate-pulse blur-3xl brightness-50 animate-duration-[4s] scale-150">
-            <div
-            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-main rounded-full" />
-            <div
-            className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-link rounded-full" />
-          </div>
-
-          <div className="bg-linear-to-b from-background to-transparent w-screen h-10 left-0 top-0 absolute z-3 pointer-events-none" />
-        </div>
+        <LandingGradient />
 
         <section
-        className="py-10 z-2 mt-10 flex flex-col items-center justify-center w-full">
-          <h1
-          className="text-5xl font-semibold tracking-tight text-text md:text-6xl">
-            Pricing
-          </h1>
+        className="relative py-10 z-2 mt-16 flex flex-col items-center justify-center w-full px-4">
+          <SectionHeading
+          eyebrow="Pricing"
+          title="Simple pricing that scales with your team"
+          subtitle="Start free and upgrade when your workflow grows. Cancel anytime." />
 
           <div
-          className="flex gap-10 items-start justify-center flex-wrap mt-10">
+          className="flex gap-4 items-stretch justify-center flex-wrap mt-12">
             <PricingCard
             tier="Free"
             slogan="Everything you need to start"
@@ -95,7 +86,7 @@ export default function PricingPage() {
             type="free"
             benefits={benefits.free}
             action={() => {
-              if(!getSessionStr()) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/signin?next=/pricing");
 
               router.push("/dashboard");
             }} />
@@ -108,7 +99,7 @@ export default function PricingPage() {
             benefits={benefits.pro}
             loading={loading}
             action={async () => {
-              if(!getSessionStr()) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/signin?next=/pricing");
 
               setLoading(true);
               const link = await capture(
@@ -131,7 +122,7 @@ export default function PricingPage() {
             benefits={benefits.enterprise}
             loading={loading} 
             action={async () => {
-              if(!getSessionStr()) return router.push("/auth/login");
+              if(!getSessionStr()) return router.push("/auth/signin?next=/pricing");
 
               setLoading(true);
               const link = await capture(

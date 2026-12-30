@@ -65,7 +65,7 @@ export default function OAuthCallback(){
             <p className="text-sm text-text-secondary">{error}</p>
             <Link
             href="/auth/signin"
-            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-md bg-text px-4 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+            className="mt-3 inline-flex min-h-10 items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover">
               Back to sign in
             </Link>
           </section>

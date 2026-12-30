@@ -12,23 +12,28 @@ interface Props {
 }
 
 export default function PricingCard(props: Props) {
+  const featured = props.isRecomended ?? props.tier === "Pro";
+
   return (
     <article
-    className="flex h-auto min-h-120 w-90 max-w-full flex-col items-start justify-start gap-2 rounded-xl border border-border bg-surface p-5 shadow-[0_1px_0_rgb(255_255_255_/_0.04),0_12px_32px_rgb(0_0_0_/_0.28)]">
+    className={"relative flex h-auto w-80 max-w-full flex-col items-start justify-start gap-2 rounded-xl border p-6 " + (featured ? "border-main/50 bg-surface shadow-raised" : "border-border bg-background-secondary shadow-card")}>
+      {featured && (
+        <span className="absolute right-4 top-4 rounded-full bg-main/15 px-2 py-0.5 text-xs font-medium text-link">Popular</span>
+      )}
       <h2
-      className="w-full text-start text-xl font-semibold tracking-tight text-text">
+      className="w-full text-start text-base font-medium text-text">
         {props.tier}
       </h2>
       <p
-      className="text-sm text-text-secondary">
+      className="text-sm text-text-tertiary">
         {props.slogan}
       </p>
       <p
-      className="font-mono text-2xl font-medium tabular-nums tracking-tight text-text">
+      className="mt-3 text-4xl font-semibold tabular-nums tracking-tight text-text">
         ${props.price}
         <span
-        className="text-base text-text-secondary">
-          {props.price > 0 && " /month"}
+        className="ml-1 text-sm font-normal text-text-tertiary">
+          {props.price > 0 && "/month"}
         </span>
       </p>
 
@@ -37,7 +42,7 @@ export default function PricingCard(props: Props) {
           <button
           type="button"
           onClick={props.action}
-          className="mt-2 min-h-10 w-full cursor-pointer rounded-md border border-border p-2 text-center text-sm font-medium text-text transition-[background-color,border-color] duration-150 hover:border-border-hover hover:bg-surface-hover">
+          className="mt-4 h-9 w-full cursor-pointer rounded-lg border border-border bg-surface text-center text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
             Start in NexZero
           </button>
         ) : (
@@ -46,9 +51,9 @@ export default function PricingCard(props: Props) {
           onClick={props.action}
           disabled={props.loading}
           aria-busy={props.loading || undefined}
-          className="mt-2 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-md bg-text p-2 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60">
+          className={"mt-4 inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-lg text-sm font-medium transition-colors duration-150 disabled:cursor-wait disabled:opacity-60 " + (featured ? "bg-main text-white hover:bg-main-hover" : "border border-border bg-surface text-text hover:border-border-hover hover:bg-surface-hover")}>
             {props.loading && (
-              <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-background/30 border-t-background" aria-hidden />
+              <span className="mr-2 inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current/30 border-t-current" aria-hidden />
             )}
             Get {props.tier}
           </button>
@@ -56,7 +61,7 @@ export default function PricingCard(props: Props) {
       }
 
       <ul
-      className="mt-5 flex w-full flex-col items-start justify-center gap-2 text-start">
+      className="mt-6 flex w-full flex-col items-start justify-center gap-2.5 border-t border-border pt-6 text-start">
         {
           props.benefits.map((content, index) =>
             <li
@@ -64,7 +69,8 @@ export default function PricingCard(props: Props) {
             className="flex w-full items-center gap-2 text-sm text-text-secondary">
               <IconCheck
               size={15}
-              stroke={2}
+              stroke={2.25}
+              className="shrink-0 text-main"
               aria-hidden />
               {content}
             </li>

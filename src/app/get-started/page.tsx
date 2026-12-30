@@ -76,11 +76,11 @@ export default function GetStarted() {
   };
 
   const statusOptions = [
-    { value: "Backlog", label: "Backlog", color: "bg-text-secondary" },
-    { value: "Planning", label: "Planning", color: "bg-blue-400" },
-    { value: "In progress", label: "In progress", color: "bg-orange-400" },
+    { value: "Backlog", label: "Backlog", color: "bg-text-tertiary" },
+    { value: "Planning", label: "Planning", color: "bg-sky-400" },
+    { value: "In progress", label: "In progress", color: "bg-amber-400" },
     { value: "On Hold", label: "On Hold", color: "bg-red-400" },
-    { value: "Done", label: "Done", color: "bg-purple-500" },
+    { value: "Done", label: "Done", color: "bg-main" },
   ];
 
   // Estado para controlar si el dropdown está abierto
@@ -152,7 +152,7 @@ export default function GetStarted() {
         </p>
 
         <button
-          className="min-h-11 cursor-pointer rounded-md bg-text px-8 py-3 text-sm font-medium text-background transition-colors duration-150 hover:bg-white"
+          className="min-h-11 cursor-pointer rounded-md bg-main px-8 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-main-hover"
           onClick={() => setScreenSelected(2)}
         >
           Start a new project
@@ -184,7 +184,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-white hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:brightness-80 disabled:cursor-not-allowed"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(3)}
           >
@@ -214,7 +214,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-white hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(4)}
           >
@@ -336,7 +336,7 @@ export default function GetStarted() {
             Back
           </button>
           <button
-            className="text-sm font-medium px-6 py-2.5 rounded-md bg-text text-background hover:bg-white cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-white disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+            className="text-sm font-medium px-6 py-2.5 rounded-md bg-main text-white hover:bg-main-hover cursor-pointer transition-[background-color,border-color,color,opacity,transform,box-shadow] duration-200 disabled:opacity-50 disabled:hover:bg-main-hover disabled:cursor-not-allowed shadow-[0_0_15px_rgba(255,255,255,0.05)]"
             disabled={newProjectName.trim().length <= 0}
             onClick={() => setScreenSelected(5)}
           >

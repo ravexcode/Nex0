@@ -73,7 +73,7 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
             Message
             <input value={text} onChange={(event) => setText(event.target.value)} className="min-h-10 rounded-md border border-border bg-background px-3" />
           </label>
-          <button type="submit" className="min-h-10 w-max rounded-md bg-text px-3 text-sm font-medium text-background">
+          <button type="submit" className="min-h-10 w-max rounded-md bg-main px-3 text-sm font-medium text-white">
             Send to Slack
           </button>
         </form>

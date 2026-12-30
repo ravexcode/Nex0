@@ -26,7 +26,7 @@ function OptionsButton(props: {
     <li>
       <Link
       href={props.link}
-      className="inline-flex min-h-10 items-center justify-center rounded-md px-3 text-sm text-text-secondary transition-[color,background-color] duration-150 hover:bg-white/8 hover:text-text">
+      className="inline-flex h-8 items-center justify-center rounded-md px-3 text-sm text-text-tertiary transition-colors duration-150 hover:text-text">
         {props.children}
       </Link>
     </li>
@@ -45,18 +45,19 @@ export default function Header(){
     { href: "/product", label: "Product" },
     { href: "/pricing", label: "Pricing" },
     { href: "/product#contact", label: "Contact" },
+    ...(signed ? [] : [{ href: "/auth/signin", label: "Sign in" }]),
   ];
 
   return (
     <header
-    className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background/80 px-4 text-sm text-text backdrop-blur-xl">
+    className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/5 bg-background/70 px-4 text-sm text-text backdrop-blur-xl md:px-8">
       <Link href="/"
       className="relative rounded-md transition-opacity duration-150 hover:opacity-80"
       aria-label="NexZero home">
         <Image src="/logos/large.svg" alt="NexZero"
         width={100}
         height={24}
-        className="h-6"/>
+        className="h-5 w-auto"/>
       </Link>
 
       <ul
@@ -68,10 +69,17 @@ export default function Header(){
 
       <div
       className="flex items-center gap-2">
+        {!signed && (
+          <Link
+          href="/auth/signin"
+          className="hidden h-8 items-center justify-center rounded-md px-3 text-sm text-text-tertiary transition-colors duration-150 hover:text-text sm:inline-flex">
+            Sign in
+          </Link>
+        )}
         <Link
         href={signed ? "/dashboard" : "/auth/signup"}
-        className="inline-flex min-h-10 items-center justify-center rounded-md bg-text px-3 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white">
-          {signed ? "Dashboard" : "Get Started"}
+        className="inline-flex h-8 items-center justify-center rounded-md bg-main px-3 text-sm font-medium text-white shadow-card transition-colors duration-150 hover:bg-main-hover">
+          {signed ? "Open dashboard" : "Get started"}
         </Link>
 
         <button
@@ -91,7 +99,7 @@ export default function Header(){
         menuOpen && (
           <nav
           id="mobile-nav"
-          className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-border bg-background px-4 py-3 md:hidden">
+          className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-border bg-background-secondary px-4 py-3 shadow-pop md:hidden">
             {
               mobileLinks.map((link) => (
                 <Link

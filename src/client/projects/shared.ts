@@ -6,10 +6,10 @@ import type { Status } from "@/types/team.types";
 //-------- Project status --------
 export const STATUS_OPTIONS: Array<{ value: Status; label: string; color: string }> = [
   { value: "Backlog", label: "Backlog", color: "bg-text-tertiary" },
-  { value: "Planning", label: "Planning", color: "bg-blue-400" },
-  { value: "In progress", label: "In progress", color: "bg-orange-400" },
+  { value: "Planning", label: "Planning", color: "bg-sky-400" },
+  { value: "In progress", label: "In progress", color: "bg-amber-400" },
   { value: "On Hold", label: "On Hold", color: "bg-red-400" },
-  { value: "Done", label: "Done", color: "bg-purple-500" },
+  { value: "Done", label: "Done", color: "bg-main" },
 ];
 
 export function getStatusColor(status: Status | undefined) {

@@ -8,7 +8,7 @@ export default function InConstruction() {
         The page you opened is not ready. Go back to the home page or open your dashboard.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="/" className="inline-flex min-h-11 items-center rounded-md bg-text px-5 text-sm font-medium text-background hover:bg-white">
+        <Link href="/" className="inline-flex min-h-11 items-center rounded-md bg-main px-5 text-sm font-medium text-white hover:bg-main-hover">
           Go to home
         </Link>
         <Link href="/dashboard" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 text-sm text-text hover:bg-surface-hover">

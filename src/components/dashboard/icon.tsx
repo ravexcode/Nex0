@@ -33,15 +33,17 @@ export default function Icon(props: IconProps) {
       aria-current={active ? "page" : undefined}
       aria-disabled={props.disabled || undefined}
       className={
-        "flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md border px-2 py-1.5 transition-[background-color,color,border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus " +
+        "group relative flex h-9 shrink-0 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus md:h-8 " +
         (props.disabled ? "pointer-events-none opacity-40 " : "") +
-        (props.isDisplayed ? "w-full justify-start " : "w-10 justify-center md:w-full ") +
+        (props.isDisplayed ? "w-full justify-start " : "w-9 justify-center md:w-full ") +
         (active
-          ? "border-border bg-white/10 text-text"
-          : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text")
+          ? "bg-sidebar-active text-text"
+          : "text-text-secondary hover:bg-sidebar-hover hover:text-text")
       }>
-      {props.children}
-      {props.isDisplayed && <span className="text-sm">{props.name}</span>}
+      <span className={"flex shrink-0 [&_svg]:size-4 " + (active ? "text-text" : "text-text-tertiary group-hover:text-text-secondary")}>
+        {props.children}
+      </span>
+      {props.isDisplayed && <span className="truncate">{props.name}</span>}
     </Link>
   );
 }

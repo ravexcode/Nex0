@@ -127,7 +127,7 @@ export function SettingsActions({
       <button
         type="submit"
         disabled={!dirty || saving}
-        className="min-h-10 rounded-md bg-text px-4 text-sm font-medium text-background disabled:opacity-50">
+        className="min-h-10 rounded-md bg-main px-4 text-sm font-medium text-white disabled:opacity-50">
         {saving ? "Saving…" : saveLabel}
       </button>
     </div>

@@ -674,7 +674,7 @@ export default function Page(){
               </p>
               <button
                 type="button"
-                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-text px-4 text-sm font-medium text-background hover:bg-white"
+                className="mt-5 inline-flex min-h-10 items-center rounded-md bg-main px-4 text-sm font-medium text-white hover:bg-main-hover"
                 onClick={() => {
                   toggleCreatorForm();
                 }}>

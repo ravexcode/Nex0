@@ -3,11 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
+  IconLogout,
   IconReceipt2,
   IconSettings,
   IconUserCircle,
 } from "@tabler/icons-react";
+
+import { logOut } from "@/services/session.service";
 
 import type { UserData } from "@/types/user.types";
 
@@ -24,6 +28,7 @@ export default function SidebarProfile({
   isDesktop,
   onExpandSidebar,
 }: SidebarProfileProps) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const expandsSidebar = isDesktop && !showExpanded;
@@ -66,10 +71,10 @@ export default function SidebarProfile({
         aria-haspopup={expandsSidebar ? undefined : "menu"}
         aria-label={expandsSidebar ? "Expand sidebar" : "Account menu"}
         className={
-          "flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-md border p-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " +
+          "flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-1.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus " +
           (menuVisible
-            ? "border-border bg-white/10 text-text"
-            : "border-transparent text-text-secondary hover:bg-sidebar-hover hover:text-text") +
+            ? "bg-sidebar-active text-text"
+            : "text-text-secondary hover:bg-sidebar-hover hover:text-text") +
           (showExpanded ? " justify-start" : " justify-center")
         }>
         {user.avatar_url ? (
@@ -78,7 +83,7 @@ export default function SidebarProfile({
             alt=""
             width={50}
             height={50}
-            className="aspect-square w-6 rounded-full"
+            className="aspect-square w-6 shrink-0 rounded-full ring-1 ring-border"
             preload
             loading="eager"
           />
@@ -88,8 +93,8 @@ export default function SidebarProfile({
 
         {showExpanded && (
           <span className="flex min-w-0 flex-1 flex-col items-start">
-            <span className="w-full truncate text-sm text-text">{user.name}</span>
-            <span className="w-full truncate text-xs text-text-secondary">{user.email}</span>
+            <span className="w-full truncate text-sm font-medium text-text">{user.name}</span>
+            <span className="w-full truncate text-xs text-text-tertiary">{user.email}</span>
           </span>
         )}
       </button>
@@ -99,14 +104,14 @@ export default function SidebarProfile({
           role="menu"
           aria-label="Account"
           className={
-            "absolute z-50 flex min-w-44 flex-col rounded-md border border-border bg-surface py-2 shadow-[0_8px_24px_rgb(0_0_0_/_0.4)] " +
-            (isDesktop ? "bottom-full left-0 mb-1 w-full" : "top-full right-0 mt-1 w-44")
+            "absolute z-50 flex min-w-52 flex-col rounded-lg bg-surface p-1 text-sm shadow-pop animate-fade-in animate-duration-150 " +
+            (isDesktop ? "bottom-full left-0 mb-2 w-full" : "top-full right-0 mt-2 w-52")
           }>
           <Link
             role="menuitem"
             href="/settings"
             onClick={() => setMenuOpen(false)}
-            className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
+            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
             <IconSettings size={18} aria-hidden />
             Settings
           </Link>
@@ -114,7 +119,7 @@ export default function SidebarProfile({
             role="menuitem"
             href="/settings?section=billing"
             onClick={() => setMenuOpen(false)}
-            className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
+            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
             <IconReceipt2 size={18} aria-hidden />
             Billing
           </Link>
@@ -122,10 +127,19 @@ export default function SidebarProfile({
             role="menuitem"
             href="/users/me"
             onClick={() => setMenuOpen(false)}
-            className="flex w-full items-center justify-start gap-1 px-2 py-2 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus">
+            className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
             <IconUserCircle size={18} aria-hidden />
             My profile
           </Link>
+          <span className="my-1 h-px bg-border" aria-hidden />
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => { setMenuOpen(false); logOut(router); }}
+            className="flex h-8 cursor-pointer text-left w-full items-center gap-2 rounded-md px-2 text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus [&_svg]:size-4">
+            <IconLogout size={18} aria-hidden />
+            Sign out
+          </button>
         </section>
       )}
     </div>

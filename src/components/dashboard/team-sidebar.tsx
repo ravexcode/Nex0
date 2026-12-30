@@ -3,7 +3,7 @@ import { memo } from "react";
 
 //Prebuilt UI imports
 import Icon from "./icon";
-import SidebarLayout from "@/components/layouts/sidebar";
+import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
@@ -45,7 +45,7 @@ function TeamSideBar({ user, team }: Props) {
             aria-hidden />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 text-text-secondary animate-fade-in-right"> User </span> ) }
+          <SidebarSection label="Personal" expanded={expanded} />
 
           <Icon
           action="/todo"
@@ -54,7 +54,7 @@ function TeamSideBar({ user, team }: Props) {
             <IconChecklist
             size={18}
             stroke={2}
-            color="white" />
+            aria-hidden />
           </Icon>
 
           <Icon
@@ -67,7 +67,7 @@ function TeamSideBar({ user, team }: Props) {
             aria-hidden />
           </Icon>
 
-          { expanded && ( <span className="w-full px-2 text-text-secondary animate-fade-in-right"> Project </span> ) }
+          <SidebarSection label="Project" expanded={expanded} />
 
           <Icon
           action={`/projects/${team.team_id}`}

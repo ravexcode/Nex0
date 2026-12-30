@@ -21,7 +21,7 @@ import MiniCode from "@/components/marketing/mini-code";
 import LandingScroll from "@/components/marketing/landing-scroll";
 
 //Hooks imports
-import { IconPointer, IconCheck, IconRocket, IconCode, IconBrandGithub } from "@tabler/icons-react";
+import { IconPointer, IconCheck, IconRocket, IconCode, IconBrandGithub, IconArrowRight } from "@tabler/icons-react";
 
 //Lazy loading
 //Carousel consumes many resources because it renders images
@@ -78,105 +78,122 @@ const pricingPlans = [
   },
 ];
 
+const values = [
+  { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
+  { icon: IconPointer, title: "AI powered", text: "Generate projects and workflows from a prompt, with your own models or ours." },
+  { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and work from your editor through MCP." },
+];
+
+const sectionClass = "w-full max-w-6xl flex scroll-mt-24 flex-col px-4 md:px-8";
+
 //Landing page
 export default function HomePage(){
   const snackbar = useRef(null);
   const router = useRouter();
 
   return (
-    <div className="bg-background min-h-dvh overflow-x-clip animate-fade-in">
+    <div className="bg-background min-h-dvh overflow-x-clip">
       <SnackBar ref={snackbar} />
 
       <Header />
 
       <main
       id="content"
-      className="mb-10 flex flex-col items-center justify-center">
+      className="flex flex-col items-center gap-28 pb-28 sm:gap-40">
         <SmoothProvider />
         <LandingScroll />
+
+        {/* Hero */}
         <section
-        className="relative px-4 w-full min-h-screen flex flex-col justify-center items-center text-text pt-20 pb-10 overflow-hidden z-2 select-none">
-          <LandingGradient scale={150} />
+        className="relative flex w-full flex-col items-center overflow-hidden px-4 pt-24 text-text sm:pt-32">
+          <LandingGradient />
 
           <div
           data-hero-copy
-          className="w-full">
-            <h1
-            className="z-2 mb-4 text-balance text-center text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-              Built to improve <br />
-              your team <span className="text-main">workflow</span>
-            </h1>
-          </div>
-
-          <p
-          className="z-2 max-w-xl text-center text-text-secondary">
-            For design, development, code, databases and more.
-          </p>
-
-          <div
-          className="w-full md:w-[50%] flex justify-center items-center mt-5 z-2 animate-fade-in-up">
+          className="relative z-2 flex w-full max-w-4xl flex-col items-center text-center">
             <Link
-            href="/product"
-            className="inline-flex min-h-11 items-center rounded-md bg-text px-6 py-2.5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
-              Take a look
+            href="/mcp-docs"
+            className="mb-8 inline-flex h-7 items-center gap-2 rounded-full border border-border bg-surface/60 pl-1 pr-3 text-xs text-text-secondary shadow-card backdrop-blur transition-colors duration-150 hover:border-border-hover hover:text-text animate-fade-in-down">
+              <span className="rounded-full bg-main/15 px-2 py-0.5 font-medium text-link">New</span>
+              Use NexZero from your AI agent with MCP
+              <IconArrowRight size={14} stroke={2} aria-hidden />
             </Link>
+
+            <h1
+            className="text-balance bg-linear-to-b from-text via-text to-text/55 bg-clip-text text-5xl font-semibold leading-[1.05] tracking-[-0.035em] text-transparent sm:text-6xl md:text-7xl animate-fade-in-up">
+              The workspace your team ships from
+            </h1>
+
+            <p
+            className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-text-tertiary animate-fade-in-up animate-delay-100">
+              Issues, boards, calendars, database diagrams and AI, in one fast workspace built for developers.
+            </p>
+
+            <div
+            className="mt-10 flex flex-wrap items-center justify-center gap-3 animate-fade-in-up animate-delay-200">
+              <Link
+              href="/auth/signup"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-white shadow-raised transition-colors duration-150 hover:bg-main-hover">
+                Start for free
+                <IconArrowRight size={16} stroke={2} aria-hidden />
+              </Link>
+              <Link
+              href="/product"
+              className="inline-flex h-10 items-center rounded-lg border border-border bg-surface/60 px-4 text-sm font-medium text-text backdrop-blur transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
+                Explore the product
+              </Link>
+            </div>
           </div>
 
           <div
           data-hero-preview
-          className="w-full max-w-300 mx-auto px-5 overflow-hidden flex items-center justify-center">
-            <Suspense
-            fallback={
-              <div
-              className="flex aspect-video w-full max-w-300 items-center justify-center text-sm text-text-secondary">Loading presentation dashboard…</div>
-            }>
-              <MiniDashboard />
-            </Suspense>
+          className="relative z-2 mt-20 w-full max-w-6xl [perspective:2000px]">
+            <div className="pointer-events-none absolute -inset-x-10 -top-10 bottom-1/2 rounded-full bg-main/20 blur-3xl" aria-hidden />
+            <div className="relative max-h-[620px] overflow-hidden rounded-xl border border-white/10 bg-background-secondary p-1.5 shadow-pop [transform:rotateX(8deg)] origin-top">
+              <Suspense
+              fallback={
+                <div
+                className="flex aspect-video w-full items-center justify-center text-sm text-text-tertiary">Loading preview…</div>
+              }>
+                <MiniDashboard />
+              </Suspense>
+            </div>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-background to-transparent" aria-hidden />
           </div>
         </section>
 
-        <Suspense
-        fallback={
-          <div className="text-sm text-text-secondary">Loading carousel…</div>
-        }>
-          <TechCarousel />
-        </Suspense>
-
-        <Suspense
-        fallback={
-          <div className="text-sm text-text-secondary">Loading carousel…</div>
-        }>
-          <ProvCarousel />
-        </Suspense>
+        <div className="flex w-full flex-col gap-4 opacity-80 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <Suspense fallback={null}>
+            <TechCarousel />
+          </Suspense>
+          <Suspense fallback={null}>
+            <ProvCarousel />
+          </Suspense>
+        </div>
 
         <section
         data-scroll-section
-        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-15 sm:mt-30">
+        className={sectionClass}>
           <SectionHeading
-          title={<>Stop wasting time building across multiple <br /> <span className="text-main">platforms</span></>}
-          subtitle={<>With nexzero <span className="text-blue-600">centralize</span> your workflow with AI-powered automation</>} />
+          align="left"
+          eyebrow="Why NexZero"
+          title="Stop switching between five tools to ship one feature"
+          subtitle="Keep planning, code and conversations next to each other, so context never gets lost." />
 
           <div
-          className="mt-15 grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-180 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+          className="mt-12 grid w-full grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
             {
-              [
-                { icon: IconRocket, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },
-                { icon: IconPointer, title: "AI powered", text: "Automate repetitive tasks and generate workflows with AI." },
-                { icon: IconCode, title: "Developer friendly", text: "Connect a GitHub repository, keep projects private, and ship from one workspace." },
-              ].map((value) => (
+              values.map((value) => (
                 <div
                 key={value.title}
-                className="flex w-full flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface px-6 py-8 text-center transition-[border-color] duration-150 hover:border-border-hover">
-                  <value.icon
-                  size={40}
-                  stroke={1.5}
-                  className="text-main" />
-                  <p
-                  className="text-xl font-semibold tracking-tight">
+                className="flex flex-col gap-3 bg-background-secondary p-6 transition-colors duration-150 hover:bg-surface">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-main shadow-card">
+                    <value.icon size={18} stroke={1.75} aria-hidden />
+                  </span>
+                  <p className="text-base font-medium text-text">
                     {value.title}
                   </p>
-                  <p
-                  className="text-sm leading-relaxed text-text-secondary">
+                  <p className="text-sm leading-relaxed text-text-tertiary">
                     {value.text}
                   </p>
                 </div>
@@ -187,64 +204,61 @@ export default function HomePage(){
 
         <section
         data-scroll-section
-        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
+        className={sectionClass}>
           <SectionHeading
-          title={<>Everything you need <span className="text-main">to ship</span></>}
-          subtitle="Projects, teams, code, databases and AI in a single workspace" />
+          align="left"
+          eyebrow="Features"
+          title="Everything you need to ship"
+          subtitle="Projects, teams, code, databases and AI in a single workspace." />
 
           <CapabilitiesGrid />
         </section>
 
         <section
         data-scroll-section
-        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
-          <SectionHeading
-          title={<>Built for <span className="text-main">code</span> and databases</>}
-          subtitle="From schemas to scripts, NexZero keeps your technical work close to your workflow" />
-
+        className={sectionClass}>
           <div
-          className="mt-15 w-full grid grid-cols-1 md:grid-cols-2 items-center gap-12 timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+          className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-2">
             <div
-            className="w-full flex flex-col items-start gap-5">
-              <p
-              className="text-2xl font-bold tracking-wide">
-                Write, review and ship without leaving your workspace
-              </p>
-              <p
-              className="opacity-80 leading-relaxed">
-                NexZero brings your code, entity diagrams and issue tracking together. Plan the schema, build the flow and track every task from one place.
-              </p>
+            className="flex w-full flex-col items-start gap-6">
+              <SectionHeading
+              align="left"
+              eyebrow="For developers"
+              title="Built for code and databases"
+              subtitle="Plan the schema, map the flow and track every task without leaving your workspace." />
 
-              <div
-              className="flex flex-col gap-2 w-full">
+              <ul
+              className="flex w-full flex-col gap-2.5">
                 {
                   [
-                    "Entity Relation diagrams for your database",
+                    "Entity relation diagrams for your database",
                     "Flowchart builder for the project workflow",
-                    "Tickets and issues tied to your builds",
+                    "Tickets and issues tied to your repository",
                   ].map((benefit) => (
-                    <p
+                    <li
                     key={benefit}
-                    className="flex gap-2 items-center text-sm opacity-90">
+                    className="flex items-center gap-2.5 text-sm text-text-secondary">
                       <IconCheck
-                      size={18}
-                      stroke={2.5}
-                      className="text-main" />
+                      size={16}
+                      stroke={2.25}
+                      className="shrink-0 text-main"
+                      aria-hidden />
                       {benefit}
-                    </p>
+                    </li>
                   ))
                 }
-              </div>
+              </ul>
 
               <Link
               href="/product"
-              className="inline-flex min-h-10 w-max items-center rounded-md bg-text px-5 py-2 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
+              className="inline-flex h-9 items-center gap-1.5 text-sm font-medium text-link transition-colors duration-150 hover:text-text">
                 Explore product
+                <IconArrowRight size={16} stroke={2} aria-hidden />
               </Link>
             </div>
 
             <div
-            className="w-full rounded-lg border border-border bg-surface p-5">
+            className="w-full rounded-xl border border-border bg-surface p-5 shadow-raised">
               <MiniCode />
             </div>
           </div>
@@ -253,13 +267,14 @@ export default function HomePage(){
         <section
         id="pricing"
         data-scroll-section
-        className="w-full max-w-300 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
+        className={sectionClass + " items-center"}>
           <SectionHeading
-          title={<>Simple pricing, <span className="text-main">scaled</span> for your team</>}
-          subtitle="Start free and upgrade when your workflow grows" />
+          eyebrow="Pricing"
+          title="Simple pricing that scales with your team"
+          subtitle="Start free and upgrade when your workflow grows." />
 
           <div
-          className="mt-15 flex gap-6 md:gap-10 items-start justify-center flex-wrap timeline-view-y animate-fade-in-up animate-range-[entry_0%_cover_30%]">
+          className="mt-12 flex flex-wrap items-stretch justify-center gap-4">
             {
               pricingPlans.map((plan) => (
                 <PricingCard
@@ -277,53 +292,33 @@ export default function HomePage(){
 
         <section
         data-scroll-section
-        className="w-full max-w-280 flex scroll-mt-24 flex-col items-center px-4 mt-20 sm:mt-50">
-          <SectionHeading
-          title="Start from the workspace"
-          subtitle="Create a project, or open the product tour before you sign in" />
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link
-            href="/auth/signup"
-            className="inline-flex min-h-11 items-center rounded-md bg-text px-5 text-sm font-medium text-background transition-colors duration-150 hover:bg-white">
-              Create an account
-            </Link>
-            <Link
-            href="/product"
-            className="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
-              View the product
-            </Link>
-          </div>
-        </section>
-
-        <section
-          data-scroll-section
-          className="w-full max-w-280 px-4 h-150 flex flex-col items-center justify-center relative mt-20">
-
-          <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden scale-120">
+        className={sectionClass}>
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-background-secondary px-6 py-16 text-center shadow-raised sm:px-12">
             <div
-            className="aspect-square block absolute left-1/2 top-1/3 -translate-x-1/2 h-200 bg-main rounded-full animate-pulse blur-3xl brightness-50 animate-duration-[4s]">
-              <div
-              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-100 bg-main rounded-full" />
-              <div
-              className="aspect-square block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-50 bg-link rounded-full" />
+            className="pointer-events-none absolute left-1/2 top-0 h-64 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{ background: "radial-gradient(closest-side, rgb(94 106 210 / 0.35), transparent)" }}
+            aria-hidden />
+            <div className="relative flex flex-col items-center gap-6">
+              <SectionHeading
+              title="Start building in minutes"
+              subtitle="Free forever for small teams. Open source, so you can read every line." />
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                href="/auth/signup"
+                className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-main px-4 text-sm font-medium text-white shadow-raised transition-colors duration-150 hover:bg-main-hover">
+                  Create an account
+                  <IconArrowRight size={16} stroke={2} aria-hidden />
+                </Link>
+                <a
+                href="https://github.com/ravexcode/nexzero"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
+                  <IconBrandGithub size={16} aria-hidden />
+                  Star on GitHub
+                </a>
+              </div>
             </div>
-
-            <div className="bg-linear-to-t to-transparent from-background w-screen h-30 left-0 bottom-0 absolute z-3 pointer-events-none" />
-            <div className="bg-linear-to-b from-background to-transparent w-screen h-20 left-0 top-0 absolute z-3 pointer-events-none" />
           </div>
-
-          <SectionHeading
-          title="We are OpenSource"
-          subtitle="Explore about us and our projects" />
-
-          <a href="https://github.com/ravexcode/nexzero"
-          className="z-2 mt-8 flex min-h-11 w-60 items-center justify-center gap-2 rounded-md border border-border bg-surface p-2 text-center text-sm font-medium transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
-            <IconBrandGithub
-              size={20} />
-            View repo
-          </a>
         </section>
       </main>
 

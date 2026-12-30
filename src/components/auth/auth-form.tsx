@@ -26,7 +26,7 @@ const AuthForm = forwardRef<HTMLFormElement, Props>((props, ref) => {
 
       <button
       type="submit"
-      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md bg-text py-2 text-sm font-medium text-background transition-[background-color,opacity] duration-150 hover:bg-white disabled:cursor-wait disabled:opacity-60"
+      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md bg-main py-2 text-sm font-medium text-white transition-[background-color,opacity] duration-150 hover:bg-main-hover disabled:cursor-wait disabled:opacity-60"
       disabled={props.disponible ? true : false}
       aria-busy={props.disponible || undefined}>
         {props.disponible && (
