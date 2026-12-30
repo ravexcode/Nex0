@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 
+import ProviderLogo from "@/components/ai/provider-logo";
 import CreatorForm from "@/components/forms/creator-form";
 import { SettingsPanel, SettingsRow } from "@/components/settings/settings-shell";
 import SnackBar from "@/components/ui/snackbar";
@@ -162,6 +163,7 @@ export default function AiProvidersSettings({
             return (
               <SettingsRow
                 key={provider.name}
+                icon={<ProviderLogo providerKey={provider.name} name={displayName} size={20} />}
                 title={displayName}
                 description={`${endpoint || "Custom URL"} · ${provider.models.length} model${provider.models.length === 1 ? "" : "s"}`}>
                 <div className="flex w-full flex-col items-stretch gap-2 md:items-end">
@@ -205,20 +207,39 @@ export default function AiProvidersSettings({
                 Chat uses the models this provider returns. Keys are stored encrypted on your account.
               </p>
 
-              <div className="mb-4 flex w-full flex-col gap-1.5">
-                <label htmlFor="provider-select" className="text-sm text-text-secondary">
+              <fieldset className="mb-4 flex w-full flex-col gap-1.5">
+                <legend className="mb-1.5 text-sm text-text-secondary">
                   Provider <span className="text-red-600">*</span>
-                </label>
-                <select
-                  id="provider-select"
-                  value={selectedDisplayName}
-                  onChange={(event) => setSelectedDisplayName(event.target.value)}
-                  className={fieldClass + " cursor-pointer"}>
-                  {PROVIDER_DISPLAY_NAMES.map((name) => (
-                    <option key={name} value={name}>{name}</option>
-                  ))}
-                </select>
-              </div>
+                </legend>
+                <div className="grid max-h-64 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain sm:grid-cols-3">
+                  {PROVIDER_DISPLAY_NAMES.map((name) => {
+                    const key = KEY_BY_DISPLAY[name];
+                    const checked = name === selectedDisplayName;
+                    return (
+                      <label
+                        key={name}
+                        title={name}
+                        className={
+                          "flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-2.5 py-2 text-sm transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus " +
+                          (checked
+                            ? "border-main bg-surface-active text-text"
+                            : "border-border text-text-secondary hover:border-border-hover hover:bg-surface-hover hover:text-text")
+                        }>
+                        <input
+                          type="radio"
+                          name="provider"
+                          value={name}
+                          checked={checked}
+                          onChange={() => setSelectedDisplayName(name)}
+                          className="sr-only"
+                        />
+                        <ProviderLogo providerKey={key} name={name} size={18} />
+                        <span className="min-w-0 truncate">{name}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               {requiresCustomUrl && (
                 <div className="mb-4 flex w-full flex-col gap-1.5">

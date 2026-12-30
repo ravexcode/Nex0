@@ -11,6 +11,8 @@ import {
 import { createPortal } from "react-dom";
 import { CheckIcon, ChevronDownIcon, SearchIcon } from "lucide-react";
 
+import ProviderLogo from "./provider-logo";
+
 export type SelectorModel = {
   providerKey: string;
   providerName: string;
@@ -33,15 +35,9 @@ type MenuPlacement = {
   bottom?: number;
 };
 
-/** Small monochrome provider badge: its initial in a rounded square. */
-export function ProviderMark({ name }: { name?: string }) {
-  return (
-    <span
-      aria-hidden
-      className="flex size-5 shrink-0 items-center justify-center rounded-md border border-border-hover bg-surface-active text-[10px] font-semibold uppercase text-text">
-      {name ? name.trim().charAt(0) : "?"}
-    </span>
-  );
+/** Provider logo, or its initial when there is none. */
+export function ProviderMark({ name, providerKey }: { name?: string; providerKey?: string }) {
+  return <ProviderLogo providerKey={providerKey} name={name} size={18} />;
 }
 
 function modelKey(model: SelectorModel) {
@@ -207,7 +203,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
         aria-label={selected ? `Model: ${selected.displayName} (${selected.providerName})` : "Select model"}
         title={selected ? `${selected.providerName} / ${selected.displayName}` : undefined}
         className="inline-flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:bg-surface-hover aria-expanded:text-text sm:max-w-64">
-        <ProviderMark name={selected?.providerName} />
+        <ProviderMark name={selected?.providerName} providerKey={selected?.providerKey} />
         <span className="truncate">
           {selected ? selected.displayName : "Select model"}
         </span>
@@ -274,7 +270,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
                               ? "bg-surface-active font-medium text-text"
                               : "text-text-secondary hover:bg-surface-hover hover:text-text")
                           }>
-                          <ProviderMark name={model.providerName} />
+                          <ProviderMark name={model.providerName} providerKey={model.providerKey} />
                           <span className="min-w-0 flex-1 truncate">{model.displayName}</span>
                           {isSelected && (
                             <CheckIcon size={14} strokeWidth={2.25} className="shrink-0 text-text" aria-hidden />

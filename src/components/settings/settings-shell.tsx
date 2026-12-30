@@ -79,25 +79,31 @@ export function SettingsRow({
   htmlFor,
   children,
   danger,
+  icon,
 }: {
   title: string;
   description: string;
   htmlFor?: string;
   children: ReactNode;
   danger?: boolean;
+  /** Optional mark shown before the title, such as a provider logo. */
+  icon?: ReactNode;
 }) {
   const labelClass = danger ? "text-danger" : "text-text";
   return (
     <div className="flex flex-col gap-3 px-4 py-4 md:flex-row md:items-start md:justify-between md:gap-8 md:px-6">
-      <div className="min-w-0 md:max-w-sm">
-        {htmlFor ? (
-          <label htmlFor={htmlFor} className={`block text-sm font-medium ${labelClass}`}>
-            {title}
-          </label>
-        ) : (
-          <p className={`text-sm font-medium ${labelClass}`}>{title}</p>
-        )}
-        <p className="mt-1 text-sm text-text-secondary">{description}</p>
+      <div className={"min-w-0 md:max-w-sm" + (icon ? " flex items-start gap-3" : "")}>
+        {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
+        <div className="min-w-0">
+          {htmlFor ? (
+            <label htmlFor={htmlFor} className={`block text-sm font-medium ${labelClass}`}>
+              {title}
+            </label>
+          ) : (
+            <p className={`text-sm font-medium ${labelClass}`}>{title}</p>
+          )}
+          <p className="mt-1 text-sm text-text-secondary">{description}</p>
+        </div>
       </div>
       <div className="flex w-full min-w-0 flex-col items-stretch gap-2 md:w-72 md:items-end">{children}</div>
     </div>

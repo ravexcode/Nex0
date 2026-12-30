@@ -2,6 +2,7 @@
 
 import { isValidElement, memo, useRef, type ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import CopyButton from "./copy-button";
 
@@ -86,12 +87,28 @@ const components: Components = {
     />
   ),
   pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+  table: (props) => (
+    <div className="not-first:mt-4 overflow-x-auto rounded-lg border border-border">
+      <table className="w-full border-collapse text-sm" {...omitNode(props)} />
+    </div>
+  ),
+  thead: (props) => <thead className="bg-surface" {...omitNode(props)} />,
+  tr: (props) => <tr className="border-b border-border last:border-b-0" {...omitNode(props)} />,
+  th: (props) => (
+    <th className="border-b border-border px-3 py-2 text-left font-semibold text-text" {...omitNode(props)} />
+  ),
+  td: (props) => <td className="px-3 py-2 align-top text-text" {...omitNode(props)} />,
+  del: (props) => <del className="text-text-tertiary" {...omitNode(props)} />,
+  input: (props) => <input className="mr-1.5 align-middle accent-main" disabled {...omitNode(props)} />,
 };
+
+// GitHub-flavored markdown: tables, task lists, strikethrough, autolinks.
+const remarkPlugins = [remarkGfm];
 
 function ChatMarkdown({ content }: { content: string }) {
   return (
     <div className="min-w-0 text-[15px] break-words">
-      <Markdown components={components}>{content}</Markdown>
+      <Markdown remarkPlugins={remarkPlugins} components={components}>{content}</Markdown>
     </div>
   );
 }

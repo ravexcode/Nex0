@@ -669,7 +669,7 @@ export default function AiChatApp() {
   if (!user) {
     return (
       <AppShellSkeleton label="Loading chat">
-        <div className="mx-auto w-full max-w-180 px-4 pt-20 md:px-6">
+        <div className="mx-auto w-full max-w-225 px-4 pt-20 md:px-6">
           <MessagesSkeleton />
         </div>
       </AppShellSkeleton>
@@ -706,6 +706,7 @@ export default function AiChatApp() {
       className="flex h-8 min-w-0 max-w-full items-center gap-1.5 px-2 text-sm text-text-tertiary sm:max-w-64">
       <ProviderMark
         name={providers[visibleSession.provider as keyof typeof providers]?.name ?? visibleSession.provider}
+        providerKey={visibleSession.provider}
       />
       <span className="truncate">{visibleSession.model}</span>
     </span>
@@ -753,7 +754,7 @@ export default function AiChatApp() {
               role="log"
               aria-label="Conversation"
               aria-busy={busy || sessionLoading || undefined}
-              className="mx-auto flex w-full max-w-180 flex-col gap-6 px-4 pt-6 pb-6 md:px-6">
+              className="mx-auto flex w-full max-w-225 flex-col gap-6 px-4 pt-6 pb-6 md:px-6">
               {sessionLoading ? (
                 <MessagesSkeleton />
               ) : (
