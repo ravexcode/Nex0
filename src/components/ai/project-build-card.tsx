@@ -1,3 +1,5 @@
+import { CalendarDaysIcon, KanbanSquareIcon, TicketIcon, FolderKanbanIcon } from "lucide-react";
+
 import MainButton from "@/components/ui/buttons/main";
 import AltButton from "@/components/ui/buttons/alternate";
 
@@ -25,79 +27,89 @@ export default function ProjectBuildCard({
     kanban.done.length +
     kanban.verified.length;
 
+  const stats = [
+    { label: "Kanban cards", value: kanbanTotal, Icon: KanbanSquareIcon },
+    { label: "Tickets", value: tickets.length, Icon: TicketIcon },
+    { label: "Calendar events", value: calendar.length, Icon: CalendarDaysIcon },
+  ];
+
   return (
-    <section className="w-full rounded-xl border border-border bg-surface p-4 animate-fade-in-up">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xl text-link truncate">{project.name}</h3>
-        <span
-          className={
-            "px-2 py-0.5 rounded-full text-xs text-white shrink-0 " +
-            getStatusColor(project.status)
-          }>
-          {project.status}
-        </span>
-      </div>
+    <section
+      aria-labelledby="ai-build-card-title"
+      className="w-full overflow-hidden rounded-xl border border-border-hover bg-surface shadow-raised animate-fade-in-up animate-duration-200">
+      <header className="flex items-center gap-2 border-b border-border px-4 py-2.5 text-xs text-text-tertiary">
+        <FolderKanbanIcon size={14} strokeWidth={2} aria-hidden />
+        Project draft, review before creating
+      </header>
 
-      <p className="text-sm text-text-secondary mt-2">{project.description}</p>
-
-      {project.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mt-3">
-          {project.tags.map((tag) => (
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-3">
+            <h3 id="ai-build-card-title" className="min-w-0 text-lg font-semibold tracking-tight text-text">
+              {project.name}
+            </h3>
             <span
-              key={tag}
-              className="text-xs px-2 py-0.5 rounded-full bg-surface-hover text-text-secondary">
-              {tag}
+              className={
+                "mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-medium text-white " +
+                getStatusColor(project.status)
+              }>
+              {project.status}
             </span>
-          ))}
-        </div>
-      )}
+          </div>
+          <p className="text-sm leading-relaxed text-text-secondary">{project.description}</p>
 
-      <div className="grid grid-cols-3 gap-3 mt-4 text-sm">
-        <div className="rounded-md bg-surface p-3">
-          <div className="text-text-secondary text-xs uppercase tracking-wide">
-            Kanban
-          </div>
-          <div className="text-white font-medium mt-1">{kanbanTotal} cards</div>
-        </div>
-        <div className="rounded-md bg-surface p-3">
-          <div className="text-text-secondary text-xs uppercase tracking-wide">
-            Tickets
-          </div>
-          <div className="text-white font-medium mt-1">{tickets.length}</div>
-        </div>
-        <div className="rounded-md bg-surface p-3">
-          <div className="text-text-secondary text-xs uppercase tracking-wide">
-            Calendar
-          </div>
-          <div className="text-white font-medium mt-1">
-            {calendar.length} events
-          </div>
-        </div>
-      </div>
-
-      {tickets.length > 0 && (
-        <ul className="mt-3 space-y-1">
-          {tickets.slice(0, 3).map((ticket) => (
-            <li key={ticket.title} className="text-sm text-text-secondary truncate">
-              <span className="text-text-secondary">- </span>
-              {ticket.title}
-            </li>
-          ))}
-          {tickets.length > 3 && (
-            <li className="text-xs text-text-secondary">
-              +{tickets.length - 3} more
-            </li>
+          {project.tags.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+              {project.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-md border border-border bg-surface-hover px-2 py-0.5 text-xs text-text-secondary">
+                  {tag}
+                </li>
+              ))}
+            </ul>
           )}
-        </ul>
-      )}
+        </div>
 
-      <div className="grid grid-cols-2 gap-3 mt-4">
-        <AltButton size="w-full" action={onCancel} isLoading={isCommitting}>
-          Cancel
-        </AltButton>
-        <MainButton size="w-full" action={onCommit} isLoading={isCommitting}>
-          Commit changes
-        </MainButton>
+        <dl className="grid grid-cols-3 gap-2">
+          {stats.map(({ label, value, Icon }) => (
+            <div key={label} className="flex flex-col gap-1 rounded-lg border border-border bg-background-secondary p-3">
+              <dt className="flex items-center gap-1.5 text-xs text-text-tertiary">
+                <Icon size={13} strokeWidth={2} aria-hidden className="shrink-0" />
+                <span className="truncate">{label}</span>
+              </dt>
+              <dd className="text-xl font-semibold tabular-nums tracking-tight text-text">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {tickets.length > 0 && (
+          <div className="flex flex-col gap-1.5">
+            <p className="text-xs font-medium text-text-tertiary">First tickets</p>
+            <ul className="flex flex-col divide-y divide-border rounded-lg border border-border">
+              {tickets.slice(0, 3).map((ticket) => (
+                <li key={ticket.title} className="flex items-center gap-2 px-3 py-2 text-sm text-text">
+                  <span className="size-3 shrink-0 rounded-full border border-text-tertiary" aria-hidden />
+                  <span className="truncate">{ticket.title}</span>
+                </li>
+              ))}
+              {tickets.length > 3 && (
+                <li className="px-3 py-2 text-xs text-text-tertiary">
+                  +{tickets.length - 3} more
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <AltButton size="w-full sm:w-auto sm:px-4" action={onCancel} isLoading={isCommitting}>
+            Discard
+          </AltButton>
+          <MainButton size="w-full sm:w-auto sm:px-4" action={onCommit} isLoading={isCommitting}>
+            Create project
+          </MainButton>
+        </div>
       </div>
     </section>
   );

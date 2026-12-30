@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { getUser } from "@/modules/user.module";
@@ -22,7 +23,9 @@ import {
 } from "@/modules/ai.build-project.module";
 
 import LoadingScreen from "@/components/screens/loading-screen";
-import AiLayout from "@/components/ai/layout";
+import AiLayout, { useAiShell } from "@/components/ai/layout";
+import Composer, { AutoBuildSwitch, ModeToggle } from "@/components/ai/composer";
+import ChatMessage, { MessagesSkeleton, TypingIndicator } from "@/components/ai/chat-message";
 import ModelSelector, {
   type SelectorModel,
 } from "@/components/ai/model-selector";
@@ -32,7 +35,19 @@ import ProjectBuildCard from "@/components/ai/project-build-card";
 import { rng } from "@/utils/rng";
 import { providers } from "@/utils/getURL";
 
-import { ArrowUpIcon, Building2Icon, MessageSquareIcon } from "lucide-react";
+import {
+  BookOpenIcon,
+  BugIcon,
+  CalendarRangeIcon,
+  HistoryIcon,
+  LayoutTemplateIcon,
+  ListChecksIcon,
+  RocketIcon,
+  ShoppingBagIcon,
+  SparklesIcon,
+  SquarePenIcon,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { UserData } from "@/types/user.types";
 import type { AiChatSession, AiChatMessage } from "@/types/ai.types";
@@ -40,56 +55,124 @@ import type { AiProjectSpec } from "@/types/ai-project.types";
 
 type FlatModel = SelectorModel;
 
-function ModeToggle({
-  buildMode,
-  onChange,
+type Suggestion = { title: string; prompt: string; Icon: LucideIcon };
+
+const chatSuggestions: Suggestion[] = [
+  {
+    title: "Plan a sprint",
+    prompt: "Help me plan a two-week sprint for a small team. Ask me about our goals first.",
+    Icon: CalendarRangeIcon,
+  },
+  {
+    title: "Debug an error",
+    prompt: "I'm getting an error in my code. I'll paste it below, help me find the cause:\n\n",
+    Icon: BugIcon,
+  },
+  {
+    title: "Write a spec",
+    prompt: "Write a short product spec for a feature that lets users export their data as CSV.",
+    Icon: BookOpenIcon,
+  },
+  {
+    title: "Break down a task",
+    prompt: "Break this task down into small, actionable steps: ",
+    Icon: ListChecksIcon,
+  },
+];
+
+const buildSuggestions: Suggestion[] = [
+  {
+    title: "SaaS landing page",
+    prompt: "Build a project for a SaaS marketing website with a landing page, pricing and a blog.",
+    Icon: LayoutTemplateIcon,
+  },
+  {
+    title: "Mobile app MVP",
+    prompt: "Create a project for a habit tracking mobile app MVP with auth, streaks and reminders.",
+    Icon: RocketIcon,
+  },
+  {
+    title: "E-commerce store",
+    prompt: "Build a project for an e-commerce store with a catalog, cart, checkout and admin panel.",
+    Icon: ShoppingBagIcon,
+  },
+  {
+    title: "Internal tool",
+    prompt: "Create a project for an internal tool that tracks customer support tickets and SLAs.",
+    Icon: ListChecksIcon,
+  },
+];
+
+function SuggestionGrid({
+  suggestions,
+  onPick,
+  disabled,
 }: {
-  buildMode: boolean;
-  onChange: (value: boolean) => void;
+  suggestions: Suggestion[];
+  onPick: (prompt: string) => void;
+  disabled?: boolean;
 }) {
   return (
-    <div className="flex rounded-md border border-border overflow-hidden text-sm">
-      <button
-        type="button"
-        onClick={() => onChange(false)}
-        className={
-          "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (!buildMode ? "bg-main text-on-main" : "hover:bg-surface-hover")
-        }>
-        <MessageSquareIcon size={14} />
-        Chat
-      </button>
-      <button
-        type="button"
-        onClick={() => onChange(true)}
-        className={
-          "px-2 py-1.5 cursor-pointer duration-200 flex items-center gap-1 " +
-          (buildMode ? "bg-main text-on-main" : "hover:bg-surface-hover")
-        }>
-        <Building2Icon size={14} />
-        Build
-      </button>
-    </div>
+    <ul className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Suggested prompts">
+      {suggestions.map(({ title, prompt, Icon }) => (
+        <li key={title}>
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => onPick(prompt)}
+            className="group flex h-full w-full cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-3 text-left shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background-secondary text-text-tertiary transition-colors duration-150 group-hover:text-text">
+              <Icon size={15} strokeWidth={2} aria-hidden />
+            </span>
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-sm font-medium text-text">{title}</span>
+              <span className="line-clamp-2 text-xs leading-relaxed text-text-tertiary">{prompt.trim()}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function AutoBuildCheckbox({
-  checked,
-  onChange,
+function ChatHeader({
+  title,
+  meta,
+  onNewChat,
 }: {
-  checked: boolean;
-  onChange: () => void;
+  title: string;
+  meta?: string;
+  onNewChat: () => void;
 }) {
+  const { openHistory, sessionCount } = useAiShell();
+  const iconButton =
+    "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+
   return (
-    <label className="flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer select-none">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        className="accent-main w-3.5 h-3.5 cursor-pointer"
-      />
-      Auto-build
-    </label>
+    <header className="z-20 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-background-secondary/80 px-2 backdrop-blur md:px-4">
+      <button
+        type="button"
+        onClick={openHistory}
+        aria-label={`Chat history (${sessionCount})`}
+        title="Chat history"
+        className={iconButton + " md:hidden"}>
+        <HistoryIcon size={18} strokeWidth={1.75} aria-hidden />
+      </button>
+      <div className="flex min-w-0 flex-1 items-baseline gap-2 px-1">
+        <h1 className="truncate text-sm font-medium text-text">{title}</h1>
+        {meta && (
+          <span className="hidden truncate font-mono text-xs text-text-tertiary sm:inline">{meta}</span>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={onNewChat}
+        aria-label="New chat"
+        title="New chat"
+        className={iconButton}>
+        <SquarePenIcon size={17} strokeWidth={1.75} aria-hidden />
+      </button>
+    </header>
   );
 }
 
@@ -142,12 +225,15 @@ const greetings: string[] = [
 
 interface Props {
   initialSession?: AiChatSession;
+  /** The session is still loading; show a message skeleton. */
+  sessionLoading?: boolean;
 }
 
-export default function AiPage({ initialSession }: Props) {
+export default function AiPage({ initialSession, sessionLoading }: Props) {
   const router = useRouter();
   const snackbarRef = useRef(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const [user, setUser] = useState<UserData>();
   const [input, setInput] = useState("");
@@ -167,6 +253,13 @@ export default function AiPage({ initialSession }: Props) {
   const [selectedModel, setSelectedModel] = useState<FlatModel | null>(null);
 
   const [session, setSession] = useState<AiChatSession | undefined>(initialSession);
+
+  // The session page renders this before its session arrives; adopt it once loaded.
+  const [prevInitialSession, setPrevInitialSession] = useState(initialSession);
+  if (prevInitialSession !== initialSession) {
+    setPrevInitialSession(initialSession);
+    if (initialSession) setSession(initialSession);
+  }
 
   const [gIndex] = useState(() => rng(greetings.length));
 
@@ -213,8 +306,22 @@ export default function AiPage({ initialSession }: Props) {
   }
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [session?.messages]);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    messagesEndRef.current?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "end",
+    });
+  }, [session?.messages, isSending, isBuilding, projectSpec]);
+
+  const pickSuggestion = (prompt: string) => {
+    setInput(prompt);
+    requestAnimationFrame(() => {
+      const el = textareaRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(prompt.length, prompt.length);
+    });
+  };
 
   const resetChat = useCallback(() => {
     setSession(undefined);
@@ -504,177 +611,144 @@ export default function AiPage({ initialSession }: Props) {
 
   if (!user) return <LoadingScreen />;
 
+  const hasModels = flatModels.length > 0;
+  const busy = isSending || isBuilding || isCommitting;
+  const showConversation = !!session || sessionLoading;
+
+  const toolbar = (
+    <>
+      <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
+      {buildMode && (
+        <AutoBuildSwitch checked={autoBuild} onChange={handleAutoBuildToggle} />
+      )}
+    </>
+  );
+
+  const placeholder = !hasModels
+    ? "Connect a model provider in Settings to start chatting"
+    : buildMode
+      ? "Describe the project to build"
+      : "Ask anything";
+
   return (
     <AiLayout user={user} router={router} onNewChat={resetChat}>
       <SnackBar ref={snackbarRef} />
 
-      <main className="w-full flex flex-col items-center justify-center p-5 [&>*]:max-w-3xl">
-        {session ? (
-          <>
-            <section className="h-full w-full flex flex-col items-end overflow-y-auto max-h-[70vh] gap-3 py-4">
-              {session.messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={
-                    "w-full flex " +
-                    (msg.sent_by === "user" ? "justify-end" : "justify-start")
-                  }>
-                  <div
-                    className={
-                      "w-max max-w-250 rounded-xl px-4 py-2 " +
-                      (msg.sent_by === "user"
-                        && "bg-main text-on-main px-6")
-                    }>
-                    {msg.content}
-                  </div>
-                </div>
-              ))}
+      <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] min-w-0 flex-col overflow-hidden md:h-dvh">
+        <ChatHeader
+          title={session?.title ?? (sessionLoading ? "Loading chat" : "New chat")}
+          meta={session ? `${session.provider} / ${session.model}` : undefined}
+          onNewChat={resetChat}
+        />
 
-              {isSending && (
-                <div className="w-full flex justify-start">
-                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-text-secondary">
-                    Thinking...
-                  </div>
-                </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
+          {showConversation ? (
+            <div
+              role="log"
+              aria-label="Conversation"
+              aria-busy={busy || sessionLoading || undefined}
+              className="mx-auto flex w-full max-w-180 flex-col gap-8 px-4 pt-8 pb-6 md:px-6">
+              {session ? (
+                session.messages.map((msg) => <ChatMessage key={msg.id} message={msg} />)
+              ) : (
+                <MessagesSkeleton />
               )}
 
-              {isBuilding && (
-                <div className="w-full flex justify-start">
-                  <div className="bg-surface border border-border rounded-xl px-4 py-2 text-sm text-text-secondary">
-                    Building project...
-                  </div>
-                </div>
-              )}
+              {isBuilding ? (
+                <TypingIndicator label="Drafting your project" />
+              ) : isSending ? (
+                <TypingIndicator label="Thinking" />
+              ) : null}
 
-              <div ref={messagesEndRef} />
-            </section>
-
-            {projectSpec && (
-              <div className="w-full mb-3">
+              {projectSpec && (
                 <ProjectBuildCard
                   spec={projectSpec}
                   isCommitting={isCommitting}
                   onCommit={handleCommitSpec}
                   onCancel={handleCancelSpec}
                 />
-              </div>
-            )}
+              )}
 
-            <section className="w-full mt-auto p-3 px-5 rounded-xl border border-border bg-surface flex flex-col gap-2 animate-fade-in-up">
-              <div className="w-full flex items-center gap-3">
-                <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
-                {buildMode && (
-                  <AutoBuildCheckbox
-                    checked={autoBuild}
-                    onChange={handleAutoBuildToggle}
-                  />
-                )}
+              <div ref={messagesEndRef} className="h-px shrink-0" aria-hidden />
+            </div>
+          ) : (
+            <div className="mx-auto flex min-h-full w-full max-w-180 flex-col justify-center gap-8 px-4 py-10 md:px-6">
+              <div className="flex flex-col items-center gap-3 text-center animate-fade-in-up animate-duration-300">
+                <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface shadow-card">
+                  <SparklesIcon size={20} strokeWidth={1.75} className="text-text" aria-hidden />
+                </span>
+                <h2 className="text-2xl font-semibold tracking-tight text-balance text-text md:text-3xl">
+                  {greetings[gIndex].replace("User", user.name)}
+                </h2>
+                <p className="max-w-md text-sm text-pretty text-text-tertiary">
+                  {buildMode
+                    ? "Describe a product and the agent drafts a project with a board, tickets and a schedule."
+                    : "Ask questions, plan work or debug code. Switch to Build to turn an idea into a project."}
+                </p>
               </div>
 
-              <form onSubmit={handleSend} className="w-full flex gap-3">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={
-                    buildMode
-                      ? "Describe the project to build"
-                      : "Ask me anything"
-                  }
-                  aria-label="Message"
-                  className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
-                  disabled={isSending || isBuilding || isCommitting}
+              {hasModels ? (
+                <SuggestionGrid
+                  suggestions={buildMode ? buildSuggestions : chatSuggestions}
+                  onPick={pickSuggestion}
+                  disabled={busy}
                 />
+              ) : (
+                <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-8 text-center">
+                  <p className="text-sm font-medium text-text">No models available</p>
+                  <p className="max-w-sm text-sm text-text-tertiary">
+                    Add an API key for a provider, or upgrade to use the built-in models.
+                  </p>
+                  <Link
+                    href="/settings?section=providers"
+                    className="mt-1 inline-flex h-8 items-center rounded-md bg-main px-3 text-sm font-medium text-on-main transition-colors duration-150 hover:bg-main-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+                    Connect a provider
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
-                <button
-                  type="submit"
-                  disabled={
-                    isSending ||
-                    isBuilding ||
-                    isCommitting ||
-                    !input.trim()
-                  }
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-on-main transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  aria-label="Send message">
-                  <ArrowUpIcon size={18} aria-hidden />
-                </button>
-              </form>
-
-              <div className="w-full cursor-default text-sm font-light py-1">
-                {session.provider} / {session.model}
-              </div>
-            </section>
-          </>
-        ) : (
-          <>
-            <section className="h-full w-full flex flex-col items-center justify-center">
-              <div className="flex h-full cursor-default select-none flex-col items-center justify-center px-4 text-center text-3xl font-medium tracking-tight text-text md:text-4xl">
-                {greetings[gIndex].replace("User", user.name)}
-              </div>
-            </section>
-
-            <section className="w-full p-3 px-5 rounded-xl border border-border bg-surface flex flex-col gap-2 animate-fade-in-up">
-              <div className="w-full flex items-center gap-3">
-                <ModeToggle buildMode={buildMode} onChange={setBuildMode} />
-                {buildMode && (
-                  <AutoBuildCheckbox
-                    checked={autoBuild}
-                    onChange={handleAutoBuildToggle}
-                  />
-                )}
-              </div>
-
-              <form onSubmit={handleSend} className="w-full flex gap-3">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={
-                    flatModels.length > 0
-                      ? buildMode
-                        ? "Describe the project to build"
-                        : "Ask me anything"
-                      : "No models available"
-                  }
-                  aria-label="Message"
-                  className="w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
-                  disabled={
-                    isSending ||
-                    isBuilding ||
-                    isCommitting ||
-                    flatModels.length === 0
-                  }
-                />
-
-                <button
-                  type="submit"
-                  disabled={
-                    isSending ||
-                    isBuilding ||
-                    isCommitting ||
-                    !input.trim() ||
-                    flatModels.length === 0
-                  }
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-main text-on-main transition-[background-color,opacity] duration-150 hover:bg-main-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                  aria-label="Send message">
-                  <ArrowUpIcon size={18} aria-hidden />
-                </button>
-              </form>
-
-              <div className="w-full flex items-center justify-between text-sm font-light py-1">
-                {flatModels.length > 0 ? (
+        <div className="relative shrink-0 px-3 pb-3 md:px-6 md:pb-5">
+          {/* Fade messages out under the composer. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 -top-6 h-6 bg-linear-to-t from-background md:from-background-secondary"
+            aria-hidden
+          />
+          <div className="mx-auto w-full max-w-180">
+            <Composer
+              value={input}
+              onChange={setInput}
+              onSubmit={handleSend}
+              busy={busy}
+              disabled={!hasModels || sessionLoading}
+              placeholder={placeholder}
+              textareaRef={textareaRef}
+              toolbar={toolbar}
+              footer={
+                session ? (
+                  <span className="flex min-w-0 items-center gap-1.5 px-2 text-xs text-text-tertiary">
+                    <span className="truncate font-mono">
+                      {session.provider} / {session.model}
+                    </span>
+                  </span>
+                ) : hasModels ? (
                   <ModelSelector
                     models={flatModels}
                     selected={selectedModel}
                     onSelect={setSelectedModel}
                   />
                 ) : (
-                  <span className="text-text-secondary">No models available</span>
-                )}
-              </div>
-            </section>
-          </>
-        )}
+                  <span className="px-2 text-xs text-text-tertiary">No models available</span>
+                )
+              }
+            />
+            <p className="mt-2 text-center text-[11px] text-text-tertiary">
+              AI can make mistakes. Check important information.
+            </p>
+          </div>
+        </div>
       </main>
     </AiLayout>
   );

@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDownIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, CpuIcon, SearchIcon } from "lucide-react";
 
 export type SelectorModel = {
   providerKey: string;
@@ -127,7 +127,25 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
       setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const options = Array.from(
+        listRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? [],
+      );
+      if (options.length === 0) return;
+      event.preventDefault();
+      const index = options.indexOf(document.activeElement as HTMLButtonElement);
+      const next =
+        event.key === "ArrowDown"
+          ? options[index + 1] ?? options[0]
+          : index <= 0
+            ? options[options.length - 1]
+            : options[index - 1];
+      next.focus();
     };
 
     document.addEventListener("mousedown", onPointerDown);
@@ -175,11 +193,17 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
           if (!open) setQuery("");
           setOpen((value) => !value);
         }}
-        className="inline-flex max-w-72 items-center gap-1.5 rounded-full border border-border bg-surface-hover px-3 py-1 text-sm text-text cursor-pointer hover:border-border-hover">
+        aria-label={selected ? `Model: ${selected.displayName}` : "Select model"}
+        className="inline-flex h-8 max-w-56 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm text-text-secondary transition-colors duration-150 hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:bg-surface-hover aria-expanded:text-text sm:max-w-72">
+        <CpuIcon size={14} strokeWidth={2} className="shrink-0 text-text-tertiary" aria-hidden />
         <span className="truncate">
           {selected ? selected.displayName : "Select model"}
         </span>
-        <ChevronDownIcon size={14} className="shrink-0 text-text-secondary" />
+        <ChevronDownIcon
+          size={14}
+          aria-hidden
+          className={"shrink-0 text-text-tertiary transition-transform duration-150 " + (open ? "rotate-180" : "")}
+        />
       </button>
 
       {open &&
@@ -188,8 +212,9 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
           <div
             ref={menuRef}
             style={menuStyle}
-            className="fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[0_12px_32px_rgb(0_0_0_/_0.45)]">
-            <div className="shrink-0 border-b border-border px-3 py-2">
+            className="fixed z-50 flex flex-col overflow-hidden rounded-xl border border-border-hover bg-surface shadow-pop motion-safe:animate-fade-in motion-safe:animate-duration-150">
+            <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2.5">
+              <SearchIcon size={14} className="shrink-0 text-text-tertiary" aria-hidden />
               <input
                 ref={searchRef}
                 type="search"
@@ -197,7 +222,7 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search models"
                 aria-label="Search models"
-                className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-secondary"
+                className="w-full bg-transparent text-sm text-text outline-none placeholder:text-text-tertiary [&::-webkit-search-cancel-button]:hidden"
               />
             </div>
 
@@ -207,13 +232,13 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
               aria-label="Models"
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1">
               {groups.length === 0 ? (
-                <p className="px-3 py-3 text-sm text-text-secondary">
-                  No models match
+                <p className="px-3 py-6 text-center text-sm text-text-tertiary">
+                  No models match &ldquo;{query}&rdquo;
                 </p>
               ) : (
                 groups.map(({ group, models: groupModels }) => (
                   <div key={group} className="px-1.5 py-1">
-                    <p className="px-2 pb-1 text-xs text-text-secondary">
+                    <p className="px-2 pt-1 pb-1 text-[11px] font-medium tracking-wide text-text-tertiary uppercase">
                       {group}
                     </p>
                     {groupModels.map((model) => {
@@ -232,12 +257,15 @@ export default function ModelSelector({ models, selected, onSelect }: Props) {
                             setOpen(false);
                           }}
                           className={
-                            "flex w-full items-center rounded-lg px-2 py-1.5 text-left text-sm duration-150 cursor-pointer " +
+                            "flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-colors duration-150 outline-none focus-visible:bg-surface-active " +
                             (isSelected
-                              ? "bg-white/12 font-medium text-text"
-                              : "text-text hover:bg-surface-hover")
+                              ? "bg-surface-active font-medium text-text"
+                              : "text-text-secondary hover:bg-surface-hover hover:text-text")
                           }>
-                          <span className="truncate">{model.displayName}</span>
+                          <span className="min-w-0 flex-1 truncate">{model.displayName}</span>
+                          {isSelected && (
+                            <CheckIcon size={14} strokeWidth={2.25} className="shrink-0 text-text" aria-hidden />
+                          )}
                         </button>
                       );
                     })}

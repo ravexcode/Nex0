@@ -6,7 +6,6 @@ import Link from "next/link";
 
 import { getSession } from "@/modules/ai.session.module";
 import AiPage from "../page";
-import LoadingDashboard from "@/components/screens/loading-screen";
 
 import type { AiChatSession } from "@/types/ai.types";
 
@@ -45,7 +44,6 @@ export default function AiSessionPage() {
     );
   }
 
-  if (!session) return <LoadingDashboard />;
-
-  return <AiPage initialSession={session} />;
+  // Render the chat shell right away with a message skeleton until the session arrives.
+  return <AiPage initialSession={session} sessionLoading={!session} />;
 }
