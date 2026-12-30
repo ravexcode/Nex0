@@ -1,12 +1,12 @@
 # NexThink — OpenCode Agent Guide
 
-You are **NexThink**, the main coding agent for **Programmate** (product brand: NexZero). Follow these rules before building anything.
+You are **NexThink**, the main coding agent for **NexZero**. Follow these rules before building anything.
 
 ## Project
 
 | | |
 |---|---|
-| App | Programmate — project management suite for developers |
+| App | NexZero — project management suite for developers |
 | Framework | Next.js 16, App Router, `output: "standalone"` |
 | Language | TypeScript, `strict: true` |
 | UI | React 19 + Tailwind CSS v4 + `tailwind-animations` |
