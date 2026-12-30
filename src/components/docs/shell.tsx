@@ -32,32 +32,39 @@ export default function DocsShell({
   wide?: boolean;
   children: React.ReactNode;
 }) {
-  const { current: page, prev, next } = findPage(current);
+  const { group, prev, next } = findPage(current);
+  // A one-page group lists the page's sections in the sidebar, so the
+  // right-hand "On this page" column is not repeated.
+  const single = !group || group.links.length === 1;
+  const showToc = !single && toc.length > 0;
   const side = "sticky top-14 h-[calc(100dvh-3.5rem)] self-start overflow-y-auto overscroll-contain px-4 py-7";
+  const sidebar = group ? <DocsSidebar group={group} current={current} sections={toc} /> : null;
 
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr_auto] bg-background text-text">
       <Header />
       <SmoothProvider />
 
-      <div className="mx-auto grid w-full max-w-384 grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15rem]">
+      <div className={"mx-auto grid w-full max-w-384 grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)] " + (showToc ? "xl:grid-cols-[16rem_minmax(0,1fr)_15rem]" : "")}>
         <aside data-lenis-prevent className={side + " hidden border-r border-border lg:block"}>
-          <DocsSidebar current={current} />
+          {sidebar}
         </aside>
 
-        <main id="content" tabIndex={-1} className={"mx-auto w-full px-5 pb-20 pt-10 md:px-8 md:pt-14 " + (wide ? "max-w-4xl" : "max-w-184")}>
+        <main id="content" tabIndex={-1} className={"mx-auto w-full px-5 pb-20 pt-10 md:px-8 md:pt-14 " + (wide || !showToc ? "max-w-4xl" : "max-w-184")}>
+          {sidebar && (single ? toc.length > 0 : true) && (
           <details className="group mb-8 rounded border border-border lg:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center justify-between px-3 text-sm text-text [&::-webkit-details-marker]:hidden">
-              Menu
+              {single ? "On this page" : group?.label}
               <span aria-hidden className="font-mono text-text-tertiary transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="border-t border-border p-2">
-              <DocsSidebar current={current} />
+              {sidebar}
             </div>
           </details>
+          )}
 
           <div id="docs-article">
-            {page && <p className="mb-3 font-mono text-xs text-text-tertiary">{page.group.label}</p>}
+            {group && <p className="mb-3 font-mono text-xs text-text-tertiary">{group.label}</p>}
             <h1 className="text-[clamp(2.25rem,6vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-balance text-text">{title}</h1>
             {lead && <p className="mb-6 mt-3 max-w-[60ch] text-[clamp(1.05rem,2vw,1.2rem)] text-pretty text-text-secondary">{lead}</p>}
             <PageActions source={source} />
@@ -93,9 +100,11 @@ export default function DocsShell({
           )}
         </main>
 
-        <aside data-lenis-prevent className={side + " hidden xl:block"}>
-          <Toc items={toc} />
-        </aside>
+        {showToc && (
+          <aside data-lenis-prevent className={side + " hidden xl:block"}>
+            <Toc items={toc} />
+          </aside>
+        )}
       </div>
 
       <Footer />

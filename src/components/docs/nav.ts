@@ -1,6 +1,7 @@
 /**
- * Sidebar of the informational pages. The order here is also the order of
- * the previous / next links at the bottom of each page.
+ * Pages of the informational section, grouped. The sidebar of a page shows
+ * only its own group (or, for a one-page group, that page's sections), and
+ * previous / next links stay inside the group.
  */
 
 export interface DocsLink {
@@ -20,6 +21,11 @@ export const DOCS_NAV: DocsGroup[] = [
     label: "Product",
     links: [
       { href: "/product", title: "Overview", description: "What NexZero does and how each tool works." },
+    ],
+  },
+  {
+    label: "Pricing",
+    links: [
       { href: "/pricing", title: "Pricing", description: "Plans, Team billing and what each one includes." },
     ],
   },
@@ -57,11 +63,14 @@ export function linkLabel(group: DocsGroup, index: number) {
 }
 
 export function findPage(href: string) {
-  const flat = DOCS_NAV.flatMap((group) => group.links.map((link, index) => ({ group, index, link, label: linkLabel(group, index) })));
-  const position = flat.findIndex((entry) => entry.link.href === href);
+  const group = DOCS_NAV.find((entry) => entry.links.some((link) => link.href === href));
+  if (!group) return { group: undefined, prev: undefined, next: undefined };
+
+  const index = group.links.findIndex((link) => link.href === href);
+  const entry = (i: number) => ({ link: group.links[i], label: linkLabel(group, i) });
   return {
-    current: flat[position],
-    prev: position > 0 ? flat[position - 1] : undefined,
-    next: position >= 0 && position < flat.length - 1 ? flat[position + 1] : undefined,
+    group,
+    prev: index > 0 ? entry(index - 1) : undefined,
+    next: index < group.links.length - 1 ? entry(index + 1) : undefined,
   };
 }
