@@ -1,5 +1,5 @@
 /**
- * Reads the public GitHub releases of the NexZero repository for the
+ * Reads the public GitHub releases of the Ravexzero repository for the
  * changelog. Cached for an hour; returns null when GitHub cannot be reached
  * so the page can link to the releases page instead.
  */

@@ -3,7 +3,7 @@ import { H2 } from "@/components/docs/heading";
 
 export default function LicensePage() {
   return (
-    <LegalDocument title="NexZero Community License 1.0" updated="2026" current="/legal/license"
+    <LegalDocument title="Ravexzero Community License 1.0" updated="2026" current="/legal/license"
     toc={[
       { id: "definitions", title: "1. Definitions" },
       { id: "permitted-uses", title: "2. Permitted uses" },
@@ -16,13 +16,13 @@ export default function LicensePage() {
       <section>
         <p>Copyright (c) 2026 Ravexcode. All rights reserved.</p>
         <p>
-          NexZero is source-available software. The source code is publicly accessible for transparency, education, personal use, and community contributions. This license does <strong>not</strong> grant permission to use the Software commercially.
+          Ravexzero is source-available software. The source code is publicly accessible for transparency, education, personal use, and community contributions. This license does <strong>not</strong> grant permission to use the Software commercially.
         </p>
       </section>
       <section>
         <H2 id="definitions">1. Definitions</H2>
         <ul>
-          <li>Software refers to the NexZero source code, documentation, assets, and all associated files.</li>
+          <li>Software refers to the Ravexzero source code, documentation, assets, and all associated files.</li>
           <li>Commercial Use means any activity intended to generate revenue or other commercial advantage, directly or indirectly.</li>
         </ul>
       </section>
@@ -46,7 +46,7 @@ export default function LicensePage() {
           <li>Deploy the Software for customers or third parties.</li>
           <li>Use the Software, in whole or in part, in a commercial product or service.</li>
           <li>Remove or modify copyright or license notices.</li>
-          <li>Rebrand, clone, or redistribute NexZero as a competing product.</li>
+          <li>Rebrand, clone, or redistribute Ravexzero as a competing product.</li>
           <li>Use the Software in any activity that directly or indirectly generates revenue.</li>
         </ul>
       </section>
@@ -59,7 +59,7 @@ export default function LicensePage() {
       <section>
         <H2 id="contributions">5. Contributions</H2>
         <p>
-          By submitting a contribution to this repository, you agree that your contribution may be incorporated into NexZero and distributed under this license or any future version of this license.
+          By submitting a contribution to this repository, you agree that your contribution may be incorporated into Ravexzero and distributed under this license or any future version of this license.
         </p>
       </section>
       <section>

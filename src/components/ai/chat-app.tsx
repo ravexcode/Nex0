@@ -586,7 +586,7 @@ export default function AiChatApp() {
           model: activeModel.model,
           messages: chatMessages,
           url: providerConfig.url,
-          // Same NexZero context the server adds for keyed providers
+          // Same Ravexzero context the server adds for keyed providers
           system: buildChatSystemPrompt({
             userName: user.name,
             plan: user.plan,

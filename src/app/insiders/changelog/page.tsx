@@ -11,7 +11,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "Every NexZero release, from GitHub.",
+  description: "Every Ravexzero release, from GitHub.",
   alternates: { canonical: "/insiders/changelog" },
 };
 
@@ -28,7 +28,7 @@ export default async function ChangelogPage() {
     <DocsShell
     current="/insiders/changelog"
     title="Changelog"
-    lead="Every release of NexZero, read from GitHub Releases."
+    lead="Every release of Ravexzero, read from GitHub Releases."
     toc={(releases ?? []).map((release) => ({ id: slug(release.tag), title: release.name }))}>
       {releases === null && (
         <p>The changelog could not be loaded from GitHub right now. See every release on <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub</a>.</p>

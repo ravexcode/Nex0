@@ -54,7 +54,7 @@ export async function POST() {
             currency: "usd",
             unit_amount: teamPriceCents(member.plan),
             product_data: {
-              name: `NexZero ${PLANS[member.plan].name} plan for ${name}`,
+              name: `Ravexzero ${PLANS[member.plan].name} plan for ${name}`,
               description: `${discountLabel} (regular $${PLANS[member.plan].price})`,
               // Read back by the webhook to record each member's payment.
               metadata: { user_id: member.user_id, plan: member.plan },

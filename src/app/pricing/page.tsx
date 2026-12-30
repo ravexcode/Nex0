@@ -73,7 +73,7 @@ const FAQ = [
     a: `The team lead pays every member's plan in one invoice with ${TEAM_OFF}% off. Each member can be on Plus, Pro or Ultra. Only the lead receives the invoice.`,
   },
   {
-    q: "Can I self-host NexZero?",
+    q: "Can I self-host Ravexzero?",
     a: "The source is public for personal and educational use. Hosting it for others or using it commercially needs a commercial license.",
   },
 ];

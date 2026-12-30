@@ -1,4 +1,4 @@
-// Brand marks. Lucide dropped brand icons, so the two NexZero needs live here.
+// Brand marks. Lucide dropped brand icons, so the two Ravexzero needs live here.
 import type { SVGProps } from "react";
 
 type BrandIconProps = Omit<SVGProps<SVGSVGElement>, "strokeWidth"> & {

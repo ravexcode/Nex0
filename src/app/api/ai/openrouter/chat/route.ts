@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         model,
-        // Tells the model it runs inside NexZero and who it is helping
+        // Tells the model it runs inside Ravexzero and who it is helping
         messages: [{ role: "system", content: await getChatSystemPrompt(user.id) }, ...messages],
         // Returns usage.cost, which is metered against the plan's AI budget
         usage: { include: true },

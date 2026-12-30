@@ -34,7 +34,7 @@ export default function LogInPage() {
       <SnackBar ref={snackbar} />
 
       <AuthShell
-      title="Sign in to NexZero"
+      title="Sign in to Ravexzero"
       subtitle={
         <>
           New here?{" "}

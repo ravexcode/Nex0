@@ -45,7 +45,7 @@ const FEATURES: Array<{ id: Views; title: string; text: string }> = [
   { id: "kanban", title: "Drag work across the board", text: "Move tickets from backlog to done and keep the whole team in sync." },
   { id: "flowchart", title: "Map the workflow", text: "Sketch the steps of a process and keep it beside the tasks that build it." },
   { id: "github", title: "Your repository, connected", text: "Read the issues of a GitHub repository without leaving the project." },
-  { id: "ai", title: "Ask NexZero AI", text: "Chat with your workspace using our models or your own." },
+  { id: "ai", title: "Ask Ravexzero AI", text: "Chat with your workspace using our models or your own." },
 ];
 
 const HEADER_HEIGHT = 56;
@@ -246,7 +246,7 @@ export default function LandingStage() {
           <div className="h-px w-48 overflow-hidden bg-white/10">
             <div data-loader-bar className="h-full w-full origin-left scale-x-0 bg-white" />
           </div>
-          <span className="sr-only">Loading NexZero</span>
+          <span className="sr-only">Loading Ravexzero</span>
         </div>
       )}
       {/* Background: the interactive dashboard, held under the header for the whole page */}

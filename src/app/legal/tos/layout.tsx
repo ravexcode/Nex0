@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Read the NexZero terms of service: the rules, rights and responsibilities that apply when you use NexZero.",
+    "Read the Ravexzero terms of service: the rules, rights and responsibilities that apply when you use Ravexzero.",
   alternates: {
     canonical: "/legal/tos",
   },

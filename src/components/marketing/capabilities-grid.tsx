@@ -55,7 +55,7 @@ export const capabilities: Capability[] = [
   },
   {
     icon: MousePointer2Icon,
-    title: "NexZero AI",
+    title: "Ravexzero AI",
     text: "Chat with your workflow using OpenAI, Claude or your own models.",
     href: "/ai",
   },

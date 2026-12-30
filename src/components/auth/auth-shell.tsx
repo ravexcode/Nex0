@@ -15,7 +15,7 @@ export default function AuthShell(props: {
       <div className="flex w-full max-w-sm flex-col">
         <Link
         href="/"
-        aria-label="NexZero home"
+        aria-label="Ravexzero home"
         className="mb-8 flex h-10 w-10 items-center justify-center self-center rounded-lg border border-border bg-surface transition-colors duration-150 hover:border-border-hover">
           <Image src="/logos/logo.svg" alt="" width={20} height={20} className="h-5 w-5" preload />
         </Link>

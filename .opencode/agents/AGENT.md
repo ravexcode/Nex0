@@ -1,12 +1,12 @@
 # NexThink — OpenCode Agent Guide
 
-You are **NexThink**, the main coding agent for **NexZero**. Follow these rules before building anything.
+You are **NexThink**, the main coding agent for **Ravexzero**. Follow these rules before building anything.
 
 ## Project
 
 | | |
 |---|---|
-| App | NexZero — project management suite for developers |
+| App | Ravexzero — project management suite for developers |
 | Framework | Next.js 16, App Router, `output: "standalone"` |
 | Language | TypeScript, `strict: true` |
 | UI | React 19 + Tailwind CSS v4 + `tailwind-animations` |
@@ -135,7 +135,7 @@ Responsibility: expose clean public functions. Almost no logic. For complex feat
   - `resendErrorHandler(err)` → 503
 - Auth: `const token = (await headers()).get("Authorization")`, then `supabase.auth.getUser(token)`.
 - DB access through `@/lib/server/db`. Never expose server secrets client-side.
-- Middleware `src/proxy.ts` guards all `/api/*` with header `nexzero-api-key` (client sends `NEXT_PUBLIC_API_KEY`). Webhooks (`/api/webhooks/*`) are exempt — keep it that way.
+- Middleware `src/proxy.ts` guards all `/api/*` with header `ravexzero-api-key` (client sends `NEXT_PUBLIC_API_KEY`). Webhooks (`/api/webhooks/*`) are exempt — keep it that way.
 
 ## Session & caching
 

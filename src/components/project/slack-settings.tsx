@@ -6,9 +6,9 @@ import { getSessionStr } from "@/services/session.service";
 
 export default function SlackSettings({ projectId }: { projectId: number }) {
   const [channels, setChannels] = useState<string[]>([]);
-  const [channel, setChannel] = useState("#nexzero");
+  const [channel, setChannel] = useState("#ravexzero");
   const [connected, setConnected] = useState<string | null>(null);
-  const [text, setText] = useState("Project update from NexZero");
+  const [text, setText] = useState("Project update from Ravexzero");
   const [mode, setMode] = useState<"live" | "mock">("mock");
   const [messages, setMessages] = useState<Array<{ text: string; sent_at: string; mode: string }>>([]);
   const [status, setStatus] = useState("");

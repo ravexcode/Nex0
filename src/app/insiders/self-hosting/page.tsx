@@ -7,13 +7,13 @@ import { H2 } from "@/components/docs/heading";
 
 export const metadata: Metadata = {
   title: "Self-hosting",
-  description: "Run NexZero locally with the JSON store, or connect Supabase, Stripe and other services.",
+  description: "Run Ravexzero locally with the JSON store, or connect Supabase, Stripe and other services.",
   alternates: { canonical: "/insiders/self-hosting" },
 };
 
 const ENV: [string, string][] = [
   ["SUPABASE_URL, SUPABASE_KEY", "Database and auth. The placeholder dburl turns on the local store."],
-  ["NEXZERO_LOCAL_STORE", "Set to 1 to force the local JSON store."],
+  ["RAVEXZERO_LOCAL_STORE", "Set to 1 to force the local JSON store."],
   ["CRYPTO_SK", "At least 32 characters. Encrypts issues and stored AI keys."],
   ["MCP_OAUTH_SECRET", "Optional. Signs MCP OAuth tokens; falls back to CRYPTO_SK."],
   ["NEXT_PUBLIC_SITE_URL", "Public URL for metadata, the sitemap and the MCP endpoint."],
@@ -29,7 +29,7 @@ export default function SelfHostingPage() {
     <DocsShell
     current="/insiders/self-hosting"
     title="Self-hosting"
-    lead="Run NexZero on your own machine for development, learning or personal use."
+    lead="Run Ravexzero on your own machine for development, learning or personal use."
     source="src/app/insiders/self-hosting/page.tsx"
     toc={[
       { id: "requirements", title: "Requirements" },
@@ -48,7 +48,7 @@ export default function SelfHostingPage() {
 
       <H2 id="run">Run it locally</H2>
       <CodeBlock code={`git clone https://github.com/ravexcode/nexzero\ncd nexzero\npnpm install\ncp example.env .env\npnpm dev`} />
-      <p>The app runs at <code>http://localhost:7000</code>. With the placeholder values in <code>example.env</code> it uses a local JSON store in <code>.data/local-store.json</code>. Sign in with <code>local@nexzero.dev</code> and the password <code>local-dev</code>.</p>
+      <p>The app runs at <code>http://localhost:7000</code>. With the placeholder values in <code>example.env</code> it uses a local JSON store in <code>.data/local-store.json</code>. Sign in with <code>local@ravexzero.dev</code> and the password <code>local-dev</code>.</p>
 
       <H2 id="environment">Environment</H2>
       <table>
@@ -62,10 +62,10 @@ export default function SelfHostingPage() {
       <p>The full list is in the <a href="https://github.com/ravexcode/nexzero#environment" target="_blank" rel="noopener noreferrer">README</a>.</p>
 
       <H2 id="docker">Docker</H2>
-      <CodeBlock code={`docker build -t nexzero .\ndocker run --env-file .env -p 7000:7000 nexzero`} />
+      <CodeBlock code={`docker build -t ravexzero .\ndocker run --env-file .env -p 7000:7000 ravexzero`} />
 
       <H2 id="license">License</H2>
-      <p>Personal and educational use is allowed. Hosting NexZero for others or using it commercially needs a commercial license. Read the <Link href="/legal/license">NexZero Community License</Link>.</p>
+      <p>Personal and educational use is allowed. Hosting Ravexzero for others or using it commercially needs a commercial license. Read the <Link href="/legal/license">Ravexzero Community License</Link>.</p>
     </DocsShell>
   );
 }

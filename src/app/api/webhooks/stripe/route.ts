@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
         const { error: resendError } = await resend
         .emails
         .send({
-          from: 'NexZero <noreply@ravexcode.com>',
+          from: 'Ravexzero <noreply@ravexcode.com>',
           to: meta.email ?? "",
           subject: "Request recivied",
           react: PaymentTemplate({

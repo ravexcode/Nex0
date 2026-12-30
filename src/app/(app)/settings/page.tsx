@@ -126,7 +126,7 @@ export default function ConfigurationPage() {
                 event.preventDefault();
                 void saveUsername();
               }}>
-              <SettingsPanel title="Profile" description="How you appear in NexZero.">
+              <SettingsPanel title="Profile" description="How you appear in Ravexzero.">
                 <SettingsRow
                   title="Profile photo"
                   description="PNG, JPEG, or WebP. Available on Plus and higher."
@@ -230,7 +230,7 @@ export default function ConfigurationPage() {
                   Report a bug
                 </button>
               </SettingsRow>
-              <SettingsRow title="Make a suggestion" description="Tell us what would make NexZero better.">
+              <SettingsRow title="Make a suggestion" description="Tell us what would make Ravexzero better.">
                 <button
                   type="button"
                   onClick={() => router.push("/support/suggestions")}

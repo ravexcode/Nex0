@@ -32,7 +32,7 @@ export const PLANS: Record<PlanId, PlanInfo> = {
   free: {
     id: "free",
     name: "Free",
-    slogan: "Try NexZero on a single project",
+    slogan: "Try Ravexzero on a single project",
     price: 0,
     projectLimit: 1,
     memberLimit: 3,

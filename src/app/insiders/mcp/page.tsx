@@ -10,7 +10,7 @@ import { MCP_URL, TOKEN, TOOL_GROUPS } from "../_data";
 
 export const metadata: Metadata = {
   title: "MCP server",
-  description: "Connect Claude, Claude Code, ChatGPT, Grok, Cursor, VS Code, Muse Code and other AI clients to NexZero with the remote MCP server.",
+  description: "Connect Claude, Claude Code, ChatGPT, Grok, Cursor, VS Code, Muse Code and other AI clients to Ravexzero with the remote MCP server.",
   alternates: { canonical: "/insiders/mcp" },
 };
 
@@ -21,7 +21,7 @@ export default function McpPage() {
     <DocsShell
     current="/insiders/mcp"
     title="MCP server"
-    lead="Use NexZero from Claude, ChatGPT, Grok, Cursor, VS Code, Muse Code and any other client that speaks the Model Context Protocol."
+    lead="Use Ravexzero from Claude, ChatGPT, Grok, Cursor, VS Code, Muse Code and any other client that speaks the Model Context Protocol."
     source="src/lib/server/mcp/tools.ts"
     toc={[
       { id: "endpoint", title: "Endpoint" },
@@ -45,7 +45,7 @@ export default function McpPage() {
       <Spec
       rows={[
         ["Transport", "Streamable HTTP"],
-        ["Scopes", <code key="s">nexzero.read nexzero.write offline_access</code>],
+        ["Scopes", <code key="s">ravexzero.read ravexzero.write offline_access</code>],
         ["Client registration", "Dynamic client registration (DCR) and Client ID Metadata Documents (CIMD)"],
         ["Metadata", <><code>/.well-known/oauth-protected-resource</code> and <code>/.well-known/oauth-authorization-server</code></>],
       ]} />
@@ -53,7 +53,7 @@ export default function McpPage() {
       <H2 id="auth">Authentication</H2>
       <p>There are two ways to sign in:</p>
       <ul>
-        <li><strong>OAuth 2.1</strong> with PKCE and dynamic client registration. The client opens NexZero, you approve access, and it receives a token. Use this when the client supports it.</li>
+        <li><strong>OAuth 2.1</strong> with PKCE and dynamic client registration. The client opens Ravexzero, you approve access, and it receives a token. Use this when the client supports it.</li>
         <li><strong>Personal token</strong> sent as <code>Authorization: Bearer &lt;token&gt;</code>. Create one in <Link href="/settings/mcp">Settings → MCP</Link>. Treat it like a password.</li>
       </ul>
 
@@ -62,17 +62,17 @@ export default function McpPage() {
 
       <H3 id="claude-code">Claude Code</H3>
       <p>Add the server, then sign in. Add <code>--scope user</code> to make it available in every project.</p>
-      <CodeBlock code={`claude mcp add --transport http nexzero ${MCP_URL}\nclaude mcp login nexzero`} />
+      <CodeBlock code={`claude mcp add --transport http ravexzero ${MCP_URL}\nclaude mcp login ravexzero`} />
       <p>You can also run <code>/mcp</code> inside a session and choose <strong>Authenticate</strong>. To use a personal token instead, pass it as a header; Claude Code then skips OAuth for this server:</p>
-      <CodeBlock code={`claude mcp add --transport http nexzero ${MCP_URL} \\\n  --header "Authorization: Bearer ${TOKEN}"`} />
+      <CodeBlock code={`claude mcp add --transport http ravexzero ${MCP_URL} \\\n  --header "Authorization: Bearer ${TOKEN}"`} />
       <p className="text-sm"><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Claude Code MCP docs</a></p>
 
       <H3 id="claude">Claude (web, desktop and mobile)</H3>
       <ol>
         <li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer">claude.ai/customize/connectors</a>, select <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
         <li>Paste the endpoint and select <strong>Continue</strong>.</li>
-        <li>Under <strong>Sign-in method</strong>, keep <strong>OAuth</strong> with <strong>Claude&apos;s OAuth client (CIMD)</strong> or <strong>Automatic registration (DCR)</strong>. Both work with NexZero.</li>
-        <li>Select <strong>Add</strong>, then <strong>Connect</strong>, and approve access on the NexZero consent page.</li>
+        <li>Under <strong>Sign-in method</strong>, keep <strong>OAuth</strong> with <strong>Claude&apos;s OAuth client (CIMD)</strong> or <strong>Automatic registration (DCR)</strong>. Both work with Ravexzero.</li>
+        <li>Select <strong>Add</strong>, then <strong>Connect</strong>, and approve access on the Ravexzero consent page.</li>
         <li>In a chat, turn the connector on from <strong>+ → Connectors</strong>.</li>
       </ol>
       <p>On Team and Enterprise plans an Owner adds the connector first in <strong>Organization settings → Connectors</strong>; each member then connects their own account. Claude reaches the server from Anthropic&apos;s cloud, so a self-hosted install must be public on port 443.</p>
@@ -81,9 +81,9 @@ export default function McpPage() {
       <H3 id="chatgpt">ChatGPT</H3>
       <ol>
         <li>Open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">chatgpt.com/plugins</a>, select <strong>+</strong>, then <strong>Add custom MCP server</strong>.</li>
-        <li>Enter the name NexZero and paste the endpoint under <strong>Connection</strong>.</li>
+        <li>Enter the name Ravexzero and paste the endpoint under <strong>Connection</strong>.</li>
         <li>Choose OAuth for authentication, accept the risk warning and select <strong>Create as a plugin</strong>.</li>
-        <li>Approve access on the NexZero consent page. In a chat, type <code>@</code> and pick NexZero.</li>
+        <li>Approve access on the Ravexzero consent page. In a chat, type <code>@</code> and pick Ravexzero.</li>
       </ol>
       <p>Custom MCP servers are available on ChatGPT Business, Enterprise and Edu on the web. On Business only admins and owners can create them; on Enterprise and Edu admins can grant the permission to members.</p>
       <p className="text-sm"><a href="https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta" target="_blank" rel="noopener noreferrer">ChatGPT MCP docs</a></p>
@@ -92,13 +92,13 @@ export default function McpPage() {
       <p><strong>grok.com:</strong> open <a href="https://grok.com/connectors" target="_blank" rel="noopener noreferrer">grok.com/connectors</a>, select <strong>New Connector</strong> then <strong>Custom</strong>, paste the endpoint and finish the OAuth sign-in. On Business and Enterprise an admin provisions it first.</p>
       <p><strong>Grok Bot:</strong> in the desktop app open <strong>Connect apps</strong> and choose <strong>Add a custom connector</strong>. Enter the name, pick <strong>Remote HTTPS</strong>, paste the endpoint and select <strong>Add plugin</strong>. Grok Bot signs in with OAuth; to use a token, add an <code>Authorization</code> HTTP header instead.</p>
       <p><strong>Grok Build terminal:</strong></p>
-      <CodeBlock code={`grok mcp add --transport http nexzero ${MCP_URL}`} />
+      <CodeBlock code={`grok mcp add --transport http ravexzero ${MCP_URL}`} />
       <p>OAuth opens in the browser on first use. Add <code>--scope project</code> to save it in the repository.</p>
       <p className="text-sm"><a href="https://docs.grok.com/grok/connectors" target="_blank" rel="noopener noreferrer">Grok connectors</a> · <a href="https://docs.grok.com/grok-bot/computer-and-apps" target="_blank" rel="noopener noreferrer">Grok Bot apps</a> · <a href="https://docs.grok.com/build/features/mcp-servers" target="_blank" rel="noopener noreferrer">Grok Build MCP</a></p>
 
       <H3 id="cursor">Cursor and the Grok Build editor</H3>
       <p>Add this to <code>~/.cursor/mcp.json</code> for every project, or to <code>.cursor/mcp.json</code> in one project. Without a header the editor signs in with OAuth.</p>
-      <CodeBlock label="mcp.json" code={JSON.stringify({ mcpServers: { nexzero: { url: MCP_URL } } }, null, 2)} />
+      <CodeBlock label="mcp.json" code={JSON.stringify({ mcpServers: { ravexzero: { url: MCP_URL } } }, null, 2)} />
       <p>To use a personal token, add <code>{`"headers": { "Authorization": "Bearer ${TOKEN}" }`}</code> to the entry.</p>
       <p className="text-sm"><a href="https://cursor.com/docs/context/mcp" target="_blank" rel="noopener noreferrer">Cursor MCP docs</a></p>
 
@@ -109,14 +109,14 @@ export default function McpPage() {
         <li>Complete the sign-in prompt, or use <strong>Authenticate</strong> in the server actions.</li>
       </ol>
       <p>Or edit the file yourself: <code>~/.copilot/mcp-config.json</code> for every workspace, or <code>.mcp.json</code> at the workspace root to share it with the team.</p>
-      <CodeBlock label="mcp-config.json" code={JSON.stringify({ mcpServers: { nexzero: { type: "http", url: MCP_URL, tools: ["*"] } } }, null, 2)} />
+      <CodeBlock label="mcp-config.json" code={JSON.stringify({ mcpServers: { ravexzero: { type: "http", url: MCP_URL, tools: ["*"] } } }, null, 2)} />
       <p>The older <code>.vscode/mcp.json</code> format is deprecated for new Copilot setups.</p>
       <p className="text-sm"><a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener noreferrer">VS Code MCP docs</a></p>
 
       <H3 id="muse-code">Muse Code</H3>
       <p>Add the server to <code>~/.config/muse/settings.json</code>. The file must include <code>&quot;schema_version&quot;: 1</code> or Muse Code will not start.</p>
-      <CodeBlock label="settings.json" code={JSON.stringify({ schema_version: 1, mcp_servers: { nexzero: { transport: "streamable_http", url: MCP_URL, enabled: true, mode: "optional" } } }, null, 2)} />
-      <CodeBlock code="muse mcp login nexzero" />
+      <CodeBlock label="settings.json" code={JSON.stringify({ schema_version: 1, mcp_servers: { ravexzero: { transport: "streamable_http", url: MCP_URL, enabled: true, mode: "optional" } } }, null, 2)} />
+      <CodeBlock code="muse mcp login ravexzero" />
       <p>For a personal token, add <code>{`"headers": { "Authorization": "Bearer ${TOKEN}" }`}</code> to the entry and skip the login.</p>
       <p className="text-sm"><a href="https://dev.meta.ai/docs/muse-code/extending" target="_blank" rel="noopener noreferrer">Muse Code MCP docs</a></p>
 

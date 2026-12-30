@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Pricing | NexZero",
+    title: "Pricing | Ravexzero",
     description:
       "Start free and upgrade when your workflow grows. Free, Plus, Pro and Ultra plans, plus Team billing.",
   },

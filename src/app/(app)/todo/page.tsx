@@ -628,7 +628,7 @@ export default function ToDoListPage() {
                         </p>
                         <p
                         className="text-text-secondary max-w-120 text-center">
-                          NexZero gives you a way to get a better organization in your projects using to  do lists. Try creating a new one!
+                          Ravexzero gives you a way to get a better organization in your projects using to  do lists. Try creating a new one!
                         </p>
 
                         <MainButton

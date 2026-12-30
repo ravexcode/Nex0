@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     }
 
     const paymentPlan = {
-      name: `NexZero ${PLANS[plan].name} plan`,
+      name: `Ravexzero ${PLANS[plan].name} plan`,
       price: PLANS[plan].price * 100, //Dollar cents
       image: PLAN_IMAGE,
     };

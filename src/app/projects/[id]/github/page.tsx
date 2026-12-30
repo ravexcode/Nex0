@@ -23,7 +23,7 @@ export default function GithubPage() {
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
   usePublishSidebar(user, team);
-  const [owner, setOwner] = useState("nexzero");
+  const [owner, setOwner] = useState("ravexzero");
   const [repo, setRepo] = useState("demo");
   const [mode, setMode] = useState<"live" | "mock">("mock");
   const [issues, setIssues] = useState<Issue[]>([]);

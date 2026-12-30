@@ -4,15 +4,15 @@ export function safeInternalPath(value: string | null | undefined) {
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("://")) return null;
 
   try {
-    const resolved = new URL(value, "https://nexzero.local");
-    if (resolved.origin !== "https://nexzero.local") return null;
+    const resolved = new URL(value, "https://ravexzero.local");
+    if (resolved.origin !== "https://ravexzero.local") return null;
     return `${resolved.pathname}${resolved.search}${resolved.hash}`;
   } catch {
     return null;
   }
 }
 
-const LOGIN_NEXT_KEY = "nexzero_login_next";
+const LOGIN_NEXT_KEY = "ravexzero_login_next";
 
 export function rememberLoginNext(next?: string | null) {
   if (typeof window === "undefined") return;

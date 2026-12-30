@@ -2,7 +2,7 @@
 import type { UserData } from "@/types/user.types";
 
 //Stored per user so another account on the same browser still gets onboarding
-const ONBOARDING_KEY = "nexzero:onboarding-done";
+const ONBOARDING_KEY = "ravexzero:onboarding-done";
 //Accounts older than this are never treated as first-time users
 const NEW_ACCOUNT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 

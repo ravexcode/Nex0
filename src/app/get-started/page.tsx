@@ -174,7 +174,7 @@ export default function GetStarted() {
           Welcome to this new experience
         </h1>
         <p className="text-base xl:text-lg text-text-secondary font-light max-w-lg mb-10">
-          NexZero keeps your projects, tasks, and team in one workspace.
+          Ravexzero keeps your projects, tasks, and team in one workspace.
         </p>
 
         <div className="flex flex-col items-center gap-3">

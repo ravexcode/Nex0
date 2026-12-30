@@ -6,7 +6,7 @@ import { H2 } from "@/components/docs/heading";
 
 export const metadata: Metadata = {
   title: "Concepts",
-  description: "Projects, issues, kanban, calendar, diagrams, to-do lists and AI in NexZero.",
+  description: "Projects, issues, kanban, calendar, diagrams, to-do lists and AI in Ravexzero.",
   alternates: { canonical: "/insiders/concepts" },
 };
 
@@ -15,7 +15,7 @@ export default function ConceptsPage() {
     <DocsShell
     current="/insiders/concepts"
     title="Concepts"
-    lead="The pieces of a NexZero workspace and how they fit together."
+    lead="The pieces of a Ravexzero workspace and how they fit together."
     source="src/app/insiders/concepts/page.tsx"
     toc={[
       { id: "projects", title: "Projects" },
@@ -27,7 +27,7 @@ export default function ConceptsPage() {
       { id: "ai", title: "AI" },
       { id: "plans", title: "Plans" },
     ]}>
-      <p>Everything in NexZero belongs to a project, except your personal to-do lists and AI sessions.</p>
+      <p>Everything in Ravexzero belongs to a project, except your personal to-do lists and AI sessions.</p>
 
       <H2 id="projects">Projects</H2>
       <p>A project is the workspace for one product. It has a name, description, status, tags and members with roles. On Plus and above a project can be <strong>private</strong>: it is hidden from public profiles and does not accept new members.</p>

@@ -183,7 +183,7 @@ export function defaultScopes(scope?: string | null) {
 
   const allowed = requested.filter((item) => (MCP_SCOPES as readonly string[]).includes(item));
   const scopes = new Set(allowed.length ? allowed : [...MCP_SCOPES]);
-  scopes.add("nexzero.read");
-  scopes.add("nexzero.write");
+  scopes.add("ravexzero.read");
+  scopes.add("ravexzero.write");
   return [...scopes];
 }

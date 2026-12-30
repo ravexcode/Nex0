@@ -72,7 +72,7 @@ export function RequestTemplate({
           opacity: 0.7,
         }}
       >
-        NexZero © 2026
+        Ravexzero © 2026
       </footer>
     </div>
   );
@@ -169,7 +169,7 @@ export function PaymentTemplate({
           opacity: 0.7,
         }}
       >
-        NexZero © 2026
+        Ravexzero © 2026
       </footer>
     </div>
   );

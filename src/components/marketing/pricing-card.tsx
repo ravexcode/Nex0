@@ -67,7 +67,7 @@ export default function PricingCard(props: Props) {
           type="button"
           onClick={props.action}
           className="relative mt-4 h-9 w-full cursor-pointer rounded-lg border border-border bg-surface text-center text-sm font-medium text-text transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover">
-            Start in NexZero
+            Start in Ravexzero
           </button>
         ) : (
           <button

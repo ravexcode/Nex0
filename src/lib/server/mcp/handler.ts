@@ -1,25 +1,25 @@
 import { createMcpHandler, withMcpAuth } from "mcp-handler";
-import { registerNexZeroTools } from "./tools";
+import { registerRavexzeroTools } from "./tools";
 import { verifyMcpBearer } from "./verify";
 import { corsHeaders } from "./oauth";
 
 const mcpHandler = createMcpHandler(
   (server) => {
-    registerNexZeroTools(server);
+    registerRavexzeroTools(server);
   },
   {
     serverInfo: {
-      name: "nexzero",
+      name: "ravexzero",
       version: "0.119.0",
     },
     instructions:
-      "NexZero MCP server. Use these tools to manage the signed-in user's projects, tickets, kanban boards, calendars, ERDs, flowcharts, members, to-do lists, AI sessions, GitHub, Slack and account settings. Always call get_profile first when you need the current user or project ids.",
+      "Ravexzero MCP server. Use these tools to manage the signed-in user's projects, tickets, kanban boards, calendars, ERDs, flowcharts, members, to-do lists, AI sessions, GitHub, Slack and account settings. Always call get_profile first when you need the current user or project ids.",
   }
 );
 
 const authedHandler = withMcpAuth(mcpHandler, verifyMcpBearer, {
   required: true,
-  requiredScopes: ["nexzero.read"],
+  requiredScopes: ["ravexzero.read"],
   resourceMetadataPath: "/.well-known/oauth-protected-resource",
 });
 

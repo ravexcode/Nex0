@@ -76,7 +76,7 @@ export default function ProductPage() {
   return (
     <DocsShell
     current="/product"
-    title="NexZero"
+    title="Ravexzero"
     lead="The project workspace for developers: issues, kanban boards, calendars, database diagrams, flowcharts and AI in one place."
     source="src/app/product/page.tsx"
     toc={[
@@ -86,7 +86,7 @@ export default function ProductPage() {
       { id: "contact", title: "Contact" },
     ]}>
       <p>
-        NexZero is built so a small team can ship without stitching five tools together. Every tool below is live in the app; the demos on this page are interactive.
+        Ravexzero is built so a small team can ship without stitching five tools together. Every tool below is live in the app; the demos on this page are interactive.
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
         <Link
@@ -120,10 +120,10 @@ export default function ProductPage() {
 
       <H2 id="principles">Principles</H2>
       <p>
-        Good things take time. Instead of shipping dozens of half-finished tools, NexZero focuses on a few that are reliable, polished and useful every day.
+        Good things take time. Instead of shipping dozens of half-finished tools, Ravexzero focuses on a few that are reliable, polished and useful every day.
       </p>
       <p>
-        The source is public under the <Link href="/legal/license">NexZero Community License</Link>, and every release is listed in the <Link href="/insiders/changelog">changelog</Link>.
+        The source is public under the <Link href="/legal/license">Ravexzero Community License</Link>, and every release is listed in the <Link href="/insiders/changelog">changelog</Link>.
       </p>
 
       <H2 id="creator">Creator</H2>

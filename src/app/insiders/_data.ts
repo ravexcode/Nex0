@@ -1,7 +1,7 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nex0.ravexcode.com").replace(/\/$/, "");
 
 export const MCP_URL = `${siteUrl}/mcp`;
-export const TOKEN = "YOUR_NEXZERO_MCP_TOKEN";
+export const TOKEN = "YOUR_RAVEXZERO_MCP_TOKEN";
 
 // Tool names as registered in src/lib/server/mcp/tools.ts.
 export const TOOL_GROUPS: { label: string; tools: string[] }[] = [

@@ -36,10 +36,10 @@ export default function Footer() {
       <div className="mx-auto px-6 py-12 lg:px-8">
         <div className="flex flex-col gap-12 xl:flex-row xl:justify-between">
           <div className="flex min-w-52 flex-col items-start">
-            <Link href="/" prefetch={false} className="rounded-md transition-opacity duration-150 hover:opacity-80" aria-label="NexZero home">
+            <Link href="/" prefetch={false} className="rounded-md transition-opacity duration-150 hover:opacity-80" aria-label="Ravexzero home">
               <Image
                 src="/logos/white_gradient.svg"
-                alt="NexZero"
+                alt="Ravexzero"
                 width={40}
                 height={40}
                 className="mb-4 aspect-square w-10"
@@ -81,7 +81,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
           <p className="text-sm text-text-secondary">
-            © 2026 NexZero.
+            © 2026 Ravexzero.
           </p>
           <p className="text-sm text-text-secondary">
             Powered by{" "}

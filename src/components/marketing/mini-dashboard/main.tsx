@@ -234,7 +234,7 @@ export default function MiniDashboard({
       className={"z-2 flex w-full flex-col overflow-hidden rounded-lg border border-border bg-background text-left shadow-[0_16px_40px_rgb(0_0_0_/_0.35)] outline-none focus-visible:ring-2 focus-visible:ring-focus lg:flex-row " + (fill ? "h-full" : "mt-6 max-w-300 lg:aspect-[16/10]")}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      aria-label="Interactive NexZero workspace">
+      aria-label="Interactive Ravexzero workspace">
       <MiniDashboardSidebar view={view} highlight={highlight} projectName={project.title} onChange={setView} />
       <main className={"flex min-w-0 flex-1 flex-col bg-background " + (fill ? "min-h-0" : "min-h-[32rem]")}>
         <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
@@ -417,7 +417,7 @@ export default function MiniDashboard({
                   <>
                     <p className="text-xs text-text-secondary">{githubIssue.id}</p>
                     <h3 className="mt-1 font-medium">{githubIssue.title}</h3>
-                    <p className="mt-2 text-sm text-text-secondary">Repository nexzero/demo · {githubIssue.state}</p>
+                    <p className="mt-2 text-sm text-text-secondary">Repository ravexzero/demo · {githubIssue.state}</p>
                   </>
                 ) : (
                   <p className="text-sm text-text-secondary">Open a repository issue.</p>

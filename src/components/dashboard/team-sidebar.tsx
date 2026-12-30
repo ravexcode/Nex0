@@ -52,7 +52,7 @@ function TeamSideBar({ user, team }: Props) {
 
           <Icon
           action="/ai"
-          name="NexZero AI"
+          name="Ravexzero AI"
           isDisplayed={expanded} >
             <MousePointer2Icon
             size={18}

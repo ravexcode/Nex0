@@ -6,9 +6,9 @@ export type GithubIssue = {
 };
 
 const MOCK_ISSUES: GithubIssue[] = [
-  { number: 12, title: "Fix the local login redirect", state: "open", url: "https://github.com/nexzero/demo/issues/12" },
-  { number: 18, title: "Export the project flowchart", state: "open", url: "https://github.com/nexzero/demo/issues/18" },
-  { number: 9, title: "Document the workspace setup", state: "closed", url: "https://github.com/nexzero/demo/issues/9" },
+  { number: 12, title: "Fix the local login redirect", state: "open", url: "https://github.com/ravexzero/demo/issues/12" },
+  { number: 18, title: "Export the project flowchart", state: "open", url: "https://github.com/ravexzero/demo/issues/18" },
+  { number: 9, title: "Document the workspace setup", state: "closed", url: "https://github.com/ravexzero/demo/issues/9" },
 ];
 
 export function githubMode() {
@@ -31,7 +31,7 @@ export async function listGithubIssues(owner: string, repo: string): Promise<{ m
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
-      "User-Agent": "nexzero",
+      "User-Agent": "ravexzero",
     },
   });
 

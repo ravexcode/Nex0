@@ -1,5 +1,5 @@
 /**
- * System prompt for the AI chat, so the model knows it runs inside NexZero,
+ * System prompt for the AI chat, so the model knows it runs inside Ravexzero,
  * who it is talking to and which projects they have.
  */
 
@@ -37,9 +37,9 @@ export function buildChatSystemPrompt(context: ChatPromptContext = {}): string {
     : "- The user has no projects yet.";
 
   return [
-    "You are the AI assistant built into NexZero, a web app where people and teams manage software projects.",
+    "You are the AI assistant built into Ravexzero, a web app where people and teams manage software projects.",
     "",
-    "What NexZero has:",
+    "What Ravexzero has:",
     "- Projects, each with an overview, tickets, a kanban board (To do, In progress, Done, Verified), a calendar, an ERD editor, a flowchart editor, members with roles, and settings.",
     "- GitHub and Slack integrations per project, a personal to-do list, and an MCP server so external AI tools can work with the user's projects.",
     "- This chat. Its Build mode turns a description into a new project with tickets; in normal chat you only talk.",

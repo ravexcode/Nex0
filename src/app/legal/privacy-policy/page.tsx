@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <H2 id="summary">Summary</H2>
         <p>
-          NexZero stores what it needs to run your workspace and nothing more. We do not sell your data, we do not show ads, and we do not use your projects to train AI models. This policy explains what we store, why, who else processes it, and how to change or delete it.
+          Ravexzero stores what it needs to run your workspace and nothing more. We do not sell your data, we do not show ads, and we do not use your projects to train AI models. This policy explains what we store, why, who else processes it, and how to change or delete it.
         </p>
       </section>
 
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
 
       <section>
         <H2 id="who-processes-your-data">Who processes your data</H2>
-        <p>We use these services to run NexZero. Each receives only the data its job needs.</p>
+        <p>We use these services to run Ravexzero. Each receives only the data its job needs.</p>
         <ul>
           <li><strong>Supabase:</strong> database and authentication.</li>
           <li><strong>Vercel:</strong> hosting, plus Web Analytics and Speed Insights, which collect anonymous, aggregated page data without cookies.</li>
@@ -104,13 +104,13 @@ export default function PrivacyPolicyPage() {
       <section>
         <H2 id="self-hosted-installs">Self-hosted installs</H2>
         <p>
-          If you run NexZero yourself, this policy does not apply to your install. With the local store, account and project data stay in a file on that machine, and GitHub and Slack use a local mock unless you set live tokens.
+          If you run Ravexzero yourself, this policy does not apply to your install. With the local store, account and project data stay in a file on that machine, and GitHub and Slack use a local mock unless you set live tokens.
         </p>
       </section>
 
       <section>
         <H2 id="minimum-age">Minimum age</H2>
-        <p>NexZero is not meant for anyone under 16, and we do not knowingly collect their data. If you believe someone under 16 has an account, write to us and we will delete it.</p>
+        <p>Ravexzero is not meant for anyone under 16, and we do not knowingly collect their data. If you believe someone under 16 has an account, write to us and we will delete it.</p>
       </section>
 
       <section>

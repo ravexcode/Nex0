@@ -1,7 +1,7 @@
 import { getPublicOrigin } from "mcp-handler";
 
 // offline_access is advertised so clients such as ChatGPT know refresh tokens are issued.
-export const MCP_SCOPES = ["nexzero.read", "nexzero.write", "openid", "email", "profile", "offline_access"] as const;
+export const MCP_SCOPES = ["ravexzero.read", "ravexzero.write", "openid", "email", "profile", "offline_access"] as const;
 
 export function configuredOrigin() {
   const value = process.env.NEXT_PUBLIC_SITE_URL || process.env.API_URL || "";

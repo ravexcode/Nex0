@@ -38,7 +38,7 @@ function seedStore(): Store {
     users: [
       {
         id: LOCAL_USER_ID,
-        email: "local@nexzero.dev",
+        email: "local@ravexzero.dev",
         password: "local-dev",
         user_metadata: { display_name: "Alex Rivera", avatar_url: "" },
         last_sign_in_at: now,
@@ -48,7 +48,7 @@ function seedStore(): Store {
     profiles: [
       {
         id: LOCAL_USER_ID,
-        email: "local@nexzero.dev",
+        email: "local@ravexzero.dev",
         display_name: "Alex Rivera",
         avatar_url: "",
         plan: "Ultra",
@@ -71,20 +71,20 @@ function seedStore(): Store {
     projects: [
       {
         project_id: 1,
-        name: "NexZero App",
+        name: "Ravexzero App",
         status: "In progress",
-        description: "Product workspace for the NexZero suite.",
+        description: "Product workspace for the Ravexzero suite.",
         integrants: [
           {
             id: LOCAL_USER_ID,
-            email: "local@nexzero.dev",
+            email: "local@ravexzero.dev",
             username: "Alex Rivera",
             type: "owner",
             avatar_url: "",
           },
         ],
         integrants_id: [LOCAL_USER_ID],
-        tags: ["product", "nexzero"],
+        tags: ["product", "ravexzero"],
         kanban_board: { todo: [], inprogress: [], done: [], verified: [] },
         tickets: [],
         calendar: [],
@@ -404,5 +404,5 @@ export function createLocalClient() {
 
 export function localStoreEnabled() {
   const url = process.env.SUPABASE_URL ?? "";
-  return process.env.NEXZERO_LOCAL_STORE === "1" || url.includes("example.supabase.co") || url === "dburl";
+  return process.env.RAVEXZERO_LOCAL_STORE === "1" || url.includes("example.supabase.co") || url === "dburl";
 }

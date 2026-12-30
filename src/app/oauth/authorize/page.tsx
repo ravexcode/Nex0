@@ -56,14 +56,14 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Se
   return (
     <main className="min-h-screen bg-background text-text flex items-center justify-center px-4">
       <section className="w-full max-w-lg rounded-xl border border-border bg-surface p-6 flex flex-col gap-4">
-        <p className="text-sm uppercase tracking-wide text-text-secondary">NexZero MCP</p>
+        <p className="text-sm uppercase tracking-wide text-text-secondary">Ravexzero MCP</p>
         <h1 className="text-2xl font-medium">Connect {client?.clientName ?? "an app"}</h1>
         {invalid ? (
           <p className="text-danger">This authorization request is invalid or the redirect URI is not allowed.</p>
         ) : (
           <>
             <p className="text-text-secondary">
-              {client?.clientName} wants to use your NexZero account as {user.email}. It will be able to read and update the same projects, tickets, to-dos and AI sessions you can use in the app.
+              {client?.clientName} wants to use your Ravexzero account as {user.email}. It will be able to read and update the same projects, tickets, to-dos and AI sessions you can use in the app.
             </p>
             <form action="/oauth/authorize/consent" method="post" className="flex flex-col gap-3">
               <input type="hidden" name="client_id" value={clientId} />

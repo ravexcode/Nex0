@@ -30,7 +30,7 @@ export default function MiniDashboardSidebar({
     <aside className="flex w-full shrink-0 flex-col border-b border-border bg-sidebar lg:w-52 lg:border-r lg:border-b-0">
       <div className="hidden items-center gap-2 px-3 py-3 lg:flex">
         <Image src="/logos/logo.svg" alt="" width={20} height={20} className="h-5 w-5" />
-        <span className="text-sm font-medium">NexZero</span>
+        <span className="text-sm font-medium">Ravexzero</span>
       </div>
       <p className="hidden px-3 pb-2 text-xs text-text-secondary lg:block">{projectName}</p>
       <nav aria-label="Workspace views" className="flex flex-wrap gap-1 p-2 lg:flex-col lg:flex-nowrap">

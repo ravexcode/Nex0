@@ -1,5 +1,5 @@
 -- =============================================================================
--- Reset Row Level Security for the NexZero public tables.
+-- Reset Row Level Security for the Ravexzero public tables.
 --
 -- What this does
 --   1. Drops EVERY existing policy on the app tables (whatever its name).

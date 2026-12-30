@@ -94,7 +94,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
         }>
         <Link
           href="/dashboard"
-          aria-label="NexZero dashboard"
+          aria-label="Ravexzero dashboard"
           className={"flex min-h-9 items-center gap-2 rounded-md px-2 transition-colors duration-150 hover:bg-sidebar-hover " + focusRing}>
           <Image
             src="/logos/logo.svg"
@@ -105,7 +105,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
             loading="eager"
             className="h-5 w-5 shrink-0"/>
           {showExpanded && (
-            <span className="truncate text-sm font-semibold tracking-tight text-text">NexZero</span>
+            <span className="truncate text-sm font-semibold tracking-tight text-text">Ravexzero</span>
           )}
         </Link>
 

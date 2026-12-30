@@ -17,7 +17,7 @@ export function slackMode() {
 }
 
 export function listSlackChannels() {
-  return ["#nexzero", "#product", "#support"];
+  return ["#ravexzero", "#product", "#support"];
 }
 
 function readMockMessages(): SlackMessage[] {

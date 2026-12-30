@@ -72,7 +72,7 @@ export default function AiShowcase() {
           size={16}
           strokeWidth={2}
           className="text-main" />
-          NexZero AI
+          Ravexzero AI
         </p>
 
         <span

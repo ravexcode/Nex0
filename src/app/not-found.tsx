@@ -10,7 +10,7 @@ export default function NotFoundPage() {
         <p className="text-8xl font-medium tracking-tight text-text">404</p>
         <h1 className="mt-3 text-xl font-medium text-text">Page not found</h1>
         <p className="mt-2 max-w-md text-center text-sm text-text-secondary">
-          That address is not part of NexZero. Go back home or open the dashboard.
+          That address is not part of Ravexzero. Go back home or open the dashboard.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/" className="inline-flex min-h-11 items-center rounded-md bg-main px-5 text-sm font-medium text-on-main hover:bg-main-hover">

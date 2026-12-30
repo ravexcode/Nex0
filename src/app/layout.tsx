@@ -17,13 +17,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nex0.ravexcode.com"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NexZero — Project management suite for developers",
-    template: "%s | NexZero",
+    default: "Ravexzero — Project management suite for developers",
+    template: "%s | Ravexzero",
   },
   description:
-    "NexZero is the project management suite built by developers, for developers. Projects, tickets, kanban boards, calendars, database diagrams and AI-powered workflows in one workspace.",
+    "Ravexzero is the project management suite built by developers, for developers. Projects, tickets, kanban boards, calendars, database diagrams and AI-powered workflows in one workspace.",
   keywords: [
-    "NexZero",
+    "Ravexzero",
     "project management",
     "developer tools",
     "kanban board",
@@ -34,10 +34,10 @@ export const metadata: Metadata = {
     "agile",
     "open source",
   ],
-  applicationName: "NexZero",
-  authors: [{ name: "NexZero", url: siteUrl }],
-  creator: "NexZero",
-  publisher: "NexZero",
+  applicationName: "Ravexzero",
+  authors: [{ name: "Ravexzero", url: siteUrl }],
+  creator: "Ravexzero",
+  publisher: "Ravexzero",
   category: "Project management",
   alternates: {
     canonical: "/",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "NexZero",
-    title: "NexZero — Project management suite for developers",
+    siteName: "Ravexzero",
+    title: "Ravexzero — Project management suite for developers",
     description:
       "Projects, tickets, kanban boards, calendars, database diagrams and AI-powered workflows in one workspace. Built by developers, for developers.",
     locale: "en_US",
@@ -55,13 +55,13 @@ export const metadata: Metadata = {
         url: "/images/dashboard.webp",
         width: 1200,
         height: 630,
-        alt: "NexZero dashboard preview",
+        alt: "Ravexzero dashboard preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexZero — Project management suite for developers",
+    title: "Ravexzero — Project management suite for developers",
     description:
       "Projects, tickets, kanban boards, calendars, database diagrams and AI-powered workflows in one workspace.",
     images: ["/images/dashboard.webp"],

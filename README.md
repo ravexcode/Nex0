@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="public/logos/large.svg" alt="NexZero" width="400">
+  <img src="public/logos/large.svg" alt="Ravexzero" width="400">
 </p>
 
 > **Note:** this project is source-available. Learn more in [LICENSE.md](LICENSE.md).
 
-# NexZero
+# Ravexzero
 
-NexZero is a project workspace for developers. It covers projects and teams, tickets, kanban, calendar, ERD diagrams, flowcharts, to-do lists, AI chat, and a remote MCP server.
+Ravexzero is a project workspace for developers. It covers projects and teams, tickets, kanban, calendar, ERD diagrams, flowcharts, to-do lists, AI chat, and a remote MCP server.
 
 ## Stack
 
@@ -30,7 +30,7 @@ The app runs at [http://localhost:7000](http://localhost:7000).
 
 `example.env` uses placeholder Supabase values (`SUPABASE_URL=dburl`). That enables the local JSON store in `.data/local-store.json`. Sign in with:
 
-- Email: `local@nexzero.dev`
+- Email: `local@ravexzero.dev`
 - Password: `local-dev`
 
 Leave `IS_PRODUCTION` empty for local work. Any non-empty value, including the example word `boolean`, selects the production GitHub OAuth callback.
@@ -43,7 +43,7 @@ The seeded local account is on the Enterprise plan, so project tools that the Fr
 | --- | --- |
 | `SUPABASE_URL`, `SUPABASE_KEY` | Server database and auth. Placeholder `dburl` turns on the local store. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public Supabase pair listed for client config. |
-| `NEXZERO_LOCAL_STORE` | Set to `1` to force the local JSON store. |
+| `RAVEXZERO_LOCAL_STORE` | Set to `1` to force the local JSON store. |
 | `CRYPTO_SK` | At least 32 characters. Encrypts ticket messages and stored AI keys with AES-256-GCM. |
 | `MCP_OAUTH_SECRET` | Optional. Signs MCP OAuth tokens; falls back to `CRYPTO_SK`. Production refuses to start MCP auth without one. |
 | `ALLOW_PRIVATE_AI_URLS` | Optional. Set to `true` to let custom AI provider URLs reach private networks in production (local Ollama). |
@@ -75,15 +75,15 @@ A hosted Supabase project needs the `profiles`, `teams`, `payments`, `reports`, 
 The repository includes a Dockerfile for the Next.js app. It does not include Compose, and supporting services are not containerized here.
 
 ```bash
-docker build -t nexzero .
-docker run --env-file .env -p 7000:7000 nexzero
+docker build -t ravexzero .
+docker run --env-file .env -p 7000:7000 ravexzero
 ```
 
 The image serves the standalone server on port 7000. Pass the same environment the app needs at runtime. The local JSON store writes under `.data` inside the container unless that path is mounted.
 
 ## MCP
 
-NexZero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code, and Grok Bot.
+Ravexzero exposes a remote MCP server at `/mcp` (also `/api/mcp`) for ChatGPT, Muse, Claude Code, and Grok Bot.
 
 Users can connect from Settings → MCP. Public docs are at `/mcp-docs`.
 

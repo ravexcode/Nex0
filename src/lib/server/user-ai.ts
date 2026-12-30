@@ -34,7 +34,7 @@ export async function runUserProviderChat(
   if (!config) return { ok: false, status: 404, message: "Provider not found" };
 
   const apiKey = config.api_key ? Decrypt(config.api_key) : "";
-  // Tells the model it runs inside NexZero and who it is helping
+  // Tells the model it runs inside Ravexzero and who it is helping
   const system = options.system ? await getChatSystemPrompt(userId) : undefined;
   const chatRequest = buildChatRequest({ provider, model, messages, apiKey, url: config.url, system });
   if (!chatRequest) return { ok: false, status: 400, message: "Unsupported provider" };

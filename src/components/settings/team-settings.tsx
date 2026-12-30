@@ -239,7 +239,7 @@ export default function TeamSettings({ userId }: { userId: string }) {
               }}>
               <SettingsRow
                 title="Invite a member"
-                description="They need a NexZero account. They join when they accept, and are billed from then on."
+                description="They need a Ravexzero account. They join when they accept, and are billed from then on."
                 htmlFor="team-invite-email">
                 <input
                   id="team-invite-email"

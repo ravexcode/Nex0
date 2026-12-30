@@ -20,7 +20,7 @@ export const DOCS_NAV: DocsGroup[] = [
   {
     label: "Product",
     links: [
-      { href: "/product", title: "Overview", description: "What NexZero does and how each tool works." },
+      { href: "/product", title: "Overview", description: "What Ravexzero does and how each tool works." },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const DOCS_NAV: DocsGroup[] = [
       { href: "/insiders/getting-started", title: "Getting started", description: "From a new account to a working project." },
       { href: "/insiders/concepts", title: "Concepts", description: "Projects, issues, boards, diagrams and AI." },
       { href: "/insiders/mcp", title: "MCP server", description: "Connect Claude, ChatGPT, Cursor and other AI clients." },
-      { href: "/insiders/self-hosting", title: "Self-hosting", description: "Run NexZero on your own machine." },
+      { href: "/insiders/self-hosting", title: "Self-hosting", description: "Run Ravexzero on your own machine." },
       { href: "/insiders/changelog", title: "Changelog", description: "Every release, from GitHub." },
     ],
   },
@@ -50,9 +50,9 @@ export const DOCS_NAV: DocsGroup[] = [
   {
     label: "Legal",
     links: [
-      { href: "/legal/tos", title: "Terms of Service", description: "The rules for using NexZero." },
+      { href: "/legal/tos", title: "Terms of Service", description: "The rules for using Ravexzero." },
       { href: "/legal/privacy-policy", title: "Privacy Policy", description: "What we store and why." },
-      { href: "/legal/license", title: "License", description: "NexZero Community License 1.0." },
+      { href: "/legal/license", title: "License", description: "Ravexzero Community License 1.0." },
     ],
   },
 ];

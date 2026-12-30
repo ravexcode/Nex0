@@ -1,6 +1,6 @@
 /**
  * Raw transport for external AI provider APIs.
- * These calls do NOT use the NexZero API key headers,
+ * These calls do NOT use the Ravexzero API key headers,
  * so they use plain fetch instead of apiFetch.
  */
 export async function validateProviderRequest(

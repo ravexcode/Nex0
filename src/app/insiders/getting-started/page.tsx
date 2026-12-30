@@ -6,7 +6,7 @@ import { H2 } from "@/components/docs/heading";
 
 export const metadata: Metadata = {
   title: "Getting started",
-  description: "Create a NexZero account, your first project, and invite your team.",
+  description: "Create a Ravexzero account, your first project, and invite your team.",
   alternates: { canonical: "/insiders/getting-started" },
 };
 
@@ -24,7 +24,7 @@ export default function GettingStartedPage() {
       { id: "integrations", title: "Connect GitHub and Slack" },
       { id: "ai", title: "Set up AI" },
     ]}>
-      <p>NexZero works in the browser. There is nothing to install unless you want to <Link href="/insiders/self-hosting">run it yourself</Link>.</p>
+      <p>Ravexzero works in the browser. There is nothing to install unless you want to <Link href="/insiders/self-hosting">run it yourself</Link>.</p>
 
       <H2 id="account">Create an account</H2>
       <p><Link href="/auth/signup">Sign up</Link> with email and a password, or with GitHub. The Free plan includes one project with up to 3 members, issue tracking, flowcharts, to-do lists and AI with your own key.</p>
@@ -41,11 +41,11 @@ export default function GettingStartedPage() {
       <p>Open <strong>Integrants</strong> inside the project and invite people by email. They join from the link in the invitation. Roles decide who can change the project settings. Free projects hold up to 3 members, Plus up to 10, and Pro and Ultra have no limit.</p>
 
       <H2 id="integrations">Connect GitHub and Slack</H2>
-      <p>From the project you can link a GitHub repository (Plus and above) to see its issues, and a Slack channel (Pro and above) to send messages from NexZero.</p>
+      <p>From the project you can link a GitHub repository (Plus and above) to see its issues, and a Slack channel (Pro and above) to send messages from Ravexzero.</p>
 
       <H2 id="ai">Set up AI</H2>
       <p>In <strong>Settings → AI providers</strong>, add a key from OpenAI, Anthropic, Gemini, Ollama or another supported provider. Keys are encrypted before they are stored. Paid plans can also use the included models without a key.</p>
-      <p>To use NexZero from Claude, ChatGPT or your editor, connect the <Link href="/insiders/mcp">MCP server</Link>.</p>
+      <p>To use Ravexzero from Claude, ChatGPT or your editor, connect the <Link href="/insiders/mcp">MCP server</Link>.</p>
     </DocsShell>
   );
 }

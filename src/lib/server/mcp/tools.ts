@@ -12,7 +12,7 @@ type ToolContext = {
 };
 
 const oauthMeta = {
-  securitySchemes: [{ type: "oauth2", scopes: ["nexzero.read", "nexzero.write"] }],
+  securitySchemes: [{ type: "oauth2", scopes: ["ravexzero.read", "ravexzero.write"] }],
 };
 
 function jsonResult(data: unknown, isError = false) {
@@ -43,12 +43,12 @@ async function run(
 
 const projectId = z.union([z.string(), z.number()]).describe("Project/team id");
 
-export function registerNexZeroTools(server: McpServer) {
+export function registerRavexzeroTools(server: McpServer) {
   server.registerTool(
     "get_profile",
     {
       title: "Get profile",
-      description: "Return the signed-in NexZero user, plan, projects, payments and to-do lists.",
+      description: "Return the signed-in Ravexzero user, plan, projects, payments and to-do lists.",
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       inputSchema: z.object({}),
       _meta: { ...oauthMeta, "openai/profile": true },
@@ -108,7 +108,7 @@ export function registerNexZeroTools(server: McpServer) {
     "delete_account",
     {
       title: "Delete account",
-      description: "Permanently delete the signed-in NexZero account.",
+      description: "Permanently delete the signed-in Ravexzero account.",
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       inputSchema: z.object({}),
       _meta: oauthMeta,
@@ -120,7 +120,7 @@ export function registerNexZeroTools(server: McpServer) {
     "search_users",
     {
       title: "Search users",
-      description: "Search NexZero users by email so they can be invited to a project.",
+      description: "Search Ravexzero users by email so they can be invited to a project.",
       inputSchema: z.object({ email: z.string().min(1) }),
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -132,7 +132,7 @@ export function registerNexZeroTools(server: McpServer) {
     "get_user",
     {
       title: "Get user",
-      description: "Get a public NexZero user profile and their projects.",
+      description: "Get a public Ravexzero user profile and their projects.",
       inputSchema: z.object({ id: z.string().min(1) }),
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -173,7 +173,7 @@ export function registerNexZeroTools(server: McpServer) {
     "create_project",
     {
       title: "Create project",
-      description: "Create a NexZero project owned by the signed-in user. Invite other members afterwards. Free includes 1 project and Plus 5; Pro and Ultra are unlimited.",
+      description: "Create a Ravexzero project owned by the signed-in user. Invite other members afterwards. Free includes 1 project and Plus 5; Pro and Ultra are unlimited.",
       inputSchema: z.object({
         name: z.string().min(1),
         description: z.string().min(1),
@@ -422,7 +422,7 @@ export function registerNexZeroTools(server: McpServer) {
     "invite_member",
     {
       title: "Invite member",
-      description: "Invite a NexZero user to a project by email.",
+      description: "Invite a Ravexzero user to a project by email.",
       inputSchema: z.object({ project_id: projectId, requested_email: z.string().email() }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
@@ -639,7 +639,7 @@ export function registerNexZeroTools(server: McpServer) {
     "list_ai_catalog",
     {
       title: "List AI provider catalog",
-      description: "List AI providers supported by NexZero.",
+      description: "List AI providers supported by Ravexzero.",
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       inputSchema: z.object({}),
       _meta: oauthMeta,
@@ -694,7 +694,7 @@ export function registerNexZeroTools(server: McpServer) {
     "list_ai_sessions",
     {
       title: "List AI sessions",
-      description: "List the user's NexZero AI chat sessions.",
+      description: "List the user's Ravexzero AI chat sessions.",
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       inputSchema: z.object({}),
       _meta: oauthMeta,
@@ -718,7 +718,7 @@ export function registerNexZeroTools(server: McpServer) {
     "create_ai_session",
     {
       title: "Create AI session",
-      description: "Create a NexZero AI chat session.",
+      description: "Create a Ravexzero AI chat session.",
       inputSchema: z.object({
         title: z.string(),
         provider: z.string(),
@@ -808,7 +808,7 @@ export function registerNexZeroTools(server: McpServer) {
     "generate_project_spec",
     {
       title: "Generate project spec",
-      description: "Ask NexZero AI to generate a project spec from a conversation.",
+      description: "Ask Ravexzero AI to generate a project spec from a conversation.",
       inputSchema: z.object({
         provider: z.string(),
         model: z.string(),
@@ -827,7 +827,7 @@ export function registerNexZeroTools(server: McpServer) {
     "commit_project_spec",
     {
       title: "Commit project spec",
-      description: "Save a generated AI project spec as a real NexZero project.",
+      description: "Save a generated AI project spec as a real Ravexzero project.",
       inputSchema: z.object({ spec: z.record(z.string(), z.unknown()) }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -851,7 +851,7 @@ export function registerNexZeroTools(server: McpServer) {
     "report_bug",
     {
       title: "Report a bug",
-      description: "Submit a NexZero bug report.",
+      description: "Submit a Ravexzero bug report.",
       inputSchema: z.object({
         title: z.string(),
         description: z.string(),

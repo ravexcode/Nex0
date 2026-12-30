@@ -11,7 +11,7 @@ import { showSnackbar } from "@/components/ui/snackbar";
 import { currentPlan, planName } from "@/utils/plans";
 import checkStatus from "@/utils/check-status";
 
-export const USER_LOAD_ERROR = "nexzero:user-load-error";
+export const USER_LOAD_ERROR = "ravexzero:user-load-error";
 
 type GetData = {
   router: AppRouterInstance;

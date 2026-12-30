@@ -5,7 +5,7 @@ import { resolveLiveSession } from "./sessions";
 import { readGrant } from "./tokens";
 import { hasPlusPlan, resolveUserPlan } from "@/lib/server/plan";
 
-const PLAN_REQUIRED = "The NexZero MCP server needs a Plus plan or higher. Upgrade at /pricing.";
+const PLAN_REQUIRED = "The Ravexzero MCP server needs a Plus plan or higher. Upgrade at /pricing.";
 
 /** MCP is a Plus feature: a valid token on Free gets a 403, not a 401, so clients do not loop on sign-in. */
 async function requirePlus(userId: string) {

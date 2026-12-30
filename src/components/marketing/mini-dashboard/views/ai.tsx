@@ -73,7 +73,7 @@ export default function AiView({
         ))}
 
         {thinking && (
-          <div className="flex items-center gap-2.5" role="status" aria-label="NexZero is answering">
+          <div className="flex items-center gap-2.5" role="status" aria-label="Ravexzero is answering">
             <Image src="/logos/logo.svg" alt="" width={24} height={24} className="h-6 w-6 rounded-md border border-border bg-surface p-1" />
             <span className="flex gap-1">
               {[0, 1, 2].map((dot) => (
@@ -102,14 +102,14 @@ export default function AiView({
             event.preventDefault();
             send(draft);
           }}>
-          <label className="sr-only" htmlFor="landing-ai">Ask NexZero</label>
+          <label className="sr-only" htmlFor="landing-ai">Ask Ravexzero</label>
           <input
             id="landing-ai"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             className="min-h-8 flex-1 bg-transparent text-sm text-text outline-none placeholder:text-text-tertiary"
             placeholder="Ask about this workspace" />
-          <span className="hidden text-xs text-text-tertiary sm:block">NexZero AI</span>
+          <span className="hidden text-xs text-text-tertiary sm:block">Ravexzero AI</span>
           <button
             type="submit"
             aria-label="Send"

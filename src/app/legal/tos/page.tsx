@@ -23,7 +23,7 @@ export default function TermsPage() {
       <section>
         <H2 id="agreement">1. Agreement</H2>
         <p>
-          These terms cover your use of NexZero, the project workspace for issues, kanban boards, calendars, diagrams, flowcharts, to-do lists, AI tools and the NexZero MCP server. By creating an account or using the service you agree to them. If you use NexZero for an organization, you accept them on its behalf.
+          These terms cover your use of Ravexzero, the project workspace for issues, kanban boards, calendars, diagrams, flowcharts, to-do lists, AI tools and the Ravexzero MCP server. By creating an account or using the service you agree to them. If you use Ravexzero for an organization, you accept them on its behalf.
         </p>
       </section>
 
@@ -37,7 +37,7 @@ export default function TermsPage() {
       <section>
         <H2 id="your-content">3. Your content</H2>
         <p>
-          You keep all rights to what you add to NexZero. You give us permission to store, process and display it only as needed to run the service for you and the members you invite. Private projects stay hidden from public profiles.
+          You keep all rights to what you add to Ravexzero. You give us permission to store, process and display it only as needed to run the service for you and the members you invite. Private projects stay hidden from public profiles.
         </p>
       </section>
 
@@ -60,7 +60,7 @@ export default function TermsPage() {
           <li>Do not access accounts or private projects that are not yours.</li>
           <li>Do not upload malware or content you have no right to store.</li>
           <li>Do not overload, scrape or disrupt the service, including through the API or MCP server.</li>
-          <li>Do not resell access to NexZero.</li>
+          <li>Do not resell access to Ravexzero.</li>
         </ul>
         <p>We may suspend accounts that break these rules. When possible we warn you first.</p>
       </section>
@@ -75,35 +75,35 @@ export default function TermsPage() {
       <section>
         <H2 id="availability">7. Availability</H2>
         <p>
-          We work to keep NexZero running and your data safe, but the service is provided as is, without guarantees of uptime or fitness for a particular purpose. Features may change as the product evolves; we announce significant changes in the <Link href="/insiders/changelog">changelog</Link>.
+          We work to keep Ravexzero running and your data safe, but the service is provided as is, without guarantees of uptime or fitness for a particular purpose. Features may change as the product evolves; we announce significant changes in the <Link href="/insiders/changelog">changelog</Link>.
         </p>
       </section>
 
       <section>
         <H2 id="liability">8. Liability</H2>
         <p>
-          To the extent the law allows, NexZero and Ravexcode are not liable for indirect or consequential damages, lost profits or lost data. Our total liability for any claim is limited to what you paid us in the 12 months before it.
+          To the extent the law allows, Ravexzero and Ravexcode are not liable for indirect or consequential damages, lost profits or lost data. Our total liability for any claim is limited to what you paid us in the 12 months before it.
         </p>
       </section>
 
       <section>
         <H2 id="ending-the-service">9. Ending the service</H2>
         <p>
-          You can stop using NexZero and delete your account at any time. We may end or suspend access for serious or repeated breaches of these terms. Sections 3, 8 and 10 survive termination.
+          You can stop using Ravexzero and delete your account at any time. We may end or suspend access for serious or repeated breaches of these terms. Sections 3, 8 and 10 survive termination.
         </p>
       </section>
 
       <section>
         <H2 id="source-code-and-license">10. Source code and license</H2>
         <p>
-          The NexZero source is offered under the <Link href="/legal/license">NexZero Community License</Link>. Read it before you copy, host or reuse the software.
+          The Ravexzero source is offered under the <Link href="/legal/license">Ravexzero Community License</Link>. Read it before you copy, host or reuse the software.
         </p>
       </section>
 
       <section>
         <H2 id="changes-to-these-terms">11. Changes to these terms</H2>
         <p>
-          When these terms change we update the date above. Significant changes are announced in the product or by email before they take effect. Continuing to use NexZero after that means you accept them.
+          When these terms change we update the date above. Significant changes are announced in the product or by email before they take effect. Continuing to use Ravexzero after that means you accept them.
         </p>
       </section>
 

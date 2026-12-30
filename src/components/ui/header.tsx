@@ -55,8 +55,8 @@ export default function Header(){
     className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/5 bg-background/70 px-4 text-sm text-text backdrop-blur-xl md:px-8">
       <Link href="/"
       className="relative rounded-md transition-opacity duration-150 hover:opacity-80"
-      aria-label="NexZero home">
-        <Image src="/logos/large.svg" alt="NexZero"
+      aria-label="Ravexzero home">
+        <Image src="/logos/large.svg" alt="Ravexzero"
         width={100}
         height={24}
         className="h-5 w-auto"/>

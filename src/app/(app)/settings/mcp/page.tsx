@@ -43,14 +43,14 @@ export default function McpSettingsPage() {
 
   if (!user) return <FormSkeleton label="Loading MCP settings" />;
 
-  const claude = `claude mcp add --transport http nexzero ${mcpUrl} --header "Authorization: Bearer ${token || "YOUR_NEXZERO_MCP_TOKEN"}"`;
+  const claude = `claude mcp add --transport http ravexzero ${mcpUrl} --header "Authorization: Bearer ${token || "YOUR_RAVEXZERO_MCP_TOKEN"}"`;
   const muse = `{
   "schema_version": 1,
   "mcp_servers": {
-    "nexzero": {
+    "ravexzero": {
       "transport": "streamable_http",
       "url": "${mcpUrl}",
-      "headers": { "Authorization": "Bearer ${token || "YOUR_NEXZERO_MCP_TOKEN"}" },
+      "headers": { "Authorization": "Bearer ${token || "YOUR_RAVEXZERO_MCP_TOKEN"}" },
       "enabled": true,
       "mode": "optional"
     }
@@ -64,7 +64,7 @@ export default function McpSettingsPage() {
         <section className="w-full max-w-4xl flex flex-col gap-4">
           <h1 className="text-2xl font-medium">MCP connections</h1>
           <p className="text-text-secondary">
-            Connect ChatGPT, Muse, Claude Code or Grok Bot to the same NexZero projects, tickets, kanban, calendar, ERD, flowcharts, to-dos and AI tools you already use here.
+            Connect ChatGPT, Muse, Claude Code or Grok Bot to the same Ravexzero projects, tickets, kanban, calendar, ERD, flowcharts, to-dos and AI tools you already use here.
           </p>
 
           <article className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-3">

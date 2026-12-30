@@ -87,7 +87,7 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
       <div className={"flex shrink-0 items-center gap-1 px-2 md:mb-2 md:px-0 " + (expanded ? "md:justify-between" : "md:flex-col")}>
         <span className="flex min-h-9 items-center gap-2 px-2">
           <Image src="/logos/logo.svg" alt="" width={20} height={20} preload loading="eager" className="h-5 w-5 shrink-0" />
-          {expanded && <span className="truncate text-sm font-semibold tracking-tight text-text">NexZero</span>}
+          {expanded && <span className="truncate text-sm font-semibold tracking-tight text-text">Ravexzero</span>}
         </span>
         <span className="hidden h-8 w-8 md:block" />
       </div>

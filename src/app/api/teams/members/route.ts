@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       .select("id")
       .ilike("email", cleanEmail)
       .maybeSingle();
-    if (!invited) return Handler.notFoundErrorHandler("No NexZero account uses that email");
+    if (!invited) return Handler.notFoundErrorHandler("No Ravexzero account uses that email");
 
     const { data: existing } = await supabase
       .from("team_members")

@@ -11,8 +11,8 @@ export default function InsidersPage() {
   return (
     <DocsShell
     current="/insiders"
-    title="NexZero docs"
-    lead="How NexZero works, how to connect your AI client, how to run it yourself, and what changed in each release."
+    title="Ravexzero docs"
+    lead="How Ravexzero works, how to connect your AI client, how to run it yourself, and what changed in each release."
     source="src/app/insiders/page.tsx">
       <div className="flex items-baseline justify-between">
         <p className="font-medium text-text">Docs</p>
