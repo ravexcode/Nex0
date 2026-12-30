@@ -29,12 +29,12 @@ export default function PrivacyPolicyPage() {
       <section>
         <H2 id="data-we-store">Data we store</H2>
         <ul>
-          <li><strong>Account:</strong> email, display name, sign-in method (email or GitHub), plan, and a profile picture if you upload one.</li>
+          <li><strong>Account:</strong> email, display name, sign-in method (email or GitHub), plan, and the link to your profile picture if you have one.</li>
           <li><strong>Workspace:</strong> projects, members and roles, issues, kanban cards, calendar events, database diagrams, flowcharts and to-do lists.</li>
           <li><strong>Connections:</strong> the GitHub repository and Slack channel you connect to a project.</li>
-          <li><strong>AI:</strong> the providers and API keys you save, your AI chat sessions, and for the included models a usage record per request (model, cost and time) used to apply your plan&apos;s limits.</li>
+          <li><strong>AI:</strong> the providers and API keys you save, your AI chat sessions, and for the included models a usage record per request (model, cost and time) used to apply your plan&apos;s limits. If you dictate a message, your browser turns the speech into text and may send the audio to its vendor&apos;s speech service (Chrome uses Google&apos;s); the audio does not go to Ravexzero&apos;s servers.</li>
           <li><strong>MCP:</strong> the AI clients you authorize, their OAuth grants, and the personal MCP tokens you create.</li>
-          <li><strong>Payments:</strong> plan, amount, payment date and, for teams, which members a payment covers. Card details are handled by Stripe and never reach our servers.</li>
+          <li><strong>Payments:</strong> plan, amount, payment date and, for teams, which members a payment covers. Your card or bank details go straight to Stripe. They never reach our servers and we never store them.</li>
           <li><strong>Support:</strong> bug reports and suggestions you send, including the optional email, screenshot link and browser details.</li>
         </ul>
       </section>
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li><strong>Supabase:</strong> database and authentication.</li>
           <li><strong>Vercel:</strong> hosting, plus Web Analytics and Speed Insights, which collect anonymous, aggregated page data without cookies.</li>
-          <li><strong>Stripe:</strong> payments.</li>
+          <li><strong>Stripe:</strong> payments. It receives your email, what you buy and the payment details you enter. For a team invoice it also receives the members&apos; names. On the checkout page, Stripe&apos;s script also collects device and usage data to prevent fraud.</li>
           <li><strong>Resend:</strong> transactional email.</li>
           <li><strong>OpenRouter:</strong> the AI models included with paid plans.</li>
           <li><strong>AI providers you choose:</strong> when you use your own key, your prompts go to that provider under its own terms.</li>
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <H2 id="cookies-and-local-storage">Cookies and local storage</H2>
         <p>
-          We use two first-party cookies, <code>token</code> and <code>refresh</code>, to keep you signed in. They expire after three days or when you sign out. Local storage holds a cached copy of your profile and interface preferences on your device. There are no advertising or tracking cookies.
+          We use two first-party cookies, <code>token</code> and <code>refresh</code>, to keep you signed in. They expire after three days or when you sign out. Local storage holds a cached copy of your profile and interface preferences on your device. The checkout page loads Stripe&apos;s script, which may set its own cookies to prevent fraud. There are no advertising or tracking cookies.
         </p>
       </section>
 

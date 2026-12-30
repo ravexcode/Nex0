@@ -1,4 +1,4 @@
-import { apiFetch, buildHeaders, parseResponse } from "@/utils/http";
+import { apiFetch } from "@/utils/http";
 
 export async function loadFlowchartRequest(token: string, projectId: number) {
   return apiFetch(`/api/projects/${projectId}/flowchart`, { method: "GET", token });
@@ -34,19 +34,4 @@ export async function connectSlackRequest(token: string, projectId: number, chan
 
 export async function sendSlackRequest(token: string, projectId: number, text: string) {
   return apiFetch(`/api/projects/${projectId}/slack`, { method: "POST", token, body: { text } });
-}
-
-export async function uploadAvatarRequest(token: string, file: File) {
-  const body = new FormData();
-  body.append("file", file);
-  const headers = buildHeaders(token);
-  delete (headers as { "Content-Type"?: string })["Content-Type"];
-
-  const req = await fetch("/api/users/avatar", {
-    method: "POST",
-    headers,
-    body,
-  });
-  const data = await parseResponse(req);
-  return { status: req.status, data };
 }

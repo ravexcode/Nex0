@@ -25,6 +25,7 @@ type CreateData = {
     user: UserData;
     tags: string [];
     status: Status;
+    image_url?: string;
   };
 };
 type UpdateData = {
@@ -36,6 +37,7 @@ type UpdateData = {
     description: string;
     status: Status;
     tags: string [];
+    image_url?: string | null;
   };
 };
 type DeleteData = {
@@ -87,11 +89,15 @@ export async function createProjectService(data: CreateData) {
   return res.project;
 }
 
-export async function updateProjectService(data: UpdateData) {
+/** Resolves to true when the project was saved. */
+export async function updateProjectService(data: UpdateData): Promise<boolean> {
   const token = getSessionStr();
   const router = data.router;
 
-  if(!token) return logOut(router);
+  if(!token) {
+    logOut(router);
+    return false;
+  }
 
   const res = await controllers.updateProjectController({
     token,
@@ -104,7 +110,7 @@ export async function updateProjectService(data: UpdateData) {
     data.snackbar
   )
 
-  return;
+  return res.status < 205;
 }
 
 export async function deleteProjectService(data: DeleteData) {

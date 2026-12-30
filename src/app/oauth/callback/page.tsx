@@ -12,12 +12,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-//Icons imports
-import { SparklesIcon } from "lucide-react";
-
 //Services imports
 import { saveSession } from "@/services/session.service";
 import { postLoginPath } from "@/utils/safe-path";
+import { cancelSignIn, startSignIn } from "@/utils/sign-in-transition";
 
 export default function OAuthCallback(){
   //Next router setup
@@ -41,13 +39,15 @@ export default function OAuthCallback(){
     window.history.replaceState({}, document.title, window.location.pathname);
 
     if(!access_token) {
-      const timer = setTimeout(() => setError(
-        failure ? failure.replaceAll("+", " ") : "The sign-in link is invalid or has expired."
-      ), 0);
+      const timer = setTimeout(() => {
+        setError(failure ? failure.replaceAll("+", " ") : "The sign-in link is invalid or has expired.");
+        cancelSignIn();
+      }, 0);
       return () => clearTimeout(timer);
     }
 
     saveSession(access_token, refresh_token ?? undefined);
+    startSignIn(next);
     router.replace(next);
   }, [router]);
 
@@ -75,42 +75,6 @@ export default function OAuthCallback(){
     )
   }
 
-  return (
-    <div className="bg-background min-h-screen grid grid-rows-[auto_1fr_auto]">
-      <Header />
-      <main
-      className="flex flex-col justify-center items-center min-h-130 animate-fade-in relative w-full overflow-hidden">
-
-        <section
-        className="z-2 flex min-w-90 flex-col items-center justify-center gap-2 rounded-lg border border-border bg-surface px-6 py-10 text-center text-text">
-
-          <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-surface-hover">
-            <SparklesIcon
-            size={50}
-            className="text-main"
-            aria-hidden />
-          </div>
-
-          <h1
-          className="text-3xl font-semibold tracking-tight">
-            Signing you in…
-          </h1>
-          <p
-          role="status"
-          className="text-sm text-text-secondary">
-            You&apos;ll be redirected to the app in a moment.
-          </p>
-
-        </section>
-
-        <div
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden w-screen">
-            <div
-            className="absolute aspect-square left-1/2 top-1/1 -translate-x-1/2 -translate-y-1/2 h-150 bg-main/60 blur-3xl rounded-full animate-pulse" />
-            <div className="bg-linear-to-t from-background to-transparent w-screen h-50 left-0 bottom-0 absolute z-3 pointer-events-none"></div>
-          </div>
-      </main>
-      <Footer />
-    </div>
-  )
+  //SignInLoader (root layout) covers this route until the session is ready
+  return null;
 }

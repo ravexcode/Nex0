@@ -2,7 +2,9 @@ import {
   fetchProfileRequest,
   updateUserRequest,
   updateAiProvidersRequest,
+  saveDashboardRequest,
 } from "@/client/user";
+import type { DashboardLayout } from "@/types/dashboard.types";
 
 type GetData = {
   token: string;
@@ -12,7 +14,7 @@ type UpdateData = {
   token: string;
   updatable: {
     name: string;
-    avatar_url: string;
+    avatar_url?: string;
   }
 }
 
@@ -52,6 +54,20 @@ export async function UpdateUserController(data: UpdateData) {
 
 export async function updateAiProvidersController(data: UpdateAiProvidersData) {
   const req = await updateAiProvidersRequest(data.token, data.ai_providers);
+
+  return {
+    message: req.data.message,
+    status: req.status
+  }
+}
+
+type SaveDashboardData = {
+  token: string;
+  dashboard: DashboardLayout | null;
+}
+
+export async function saveDashboardController(data: SaveDashboardData) {
+  const req = await saveDashboardRequest(data.token, data.dashboard);
 
   return {
     message: req.data.message,

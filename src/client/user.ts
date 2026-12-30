@@ -1,4 +1,5 @@
 import { apiFetch } from "@/utils/http";
+import type { DashboardLayout } from "@/types/dashboard.types";
 
 export async function fetchProfileRequest(token: string) {
   return apiFetch("/api/users/me", {
@@ -11,7 +12,8 @@ export async function updateUserRequest(
   token: string,
   updatable: {
     name: string;
-    avatar_url: string;
+    /** Leave out to keep the stored picture; "" clears it. */
+    avatar_url?: string;
   }
 ) {
   return apiFetch("/api/users/update", {
@@ -46,5 +48,14 @@ export async function fetchPublicProfileRequest(id: string | number) {
 export async function searchUsersRequest(query: string) {
   return apiFetch(`/api/users/search/${query}`, {
     method: "GET",
+  });
+}
+
+/** Saves the dashboard widgets. null goes back to the default layout. */
+export async function saveDashboardRequest(token: string, dashboard: DashboardLayout | null) {
+  return apiFetch("/api/users/dashboard", {
+    method: "PUT",
+    token,
+    body: { dashboard },
   });
 }

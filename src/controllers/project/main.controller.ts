@@ -21,6 +21,7 @@ type CreateData = {
     user: UserData;
     tags: string [];
     status: Status;
+    image_url?: string;
   };
 };
 type UpdateData = {
@@ -31,6 +32,7 @@ type UpdateData = {
     description: string;
     status: Status;
     tags: string [];
+    image_url?: string | null;
   };
 };
 type DeleteData = {

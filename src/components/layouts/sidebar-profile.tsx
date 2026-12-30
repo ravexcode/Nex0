@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CircleUserIcon, LogOutIcon, ReceiptIcon, SettingsIcon } from "lucide-react";
 
+import RemoteImage from "@/components/ui/remote-image";
 import { logOut } from "@/services/session.service";
 
 import type { UserData } from "@/types/user.types";
@@ -72,19 +72,13 @@ export default function SidebarProfile({
             : "text-text-secondary hover:bg-sidebar-hover hover:text-text") +
           (showExpanded ? " justify-start" : " justify-center")
         }>
-        {user.avatar_url ? (
-          <Image
-            src={user.avatar_url}
-            alt=""
-            width={50}
-            height={50}
-            className="aspect-square w-6 shrink-0 rounded-full ring-1 ring-border"
-            preload
-            loading="eager"
-          />
-        ) : (
-          <CircleUserIcon size={23} strokeWidth={2} aria-hidden />
-        )}
+        <RemoteImage
+          src={user.avatar_url}
+          alt=""
+          size={24}
+          className="size-6 shrink-0 rounded-full object-cover ring-1 ring-border"
+          fallback={<CircleUserIcon size={23} strokeWidth={2} aria-hidden />}
+        />
 
         {showExpanded && (
           <span className="flex min-w-0 flex-1 flex-col items-start">

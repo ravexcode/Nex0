@@ -3,7 +3,6 @@
 
 //Next imports
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 
 //React imports
@@ -19,6 +18,7 @@ import SnackBar from "@/components/ui/snackbar";
 import { ProjectOverviewSkeleton } from "@/components/screens/skeletons";
 import BgGradient from "@/components/ui/bg-gradient";
 import DashCard from "@/components/dashboard/dash-card";
+import RemoteImage from "@/components/ui/remote-image";
 
 //Client imports
 import { loadOverviewPage } from "@/client/projects/overview";
@@ -130,18 +130,12 @@ export default function TeamPage(){
                     key={int.id}
                     className="w-full py-2 px-4 text-sm flex justify-start items-center hover:backdrop-brightness-200 rounded-sm duration-150 cursor-pointer"
                     title={"Go to " + int.username + "'s profile" }>
-                      {
-                        int.avatar_url ? (
-                          <Image
-                          src={int.avatar_url}
-                          alt={int.email + " profile picture"}
-                          width={50}
-                          height={50}
-                          className="rounded-full aspect-square block w-8" />
-                        ) : (
-                          <CircleUserIcon />
-                        )
-                      }
+                      <RemoteImage
+                      src={int.avatar_url}
+                      alt={int.email + " profile picture"}
+                      size={32}
+                      className="block size-8 shrink-0 rounded-full object-cover"
+                      fallback={<CircleUserIcon />} />
 
                       <div
                       className="flex flex-col items-start justify-center px-4 mr-auto">

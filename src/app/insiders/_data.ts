@@ -5,7 +5,7 @@ export const TOKEN = "YOUR_RAVEXZERO_MCP_TOKEN";
 
 // Tool names as registered in src/lib/server/mcp/tools.ts.
 export const TOOL_GROUPS: { label: string; tools: string[] }[] = [
-  { label: "Account", tools: ["get_profile", "update_profile", "upload_avatar", "delete_account", "search_users", "get_user"] },
+  { label: "Account", tools: ["get_profile", "update_profile", "delete_account", "search_users", "get_user"] },
   { label: "Projects", tools: ["list_projects", "get_project", "create_project", "update_project", "delete_project", "set_project_privacy"] },
   { label: "Issues", tools: ["get_ticket", "create_ticket", "update_ticket", "delete_ticket"] },
   { label: "Planning", tools: ["update_kanban", "create_calendar_event", "update_calendar_event", "delete_calendar_event", "save_erd", "get_flowchart", "save_flowchart"] },

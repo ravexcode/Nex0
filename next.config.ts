@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // The onboarding screen was removed; old links go to the dashboard.
+    return [{ source: "/get-started", destination: "/dashboard", permanent: false }];
+  },
   output: "standalone"
 };
 

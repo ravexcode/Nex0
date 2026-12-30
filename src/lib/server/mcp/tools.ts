@@ -64,44 +64,15 @@ export function registerRavexzeroTools(server: McpServer) {
     "update_profile",
     {
       title: "Update profile",
-      description: "Update the signed-in user's display name and avatar URL.",
+      description: "Update the signed-in user's display name and, optionally, their profile picture.",
       inputSchema: z.object({
         name: z.string().min(1),
-        avatar_url: z.string(),
+        avatar_url: z.string().optional().describe("https:// link to an image. Leave out to keep the current picture; an empty string removes it. A new picture needs Plus or higher."),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
     async ({ name, avatar_url }, ctx) => run(ctx as ToolContext, "/api/users/update", { method: "PUT", body: { name, avatar_url } })
-  );
-
-  server.registerTool(
-    "upload_avatar",
-    {
-      title: "Upload avatar",
-      description: "Upload a custom profile picture. Requires Plus or higher. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
-      inputSchema: z.object({
-        content_base64: z.string().min(1),
-        mime_type: z.enum(["image/png", "image/jpeg", "image/webp"]),
-      }),
-      annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
-      _meta: oauthMeta,
-    },
-    async ({ content_base64, mime_type }, ctx) => {
-      const bytes = Buffer.from(content_base64, "base64");
-      if (!bytes.length || bytes.length > 1_000_000) {
-        return jsonResult({ message: "Avatar must be a PNG, JPEG or WebP file up to 1 MB" }, true);
-      }
-      const extension = mime_type === "image/png" ? "png" : mime_type === "image/webp" ? "webp" : "jpg";
-      const formData = new FormData();
-      formData.append("file", new File([bytes], `avatar.${extension}`, { type: mime_type }));
-      const result = await callAppApi(sessionOf(ctx as ToolContext), "/api/users/avatar", {
-        method: "POST",
-        formData,
-      });
-      if (result.status >= 400) return jsonResult(result.data, true);
-      return jsonResult(result.data);
-    }
   );
 
   server.registerTool(
@@ -179,6 +150,7 @@ export function registerRavexzeroTools(server: McpServer) {
         description: z.string().min(1),
         status: z.string().min(1),
         tags: z.array(z.string()),
+        image_url: z.string().optional().describe("https:// link to an image shown on the project card."),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
@@ -190,13 +162,14 @@ export function registerRavexzeroTools(server: McpServer) {
     "update_project",
     {
       title: "Update project",
-      description: "Update a project's name, description, status or tags.",
+      description: "Update a project's name, description, status, tags or image.",
       inputSchema: z.object({
         id: projectId,
         name: z.string().optional(),
         description: z.string().optional(),
         status: z.string().optional(),
         tags: z.array(z.string()).optional(),
+        image_url: z.string().optional().describe("https:// link to an image shown on the project card. Leave out to keep the current one; an empty string removes it."),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,

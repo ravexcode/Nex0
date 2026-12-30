@@ -1,9 +1,12 @@
+import RemoteImage from "@/components/ui/remote-image";
 import { CircleDotIcon, UsersIcon } from "lucide-react";
 import { statusDot } from "@/utils/project-status";
 
 interface Props {
   title: string;
   description: string;
+  /** https URL. Without one the card shows no picture. */
+  image?: string | null;
   id: number;
   index: number;
   status: string;
@@ -28,11 +31,12 @@ export default function ProjectCard(props : Props) {
       aria-label={`Open project ${props.title}`} />
 
       <header className="pointer-events-none relative flex items-start gap-3">
-        <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background-secondary text-sm font-semibold text-text-secondary"
-        aria-hidden>
-          {props.title.trim().charAt(0).toUpperCase() || "P"}
-        </span>
+        <RemoteImage
+        key={props.image}
+        src={props.image}
+        alt=""
+        size={32}
+        className="h-8 w-8 shrink-0 rounded-lg border border-border bg-background-secondary object-cover" />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="truncate text-sm font-medium text-text">

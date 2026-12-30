@@ -1,7 +1,8 @@
 "use client";
 
-import { memo, useState } from "react";
-import Image from "next/image";
+import { memo } from "react";
+
+import RemoteImage from "@/components/ui/remote-image";
 
 import ChatMarkdown from "./chat-markdown";
 import CopyButton from "./copy-button";
@@ -21,47 +22,24 @@ function formatTime(iso: string) {
 const revealOnHover =
   "transition-opacity duration-150 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100";
 
-/** Hosts listed in next.config.ts images.remotePatterns; others load unoptimized. */
-const OPTIMIZED_AVATAR_HOSTS = new Set([
-  "avatars.githubusercontent.com",
-  "gitlab.com",
-  "lh3.googleusercontent.com",
-]);
-
-function isOptimizable(url: string) {
-  try {
-    const { protocol, hostname } = new URL(url);
-    return protocol === "https:" && OPTIMIZED_AVATAR_HOSTS.has(hostname);
-  } catch {
-    return false;
-  }
-}
-
 /** The signed-in user's profile picture, or their initial when there is none. */
 export function UserAvatar({ name, avatarUrl }: { name?: string; avatarUrl?: string }) {
-  const [failed, setFailed] = useState(false);
   const initial = name?.trim().charAt(0).toUpperCase() || "?";
 
-  if (avatarUrl && !failed) {
-    return (
-      <Image
-        src={avatarUrl}
-        alt=""
-        width={32}
-        height={32}
-        unoptimized={!isOptimizable(avatarUrl)}
-        onError={() => setFailed(true)}
-        className="mt-0.5 size-8 shrink-0 rounded-full border border-border-hover object-cover"
-      />
-    );
-  }
-
   return (
-    <span
-      aria-hidden
-      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-border-hover bg-surface-active text-xs font-semibold text-text">
-      {initial}
-    </span>
+    <RemoteImage
+      src={avatarUrl}
+      alt=""
+      size={32}
+      className="mt-0.5 size-8 shrink-0 rounded-full border border-border-hover object-cover"
+      fallback={
+        <span
+          aria-hidden
+          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-border-hover bg-surface-active text-xs font-semibold text-text">
+          {initial}
+        </span>
+      }
+    />
   );
 }
 

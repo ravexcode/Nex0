@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 import { UserData } from "@/types/user.types";
 import type { AiChatSession } from "@/types/ai.types";
-import { LayoutDashboardIcon, SquarePenIcon } from "lucide-react";
+import { BoxesIcon, LayoutDashboardIcon, SquarePenIcon } from "lucide-react";
 import Icon from "../dashboard/icon";
 import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
 import SessionList from "./session-list";
@@ -31,6 +31,10 @@ export default function AiSidebar(props: Props) {
         <>
           <Icon action="/dashboard" name="Dashboard" isDisplayed={expanded}>
             <LayoutDashboardIcon size={18} strokeWidth={2} aria-hidden />
+          </Icon>
+
+          <Icon action="/projects" name="Projects" isDisplayed={expanded}>
+            <BoxesIcon size={18} strokeWidth={2} aria-hidden />
           </Icon>
 
           <SidebarSection label="Chats" expanded={expanded} />

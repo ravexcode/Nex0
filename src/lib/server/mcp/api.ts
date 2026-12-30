@@ -1,7 +1,6 @@
 type ApiCallOptions = {
   method?: string;
   body?: unknown;
-  formData?: FormData;
   headers?: Record<string, string>;
 };
 
@@ -21,9 +20,7 @@ export async function callAppApi(
   };
 
   let payload: BodyInit | undefined;
-  if (options.formData) {
-    payload = options.formData;
-  } else if (options.body !== undefined) {
+  if (options.body !== undefined) {
     if (!headers["Content-Type"]) {
       headers["Content-Type"] = "application/json";
     }

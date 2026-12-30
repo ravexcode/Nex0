@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { ArrowUpIcon, HammerIcon, MessageSquareIcon, ZapIcon } from "lucide-react";
+import { ArrowUpIcon, HammerIcon, MessageSquareIcon, MicIcon, SquareIcon, ZapIcon } from "lucide-react";
+
+import { useSpeechToText } from "@/components/ai/use-speech-to-text";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
@@ -90,6 +92,8 @@ interface ComposerProps {
   /** "hero": the taller empty-state card. "docked": compact, pinned under a conversation. */
   variant?: "hero" | "docked";
   textareaRef?: React.RefObject<HTMLTextAreaElement | null>;
+  /** Shows a dictation problem (no permission, no microphone...) to the user. */
+  onDictationError?: (message: string) => void;
 }
 
 const MAX_HEIGHT = 240;
@@ -105,6 +109,7 @@ export default function Composer({
   footer,
   variant = "docked",
   textareaRef,
+  onDictationError,
 }: ComposerProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const localRef = useRef<HTMLTextAreaElement>(null);
@@ -113,6 +118,14 @@ export default function Composer({
   const canSend = !busy && !disabled && value.trim().length > 0;
   const hero = variant === "hero";
 
+  const dictation = useSpeechToText({
+    value,
+    onChange,
+    onError: onDictationError,
+    enabled: !busy && !disabled,
+  });
+  const listening = dictation.status === "listening";
+
   // field-sizing: content handles growth natively; fall back to measuring.
   useEffect(() => {
     const el = ref.current;
@@ -120,6 +133,12 @@ export default function Composer({
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, MAX_HEIGHT)}px`;
   }, [value, ref]);
+
+  // Keep the newest dictated words in view once the field scrolls.
+  useEffect(() => {
+    const el = ref.current;
+    if (el && listening) el.scrollTop = el.scrollHeight;
+  }, [value, listening, ref]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== "Enter" || event.shiftKey) return;
@@ -134,6 +153,7 @@ export default function Composer({
       event.preventDefault();
       return;
     }
+    dictation.cancel();
     onSubmit(event);
   };
 
@@ -158,9 +178,13 @@ export default function Composer({
         ref={ref}
         rows={hero ? 3 : 1}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          // A manual edit wins over dictation.
+          dictation.cancel();
+          onChange(e.target.value);
+        }}
         onKeyDown={onKeyDown}
-        placeholder={placeholder}
+        placeholder={listening ? "Listening..." : placeholder}
         readOnly={disabled}
         aria-describedby="ai-composer-hint"
         enterKeyHint="send"
@@ -178,6 +202,36 @@ export default function Composer({
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5">
           <div className="flex min-w-0 items-center text-sm">{footer}</div>
+          {dictation.supported && (
+            <>
+              <button
+                type="button"
+                onClick={dictation.active ? dictation.stop : dictation.start}
+                disabled={busy || disabled}
+                data-active={dictation.active || undefined}
+                aria-label={dictation.active ? "Stop dictation" : "Start dictation"}
+                title={dictation.active ? "Stop dictation" : "Start dictation"}
+                className={
+                  "relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-tertiary transition-colors duration-150 hover:bg-surface-hover hover:text-text disabled:cursor-not-allowed disabled:opacity-30 data-active:bg-surface-active data-active:text-text " +
+                  focusRing
+                }>
+                {listening && (
+                  <span
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-text motion-safe:animate-pulse"
+                    aria-hidden
+                  />
+                )}
+                {dictation.active ? (
+                  <SquareIcon size={12} strokeWidth={2} fill="currentColor" aria-hidden />
+                ) : (
+                  <MicIcon size={18} strokeWidth={2} aria-hidden />
+                )}
+              </button>
+              <span role="status" className="sr-only">
+                {listening ? "Listening" : dictation.status === "stopped" ? "Dictation stopped" : ""}
+              </span>
+            </>
+          )}
           <button
             type="submit"
             disabled={!canSend}

@@ -231,7 +231,7 @@ Props: `children`, `size` (required), `action`, `className`, `isLoading`; MainBu
 - Pills/badges: `rounded-full`; plan badge `bg-main shadow-lg shadow-main/30`.
 - Hover: `duration-300` / `duration-400` with `hover:brightness-*` or `active:scale-95`.
 - Icons: `@tabler/icons-react` only.
-- Images: `next/image`; logos SVG, images WEBP. Remote avatar hosts configured in `next.config.ts`.
+- Images: `next/image`; logos SVG, images WEBP. User-provided image URLs (avatars, project images) go through `RemoteImage` (`@/components/ui/remote-image`) and are validated with `isImageUrl` (`@/utils/image-url`). There are no file uploads.
 - No inline styles unless strictly necessary. No hardcoded colors when a theme token exists.
 
 ## Animations
@@ -303,6 +303,13 @@ Two kinds:
 - Spec schema + limits live in `@/types/ai-project.types.ts` (`AiProjectSpec`) and `@/utils/ai-project-spec.ts`. `buildProjectSystemPrompt()` sends the exact expected JSON schema to the model; `buildProjectSpecMessages()` folds the prompt into the last user message (works on every provider, no system-role reliance). `extractProjectSpec()` strips fences, parses, sanitizes.
 - Chain: `@/client/ai.build-project.ts` → `@/controllers/ai.build-project.controller.ts` → `@/services/ai.build-project.service.ts` → `@/modules/ai.build-project.module.ts`. Commit service invalidates localStorage user cache (`user`, `cached_at`) so the new project shows on the dashboard.
 - UI: `ProjectBuildCard` (`@/components/ai/project-build-card.tsx`) shows the spec with Commit changes / Cancel. Auto-build checkbox (`ai_auto_build` localStorage) skips the card and commits immediately. Auto-build still verifies the user's own token + plan limit server-side — no auth bypass.
+
+## Dashboard, projects and checkout
+
+- `/dashboard` shows stats, charts and widgets only. The project grid lives in `/projects`. The widget layout is saved in `profiles.dashboard` (`PUT /api/users/dashboard`) with a localStorage fallback. Types in `@/types/dashboard.types.ts`.
+- After sign-in, `SignInLoader` (root layout) covers the app until the dashboard calls `finishSignIn()`. State in `@/utils/sign-in-transition.ts`.
+- `/checkout` renders Stripe's Payment Element on a Checkout Session (`ui_mode: "elements"`). It needs `NEXT_PUBLIC_STRIPE_PK`; without it payments use Stripe's hosted page. Card data never reaches our code. Upgrade `stripe`, `@stripe/stripe-js` and `@stripe/react-stripe-js` together.
+- Chat dictation uses the browser's Web Speech API (`use-speech-to-text.ts`); the mic button hides where it is unsupported.
 
 ## Communication style
 

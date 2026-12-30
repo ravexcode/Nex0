@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import SkipTarget from "@/components/ui/skip-target";
+import SignInLoader from "@/components/screens/sign-in-loader";
 import AuthHashForwarder from "@/components/ui/auth-hash-forwarder";
 import "./globals.css";
 import "./animations.css";
@@ -115,6 +116,7 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         {children}
+        <SignInLoader />
       </body>
     </html>
   );

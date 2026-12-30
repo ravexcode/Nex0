@@ -1,6 +1,7 @@
 //Imports
 
 import { AiChatSession } from "./ai.types";
+import type { DashboardLayout } from "./dashboard.types";
 import Team from "./team.types";
 
 export interface Provider {
@@ -40,6 +41,7 @@ export interface UserData {
   avatar_url?: string,
   ai: Provider [],
   ai_sessions?: AiChatSession [];
+  dashboard?: DashboardLayout | null;
 }
 
 //User basic data (for example teammates)

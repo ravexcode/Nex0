@@ -245,6 +245,8 @@ export default function AiChatApp() {
   const [user, setUser] = useState<UserData>();
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
+  // Remounts the composer on "New chat", which also ends a running dictation.
+  const [composerKey, setComposerKey] = useState(0);
 
   // Build mode: AI creates projects instead of plain chat
   const [buildMode, setBuildMode] = useState(false);
@@ -352,6 +354,7 @@ export default function AiChatApp() {
   const resetChat = useCallback(() => {
     setSession(undefined);
     setInput("");
+    setComposerKey((key) => key + 1);
     setIsSending(false);
     setProjectSpec(null);
     router.push("/ai");
@@ -717,6 +720,7 @@ export default function AiChatApp() {
 
   const composer = (variant: "hero" | "docked") => (
     <Composer
+      key={composerKey}
       variant={variant}
       value={input}
       onChange={setInput}
@@ -727,6 +731,7 @@ export default function AiChatApp() {
       textareaRef={textareaRef}
       toolbar={toolbar}
       footer={modelControl}
+      onDictationError={(message) => showSnackbar(message, "warn", snackbarRef)}
     />
   );
 

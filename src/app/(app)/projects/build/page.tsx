@@ -28,6 +28,7 @@ import {
   BUILD_STATUS_OPTIONS,
   type BuildProject,
 } from "@/client/projects/build";
+import { IMAGE_URL_ERROR, isImageUrl } from "@/utils/image-url";
 
 //Icons imports
 import { ArrowLeftIcon } from "lucide-react";
@@ -82,7 +83,7 @@ export default function CreatorPage() {
         }
 
         <Link
-        href="/dashboard"
+        href="/projects"
         className="w-30 p-1.5 duration-150 rounded-sm hover:bg-surface-hover text-sm flex gap-1 items-center justify-center mr-auto cursor-pointer ml-10 select-none">
           <ArrowLeftIcon size={15} />
           Go back
@@ -98,6 +99,11 @@ export default function CreatorPage() {
               showSnackbar("Enter a project name before creating it.", "warn", snackbar);
               return;
             }
+            const image_url = project.image_url.trim();
+            if (image_url && !isImageUrl(image_url)) {
+              showSnackbar(IMAGE_URL_ERROR, "warn", snackbar);
+              return;
+            }
             setLoading(true);
             const data = await submitProject(
               router,
@@ -105,6 +111,7 @@ export default function CreatorPage() {
               user,
               {
                 ...project,
+                image_url,
                 status: status as BuildProject["status"]
               }
             );
@@ -146,6 +153,21 @@ export default function CreatorPage() {
             bgColor="bg-surface"
             placeholder="Make a description about your project"
             type="textarea" />
+
+            <CreatorInput
+            value={project.image_url}
+            onChange={(e) => {
+              setProject(
+                prev => prev ? {
+                  ...prev,
+                  image_url: e.target.value
+                  } : project
+              )
+            }}
+            label="Image URL (optional)"
+            bgColor="bg-surface"
+            placeholder="https://example.com/image.png"
+            type="url" />
 
             <OptionsInput
             label="Set current project status"
@@ -217,6 +239,7 @@ export default function CreatorPage() {
             <ProjectCard
             title={project.name || "Unnamed project"}
             description={project.description || "Waiting for a interesting description..."}
+            image={isImageUrl(project.image_url.trim()) ? project.image_url.trim() : null}
             id={1}
             index={0}
             status={status}

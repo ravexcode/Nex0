@@ -2,7 +2,6 @@
 
 //Next imports
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 
 //Hooks imports
 import { getCached } from "@/utils/cache";
@@ -12,6 +11,7 @@ import { getSessionStr } from "@/services/session.service";
 import { ProfileSkeleton } from "@/components/screens/skeletons";
 import { usePublishSidebar } from "@/components/layouts/app-frame";
 import BgGradient from "@/components/ui/bg-gradient";
+import RemoteImage from "@/components/ui/remote-image";
 
 //Services imports
 import { getUser } from "@/modules/user.module";
@@ -87,21 +87,17 @@ export default function ProfilePage() {
             className={cardClasses + " flex-col"}>
               <div
               className="flex gap-2 w-full">
-                {
-                  user.avatar_url ? (
-                    <Image
-                    src={user.avatar_url}
-                    alt={user.name + "Profile picture"}
-                    width={50}
-                    height={50}
-                    className="rounded-full aspect-square w-15" />
-                  ) : (
-                    <CircleUserIcon
-                    size={50}
-                    strokeWidth={1}
-                    className="aspect-square w-15" />
-                  )
-                }
+                <RemoteImage
+                src={user.avatar_url}
+                alt={user.name + " profile picture"}
+                size={60}
+                className="size-15 shrink-0 rounded-full object-cover"
+                fallback={
+                  <CircleUserIcon
+                  size={50}
+                  strokeWidth={1}
+                  className="aspect-square w-15" />
+                } />
 
                 <div
                 className="flex flex-col gap-1 w-full">

@@ -9,7 +9,7 @@ import SidebarLayout, { SidebarSection } from "@/components/layouts/sidebar";
 import type { UserData } from "@/types/user.types";
 
 //Icons imports
-import { LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon } from "lucide-react";
+import { BoxesIcon, LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon } from "lucide-react";
 
 interface Props {
   user: UserData;
@@ -25,6 +25,16 @@ function SideBar({ user }: Props) {
           name="Dashboard"
           isDisplayed={expanded}>
             <LayoutDashboardIcon
+            size={18}
+            strokeWidth={2}
+            aria-hidden />
+          </Icon>
+
+          <Icon
+          action="/projects"
+          name="Projects"
+          isDisplayed={expanded}>
+            <BoxesIcon
             size={18}
             strokeWidth={2}
             aria-hidden />

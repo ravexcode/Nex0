@@ -15,6 +15,9 @@ export interface IconProps {
 function isSidebarItemActive(pathname: string, action: string) {
   if (pathname === action) return true;
 
+  // The projects list owns the builder, but not the pages of one project (/projects/:id/...).
+  if (action === "/projects") return pathname === "/projects/build";
+
   // Project dashboard lives at /projects/:id and must not stay selected on nested routes.
   if (/^\/projects\/[^/]+$/.test(action)) return false;
 

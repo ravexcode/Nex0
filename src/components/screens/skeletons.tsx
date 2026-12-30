@@ -94,6 +94,7 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVar
 
       <div className="flex min-w-0 flex-1 flex-row items-center gap-0.5 overflow-hidden px-1 md:flex-col md:items-stretch md:px-0">
         <SidebarItemSkeleton expanded={expanded} width={widths[0]} />
+        <SidebarItemSkeleton expanded={expanded} width={widths[3]} />
         <SidebarSectionSkeleton expanded={expanded} />
         <SidebarItemSkeleton expanded={expanded} width={widths[1]} />
         <SidebarItemSkeleton expanded={expanded} width={widths[2]} />
@@ -298,25 +299,57 @@ export function DashboardSkeleton() {
           <SkeletonText className="text-2xl" width="14rem" />
           <Skeleton className="h-3 w-72 max-w-full rounded-full" />
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {[0, 1, 2].map((index) => (
-            <SkeletonCard key={index} className="flex items-center justify-between p-4">
-              <span className="flex flex-col gap-2">
-                <Skeleton className="h-2.5 w-16 rounded-full" />
-                <SkeletonText className="text-2xl" width="2.5rem" />
-              </span>
-              <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-hover"><Skeleton className="size-4 rounded" /></span>
-            </SkeletonCard>
-          ))}
+        <div className="@container flex flex-col gap-3">
+          <div className="grid grid-cols-1 gap-3 @lg:grid-cols-3">
+            {[0, 1, 2].map((index) => (
+              <SkeletonCard key={index} className="flex items-center justify-between p-4">
+                <span className="flex flex-col gap-2">
+                  <Skeleton className="h-2.5 w-16 rounded-full" />
+                  <SkeletonText className="text-2xl" width="2.5rem" />
+                </span>
+                <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-hover"><Skeleton className="size-4 rounded" /></span>
+              </SkeletonCard>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2 @4xl:grid-cols-3">
+            {[3, 5, 4].map((rows, index) => (
+              <SkeletonCard key={index} className="flex flex-col gap-4 p-4">
+                <Skeleton className="my-1 h-3 w-32 rounded-full" />
+                <div className="flex flex-col gap-2.5">
+                  {["80%", "45%", "60%", "25%", "35%"].slice(0, rows).map((width) => (
+                    <span key={width} className="grid h-4 grid-cols-[6.5rem_minmax(0,1fr)_1.5rem] items-center gap-3">
+                      <Skeleton className="h-2.5 w-16 rounded-full" />
+                      <Skeleton className="h-2" style={{ width }} />
+                      <Skeleton className="h-2.5 rounded-full" />
+                    </span>
+                  ))}
+                </div>
+              </SkeletonCard>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-3 w-20 rounded-full" />
-          <CardGridSkeleton count={3} />
+        <div className="@container flex flex-col gap-4">
+          <div className="flex h-8 items-center justify-between">
+            <Skeleton className="h-3 w-16 rounded-full" />
+            <GhostButton icon className="h-8 w-28" />
+          </div>
+          <div className="grid grid-cols-1 gap-3 @2xl:grid-cols-2">
+            <PanelSkeleton />
+            <PanelSkeleton />
+            <PanelSkeleton rows={4} className="@2xl:col-span-2" />
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          <PanelSkeleton />
-          <PanelSkeleton />
-        </div>
+      </div>
+    </AppShellSkeleton>
+  );
+}
+
+export function ProjectsSkeleton() {
+  return (
+    <AppShellSkeleton label="Loading projects">
+      <TopBarSkeleton />
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8 md:px-6">
+        <CardGridSkeleton count={6} />
       </div>
     </AppShellSkeleton>
   );

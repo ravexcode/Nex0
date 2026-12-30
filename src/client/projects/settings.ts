@@ -62,12 +62,16 @@ export function removeTag(team: Team, index: number): Team {
   };
 }
 
+/** Saves the General section. Resolves to true when the project was saved. */
 export async function applySettings(
   router: AppRouterInstance,
   snackbar: React.RefObject<null>,
-  team: Team
+  team: Team,
+  saved: Team
 ) {
-  await updateProject({
+  const image_url = team.image_url || null;
+
+  return updateProject({
     router,
     snackbar,
     project: {
@@ -76,6 +80,8 @@ export async function applySettings(
       description: team.description,
       status: team.status as Status,
       tags: team.tags || [],
+      // Only when it changed, so the other fields save without the column.
+      ...(image_url !== (saved.image_url || null) ? { image_url } : {}),
     },
   });
 }

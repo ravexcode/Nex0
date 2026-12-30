@@ -11,7 +11,7 @@ import type { UserData } from "@/types/user.types";
 import type Team from "@/types/team.types";
 
 //Icons imports
-import { AppWindowIcon, CalendarIcon, DatabaseIcon, FolderIcon, LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon, NetworkIcon, SettingsIcon, SquareKanbanIcon, UsersIcon } from "lucide-react";
+import { AppWindowIcon, BoxesIcon, CalendarIcon, DatabaseIcon, FolderIcon, LayoutDashboardIcon, ListChecksIcon, MousePointer2Icon, NetworkIcon, SettingsIcon, SquareKanbanIcon, UsersIcon } from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
 
 interface Props {
@@ -33,6 +33,16 @@ function TeamSideBar({ user, team }: Props) {
           name="Dashboard"
           isDisplayed={expanded}>
             <LayoutDashboardIcon
+            size={18}
+            strokeWidth={2}
+            aria-hidden />
+          </Icon>
+
+          <Icon
+          action="/projects"
+          name="Projects"
+          isDisplayed={expanded}>
+            <BoxesIcon
             size={18}
             strokeWidth={2}
             aria-hidden />

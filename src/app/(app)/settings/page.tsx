@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -16,11 +15,14 @@ import {
   SettingsShell,
   settingsControlClass,
 } from "@/components/settings/settings-shell";
+import RemoteImage from "@/components/ui/remote-image";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
+import { updateUserRequest } from "@/client/user";
 import { UserData } from "@/types/user.types";
 import { getSessionStr, logOut } from "@/services/session.service";
 import { getUser } from "@/modules/user.module";
 import { apiFetch } from "@/utils/http";
+import { IMAGE_URL_ERROR, isImageUrl } from "@/utils/image-url";
 import { planName } from "@/utils/plans";
 
 type PaymentRow = { plan?: string; paid_at?: string; payment_type?: string };
@@ -46,7 +48,8 @@ export default function ConfigurationPage() {
     ? requestedSection
     : pickedSection;
   const [username, setUsername] = useState("");
-  const [savingName, setSavingName] = useState(false);
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [savingProfile, setSavingProfile] = useState(false);
   const [payments, setPayments] = useState<PaymentRow[] | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -57,30 +60,40 @@ export default function ConfigurationPage() {
       const data = await getUser(router);
       setUserData(data!);
       setUsername(data?.name ?? "");
+      setAvatarUrl(data?.avatar_url ?? "");
     }
     get();
   }, [router]);
 
-  async function saveUsername() {
+  async function saveProfile() {
     const token = getSessionStr();
     if (!token || !user || !username.trim()) {
       showSnackbar("Enter a display name.", "warn", snackbar);
       return;
     }
-    setSavingName(true);
-    const response = await apiFetch("/api/users/update", {
-      method: "PUT",
-      token,
-      body: { name: username.trim(), avatar_url: user.avatar_url ?? "" },
-    });
-    setSavingName(false);
+    const name = username.trim();
+    const avatar_url = avatarUrl.trim();
+    const avatarChanged = avatar_url !== (user.avatar_url ?? "");
+    if (avatarChanged && avatar_url && !isImageUrl(avatar_url)) {
+      showSnackbar(IMAGE_URL_ERROR, "warn", snackbar);
+      return;
+    }
+    setSavingProfile(true);
+    const response = await updateUserRequest(token, avatarChanged ? { name, avatar_url } : { name });
+    setSavingProfile(false);
     if (response.status >= 400) {
-      showSnackbar("The display name could not be saved. Try again.", "critic", snackbar);
+      // 400 and 403 explain what to change: the link or the plan.
+      const explained = response.status === 400 || response.status === 403;
+      showSnackbar(
+        (explained && response.data?.message) || "The profile could not be saved. Try again.",
+        explained ? "warn" : "critic",
+        snackbar,
+      );
       return;
     }
     window.localStorage.removeItem("user");
-    setUserData({ ...user, name: username.trim() });
-    showSnackbar("Display name saved.", "valid", snackbar);
+    setUserData({ ...user, name, avatar_url });
+    showSnackbar("Profile saved.", "valid", snackbar);
   }
 
   async function loadPayments() {
@@ -105,7 +118,7 @@ export default function ConfigurationPage() {
 
   if (!user) return <SettingsSkeleton />;
 
-  const nameDirty = username.trim() !== user.name;
+  const profileDirty = username.trim() !== user.name || avatarUrl.trim() !== (user.avatar_url ?? "");
 
   return (
     <>
@@ -124,50 +137,35 @@ export default function ConfigurationPage() {
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                void saveUsername();
+                void saveProfile();
               }}>
               <SettingsPanel title="Profile" description="How you appear in Ravexzero.">
                 <SettingsRow
                   title="Profile photo"
-                  description="PNG, JPEG, or WebP. Available on Plus and higher."
+                  description="A link to an image that starts with https://. Clear it to remove the photo. Available on Plus and higher."
                   htmlFor="profile-photo">
-                  <div className="flex items-center gap-3">
-                    {user.avatar_url ? (
-                      <Image
-                        src={user.avatar_url}
-                        alt={`${user.name} profile picture`}
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-active text-lg font-medium text-text">
-                        {user.name.slice(0, 1)}
-                      </div>
-                    )}
-                    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-md border border-border px-3 text-sm text-text hover:bg-surface-hover">
-                      Upload
-                      <input
-                        id="profile-photo"
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        className="sr-only"
-                        onChange={async (event) => {
-                          const file = event.target.files?.[0];
-                          const token = getSessionStr();
-                          if (!file || !token) return;
-                          const { uploadAvatarRequest } = await import("@/client/features");
-                          const response = await uploadAvatarRequest(token, file);
-                          if (response.status < 400 && response.data.avatar_url) {
-                            setUserData({ ...user, avatar_url: response.data.avatar_url });
-                            window.localStorage.removeItem("user");
-                            showSnackbar("Profile picture saved.", "valid", snackbar);
-                          } else {
-                            showSnackbar(response.data?.message ?? "Profile pictures need a Plus plan or higher.", "warn", snackbar);
-                          }
-                        }}
-                      />
-                    </label>
+                  <div className="flex w-full items-center gap-3">
+                    <RemoteImage
+                      src={isImageUrl(avatarUrl.trim()) ? avatarUrl.trim() : null}
+                      alt={`${user.name} profile picture`}
+                      size={48}
+                      className="h-12 w-12 shrink-0 rounded-full object-cover"
+                      fallback={
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-active text-lg font-medium text-text">
+                          {user.name.slice(0, 1)}
+                        </div>
+                      }
+                    />
+                    <input
+                      id="profile-photo"
+                      inputMode="url"
+                      autoComplete="off"
+                      spellCheck={false}
+                      value={avatarUrl}
+                      onChange={(event) => setAvatarUrl(event.target.value)}
+                      className={settingsControlClass}
+                      placeholder="https://example.com/photo.png"
+                    />
                   </div>
                 </SettingsRow>
                 <SettingsRow
@@ -195,9 +193,12 @@ export default function ConfigurationPage() {
                   </button>
                 </SettingsRow>
                 <SettingsActions
-                  dirty={nameDirty}
-                  saving={savingName}
-                  onCancel={() => setUsername(user.name)}
+                  dirty={profileDirty}
+                  saving={savingProfile}
+                  onCancel={() => {
+                    setUsername(user.name);
+                    setAvatarUrl(user.avatar_url ?? "");
+                  }}
                 />
               </SettingsPanel>
             </form>

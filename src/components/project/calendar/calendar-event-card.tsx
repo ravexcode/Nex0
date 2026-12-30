@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { CircleUserIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
 
 import HazardButton from "@/components/ui/buttons/hazard";
+import RemoteImage from "@/components/ui/remote-image";
 
 import type { CalendarDate } from "@/types/team.types";
 
@@ -64,17 +64,13 @@ export default function CalendarEventCard({
 
       <div className="w-full flex items-center justify-between mt-3 pt-3 border-t border-border">
         <div className="flex items-center gap-2">
-          {event.creator.avatar_url ? (
-            <Image
-              src={event.creator.avatar_url}
-              alt={`${event.creator.username} profile picture`}
-              width={24}
-              height={24}
-              className="rounded-full aspect-square w-6 h-6 object-cover"
-            />
-          ) : (
-            <CircleUserIcon size={24} className="text-text-tertiary" />
-          )}
+          <RemoteImage
+            src={event.creator.avatar_url}
+            alt={`${event.creator.username} profile picture`}
+            size={24}
+            className="rounded-full aspect-square w-6 h-6 object-cover"
+            fallback={<CircleUserIcon size={24} className="text-text-tertiary" />}
+          />
 
           <span className="text-sm opacity-70">
             {event.creator.username}

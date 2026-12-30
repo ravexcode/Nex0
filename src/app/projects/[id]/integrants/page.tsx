@@ -2,7 +2,6 @@
 "use client";
 
 //Next imports
-import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 
 //React imports
@@ -30,6 +29,7 @@ import SnackBar from "@/components/ui/snackbar";
 import ConfirmationCard from "@/components/ui/confirmation-card";
 import CreatorForm from "@/components/forms/creator-form";
 import MainButton from "@/components/ui/buttons/main";
+import RemoteImage from "@/components/ui/remote-image";
 
 //Icons imports
 import { CircleUserIcon, ShieldCheckIcon, ShieldIcon, Trash2Icon, UserPlusIcon, UsersIcon } from "lucide-react";
@@ -372,22 +372,17 @@ export default function Page(){
                     <li
                     key={member.id}
                     className="flex items-center gap-4 rounded-lg px-2 py-3 transition-colors hover:bg-surface-hover">
-                      {
-                        member.avatar_url ? (
-                        <Image
-                        src={member.avatar_url}
-                        alt={member.username + " profile picture"}
-                        width={50}
-                        height={50}
-                        className="h-9 w-9 shrink-0 rounded-full object-cover"
-                        loading="eager" />
-                        ) : (
-                          <CircleUserIcon
-                          size={30}
-                          strokeWidth={1.5}
-                          className="shrink-0" />
-                        )
-                      }
+                      <RemoteImage
+                      src={member.avatar_url}
+                      alt={member.username + " profile picture"}
+                      size={36}
+                      className="h-9 w-9 shrink-0 rounded-full object-cover"
+                      fallback={
+                        <CircleUserIcon
+                        size={30}
+                        strokeWidth={1.5}
+                        className="shrink-0" />
+                      } />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-medium text-text">{member.username}</p>
                         <p className="truncate text-sm text-text-secondary">{member.email}</p>

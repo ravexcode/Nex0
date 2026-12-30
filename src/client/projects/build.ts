@@ -11,6 +11,7 @@ export type BuildProject = {
   user: UserData;
   tags: string[];
   status: Status;
+  image_url: string;
 };
 
 export const BUILD_STATUS_OPTIONS: Status[] = [
@@ -28,6 +29,7 @@ export function createEmptyProject(user: UserData): BuildProject {
     user,
     tags: [],
     status: "Backlog",
+    image_url: "",
   };
 }
 

@@ -9,6 +9,7 @@ import {
 import { saveSession } from "./session.service";
 import { showSnackbar } from "@/components/ui/snackbar";
 import { postLoginPath } from "@/utils/safe-path";
+import { startSignIn } from "@/utils/sign-in-transition";
 
 type SignInCredentials = {
   email: string;
@@ -44,7 +45,9 @@ export async function signInService(
 
     if (response.status === 200 && response.token) {
       saveSession(response.token, response.refreshToken);
-      router.push(postLoginPath());
+      const destination = postLoginPath();
+      startSignIn(destination);
+      router.push(destination);
       return true;
     }
 
@@ -93,7 +96,9 @@ export async function signUpService(
 
     if (response.status === 201 && response.token) {
       saveSession(response.token, response.refreshToken);
-      router.push(postLoginPath());
+      const destination = postLoginPath();
+      startSignIn(destination);
+      router.push(destination);
       return true;
     }
 

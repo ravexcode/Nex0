@@ -119,3 +119,60 @@
     animation: page-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Sign-in loader: covers the app from a successful sign-in until the dashboard
+   has its data, then dissolves into it. The leave time is LEAVE_MS in
+   src/utils/sign-in-transition.ts.
+   --------------------------------------------------------------------------- */
+.sign-in-loader {
+  animation: skeleton-enter 200ms ease-out;
+}
+
+.sign-in-loader[data-leaving] {
+  pointer-events: none;
+  animation: sign-in-leave 400ms ease-in forwards;
+}
+
+.sign-in-loader-orbit {
+  stroke-dasharray: 22 78;
+}
+
+.sign-in-loader-logo {
+  animation: sign-in-breathe 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sign-in-loader-orbit {
+    transform-origin: center;
+    animation: sign-in-orbit 1.4s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+  }
+
+  .sign-in-loader-mark {
+    animation: sign-in-rise 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sign-in-loader[data-leaving] .sign-in-loader-mark {
+    animation: sign-in-grow 400ms ease-in forwards;
+  }
+}
+
+@keyframes sign-in-leave {
+  to { opacity: 0; }
+}
+
+@keyframes sign-in-breathe {
+  50% { opacity: 0.6; }
+}
+
+@keyframes sign-in-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sign-in-rise {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes sign-in-grow {
+  to { transform: scale(1.12); }
+}

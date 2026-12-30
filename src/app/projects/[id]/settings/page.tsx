@@ -24,6 +24,7 @@ import {
   STATUS_OPTIONS,
   WARN_TEXTS,
 } from "@/client/projects/settings";
+import { IMAGE_URL_ERROR, isImageUrl } from "@/utils/image-url";
 import type { UserData } from "@/types/user.types";
 import type Team from "@/types/team.types";
 
@@ -39,6 +40,7 @@ function generalDirty(team: Team, saved: Team) {
     team.name !== saved.name ||
     team.description !== saved.description ||
     team.status !== saved.status ||
+    (team.image_url ?? "").trim() !== (saved.image_url ?? "") ||
     JSON.stringify(team.tags ?? []) !== JSON.stringify(saved.tags ?? [])
   );
 }
@@ -73,14 +75,14 @@ export default function SettingsPage() {
   const handleDeleteTeam = async () => {
     setIsLoading(true);
     await deleteTeam(router, snackbar, Number(params.id));
-    router.push("/dashboard");
+    router.push("/projects");
   };
 
   const handleLeave = async () => {
     if (!user) return;
     setIsLoading(true);
     await leaveTeam(router, snackbar, Number(params.id), user.id);
-    router.push("/dashboard");
+    router.push("/projects");
   };
 
   function setWarnOpen(open: boolean) {
@@ -166,12 +168,17 @@ export default function SettingsPage() {
                   showSnackbar("Enter a project name.", "warn", snackbar);
                   return;
                 }
+                const next = { ...team, image_url: team.image_url?.trim() || null };
+                if (next.image_url && !isImageUrl(next.image_url)) {
+                  showSnackbar(IMAGE_URL_ERROR, "warn", snackbar);
+                  return;
+                }
                 setIsLoading(true);
-                await applySettings(router, snackbar, team);
-                setSaved(team);
+                const ok = await applySettings(router, snackbar, next, saved);
+                if (ok) setSaved(next);
                 setIsLoading(false);
               }}>
-              <SettingsPanel title="General" description="Name, description, status, and tags for this project.">
+              <SettingsPanel title="General" description="Name, description, image, status, and tags for this project.">
                 <SettingsRow title="Project name" description="Shown in the dashboard and the project sidebar." htmlFor="project-name">
                   <input
                     id="project-name"
@@ -186,6 +193,18 @@ export default function SettingsPage() {
                     value={team.description}
                     onChange={(event) => setTeam({ ...team, description: event.target.value })}
                     className={`${settingsControlClass} min-h-24 py-2`}
+                  />
+                </SettingsRow>
+                <SettingsRow title="Image URL (optional)" description="A link that starts with https://. Shown on the project card." htmlFor="project-image">
+                  <input
+                    id="project-image"
+                    inputMode="url"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={team.image_url ?? ""}
+                    onChange={(event) => setTeam({ ...team, image_url: event.target.value })}
+                    className={settingsControlClass}
+                    placeholder="https://example.com/image.png"
                   />
                 </SettingsRow>
                 <SettingsRow title="Status" description="Where the project stands right now." htmlFor="project-status">
@@ -233,6 +252,7 @@ export default function SettingsPage() {
                       ...team,
                       name: saved.name,
                       description: saved.description,
+                      image_url: saved.image_url,
                       status: saved.status,
                       tags: saved.tags,
                     });

@@ -70,6 +70,7 @@ export default interface Team {
   name: string;
   status: "Backlog" | "Planning" | "In progress" | "On Hold" | "Done"; //Valid values
   description: string;
+  image_url?: string | null;
   integrants: Array<IntegrantData>;
   integrants_id: Array<string>;
   chat?: Array<ChatMessage>;

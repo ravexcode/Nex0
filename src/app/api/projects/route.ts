@@ -1,6 +1,7 @@
 //Lib imports
 import supabase from "@/lib/server/db";
 import { projectLimitError, resolveUserPlan } from "@/lib/server/plan";
+import { IMAGE_URL_ERROR, isImageUrl } from "@/utils/image-url";
 
 //Next imports
 import { NextRequest, NextResponse } from "next/server";
@@ -8,6 +9,7 @@ import { headers } from "next/headers";
 
 //Handlers imports
 import {
+  errorTemplate,
   serverErrorHandler,
   notFoundErrorHandler,
   supabaseErrorHandler,
@@ -19,10 +21,11 @@ export async function POST(req: NextRequest) {
   try {
     //User data for log in
     const token = (await headers()).get("Authorization");
-    const { name, description, tags, status } = await req.json();
+    const { name, description, tags, status, image_url } = await req.json();
 
-    //Verifies if the data is OK. The description is optional.
+    //Verifies if the data is OK. The description and the image are optional.
     if(!name || !tags || !status) return badRequestErrorHandler();
+    if(image_url && !isImageUrl(image_url)) return errorTemplate(IMAGE_URL_ERROR, "Bad Request", 400);
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -74,7 +77,9 @@ export async function POST(req: NextRequest) {
         "done": [],
         "verified": []
       },
-      status
+      status,
+      //Only sent when set, so projects without one never need the column
+      ...(image_url ? { image_url } : {})
     };
 
     //Saves the team to user data
@@ -102,12 +107,18 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest){
   try {
     //Gets the data
-    const { id, name, description, status, tags } = await req.json();
+    const { id, name, description, status, tags, image_url } = await req.json();
 
     const token = (await headers()).get("Authorization");
 
     //Verifies if the data is OK
-    if(!id || (!name && !description && !status && !tags)) return badRequestErrorHandler();
+    if(!id || (!name && !description && !status && !tags && image_url === undefined)) return badRequestErrorHandler();
+
+    //undefined keeps the image, "" or null clears it
+    const clearsImage = image_url === "" || image_url === null;
+    if(image_url !== undefined && !clearsImage && !isImageUrl(image_url)) {
+      return errorTemplate(IMAGE_URL_ERROR, "Bad Request", 400);
+    }
 
     if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
 
@@ -142,6 +153,7 @@ export async function PUT(req: NextRequest){
     if (description) updates.description = description;
     if (status) updates.status = status;
     if (tags) updates.tags = tags;
+    if (image_url !== undefined) updates.image_url = clearsImage ? null : image_url;
 
     //Saves the value in the DB
     const { error: updateTeamError } = await supabase
