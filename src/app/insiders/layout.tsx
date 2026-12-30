@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Insiders",
   description:
-    "Join the NexZero insiders program. Get early access to new features, roadmap updates and behind-the-scenes of how we build the project management suite for developers.",
+    "NexZero docs, the changelog from GitHub releases, and how to connect Claude, ChatGPT, Cursor and other AI clients to the NexZero MCP server.",
   alternates: {
     canonical: "/insiders",
   },

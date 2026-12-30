@@ -56,20 +56,18 @@ export default function Footer() {
             <FooterColumn title="About">
               <CustomLi link="/product">More info</CustomLi>
               <CustomLi link="/">Home</CustomLi>
-              <CustomLi link="/#pricing">Pricing</CustomLi>
+              <CustomLi link="/pricing">Pricing</CustomLi>
             </FooterColumn>
 
             <FooterColumn title="Insiders">
-              <CustomLi link="/insiders">More info</CustomLi>
-              <CustomLi link="/insiders#arch">Architecture</CustomLi>
-              <CustomLi link="/insiders#techs">Technologies</CustomLi>
-              <CustomLi link="/insiders#lnt">Libraries</CustomLi>
+              <CustomLi link="/insiders">Docs</CustomLi>
+              <CustomLi link="/insiders/mcp">MCP</CustomLi>
+              <CustomLi link="/insiders/changelog">Changelog</CustomLi>
             </FooterColumn>
 
             <FooterColumn title="Support">
-              <CustomLi link="/support/tickets">Support</CustomLi>
-              <CustomLi link="/support/bugs">Report a bug</CustomLi>
-              <CustomLi link="/support/suggestions">Make a suggestion</CustomLi>
+              <CustomLi link="/support">Report a bug</CustomLi>
+              <CustomLi link="/support?type=suggestion">Suggest an idea</CustomLi>
               <CustomLi link="mailto:contact@ravexcode.com">Contact</CustomLi>
             </FooterColumn>
 

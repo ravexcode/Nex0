@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 
 //Lib imports
 import supabase from "@/lib/server/db";
+import { isBot, parseBug } from "@/lib/server/support";
 
 //Responses imports
 import * as Handlers from "@/app/api/handlers";
@@ -10,25 +11,26 @@ import * as Handlers from "@/app/api/handlers";
 export async function POST(req: NextRequest) {
   try {
     //Gets the bug report data
-    const { title, description, steps, version, error_date, email, screenshot_url } = await req.json();
-
-    //Verifies if required data is inserted
-    if (!title || !description || !steps || !version || !error_date) {
-      return Handlers.badRequestErrorHandler();
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return Handlers.errorTemplate("Send the report as a JSON object.", "Bad Request", 400);
     }
+
+    //Bots that fill the hidden field get a success response and nothing is saved
+    if (isBot(body)) {
+      return NextResponse.json({ message: "Bug reported successfully" }, { status: 201 });
+    }
+
+    //Validates and normalizes the fields
+    const parsed = parseBug(body);
+    if (!parsed.ok) return Handlers.errorTemplate(parsed.message, "Bad Request", 400);
 
     //Inserts the bug report into the database
     const { error: insertError } = await supabase
     .from("reports")
     .insert([
       {
-        title,
-        description,
-        steps,
-        version,
-        error_date,
-        email: email || null,
-        screenshot_url: screenshot_url || null,
+        ...parsed.data,
         status: "New", //Default status
       },
     ]);

@@ -1,141 +1,33 @@
-//Client side
-"use client";
+//Next imports
+import Link from "next/link";
 
-//Prebuilt ui components
-import Header from "@/components/ui/header";
-import Footer from "@/components/ui/footer";
-import LandingGradient from "@/components/marketing/gradients/landing";
-import MiniCode from "@/components/marketing/mini-code";
+//Docs layout
+import DocsShell from "@/components/docs/shell";
+import { DOCS_NAV, linkLabel } from "@/components/docs/nav";
 
-//Hooks imports
-import SmoothProvider from "@/components/ui/smooth-provider";
+const docs = DOCS_NAV.find((group) => group.label === "Docs")!;
 
-//Icons imports
-import { ArrowDownIcon } from "lucide-react";
-
-//Components
-
-//Architecture component
-function ArticleComponent(props: {
-  title: string;
-  content: string;
-}){
+export default function InsidersPage() {
   return (
-    <p
-    className="w-full max-w-7xl rounded-xl bg-surface p-5 text-lg flex flex-col md:flex-row justify-center items-center border border-transparent hover:border-main duration-150 hover:-translate-y-1 cursor-default timeline-view-y animate-fade-in animate-range-[entry_0%_cover_10%]">
-      { props.title }
-      <span
-      className="text-text-secondary md:ml-auto"> {  props.content } </span>
-    </p>
-  )
-}
-
-export default function DevsPage(){
-  return (
-    <div
-    className="min-h-screen grid grid-rows-[auto_1fr_auto] bg-background">
-      <Header />
-
-      <main
-      className="flex flex-col justify-center items-center text-text">
-        <SmoothProvider />
-
-        <section
-        className="relative px-4 w-full min-h-200 flex flex-col justify-center items-center animate-fade-in-up overflow-hidden">
-          <LandingGradient />
-          <h1
-          className="text-6xl font-bold z-2 text-center">
-            Explore NexZero <br />
-            from the <span className="text-main"> inside </span>
-          </h1>
-          <p
-          className="opacity-80 z-2">
-            Learn about our project!
-          </p>
-
-          <MiniCode />
-        </section>
-
-        <section
-        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
-        id="arch">
-          <p
-          className="text-4xl font-medium tracking-wide z-2 text-center">
-            Architecture Overview
-          </p>
-
-          <article
-          className="flex flex-col gap-3 w-full items-center justify-center">
-            <p
-            className="text-xl opacity-80 font-light tracking-wider mb-4">
-              Our app workflow
-            </p>
-
-            <ArticleComponent  title="Frontend"   content="NextJS Client" />
-            <ArrowDownIcon
-            className="opacity-70" />
-            <ArticleComponent  title="API"        content="NextJS Server" />
-            <ArrowDownIcon
-            className="opacity-70" />
-            <ArticleComponent  title="Database"   content="Supabase" />
-          </article>
-        </section>
-
-        <section
-        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
-        id="techs">
-          <p
-          className="text-4xl font-medium tracking-wide z-2 text-center">
-            Core Stack
-          </p>
-          
-          <article
-          className="flex flex-col gap-3 w-full items-center justify-center">
-            <p
-            className="text-xl opacity-80 font-light tracking-wider mb-4">
-              The best technologies for your team
-            </p>
-
-            <ArticleComponent  title="Frontend"   content="NextJS + React JS" />
-            <ArticleComponent  title="Backend (API)"   content="NextJS Server" />
-            <ArticleComponent  title="Database"   content="Supabase" />
-            <ArticleComponent  title="Auth"   content="Supabase Auth" />
-            <ArticleComponent  title="Providers"   content="GitHub and email" />
-            <ArticleComponent  title="Infraestucture"   content="Vercel" />
-          </article>
-        </section>
-
-        
-        <section
-        className="scroll-mt-24 px-4 w-full flex flex-col justify-center items-center pt-20 pb-10 timeline-view-y animate-fade-in animate-range-[entry_0%_cover_30%]"
-        id="lnt">
-          <p
-          className="text-4xl font-medium tracking-wide z-2 text-center">
-            Libraries & Tooling
-          </p>
-          
-          <article
-          className="flex flex-col gap-3 w-full items-center justify-center">
-            <p
-            className="text-xl opacity-80 font-light tracking-wider mb-4">
-              Services for make better your experience
-            </p>
-
-            <ArticleComponent  title="Lenis"   content="A better scroll experience" />
-            <ArticleComponent  title="Resend"   content="Emails gestor" />
-            <ArticleComponent  title="Stripe"   content="Payments gestor" />
-            <ArticleComponent  title="Node crypto"   content="AES-256-GCM encryption for stored data" />
-            <ArticleComponent  title="Tailwind Animations"   content="Animations that makes better your experience" />
-          </article>
-        </section>
-
-        <div
-        className="bg-linear-to-t to-transparent from-black w-screen h-20 z-3 pointer-events-none">
-
-        </div>
-      </main>
-
-      <Footer />
-    </div>
-  )
+    <DocsShell
+    current="/insiders"
+    title="NexZero docs"
+    lead="How NexZero works, how to connect your AI client, how to run it yourself, and what changed in each release."
+    source="src/app/insiders/page.tsx">
+      <div className="flex items-baseline justify-between">
+        <p className="font-medium text-text">Docs</p>
+        <p className="mt-0! text-sm text-text-tertiary">{docs.links.length - 1} pages</p>
+      </div>
+      <ul className="mt-3! list-none! gap-0! pl-0!">
+        {docs.links.slice(1).map((link, index) => (
+          <li key={link.href}>
+            <Link data-plain href={link.href} className="group grid gap-0.5 border-t border-border py-4 first:border-t-0">
+              <span className="font-medium text-text group-hover:underline group-hover:underline-offset-4">{linkLabel(docs, index + 1)}</span>
+              <span className="text-sm text-text-tertiary">{link.description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </DocsShell>
+  );
 }

@@ -44,7 +44,8 @@ export default function Header(){
   const mobileLinks = [
     { href: "/product", label: "Product" },
     { href: "/pricing", label: "Pricing" },
-    { href: "/product#contact", label: "Contact" },
+    { href: "/insiders", label: "Docs" },
+    { href: "/support", label: "Support" },
     ...(signed ? [] : [{ href: "/auth/signin", label: "Sign in" }]),
   ];
 
@@ -64,7 +65,8 @@ export default function Header(){
       className="hidden items-center justify-center gap-1 md:flex">
         <OptionsButton link="/product">Product</OptionsButton>
         <OptionsButton link="/pricing">Pricing</OptionsButton>
-        <OptionsButton link="/product#contact">Contact</OptionsButton>
+        <OptionsButton link="/insiders">Docs</OptionsButton>
+        <OptionsButton link="/support">Support</OptionsButton>
       </ul>
 
       <div
