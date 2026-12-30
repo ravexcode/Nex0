@@ -47,7 +47,7 @@ export default function TermsPage() {
           <li>Free, Plus, Pro and Ultra plans unlock different features, listed on the <Link href="/pricing">pricing page</Link>.</li>
           <li>Each payment unlocks a plan for 30 days. Plans do not renew automatically; when the period ends the account returns to Free unless you pay again.</li>
           <li>On a team, the lead pays every member&apos;s plan in one invoice with a 20% discount and is the only one who receives the invoice.</li>
-          <li>Payments are processed by Stripe. Prices are in US dollars and may include taxes where required.</li>
+          <li>Payments are processed by Stripe; we never store your card or bank details. Prices are in US dollars and may include taxes where required.</li>
           <li>Payments are not refundable once the plan is active, except where the law requires it. If something went wrong, write to us and we will look at it.</li>
           <li>Prices can change. A change never affects a period you already paid for.</li>
         </ul>

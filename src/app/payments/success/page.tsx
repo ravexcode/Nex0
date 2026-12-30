@@ -1,24 +1,24 @@
-"use client";
+import type { Metadata } from "next";
 
-import Link from "next/link";
 import PageLayout from "@/components/layouts/page";
+import PaymentResult from "@/components/checkout/payment-result";
 
-export default function SuccessPayment() {
+export const metadata: Metadata = {
+  title: "Payment status",
+  robots: { index: false, follow: false },
+};
+
+export default async function SuccessPayment({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { session_id } = await searchParams;
+
   return (
     <PageLayout>
-      <main id="content" className="relative flex h-full w-full flex-col items-center justify-center py-20">
-        <section className="z-2 flex w-full max-w-md flex-col items-center gap-3 rounded-lg border border-border bg-surface px-6 py-10 text-center text-text">
-          <h1 className="text-3xl font-semibold tracking-tight">Payment recorded</h1>
-          <p className="text-sm leading-6 text-text-secondary">
-            Your plan is saved on this account. Open the dashboard to keep working, or review the payment in Settings.
-          </p>
-          <Link href="/dashboard" className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-main px-4 text-sm font-medium text-on-main hover:bg-main-hover">
-            Go to dashboard
-          </Link>
-          <Link href="/settings" className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-border px-4 text-sm text-text hover:bg-surface-hover">
-            View payments
-          </Link>
-        </section>
+      <main className="flex h-full w-full flex-col items-center justify-center px-4 py-20">
+        <PaymentResult sessionId={typeof session_id === "string" && session_id ? session_id : null} />
       </main>
     </PageLayout>
   );

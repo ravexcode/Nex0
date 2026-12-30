@@ -1,10 +1,9 @@
 //Next imports
 import { type NextRequest, NextResponse } from "next/server";
-import { headers } from "next/headers";
 
 //Lib imports
-import { stripe } from "@/lib/server/stripe";
-import supabase from "@/lib/server/db";
+import { getAuthUser } from "@/lib/server/billing-team";
+import { checkoutModeOf, createCheckout } from "@/lib/server/checkout";
 
 //Handlers imports
 import * as Handler from "@/app/api/handlers";
@@ -12,30 +11,20 @@ import * as Handler from "@/app/api/handlers";
 //Plans
 import { isPaidPlan, PLANS } from "@/utils/plans";
 
-//DotEnv declarations
-const proyectURL = process.env.API_URL || "http://localhost:7000";
-
 const PLAN_IMAGE = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDl2gg4N0WhybinSClgsZD6KePMVZ0B39thQ&s";
 
 export async function POST(req: NextRequest) {
   try {
     //Get the payment data
-    const { plan } = await req.json();
-    const token = (await headers()).get("Authorization");
+    const body = await req.json();
+    const plan = body?.plan;
 
     //If isn't sent we return an error
     if(!plan) return Handler.badRequestErrorHandler();
 
-    if(!token) return Handler.unauthorizedErrorHandler("Authorization token not inserted");
-
-    //Gets the user data from the token
-    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
-
-    //If doesn't exist returns error
-    if(!user) return Handler.notFoundErrorHandler("User not found");
-
-    //Gets the error
-    if(getUserError) return Handler.unauthorizedErrorHandler(getUserError.message);
+    //401 lets the browser refresh an expired session and retry
+    const user = await getAuthUser();
+    if(!user) return Handler.unauthorizedErrorHandler("Sign in to buy a plan");
 
     //Only paid plans can be bought; prices come from the shared catalog
     if(!isPaidPlan(plan)) {
@@ -47,54 +36,42 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const paymentPlan = {
-      name: `Ravexzero ${PLANS[plan].name} plan`,
-      price: PLANS[plan].price * 100, //Dollar cents
-      image: PLAN_IMAGE,
-    };
+    const mode = checkoutModeOf(body);
+    const price = PLANS[plan].price * 100; //Dollar cents
+    const name = `Ravexzero ${PLANS[plan].name} plan`;
 
-    //Makes the checkout
-    const session = await stripe.checkout.sessions.create({
-      //Invoice enabled
+    return await createCheckout(mode, {
       invoice_creation: {
         enabled: true,
       },
-      //URL if the user did the payment
-      success_url: `${proyectURL}/payments/success/`,
-      //Product data (can be many, but in this case is only one)
+      //The hosted page asks for the email itself; ours sends the account's
+      ...(mode === "embedded" && user.email ? { customer_email: user.email } : {}),
       line_items: [
         {
-          price_data : {
+          price_data: {
             currency: "usd",
-            unit_amount: paymentPlan.price, //Transformed to cents
-
-            //Product info
-            product_data : {
-              name: paymentPlan.name,
-              images: [
-                paymentPlan.image
-              ]
+            unit_amount: price,
+            product_data: {
+              name,
+              images: [PLAN_IMAGE],
             },
           },
-
           quantity: 1,
         }
       ],
-      //Payment type
-      mode: "payment",
-      metadata : {
-        //Sends the data from the user
-        email: user?.email ?? "",
-        user_id: user?.id,
-        payment: (paymentPlan.price).toString(),
+      //Read back by the webhook
+      metadata: {
+        email: user.email ?? "",
+        user_id: user.id,
+        payment: price.toString(),
         plan
       }
-    });
-
-    //Return success message
-    return NextResponse.json({
-      message: "Checkout got successfully!",
-      checkout_link: session.url
+    }, {
+      title: name,
+      lines: [{ name, plan, amount: price }],
+      subtotal: price,
+      discount: 0,
+      total: price,
     });
   } catch(e: unknown) {
     return Handler.serverErrorHandler(e);

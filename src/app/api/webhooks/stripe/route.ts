@@ -14,6 +14,14 @@ import * as Handler from "@/app/api/handlers";
 //DotEnv constants
 const stripewh : string | undefined = process.env.WH_STRIPE;
 
+type PaymentRecord = Record<string, unknown> & { user_id?: string };
+
+/** A stored paid_at in milliseconds. Values without a time zone are UTC. */
+function paidAtMs(value: unknown) {
+  const text = String(value ?? "").replace(" ", "T");
+  return new Date(/(Z|[+-]\d{2}(:?\d{2})?)$/.test(text) ? text : `${text}Z`).getTime();
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.text();
@@ -34,13 +42,20 @@ export async function POST(req: NextRequest) {
 
     //Looks at the event type
     switch(event.type) {
-      case "checkout.session.completed": { //Payment success
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": { //Payment success
         const checkout = event.data.object;
+
+        //Delayed methods complete the checkout before the money arrives. Their
+        //payment is recorded by async_payment_succeeded.
+        if(checkout.payment_status !== "paid") break;
+
         const meta = checkout.metadata ?? {};
-        const paidAt = new Date();
+        //The event's own time, so a repeated delivery builds the same rows
+        const paidAt = new Date(event.created * 1000);
 
         //Team invoice: the lead paid, and each member gets their own plan for 30 days
-        let rows: Array<Record<string, unknown>>;
+        let rows: PaymentRecord[];
         if(meta.kind === "team") {
           const items = await stripe.checkout.sessions.listLineItems(checkout.id, {
             limit: 100,
@@ -75,6 +90,20 @@ export async function POST(req: NextRequest) {
 
         if(rows.length === 0) throw new Error(`Checkout ${checkout.id} has no plan to record`);
 
+        //Stripe can deliver an event more than once: skip it if it is already saved
+        const { data: savedPayments, error: findPaymentsError } = await supabase
+        .from("payments")
+        .select("user_id, plan, paid_at")
+        .in("user_id", rows.map((row) => row.user_id));
+
+        if(findPaymentsError) return Handler.supabaseErrorHandler(findPaymentsError);
+
+        const alreadySaved = (savedPayments ?? []).some((saved) =>
+          paidAtMs(saved.paid_at) === paidAt.getTime()
+          && rows.some((row) => row.user_id === saved.user_id && row.plan === saved.plan)
+        );
+        if(alreadySaved) break;
+
         //Saves the payments in the BD
         const { error: savePaymentError } = await supabase
         .from("payments")
@@ -83,22 +112,26 @@ export async function POST(req: NextRequest) {
         //Detects the error
         if(savePaymentError) return Handler.supabaseErrorHandler(savePaymentError);
 
-        const { error: resendError } = await resend
-        .emails
-        .send({
-          from: 'Ravexzero <noreply@ravexcode.com>',
-          to: meta.email ?? "",
-          subject: "Request recivied",
-          react: PaymentTemplate({
-            amount: Number(meta.payment ?? 0),
-            recipt_link: checkout.invoice?.toString() ?? "",
-            orderId: checkout.id
-          })
-        });
+        //The payment is saved. An error here would make Stripe send the event
+        //again, so a failed email is only logged.
+        try {
+          const { error: resendError } = await resend
+          .emails
+          .send({
+            from: 'Ravexzero <noreply@ravexcode.com>',
+            to: meta.email ?? "",
+            subject: "Request recivied",
+            react: PaymentTemplate({
+              amount: Number(meta.payment ?? 0),
+              recipt_link: checkout.invoice?.toString() ?? "",
+              orderId: checkout.id
+            })
+          });
 
-        if(resendError){
-          return Handler.resendErrorHandler(resendError)
-        };
+          if(resendError) console.error(`Receipt email failed for ${checkout.id}:`, resendError);
+        } catch(e: unknown) {
+          console.error(`Receipt email failed for ${checkout.id}:`, e);
+        }
 
         break;
       }

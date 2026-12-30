@@ -82,6 +82,7 @@ The seeded local account is on the Enterprise plan, so project tools that the Fr
 | `API_URL` | Optional. OAuth, signup, checkout, and invite links default to `http://localhost:7000`. |
 | `NEXT_PUBLIC_SITE_URL` | Optional public site URL for metadata, sitemap, and MCP docs. |
 | `STRIPE_SK`, `WH_STRIPE` | Stripe checkout and webhook. |
+| `NEXT_PUBLIC_STRIPE_PK` | Optional. Stripe publishable key, set at build time. Turns on the in-app checkout; without it payments open Stripe's hosted page. |
 | `RESEND_API_KEY` | Invite and receipt email. Unset it to skip sending. |
 | `OPENROUTER_API_KEY` | Built-in paid AI chat. |
 | `GITHUB_TOKEN` | Live GitHub issues. Without it the app uses a local mock. |

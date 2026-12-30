@@ -18,6 +18,7 @@ const ENV: [string, string][] = [
   ["MCP_OAUTH_SECRET", "Optional. Signs MCP OAuth tokens; falls back to CRYPTO_SK."],
   ["NEXT_PUBLIC_SITE_URL", "Public URL for metadata, the sitemap and the MCP endpoint."],
   ["STRIPE_SK, WH_STRIPE", "Stripe checkout and webhook."],
+  ["NEXT_PUBLIC_STRIPE_PK", "Optional. Stripe publishable key, set at build time. Turns on the in-app checkout; without it payments open Stripe's hosted page."],
   ["RESEND_API_KEY", "Invite and receipt email. Leave unset to skip sending."],
   ["OPENROUTER_API_KEY", "Included AI models for paid plans."],
   ["GITHUB_TOKEN", "Live GitHub issues. Without it a local mock is used."],

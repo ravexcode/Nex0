@@ -8,6 +8,7 @@ import { SettingsPanel, SettingsRow, settingsControlClass } from "@/components/s
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import { getSessionStr } from "@/services/session.service";
 import type { BillingTeamState } from "@/types/billing-team.types";
+import { checkoutPath, HAS_EMBEDDED_CHECKOUT } from "@/utils/checkout";
 import { apiFetch } from "@/utils/http";
 import { PAID_PLANS, PLANS, TEAM_DISCOUNT, planName, teamPriceCents, type PaidPlan } from "@/utils/plans";
 
@@ -106,6 +107,8 @@ export default function TeamSettings({ userId }: { userId: string }) {
   }, [apply]);
 
   async function pay() {
+    if (HAS_EMBEDDED_CHECKOUT) return router.push(checkoutPath({ kind: "team" }));
+    // No publishable key: Stripe's hosted page.
     const data = await call("/api/teams/checkout", "POST");
     if (data?.checkout_link) router.push(data.checkout_link);
   }

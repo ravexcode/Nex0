@@ -20,6 +20,7 @@ import { getSessionStr } from "@/services/session.service";
 import { capture } from "@/modules/payments/capture.module";
 
 //Plans
+import { checkoutPath, HAS_EMBEDDED_CHECKOUT, signInPath } from "@/utils/checkout";
 import { PAID_PLANS, PLANS, PLAN_DAYS, PLAN_RANK, TEAM_DISCOUNT, type PaidPlan, type PlanId } from "@/utils/plans";
 
 const ORDER: PlanId[] = ["free", ...PAID_PLANS];
@@ -54,7 +55,7 @@ const ROWS: { label: string; from?: PlanId; values?: Partial<Record<PlanId, stri
 const FAQ = [
   {
     q: "How does billing work?",
-    a: `Each payment unlocks the plan for ${PLAN_DAYS} days. Nothing renews on its own: when the period ends you return to Free unless you pay again. Payments are processed by Stripe.`,
+    a: `Each payment unlocks the plan for ${PLAN_DAYS} days. Nothing renews on its own: when the period ends you return to Free unless you pay again. Payments are processed by Stripe: your card or bank details go straight to it, and Ravexzero never stores them.`,
   },
   {
     q: "What happens to my projects if I go back to Free?",
@@ -93,9 +94,15 @@ export default function PricingPage() {
   const snackbar = useRef(null);
 
   async function choose(plan: PlanId) {
+    if (plan !== "free" && HAS_EMBEDDED_CHECKOUT) {
+      const path = checkoutPath({ kind: "plan", plan });
+      return router.push(getSessionStr() ? path : signInPath(path));
+    }
+
     if (!getSessionStr()) return router.push("/auth/signin?next=/pricing");
     if (plan === "free") return router.push("/dashboard");
 
+    // No publishable key: Stripe's hosted page.
     setLoadingPlan(plan);
     const link = await capture(router, snackbar, plan);
     if (link) return router.push(link);
