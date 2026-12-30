@@ -52,7 +52,7 @@ export async function getUserService(data: GetData) {
   const payments = req.data.payments;
 
   // Display name of the current plan ("Free", "Plus", "Pro", "Ultra").
-  plan = planName(currentPlan("free", payments));
+  plan = planName(currentPlan(profile.plan, payments));
   
   if(req.data.projects && req.data.projects.length >= 1) {
     teams = req.data.projects;

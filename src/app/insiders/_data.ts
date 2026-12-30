@@ -1,4 +1,4 @@
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nex0.ravexcode.com").replace(/\/$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://zero.ravexcode.com").replace(/\/$/, "");
 
 export const MCP_URL = `${siteUrl}/mcp`;
 export const TOKEN = "YOUR_RAVEXZERO_MCP_TOKEN";
