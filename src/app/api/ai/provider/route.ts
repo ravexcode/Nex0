@@ -43,15 +43,23 @@ export async function POST() {
       );
     }
 
-    if (!provider_api_key || !provider_name) {
+    if (!provider_name) {
       return NextResponse.json(
-        { message: "Provider API key and name required" },
+        { message: "Provider name required" },
         { status: 400 }
       );
     }
 
     const name = provider_name.toLowerCase();
     const usesCustomUrl = name === "ollama" || name === "other";
+
+    //Only Ollama and OpenAI-compatible servers may skip the key
+    if (!provider_api_key && !usesCustomUrl) {
+      return NextResponse.json(
+        { message: "Provider API key required" },
+        { status: 400 }
+      );
+    }
     const customUrl = usesCustomUrl ? custom_url || undefined : undefined;
 
     if (customUrl) {
@@ -61,7 +69,7 @@ export async function POST() {
       }
     }
 
-    const response = await validateProviderController(provider_name, provider_api_key, customUrl);
+    const response = await validateProviderController(provider_name, provider_api_key ?? "", customUrl);
 
     return NextResponse.json(response, { status: response.status });
   } catch (error) {

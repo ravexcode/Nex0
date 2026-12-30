@@ -8,6 +8,8 @@ interface CreatorFormProps {
   isDangerous?: boolean;
   disabledMessage?: string;
   bgColor?: string;
+  /** Tailwind max-width class; defaults to max-w-100 */
+  widthClass?: string;
 }
 
 export default function CreatorForm(props: CreatorFormProps) {
@@ -20,7 +22,7 @@ export default function CreatorForm(props: CreatorFormProps) {
       e.nativeEvent.stopImmediatePropagation();
       e.stopPropagation();
     }}
-    className={"animate-fade-in-up mx-4 flex w-full max-w-100 min-w-0 flex-col items-center justify-center rounded-lg px-6 py-4 my-auto text-text " + (props.bgColor ?? "bg-surface")}>
+    className={"animate-fade-in-up mx-4 flex w-full min-w-0 " + (props.widthClass ?? "max-w-100") + " flex-col items-center justify-center rounded-lg px-6 py-4 my-auto text-text " + (props.bgColor ?? "bg-surface")}>
 
       <h2
       className="text-lg w-full text-start mb-3">

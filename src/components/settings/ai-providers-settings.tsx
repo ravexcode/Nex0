@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 
 import CreatorForm from "@/components/forms/creator-form";
-import CreatorInput from "@/components/forms/creator-inputs";
-import OptionsInput from "@/components/forms/options-input";
 import { SettingsPanel, SettingsRow } from "@/components/settings/settings-shell";
 import SnackBar from "@/components/ui/snackbar";
 import { validateProvider } from "@/modules/ai.provider.module";
@@ -27,6 +25,16 @@ const NEEDS_CUSTOM_URL = new Set(["ollama", "other"]);
 const NEEDS_API_KEY = new Set(
   providersArray.filter((key) => !NEEDS_CUSTOM_URL.has(key)),
 );
+// OpenAI-compatible servers may or may not need a key: the field shows, optional.
+const OPTIONAL_API_KEY = new Set(["other"]);
+
+const URL_PLACEHOLDER: Record<string, string> = {
+  ollama: "http://localhost:11434",
+  other: "https://api.example.com/v1",
+};
+
+const fieldClass =
+  "w-full rounded-md border border-border bg-surface-hover px-3 py-2.5 text-base text-text placeholder:text-text-tertiary hover:border-border-hover md:text-sm";
 
 export default function AiProvidersSettings({
   user,
@@ -48,6 +56,7 @@ export default function AiProvidersSettings({
   const selectedKey = KEY_BY_DISPLAY[selectedDisplayName] ?? "";
   const requiresApiKey = NEEDS_API_KEY.has(selectedKey);
   const requiresCustomUrl = NEEDS_CUSTOM_URL.has(selectedKey);
+  const showApiKey = requiresApiKey || OPTIONAL_API_KEY.has(selectedKey);
   const canSubmit =
     !isConnecting &&
     selectedKey !== "" &&
@@ -73,8 +82,8 @@ export default function AiProvidersSettings({
     setIsConnecting(true);
     const result = await validateProvider(
       selectedKey,
-      apiKey,
-      requiresCustomUrl ? customUrl : undefined,
+      showApiKey ? apiKey.trim() : "",
+      requiresCustomUrl ? customUrl.trim() : undefined,
       snackbarRef,
     );
 
@@ -85,9 +94,9 @@ export default function AiProvidersSettings({
 
     const newProvider = {
       name: selectedKey,
-      api_key: apiKey,
+      api_key: showApiKey ? apiKey.trim() : "",
       models: result.models,
-      ...(requiresCustomUrl && customUrl ? { url: customUrl } : {}),
+      ...(requiresCustomUrl && customUrl ? { url: customUrl.trim() } : {}),
     };
     const updated = [
       ...(user.ai ?? []).filter((provider) => provider.name !== selectedKey),
@@ -186,36 +195,80 @@ export default function AiProvidersSettings({
           <div onClick={(event) => event.stopPropagation()}>
             <CreatorForm
               title="Connect a new provider"
+              widthClass="max-w-lg"
               action={handleConnect}
               hideAction={() => setShowModal(false)}
               actionIsDisabled={!canSubmit}
               confirmMessage={isConnecting ? "Connecting..." : "Connect"}
               disabledMessage={disabledMessage}>
-              <OptionsInput
-                label="Provider"
-                value={selectedDisplayName}
-                onChange={setSelectedDisplayName}
-                options={PROVIDER_DISPLAY_NAMES}
-                isRequired
-              />
-              {requiresApiKey && (
-                <CreatorInput
-                  label="API Key"
-                  value={apiKey}
-                  onChange={(event) => setApiKey(event.target.value)}
-                  placeholder="sk-..."
-                  required
-                />
-              )}
+              <p className="mb-5 w-full text-sm text-text-secondary">
+                Chat uses the models this provider returns. Keys are stored encrypted on your account.
+              </p>
+
+              <div className="mb-4 flex w-full flex-col gap-1.5">
+                <label htmlFor="provider-select" className="text-sm text-text-secondary">
+                  Provider <span className="text-red-600">*</span>
+                </label>
+                <select
+                  id="provider-select"
+                  value={selectedDisplayName}
+                  onChange={(event) => setSelectedDisplayName(event.target.value)}
+                  className={fieldClass + " cursor-pointer"}>
+                  {PROVIDER_DISPLAY_NAMES.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+
               {requiresCustomUrl && (
-                <CreatorInput
-                  label="Custom URL"
-                  value={customUrl}
-                  onChange={(event) => setCustomUrl(event.target.value)}
-                  placeholder="http://localhost:11434"
-                  type="url"
-                  required
-                />
+                <div className="mb-4 flex w-full flex-col gap-1.5">
+                  <label htmlFor="provider-url" className="text-sm text-text-secondary">
+                    {selectedKey === "other" ? "Base URL" : "Server URL"} <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    id="provider-url"
+                    type="url"
+                    required
+                    value={customUrl}
+                    onChange={(event) => setCustomUrl(event.target.value)}
+                    placeholder={URL_PLACEHOLDER[selectedKey] ?? "https://"}
+                    autoComplete="off"
+                    spellCheck={false}
+                    className={fieldClass}
+                  />
+                  {selectedKey === "other" && (
+                    <p className="text-xs text-text-tertiary">
+                      The URL before <code>/chat/completions</code>, usually ending in <code>/v1</code>.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {showApiKey && (
+                <div className="mb-5 flex w-full flex-col gap-1.5">
+                  <label htmlFor="provider-key" className="text-sm text-text-secondary">
+                    API key{" "}
+                    {requiresApiKey
+                      ? <span className="text-red-600">*</span>
+                      : <span className="text-text-tertiary">(optional)</span>}
+                  </label>
+                  <input
+                    id="provider-key"
+                    type="password"
+                    required={requiresApiKey}
+                    value={apiKey}
+                    onChange={(event) => setApiKey(event.target.value)}
+                    placeholder="sk-..."
+                    autoComplete="off"
+                    spellCheck={false}
+                    className={fieldClass + " font-mono"}
+                  />
+                  {!requiresApiKey && (
+                    <p className="text-xs text-text-tertiary">
+                      Sent as <code>Authorization: Bearer</code>. Leave empty if your server has no auth.
+                    </p>
+                  )}
+                </div>
               )}
             </CreatorForm>
           </div>

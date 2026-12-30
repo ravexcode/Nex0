@@ -192,8 +192,9 @@ export async function validateProviderController(
     ...provider.headers,
   };
 
-  if (needsAuth) {
-    headers["Authorization"] = `Bearer ${apiKey}`;
+  // Optional-key providers (OpenAI-compatible) still send a key when given one
+  if (needsAuth || apiKey.trim()) {
+    headers["Authorization"] = `Bearer ${apiKey.trim()}`;
   }
 
   if (provider.name === "Google AI") {
@@ -205,8 +206,14 @@ export async function validateProviderController(
     headers["Authorization"] = `Bearer ${apiKey}`;
   }
 
-  const validateUrl = customUrl || provider.validateUrl;
-  const modelsUrl = provider.modelsUrl;
+  // OpenAI-compatible: the user gives a base URL (…/v1 or the server root);
+  // validate and list models through its /v1/models endpoint.
+  const compatibleModelsUrl = providerName.toLowerCase() === "other" && customUrl
+    ? `${customUrl.trim().replace(/\/+$/, "").replace(/\/chat\/completions$/, "").replace(/\/v1$/, "")}/v1/models`
+    : undefined;
+
+  const validateUrl = compatibleModelsUrl || customUrl || provider.validateUrl;
+  const modelsUrl = compatibleModelsUrl || provider.modelsUrl;
 
   try {
     const validateRes = await validateProviderRequest(
@@ -229,7 +236,9 @@ export async function validateProviderController(
     let models: string[] = [];
     
     if (modelsUrl) {
-      const resolvedModelsUrl = customUrl
+      const resolvedModelsUrl = compatibleModelsUrl
+        ? compatibleModelsUrl
+        : customUrl
         ? `${customUrl.replace(/\/+$/, "")}${new URL(provider.modelsUrl!).pathname}`
         : modelsUrl;
 
