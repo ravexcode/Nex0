@@ -14,7 +14,7 @@ import { getSessionStr } from "@/services/session.service";
 import { saveTasksRequest } from "@/client/todo";
 
 //Components imports
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 
 //Types imports
@@ -33,6 +33,7 @@ export default function ToDoListPage() {
   //States handler
   //User data
   const [user, setUser] = useState<UserData | null>(null);
+  usePublishSidebar(user);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   //Data statuses
   const [ toDoList, setToDoList ] = useState<ToDoList>();
@@ -107,10 +108,7 @@ export default function ToDoListPage() {
 
   return (
     user && toDoList ? (
-      <div
-      className="h-screen bg-background app-shell text-text overflow-hidden">
-          <SideBar
-          user={user} />
+      <>
           <SnackBar
           ref={snackbar}/>
 
@@ -266,7 +264,7 @@ export default function ToDoListPage() {
               </button>
             </section>
           </main>
-      </div>
+      </>
     ) : (
       <TodoListSkeleton />
     )

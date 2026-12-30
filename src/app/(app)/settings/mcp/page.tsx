@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { FormSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { getUser } from "@/modules/user.module";
@@ -14,6 +14,7 @@ export default function McpSettingsPage() {
   const router = useRouter();
   const snackbar = useRef(null);
   const [user, setUser] = useState<UserData>();
+  usePublishSidebar(user);
   const [token, setToken] = useState<string>("");
   const [copied, setCopied] = useState("");
   const origin = typeof window === "undefined" ? "" : window.location.origin;
@@ -56,9 +57,8 @@ export default function McpSettingsPage() {
 }`;
 
   return (
-    <div className="app-shell relative h-dvh overflow-hidden">
+    <>
       <SnackBar ref={snackbar} />
-      <SideBar user={user} />
       <main id="content" className="relative z-3 flex h-[calc(100dvh-3.5rem)] w-full flex-col items-center overflow-auto px-4 pb-10 pt-16 md:h-dvh">
         <section className="w-full max-w-4xl flex flex-col gap-4">
           <h1 className="text-2xl font-medium">MCP connections</h1>
@@ -122,6 +122,6 @@ export default function McpSettingsPage() {
           </article>
         </section>
       </main>
-    </div>
+    </>
   );
 }

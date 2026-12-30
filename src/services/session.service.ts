@@ -1,4 +1,5 @@
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { clearSidebarCache } from "@/components/layouts/sidebar-cache";
 
 function readCookie(name: string) {
   const cookies = `; ${document.cookie}`;
@@ -58,6 +59,7 @@ export function saveSession(token: string, refreshToken?: string) {
 export function logOut(router: AppRouterInstance) {
   deleteSessionStr();
   window.localStorage.clear();
+  clearSidebarCache();
 
   return router.push("/");
 }

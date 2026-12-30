@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 //Prebuilt UI imports
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import CreatorInput from "@/components/forms/creator-inputs";
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import ProjectCard from "@/components/dashboard/project-card";
@@ -36,6 +36,7 @@ export default function CreatorPage() {
   const router = useRouter();
 
   const [ user, setUser ] = useState<UserData>();
+  usePublishSidebar(user);
   const [ project, setProject ] = useState<BuildProject>();
 
   const [ loading, setLoading ] = useState(false);
@@ -62,10 +63,7 @@ export default function CreatorPage() {
   return (
     !user || !project ?
     <FormSkeleton label="Loading project builder" /> :
-    <div
-    className="app-shell overflow-hidden select-none" >
-      <SideBar
-      user={user} />
+    <>
 
       <SnackBar
       ref={snackbar} />
@@ -228,6 +226,6 @@ export default function CreatorPage() {
         </div>
 
       </main>
-    </div>
+    </>
   )
 }

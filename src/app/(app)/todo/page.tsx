@@ -12,7 +12,7 @@ import { getSessionStr } from "@/services/session.service";
 import animationClose from "@/utils/animation-close";
 
 //Components imports
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import CreatorForm from "@/components/forms/creator-form";
 import CreatorInput from "@/components/forms/creator-inputs";
 import SnackBar from "@/components/ui/snackbar";
@@ -28,6 +28,7 @@ import { TodoSkeleton } from "@/components/screens/skeletons";
 //Icons imports
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import MainButton from "@/components/ui/buttons/main";
+import { SampleTodoCards } from "@/components/ui/sample-previews";
 
 export default function ToDoListPage() {
   //Router settings
@@ -36,6 +37,7 @@ export default function ToDoListPage() {
   //States handler
   //User data
   const [user, setUser] = useState<UserData | null>(null);
+  usePublishSidebar(user);
   //Creator form states
   const [ newListName, setNewListName ] = useState<string>("");
   const [ newListDescription, setNewListDescription ] = useState<string>("");
@@ -280,33 +282,31 @@ export default function ToDoListPage() {
     setDeleteDisabled(false);
   }
 
-  return (
-    <div
-    className="min-h-screen bg-background app-shell overflow-hidden text-text"
-    onKeyDown={(e) => {
-      if(!form_creator.current || !form_editor.current) return;
+  // Escape closes the open creator/editor form. The page has no wrapper element any more
+  // (AppFrame owns the shell), so listen on the document; the ref keeps the latest closures.
+  const onEscape = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    onEscape.current = (e: KeyboardEvent) => {
+      if(e.key !== "Escape" || !form_creator.current || !form_editor.current) return;
 
       const current_creator : HTMLElement = form_creator.current;
       const current_editor : HTMLElement = form_editor.current;
-      
-      if(current_creator.classList.contains("flex")) {
-        if(e.key === "Escape") return toggleListCreator();
 
-        return;
-      }
+      if(current_creator.classList.contains("flex")) return toggleListCreator();
+      if(current_editor.classList.contains("flex")) return toggleListEditor();
+    };
+  });
 
-      if(current_editor.classList.contains("flex")) {
-        if(e.key === "Escape") return toggleListEditor();
-        
-        return;
-      }
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onEscape.current(e);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
 
-      return;
-    }}>
+  return (
+    <>
       { user ? (
         <>
-          <SideBar
-          user={user} />
           <SnackBar
           ref={snackbar}/>
 
@@ -618,27 +618,8 @@ export default function ToDoListPage() {
                     )) : (
                       <div
                       className="w-full h-full flex flex-col gap-3 items-center justify-center p-10">
-                        {/* Ghost card */}
-
-                        <section
-                        className="rounded-xl bg-surface p-4 flex flex-col items-start justify-center gap-3 w-120 cursor-default select-none">
-                          <p
-                          className="text-transparent bg-surface p-1 rounded-md text-sm">
-                            Lorem, ipsum dolor sit amet
-                          </p>
-                          <p
-                          className="text-transparent bg-surface p-1 rounded-md text-sm">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum, sit totam placeat asperiores pariatur consequuntur? Quae voluptatum vitae provident quibusdam totam eos temporibus facilis similique! Nam nobis illum dolores nihil?
-                          </p>
-                          
-                          <div
-                          className="flex gap-2">
-                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
-                            <span className="text-transparent rounded-full text-sm bg-surface p-1"> Lorem ipsum </span>
-                          </div>
-                        </section>
+                        {/* Sample cards: what a list will look like */}
+                        <SampleTodoCards />
 
                         {/* Recomendation text */}
                         <p
@@ -667,8 +648,8 @@ export default function ToDoListPage() {
           </main>
         </>
       ) : (
-        <TodoSkeleton bare />
+        <TodoSkeleton />
       ) }
-    </div>
+    </>
   );
 }

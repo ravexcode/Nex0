@@ -10,10 +10,11 @@ import { useParams, useRouter } from "next/navigation";
 //Prebuild UI imports
 import SnackBar from "@/components/ui/snackbar";
 import { TicketsSkeleton } from "@/components/screens/skeletons";
-import TeamSidebar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import MainButton from "@/components/ui/buttons/main";
 import BgGradient from "@/components/ui/bg-gradient";
 import TicketCard from "@/components/projects/ticket-card";
+import { SampleTicketCards } from "@/components/ui/sample-previews";
 
 //Types imports
 import type { UserData } from "@/types/user.types";
@@ -32,6 +33,7 @@ export default function TicketsTeamPage(){
   const [ user, setUser ] = useState<UserData>();
   //Team data
   const [ team, setTeam ] = useState<Team>();
+  usePublishSidebar(user, team);
 
   //Ref Objects
   //Snackbar data
@@ -55,13 +57,9 @@ export default function TicketsTeamPage(){
 
   return (
     team && user ? (
-      <div
-      className="bg-background text-text h-screen app-shell">
+      <>
         <SnackBar
         ref={snackbar} />
-        <TeamSidebar
-        user={user}
-        team={team} />
 
         <div
         className="page-enter grid grid-rows-[auto_1fr] relative h-max md:h-auto overflow-auto">
@@ -104,31 +102,9 @@ export default function TicketsTeamPage(){
               ) : (
                 <div
                 className="flex flex-col text-text justify-start items-center py-10 w-full z-2 h-full">
-                  <section
-                  className="w-150 text-sm p-4 rounded-md bg-surface mt-10 flex flex-col gap-2 items-start justify-center select-none">
-                    <p
-                    className="text-transparent bg-surface p-0.5 rounded-md text-sm">
-                      Lorem, ipsum dolor sit amet
-                    </p>
-                    <p
-                    className="text-transparent bg-surface p-0.5 rounded-md text-sm">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing
-                    </p>
-                    <p
-                    className="text-transparent bg-surface p-0.5 rounded-md text-sm">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing
-                    </p>
-                    <p
-                    className="text-transparent bg-surface p-0.5 rounded-md text-sm">
-                      Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum, sit totam placeat asperiores pariatur consequuntur? Quae voluptatum vitae provident quibusdam totam eos temporibus facilis similique! Nam nobis illum dolores nihil?
-                    </p>
-
-
-                    <p
-                    className="text-transparent bg-surface p-2 rounded-md text-sm mt-3 w-full">
-                      Lorem
-                    </p>
-                  </section>
+                  <div className="mt-10 w-full max-w-120">
+                    <SampleTicketCards />
+                  </div>
 
                   <p
                   className="font-medium tracking-wide mt-3 text-2xl">
@@ -144,7 +120,7 @@ export default function TicketsTeamPage(){
           </main>
         </div>
 
-      </div>
+      </>
     ) : (
       <TicketsSkeleton />
     )

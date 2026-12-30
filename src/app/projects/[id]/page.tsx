@@ -14,7 +14,7 @@ import type { UserData } from "@/types/user.types";
 import type Team from "@/types/team.types";
 
 //Prebuild ui imports
-import TeamSidebar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import SnackBar from "@/components/ui/snackbar";
 import { ProjectOverviewSkeleton } from "@/components/screens/skeletons";
 import BgGradient from "@/components/ui/bg-gradient";
@@ -36,6 +36,7 @@ export default function TeamPage(){
   const [ user, setUser ] = useState<UserData>();
   //Team data
   const [ team, setTeam ] = useState<Team>();
+  usePublishSidebar(user, team);
 
   //Snackbar container
   const snackbar = useRef(null);
@@ -59,13 +60,9 @@ export default function TeamPage(){
 
   return (
       team && user ? (
-        <div
-        className="app-shell">
+        <>
           <SnackBar
           ref={snackbar} />
-          <TeamSidebar
-          user={user}
-          team={team} />
 
           <main
           id="content"
@@ -211,7 +208,7 @@ export default function TeamPage(){
 
             </section>
           </main>
-        </div>
+        </>
       ) : (
         <ProjectOverviewSkeleton />
       )

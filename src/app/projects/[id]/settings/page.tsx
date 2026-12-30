@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import SnackBar, { showSnackbar } from "@/components/ui/snackbar";
 import { SettingsSkeleton } from "@/components/screens/skeletons";
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import SlackSettings from "@/components/project/slack-settings";
 import {
   SettingsActions,
@@ -48,6 +48,7 @@ export default function SettingsPage() {
   const params = useParams();
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
+  usePublishSidebar(user, team);
   const [saved, setSaved] = useState<Team>();
   const [section, setSection] = useState("general");
   const [isLoading, setIsLoading] = useState(false);
@@ -100,9 +101,8 @@ export default function SettingsPage() {
   );
 
   return user && team && saved ? (
-    <div className="app-shell relative h-dvh overflow-hidden bg-background text-text">
+    <>
       <SnackBar ref={snackbar} />
-      <TeamSideBar user={user} team={team} />
       <main id="content" className="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-auto md:h-dvh">
         <div
           className="fixed inset-0 z-10 hidden items-center justify-center bg-background/70 p-6"
@@ -310,7 +310,7 @@ export default function SettingsPage() {
           )}
         </SettingsShell>
       </main>
-    </div>
+    </>
   ) : (
     <SettingsSkeleton sidebar="project" />
   );

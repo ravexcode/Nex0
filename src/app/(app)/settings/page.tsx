@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { SettingsSkeleton } from "@/components/screens/skeletons";
 import AiProvidersSettings from "@/components/settings/ai-providers-settings";
 import TeamSettings from "@/components/settings/team-settings";
@@ -39,6 +39,7 @@ export default function ConfigurationPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [user, setUserData] = useState<UserData>();
+  usePublishSidebar(user);
   const [pickedSection, setPickedSection] = useState("profile");
   const requestedSection = searchParams.get("section");
   const section = requestedSection && SECTIONS.some((item) => item.id === requestedSection)
@@ -107,9 +108,8 @@ export default function ConfigurationPage() {
   const nameDirty = username.trim() !== user.name;
 
   return (
-    <div className="app-shell relative h-dvh overflow-hidden">
+    <>
       <SnackBar ref={snackbar} />
-      <SideBar user={user} />
       <main id="content" className="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-auto md:h-dvh">
         <SettingsShell
           title="Settings"
@@ -315,6 +315,6 @@ export default function ConfigurationPage() {
           )}
         </SettingsShell>
       </main>
-    </div>
+    </>
   );
 }

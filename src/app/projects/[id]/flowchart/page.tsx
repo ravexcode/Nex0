@@ -15,7 +15,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { CanvasSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { loadOverviewPage } from "@/client/projects/overview";
@@ -34,6 +34,7 @@ export default function FlowchartPage() {
 
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
+  usePublishSidebar(user, team);
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [label, setLabel] = useState("Review request");
@@ -105,9 +106,8 @@ export default function FlowchartPage() {
   if (!user || !team) return <CanvasSkeleton label="Loading flowchart" />;
 
   return (
-    <div className="app-shell min-h-screen bg-background text-text">
+    <>
       <SnackBar ref={snackbar} />
-      <TeamSideBar user={user} team={team} />
       <main id="content" className="flex h-[calc(100dvh-3.5rem)] min-w-0 flex-col md:h-dvh">
         <header className="flex flex-col gap-3 border-b border-border px-4 py-3">
           <div>
@@ -154,6 +154,6 @@ export default function FlowchartPage() {
           </ReactFlow>
         </div>
       </main>
-    </div>
+    </>
   );
 }

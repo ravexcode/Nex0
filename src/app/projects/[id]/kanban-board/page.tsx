@@ -11,7 +11,7 @@ import { useEffect, useState, useRef } from "react";
 import type { UserData } from "@/types/user.types";
 
 //Prebuild ui imports
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import SnackBar from "@/components/ui/snackbar";
 import { KanbanSkeleton } from "@/components/screens/skeletons";
 
@@ -42,6 +42,7 @@ export default function KanBanBoard() {
   const [ user, setUser ] = useState<UserData>();
   //Team data
   const [ team, setTeam ] = useState<Team>();
+  usePublishSidebar(user, team);
   //Saver button status
   const [ isLoading, setIsLoading ] = useState(false);
 
@@ -97,14 +98,10 @@ export default function KanBanBoard() {
 
   return (
     team && user ? (
-      <div
-      className="h-screen app-shell bg-background overflow-hidden">
+      <>
         <SnackBar
         ref={snackbar} />
 
-        <TeamSideBar
-        user={user}
-        team={team} />
 
         <main
         id="content"
@@ -167,7 +164,7 @@ export default function KanBanBoard() {
             </List>
           </section>
         </main>
-      </div>
+      </>
     ) : (
       <KanbanSkeleton />
     )

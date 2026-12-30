@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { GithubSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import { loadOverviewPage } from "@/client/projects/overview";
@@ -22,6 +22,7 @@ export default function GithubPage() {
 
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
+  usePublishSidebar(user, team);
   const [owner, setOwner] = useState("nexzero");
   const [repo, setRepo] = useState("demo");
   const [mode, setMode] = useState<"live" | "mock">("mock");
@@ -89,9 +90,8 @@ export default function GithubPage() {
   if (!user || !team) return <GithubSkeleton />;
 
   return (
-    <div className="app-shell min-h-screen bg-background text-text">
+    <>
       <SnackBar ref={snackbar} />
-      <TeamSideBar user={user} team={team} />
       <main id="content" className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
         <h1 className="text-2xl font-semibold tracking-tight">GitHub repository</h1>
         <p className="text-sm text-text-secondary">
@@ -134,6 +134,6 @@ export default function GithubPage() {
           ))}
         </ul>
       </main>
-    </div>
+    </>
   );
 }

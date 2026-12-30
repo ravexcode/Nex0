@@ -28,6 +28,12 @@ export function rememberSidebarTeam(team: Team) {
   emit();
 }
 
+/** Sign-out: the next account must not see this one's sidebar. */
+export function clearSidebarCache() {
+  cache = { user: null, team: null };
+  emit();
+}
+
 export function subscribeSidebarCache(listener: () => void) {
   listeners.add(listener);
   return () => {

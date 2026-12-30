@@ -3,20 +3,18 @@
 /**
  * Page-shaped loading skeletons. Each keeps the app shell (sidebar + framed main)
  * so client data loads and route chunk loads don't flash to a blank dark screen.
- * Once a page has rendered the real sidebar, later skeletons reuse it (see
- * layouts/sidebar-cache), so a tab switch only skeletons the tab content.
+ * Inside an AppFrame (layouts/app-frame) the frame owns the shell and the real
+ * sidebar, so these render the content column only and a tab switch skeletons
+ * just the tab. Outside one they draw the whole shell with a sidebar skeleton.
  * Placeholders are sample components (cards, inputs, buttons, nodes with ghost
  * text), not bare grey blocks.
  * They also surface account load errors, like the old LoadingScreen did.
  */
 
 import Image from "next/image";
-import { useParams } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import Sidebar from "@/components/dashboard/sidebar";
-import TeamSidebar from "@/components/dashboard/team-sidebar";
-import { getServerSidebarCache, getSidebarCache, subscribeSidebarCache } from "@/components/layouts/sidebar-cache";
+import { useInAppFrame } from "@/components/layouts/app-frame-context";
 
 import { LoadErrorScreen, useUserLoadError } from "@/components/screens/loading-screen";
 import { GhostAvatar, GhostButton, GhostChip, GhostInput, Skeleton, SkeletonCard, SkeletonCircle, SkeletonLines, SkeletonText } from "@/components/ui/skeleton";
@@ -49,8 +47,7 @@ function LoadingStatus({ label }: { label: string }) {
   return <p role="status" className="sr-only">{message}</p>;
 }
 
-/** "skeleton" always draws the placeholder (pages whose sidebar isn't the app one, like AI chat). */
-type SidebarVariant = "personal" | "project" | "skeleton";
+type SidebarVariant = "personal" | "project";
 
 function SidebarItemSkeleton({ expanded, width }: { expanded: boolean; width: string }) {
   return (
@@ -75,7 +72,7 @@ function SidebarSectionSkeleton({ expanded }: { expanded: boolean }) {
 }
 
 /** Mirrors components/layouts/sidebar.tsx so the swap to the real sidebar doesn't shift. */
-export function SidebarSkeleton({ variant = "personal" }: { variant?: "personal" | "project" }) {
+export function SidebarSkeleton({ variant = "personal" }: { variant?: SidebarVariant }) {
   const expanded = useSidebarExpanded();
   const widths = ["58%", "64%", "52%", "46%", "70%", "40%", "62%", "56%", "48%"];
 
@@ -125,18 +122,6 @@ export function SidebarSkeleton({ variant = "personal" }: { variant?: "personal"
   );
 }
 
-/** The real sidebar when this session already rendered it for the same user/project; else the placeholder. */
-function ShellSidebar({ variant }: { variant: SidebarVariant }) {
-  const { user, team } = useSyncExternalStore(subscribeSidebarCache, getSidebarCache, getServerSidebarCache);
-  const params = useParams<{ id?: string }>();
-
-  if (variant === "personal" && user) return <Sidebar user={user} />;
-  if (variant === "project" && user && team && params?.id !== undefined && String(team.project_id) === String(params.id)) {
-    return <TeamSidebar user={user} team={team} />;
-  }
-  return <SidebarSkeleton variant={variant === "project" ? "project" : "personal"} />;
-}
-
 /*
  * loading.tsx shows a skeleton, then the page mounts and shows the same skeleton while
  * its data loads. Only the first one should wait-and-fade in; a skeleton that replaces
@@ -178,16 +163,15 @@ type ShellProps = {
   mainClassName?: string;
   /** false when the real page's content column is a plain <div> (no framed-card styling). */
   framed?: boolean;
-  /** Render without the .app-shell wrapper, for pages whose shell div is always mounted. */
-  bare?: boolean;
   children: React.ReactNode;
 };
 
 const defaultMain = "relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-hidden md:h-dvh";
 
-export function AppShellSkeleton({ label = "Loading", sidebar = "personal", mainClassName = defaultMain, framed = true, bare = false, children }: ShellProps) {
+export function AppShellSkeleton({ label = "Loading", sidebar = "personal", mainClassName = defaultMain, framed = true, children }: ShellProps) {
   const error = useUserLoadError();
   const contentClass = useSkeletonContentClass();
+  const inFrame = useInAppFrame();
   if (error) return <LoadErrorScreen error={error} />;
 
   const content = (
@@ -199,7 +183,7 @@ export function AppShellSkeleton({ label = "Loading", sidebar = "personal", main
   const shell = (
     <>
       <LoadingStatus label={label} />
-      <ShellSidebar variant={sidebar} />
+      {!inFrame && <SidebarSkeleton variant={sidebar} />}
       {framed ? (
         <main id="content" aria-busy="true" className={mainClassName}>
           {content}
@@ -212,7 +196,7 @@ export function AppShellSkeleton({ label = "Loading", sidebar = "personal", main
     </>
   );
 
-  return bare ? shell : <div className="app-shell overflow-hidden">{shell}</div>;
+  return inFrame ? shell : <div className="app-shell overflow-hidden">{shell}</div>;
 }
 
 /* ---------------------------------------------------------------- pieces */
@@ -586,9 +570,9 @@ export function PublicProfileSkeleton() {
   );
 }
 
-export function TodoSkeleton({ bare = false }: { bare?: boolean }) {
+export function TodoSkeleton() {
   return (
-    <AppShellSkeleton label="Loading lists" bare={bare}>
+    <AppShellSkeleton label="Loading lists">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:px-8">
         <div className="flex items-end justify-between gap-4">
           <PageHeadingSkeleton />

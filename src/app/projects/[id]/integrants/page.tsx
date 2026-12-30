@@ -24,7 +24,7 @@ import {
 import { toggleOverlay } from "@/client/projects/shared";
 
 //Prebuilt ui imports
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { MembersSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import ConfirmationCard from "@/components/ui/confirmation-card";
@@ -49,6 +49,7 @@ export default function Page(){
   const [ user, setUser ] = useState<UserData>();
   //Team data
   const [ team, setTeam ] = useState<Team | null>(null);
+  usePublishSidebar(user, team);
   //Form toggler
   const [ formDisabled, setFormDisabled ] = useState<boolean>(false);
   //Searcher value
@@ -187,8 +188,7 @@ export default function Page(){
 
   return (
     team && user ? (
-      <div
-      className="app-shell w-screen h-screen overflow-hidden bg-background text-text">
+      <>
         <SnackBar
         ref={snackbar} />
 
@@ -319,9 +319,6 @@ export default function Page(){
 
         </section>
 
-        <TeamSideBar
-        user={user}
-        team={team} />
 
         <main
         className="w-full h-screen overflow-hidden overflow-y-auto py-5 px-4 md:px-10 bg-background relative flex flex-col justify-start items-start">
@@ -477,7 +474,7 @@ export default function Page(){
             </div>
           </section>
         </main>
-      </div>
+      </>
     ) : (
       <MembersSkeleton />
     )

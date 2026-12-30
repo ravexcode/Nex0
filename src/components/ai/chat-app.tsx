@@ -668,7 +668,7 @@ export default function AiChatApp() {
 
   if (!user) {
     return (
-      <AppShellSkeleton label="Loading chat" sidebar="skeleton">
+      <AppShellSkeleton label="Loading chat">
         <div className="mx-auto w-full max-w-225 px-4 pt-20 md:px-6">
           <MessagesSkeleton />
         </div>

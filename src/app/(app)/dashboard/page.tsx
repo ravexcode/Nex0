@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import Sidebar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { DashboardSkeleton } from "@/components/screens/skeletons";
 import SnackBar from "@/components/ui/snackbar";
 import ProjectCard from "@/components/dashboard/project-card";
@@ -19,6 +19,7 @@ type OpenIssue = Ticket & { projectId: number; teamName: string };
 export default function Dashboard() {
   const router = useRouter();
   const [user, setUser] = useState<UserData>();
+  usePublishSidebar(user);
   const snackbar = useRef(null);
 
   useEffect(() => {
@@ -87,13 +88,12 @@ export default function Dashboard() {
     // No email yet means the account is still resolving; keep the skeleton (one app shell, not nested).
     !user?.email ? <DashboardSkeleton />
       :
-    <div className="app-shell overflow-hidden">
+    <>
       <SnackBar ref={snackbar} />
 
       {
         user && user.email ? (
           <>
-            <Sidebar user={user} />
             <main id="content" className="relative flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto md:h-dvh">
               <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-background-secondary/80 px-4 backdrop-blur md:px-6">
                 <h1 className="text-sm font-medium text-text">Dashboard</h1>
@@ -267,7 +267,7 @@ export default function Dashboard() {
           <DashboardSkeleton />
         )
       }
-    </div>
+    </>
   )
 }
 

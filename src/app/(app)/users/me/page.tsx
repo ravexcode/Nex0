@@ -10,7 +10,7 @@ import { getSessionStr } from "@/services/session.service";
 
 //Prebuilt UI imports
 import { ProfileSkeleton } from "@/components/screens/skeletons";
-import SideBar from "@/components/dashboard/sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import BgGradient from "@/components/ui/bg-gradient";
 
 //Services imports
@@ -29,6 +29,7 @@ export default function ProfilePage() {
 
   //User data
   const [user, setUser] = useState<UserData | null>(null);
+  usePublishSidebar(user);
 
   //Constraints
   const cardClasses = "w-full rounded-md bg-surface border border-border p-4 flex gap-2 duration-300 hover:border-main items-center z-2 animate-fade-in-up animate-duration-500";
@@ -73,10 +74,7 @@ export default function ProfilePage() {
   }, [router]);
   return (
     user ? (
-      <div
-      className="w-full bg-background app-shell h-screen">
-        <SideBar
-        user={user} />
+      <>
 
         <main
         className="w-full min-h-max h-full px-2 py-10 relative animate-fade-in animate-duration-250">
@@ -193,7 +191,7 @@ export default function ProfilePage() {
 
           </section>
         </main>
-      </div>
+      </>
     ) : (
       <ProfileSkeleton />
     )

@@ -10,7 +10,7 @@ import { useParams, useRouter } from "next/navigation";
 //Prebuild UI imports
 import SnackBar from "@/components/ui/snackbar";
 import { FormSkeleton } from "@/components/screens/skeletons";
-import TeamSidebar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import CreatorInput from "@/components/forms/creator-inputs";
 import OptionsInput from "@/components/forms/options-input";
 import MainButton from "@/components/ui/buttons/main";
@@ -41,6 +41,7 @@ export default function TicketsTeamPage(){
   const [ user, setUser ] = useState<UserData>();
   //Team data
   const [ team, setTeam ] = useState<Team>();
+  usePublishSidebar(user, team);
 
   //Form stauts
   const [ loading, setLoading ] = useState(false);
@@ -70,13 +71,9 @@ export default function TicketsTeamPage(){
 
   return (
     team && user ? (
-      <div
-      className="bg-background text-text h-screen app-shell">
+      <>
         <SnackBar
         ref={snackbar} />
-        <TeamSidebar
-        user={user}
-        team={team} />
 
         <main
         className="w-full flex flex-col items-center p-10">
@@ -191,7 +188,7 @@ export default function TicketsTeamPage(){
           </form>
 
         </main>
-      </div>
+      </>
     ) : (
       <FormSkeleton label="Loading ticket form" sidebar="project" />
     )

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import AppFrame from "@/components/layouts/app-frame";
+
 export const metadata: Metadata = {
   title: "Project",
   robots: {
@@ -13,5 +15,5 @@ export default function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <AppFrame variant="project">{children}</AppFrame>;
 }

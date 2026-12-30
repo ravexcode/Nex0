@@ -28,7 +28,7 @@ import { CheckIcon, CopyIcon, DatabaseMinusIcon, DatabasePlusIcon, DatabaseXIcon
 
 //Prebuilt ui imports
 import SnackBar from "@/components/ui/snackbar";
-import TeamSideBar from "@/components/dashboard/team-sidebar";
+import { usePublishSidebar } from "@/components/layouts/app-frame";
 import { CanvasSkeleton } from "@/components/screens/skeletons";
 import ColumnNode from "@/components/projects/erd/column-node";
 import ButtonControl from "@/components/projects/erd/button-control";
@@ -161,6 +161,7 @@ export default function Page(){
   const [ user, setUser ] = useState<UserData>();
   //Team
   const [ team, setTeam ] = useState<Team>();
+  usePublishSidebar(user, team);
   //React flow draggable
   const [ cursor, setCursor ] = useState<"drag" | "mouse" | "create" | "edit">("drag");
   //Save button loading
@@ -318,8 +319,7 @@ export default function Page(){
 
   return (
     team && user ? (
-      <div
-      className="relative bg-background app-shell min-h-screen w-screen text-text overflow-hidden">
+      <>
         <SnackBar ref={snackbar} />
 
          {/* DB Data exported */}
@@ -632,9 +632,6 @@ export default function Page(){
 
         </div>
 
-        <TeamSideBar
-        user={user}
-        team={team} />
 
         <ReactFlow
         nodes={nodes}
@@ -736,7 +733,7 @@ export default function Page(){
 
         </section>
 
-      </div>
+      </>
     ) : (
       <CanvasSkeleton label="Loading ERD" framed={false} toolbar={false} />
     )
