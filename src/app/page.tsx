@@ -17,6 +17,7 @@ import SnackBar from "@/components/ui/snackbar";
 import SectionHeading from "@/components/marketing/section-heading";
 import CapabilitiesGrid from "@/components/marketing/capabilities-grid";
 import PricingCard from "@/components/marketing/pricing-card";
+import { PAID_PLANS, PLANS } from "@/utils/plans";
 import MiniCode from "@/components/marketing/mini-code";
 import LandingScroll from "@/components/marketing/landing-scroll";
 
@@ -31,52 +32,13 @@ const TechCarousel = lazy(() => import("@/components/marketing/carousel/techs"))
 const MiniDashboard = lazy(() => import("@/components/marketing/mini-dashboard/main"));
 
 //Pricing data
-const pricingPlans = [
-  {
-    tier: "Free",
-    slogan: "Everything you need to start",
-    price: 0,
-    type: "free" as const,
-    benefits: [
-      "2 project limit",
-      "To-do list",
-      "Database diagram",
-      "Flowchart builder",
-      "AI workflow generation (BYO API Key)",
-      "Kanban board",
-      "Calendar",
-      "Issue Tracking",
-    ],
-  },
-  {
-    tier: "Pro",
-    slogan: "Unlock the full NexZero experience",
-    price: 8,
-    type: "normal" as const,
-    benefits: [
-      "Everything in Free",
-      "Unlimited projects",
-      "Access to free AI models",
-      "GitHub integration",
-      "Private projects",
-      "Custom profile pictures",
-      "Pro badge",
-    ],
-  },
-  {
-    tier: "Enterprise",
-    slogan: "Designed for collaborative teams",
-    price: 14,
-    type: "normal" as const,
-    benefits: [
-      "Everything in Pro",
-      "Unlimited team members",
-      "Slack integration",
-      "Early access to new features",
-      "Priority support",
-    ],
-  },
-];
+const pricingPlans = (["free", ...PAID_PLANS] as const).map((id) => ({
+  tier: PLANS[id].name,
+  slogan: PLANS[id].slogan,
+  price: PLANS[id].price,
+  type: id === "free" ? ("free" as const) : ("normal" as const),
+  benefits: PLANS[id].benefits,
+}));
 
 const values = [
   { icon: RocketIcon, title: "One workspace", text: "Projects, tickets, calendars, flowcharts and databases in a single place." },

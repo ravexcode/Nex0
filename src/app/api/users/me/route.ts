@@ -27,7 +27,7 @@ export async function GET() {
 
     //Gets the user's extra data
     const { data: teams, error: teamsError } = await supabase
-    .from("teams")
+    .from("projects")
     .select("*")
     // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
     .contains("integrants_id", JSON.stringify([user.id]));

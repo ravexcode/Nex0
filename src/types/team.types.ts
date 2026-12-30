@@ -48,7 +48,7 @@ export interface IntegrantData {
 export interface ChatMessage {
   message_id?: number;
   sent_id: string;
-  team_id: number | string;
+  project_id: number | string;
   sender_id: number | string;
   sender_email: string;
   sender_name: string;
@@ -66,7 +66,7 @@ export interface Card {
 }
 
 export default interface Team {
-  team_id: number;
+  project_id: number;
   name: string;
   status: "Backlog" | "Planning" | "In progress" | "On Hold" | "Done"; //Valid values
   description: string;

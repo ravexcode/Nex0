@@ -40,11 +40,11 @@ export async function POST(req: NextRequest) {
       .eq("id", user.id)
       .maybeSingle();
 
-    // Free plan limit — same gate as POST /api/teams
+    // Free plan limit — same gate as POST /api/projects
     if (profile && (profile.plan || "free").toLowerCase() === "free") {
       const { data: teams } = await supabase
-        .from("teams")
-        .select("team_id")
+        .from("projects")
+        .select("project_id")
         // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
         .contains("integrants_id", JSON.stringify([user.id]));
 
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
     };
 
     const { data: newTeam, error: saveError } = await supabase
-      .from("teams")
+      .from("projects")
       .insert([team])
       .select()
       .single();

@@ -1,14 +1,14 @@
 import { apiFetch } from "@/utils/http";
 
 export async function getProjectRequest(token: string, id: number) {
-  return apiFetch(`/api/teams/${id}`, {
+  return apiFetch(`/api/projects/${id}`, {
     method: "GET",
     token,
   });
 }
 
 export async function createProjectRequest(token: string, project: unknown) {
-  return apiFetch("/api/teams", {
+  return apiFetch("/api/projects", {
     method: "POST",
     token,
     body: project,
@@ -16,7 +16,7 @@ export async function createProjectRequest(token: string, project: unknown) {
 }
 
 export async function updateProjectRequest(token: string, project: unknown) {
-  return apiFetch("/api/teams", {
+  return apiFetch("/api/projects", {
     method: "PUT",
     token,
     body: project,
@@ -24,7 +24,7 @@ export async function updateProjectRequest(token: string, project: unknown) {
 }
 
 export async function deleteProjectRequest(token: string, id: number) {
-  return apiFetch(`/api/teams/${id}`, {
+  return apiFetch(`/api/projects/${id}`, {
     method: "DELETE",
     token,
   });
@@ -32,10 +32,10 @@ export async function deleteProjectRequest(token: string, id: number) {
 
 export async function saveKanbanRequest(
   token: string,
-  teamId: number,
+  projectId: number,
   kanban_data: unknown
 ) {
-  return apiFetch(`/api/teams/${teamId}/kanban`, {
+  return apiFetch(`/api/projects/${projectId}/kanban`, {
     method: "POST",
     token,
     body: { kanban_data },

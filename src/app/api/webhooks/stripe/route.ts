@@ -34,19 +34,51 @@ export async function POST(req: NextRequest) {
 
     //Looks at the event type
     switch(event.type) {
-      case "checkout.session.completed": //Payment success
-        //Saves the payment in the BD
+      case "checkout.session.completed": { //Payment success
+        const checkout = event.data.object;
+        const meta = checkout.metadata ?? {};
+        const paidAt = new Date();
+
+        //Team invoice: the lead paid, and each member gets their own plan for 30 days
+        let rows: Array<Record<string, unknown>>;
+        if(meta.kind === "team") {
+          const items = await stripe.checkout.sessions.listLineItems(checkout.id, {
+            limit: 100,
+            expand: ["data.price.product"],
+          });
+
+          rows = items.data.flatMap((item) => {
+            const product = item.price?.product;
+            const productMeta = product && typeof product === "object" && !("deleted" in product && product.deleted)
+              ? (product as { metadata?: Record<string, string> }).metadata ?? {}
+              : {};
+            if(!productMeta.user_id || !productMeta.plan) return [];
+            return [{
+              user_id: productMeta.user_id,
+              payment_type: "team",
+              payment: String(item.amount_total),
+              plan: productMeta.plan,
+              paid_at: paidAt,
+              paid_by: meta.user_id,
+              team_id: meta.team_id,
+            }];
+          });
+        } else {
+          rows = [{
+            user_id: meta.user_id,
+            payment_type: "subscription",
+            payment: meta.payment,
+            plan: meta.plan,
+            paid_at: paidAt,
+          }];
+        }
+
+        if(rows.length === 0) throw new Error(`Checkout ${checkout.id} has no plan to record`);
+
+        //Saves the payments in the BD
         const { error: savePaymentError } = await supabase
         .from("payments")
-        .insert([
-          {
-            user_id: event.data.object.metadata?.user_id,
-            payment_type: "subscription",
-            payment: event.data.object.metadata?.payment,
-            plan: event.data.object.metadata?.plan,
-            paid_at: new Date(),
-          }
-        ]);
+        .insert(rows);
 
         //Detects the error
         if(savePaymentError) return Handler.supabaseErrorHandler(savePaymentError);
@@ -55,12 +87,12 @@ export async function POST(req: NextRequest) {
         .emails
         .send({
           from: 'NexZero <noreply@ravexcode.com>',
-          to: event.data.object.metadata?.email ?? "",
+          to: meta.email ?? "",
           subject: "Request recivied",
           react: PaymentTemplate({
-            amount: Number(event.data.object.metadata?.payment ?? 0),
-            recipt_link: event.data.object.invoice?.toString() ?? "",
-            orderId: event.data.object.id
+            amount: Number(meta.payment ?? 0),
+            recipt_link: checkout.invoice?.toString() ?? "",
+            orderId: checkout.id
           })
         });
 
@@ -69,6 +101,7 @@ export async function POST(req: NextRequest) {
         };
 
         break;
+      }
 
       default:
         return NextResponse.json({

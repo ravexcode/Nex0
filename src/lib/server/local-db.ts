@@ -16,7 +16,10 @@ type Store = {
   users: LocalUser[];
   sessions: Record<string, string>;
   profiles: Row[];
+  projects: Row[];
+  /** Billing teams: a lead pays the plans of every member in one invoice. */
   teams: Row[];
+  team_members: Row[];
   payments: Row[];
   reports: Row[];
   suggestions: Row[];
@@ -46,7 +49,7 @@ function seedStore(): Store {
         email: "local@nexzero.dev",
         display_name: "Alex Rivera",
         avatar_url: "",
-        plan: "Enterprise",
+        plan: "Ultra",
         to_do_list: [
           {
             title: "Launch checklist",
@@ -61,9 +64,11 @@ function seedStore(): Store {
         created_at: now,
       },
     ],
-    teams: [
+    teams: [],
+    team_members: [],
+    projects: [
       {
-        team_id: 1,
+        project_id: 1,
         name: "NexZero App",
         status: "In progress",
         description: "Product workspace for the NexZero suite.",
@@ -91,7 +96,7 @@ function seedStore(): Store {
     payments: [
       {
         user_id: LOCAL_USER_ID,
-        plan: "enterprise",
+        plan: "ultra",
         paid_at: now,
       },
     ],
@@ -106,6 +111,13 @@ function readStore(): Store {
     store.reports ??= [];
     store.suggestions ??= [];
     let changed = false;
+    // Stores written before projects had their own table kept them under "teams".
+    if (!store.projects) {
+      store.projects = (store.teams ?? []).map(({ team_id, ...row }) => ({ project_id: team_id, ...row }));
+      store.teams = [];
+      changed = true;
+    }
+    store.team_members ??= [];
     for (const profile of store.profiles) {
       if (!profile.created_at) {
         profile.created_at = new Date().toISOString();
@@ -148,7 +160,7 @@ function project(row: Row, columns: string | null) {
 }
 
 class LocalQuery implements PromiseLike<{ data: unknown; error: { message: string } | null }> {
-  private table: keyof Pick<Store, "profiles" | "teams" | "payments" | "reports" | "suggestions">;
+  private table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "reports" | "suggestions">;
   private action: "select" | "insert" | "update" | "delete" = "select";
   private columns: string | null = "*";
   private filters: Array<(row: Row) => boolean> = [];
@@ -157,7 +169,7 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
   private wantSingle: "single" | "maybe" | null = null;
   private returning = false;
 
-  constructor(table: keyof Pick<Store, "profiles" | "teams" | "payments" | "reports" | "suggestions">) {
+  constructor(table: keyof Pick<Store, "profiles" | "projects" | "teams" | "team_members" | "payments" | "reports" | "suggestions">) {
     this.table = table;
   }
 
@@ -186,6 +198,12 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
 
   eq(column: string, value: unknown) {
     this.filters.push((row) => String(row[column]) === String(value));
+    return this;
+  }
+
+  in(column: string, values: unknown[]) {
+    const wanted = values.map(String);
+    this.filters.push((row) => wanted.includes(String(row[column])));
     return this;
   }
 
@@ -235,9 +253,14 @@ class LocalQuery implements PromiseLike<{ data: unknown; error: { message: strin
     if (this.action === "insert") {
       const incoming = (Array.isArray(this.payload) ? this.payload : [this.payload ?? {}]).map((row) => {
         const next = { ...row };
-        if (this.table === "teams" && next.team_id == null) {
-          const maxId = rows.reduce((max, item) => Math.max(max, Number(item.team_id) || 0), 0);
-          next.team_id = maxId + 1;
+        if (this.table === "projects" && next.project_id == null) {
+          const maxId = rows.reduce((max, item) => Math.max(max, Number(item.project_id) || 0), 0);
+          next.project_id = maxId + 1;
+        }
+        // Defaults the billing tables get from Postgres.
+        if (this.table === "teams" && next.id == null) next.id = randomUUID();
+        if ((this.table === "teams" || this.table === "team_members") && next.created_at == null) {
+          next.created_at = new Date().toISOString();
         }
         return next;
       });
@@ -361,7 +384,7 @@ export function createLocalClient() {
       },
     },
     from(table: string) {
-      if (table !== "profiles" && table !== "teams" && table !== "payments" && table !== "reports" && table !== "suggestions") {
+      if (table !== "profiles" && table !== "projects" && table !== "teams" && table !== "team_members" && table !== "payments" && table !== "reports" && table !== "suggestions") {
         throw new Error(`Unknown local table ${table}`);
       }
       return new LocalQuery(table);

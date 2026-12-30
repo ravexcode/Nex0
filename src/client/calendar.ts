@@ -5,7 +5,7 @@ export async function createEventRequest(
   id: number,
   content: unknown
 ) {
-  return apiFetch(`/api/teams/${id}/calendar`, {
+  return apiFetch(`/api/projects/${id}/calendar`, {
     method: "POST",
     token,
     body: {
@@ -20,7 +20,7 @@ export async function updateEventRequest(
   index: number,
   content: unknown
 ) {
-  return apiFetch(`/api/teams/${id}/calendar`, {
+  return apiFetch(`/api/projects/${id}/calendar`, {
     method: "PUT",
     token,
     body: {
@@ -35,7 +35,7 @@ export async function deleteEventRequest(
   id: number,
   index: number
 ) {
-  return apiFetch(`/api/teams/${id}/calendar`, {
+  return apiFetch(`/api/projects/${id}/calendar`, {
     method: "DELETE",
     token,
     body: {

@@ -1,12 +1,15 @@
+import { planAtLeast, toPlanId } from "@/utils/plans";
+
 export function normalizePlan(plan: unknown) {
-  return String(plan || "free").toLowerCase();
+  return toPlanId(plan);
 }
 
+/** Pro or higher: GitHub, private projects, profile pictures. */
 export function hasProPlan(plan: unknown) {
-  const normalized = normalizePlan(plan);
-  return normalized === "pro" || normalized === "enterprise";
+  return planAtLeast(plan, "pro");
 }
 
-export function hasEnterprisePlan(plan: unknown) {
-  return normalizePlan(plan) === "enterprise";
+/** Max or higher: Slack integration. The old Enterprise plan counts as Max. */
+export function hasMaxPlan(plan: unknown) {
+  return planAtLeast(plan, "max");
 }

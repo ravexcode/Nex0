@@ -381,7 +381,7 @@ export default function AiChatApp() {
     if (!team) return;
 
     setProjectSpec(null);
-    router.push(`/projects/${team.team_id}`);
+    router.push(`/projects/${team.project_id}`);
   };
 
   const handleCancelSpec = () => {
@@ -521,7 +521,7 @@ export default function AiChatApp() {
         setIsCommitting(false);
 
         if (team) {
-          router.push(`/projects/${team.team_id}`);
+          router.push(`/projects/${team.project_id}`);
         }
 
         setIsSending(false);

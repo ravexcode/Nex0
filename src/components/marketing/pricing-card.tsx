@@ -16,7 +16,7 @@ export default function PricingCard(props: Props) {
 
   return (
     <article
-    className={"relative flex h-auto w-80 max-w-full flex-col items-start justify-start gap-2 rounded-xl border p-6 " + (featured ? "border-white/20 bg-surface shadow-raised" : "border-border bg-background-secondary shadow-card")}>
+    className={"relative flex h-auto w-72 max-w-full flex-col items-start justify-start gap-2 rounded-xl border p-6 " + (featured ? "border-white/20 bg-surface shadow-raised" : "border-border bg-background-secondary shadow-card")}>
       {featured && (
         <span className="absolute right-4 top-4 rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-text">Popular</span>
       )}

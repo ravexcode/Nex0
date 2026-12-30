@@ -4,7 +4,7 @@ import { showSnackbar } from "@/components/ui/snackbar";
 import { type Node, type Edge } from "@xyflow/react";
 
 export async function saveERDService(payload: {
-    teamId: string | number;
+    projectId: string | number;
     erd: Node[];
     connections: Edge[];
 }, snackbarRef: React.RefObject<null>) {

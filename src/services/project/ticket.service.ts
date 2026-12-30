@@ -93,7 +93,7 @@ export async function getTicketService(data: RequestData) {
   if (!token) return logOut(router);
 
   const response = await getTicketController({
-    teamId: data.id,
+    projectId: data.id,
     index: data.index,
     token
   });
@@ -117,7 +117,7 @@ export async function deleteTicketService(data: RequestData) {
   if (!token) return logOut(router);
 
   const response = await deleteTicketController({
-    teamId: data.id,
+    projectId: data.id,
     index: data.index,
     token
   });

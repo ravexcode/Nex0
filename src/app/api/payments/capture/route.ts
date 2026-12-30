@@ -9,23 +9,13 @@ import supabase from "@/lib/server/db";
 //Handlers imports
 import * as Handler from "@/app/api/handlers";
 
+//Plans
+import { isPaidPlan, PLANS } from "@/utils/plans";
+
 //DotEnv declarations
 const proyectURL = process.env.API_URL || "http://localhost:7000";
 
-//Plans
-const pro = {
-  name: "NexZero pro plan",
-  currency: "usd",
-  cost: 400, //Dollar cents
-  url_image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDl2gg4N0WhybinSClgsZD6KePMVZ0B39thQ&s"
-};
-
-const enterprise = {
-  name: "NexZero enterprise plan",
-  currency: "usd",
-  cost: 1000, //Dollar cents
-  url_image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDl2gg4N0WhybinSClgsZD6KePMVZ0B39thQ&s"
-}
+const PLAN_IMAGE = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDl2gg4N0WhybinSClgsZD6KePMVZ0B39thQ&s";
 
 export async function POST(req: NextRequest) {
   try {
@@ -47,33 +37,20 @@ export async function POST(req: NextRequest) {
     //Gets the error
     if(getUserError) return Handler.unauthorizedErrorHandler(getUserError.message);
 
-    //Looks the plan type
-    let paymentPlan;
-
-    //Set the plan
-    if(plan === "pro") {
-      paymentPlan = {
-        name: pro.name,
-        currency: pro.currency,
-        price: pro.cost,
-        image: pro.url_image,
-        paid_at: new Date(), //now
-      };
-    } else if(plan === "enterprise") {
-      paymentPlan = {
-        name: enterprise.name,
-        currency: enterprise.currency,
-        price: enterprise.cost,
-        image: enterprise.url_image,
-        paid_at: new Date(), //now
-      };
-    } else { 
+    //Only paid plans can be bought; prices come from the shared catalog
+    if(!isPaidPlan(plan)) {
       return NextResponse.json({
         message: "Invalid plan type",
         error: "Bad request"
       }, {
         status: 403
       });
+    }
+
+    const paymentPlan = {
+      name: `NexZero ${PLANS[plan].name} plan`,
+      price: PLANS[plan].price * 100, //Dollar cents
+      image: PLAN_IMAGE,
     };
 
     //Makes the checkout

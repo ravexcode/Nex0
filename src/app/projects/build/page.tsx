@@ -111,7 +111,7 @@ export default function CreatorPage() {
               }
             );
 
-            if(data?.team_id) return router.push(`/projects/${data.team_id}`);
+            if(data?.project_id) return router.push(`/projects/${data.project_id}`);
             setLoading(false);
           }}>
             <p

@@ -2,7 +2,7 @@ import { type Node, type Edge } from "@xyflow/react";
 import { saveERDRequest } from "@/client/erd";
 
 export async function saveERDController(payload: {
-    teamId: string | number;
+    projectId: string | number;
     erd: Node[];
     connections: Edge[];
 }, token: string) {

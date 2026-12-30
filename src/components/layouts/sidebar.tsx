@@ -62,7 +62,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
     });
   };
 
-  const showUpgrade = user.plan === "Free" || user.plan === "Pro";
+  const showUpgrade = user.plan !== "Ultra";
 
   return (
     <aside
@@ -124,7 +124,7 @@ function SidebarLayout({ user, children }: SidebarLayoutProps) {
               className={"group mb-2 flex flex-col gap-1 rounded-lg border border-border bg-surface p-3 shadow-card transition-colors duration-150 hover:border-border-hover " + focusRing}>
               <span className="flex items-center gap-1.5 text-sm font-medium text-text">
                 <ZapIcon size={16} strokeWidth={2} className="text-main" aria-hidden />
-                Upgrade to {user.plan === "Free" ? "Pro" : "Enterprise"}
+                Upgrade to {user.plan === "Free" ? "Pro" : user.plan === "Pro" ? "Max" : "Ultra"}
               </span>
               <span className="text-xs leading-relaxed text-text-tertiary">
                 More projects, GitHub and Slack integrations.

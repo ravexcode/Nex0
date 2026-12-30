@@ -41,7 +41,7 @@ async function run(
   return jsonResult(result.data);
 }
 
-const teamId = z.union([z.string(), z.number()]).describe("Project/team id");
+const projectId = z.union([z.string(), z.number()]).describe("Project/team id");
 
 export function registerNexZeroTools(server: McpServer) {
   server.registerTool(
@@ -79,7 +79,7 @@ export function registerNexZeroTools(server: McpServer) {
     "upload_avatar",
     {
       title: "Upload avatar",
-      description: "Upload a custom profile picture. Requires Pro or Enterprise. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
+      description: "Upload a custom profile picture. Requires Pro or higher. Accepts PNG, JPEG or WebP up to 1 MB as base64.",
       inputSchema: z.object({
         content_base64: z.string().min(1),
         mime_type: z.enum(["image/png", "image/jpeg", "image/webp"]),
@@ -153,7 +153,7 @@ export function registerNexZeroTools(server: McpServer) {
       const result = await callAppApi(sessionOf(ctx as ToolContext), "/api/users/me");
       if (result.status >= 400) return jsonResult(result.data, true);
       const payload = result.data as { teams?: unknown };
-      return jsonResult({ teams: payload.teams ?? [] });
+      return jsonResult({ projects: payload.teams ?? [] });
     }
   );
 
@@ -162,11 +162,11 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Get project",
       description: "Get a project including tickets, kanban, calendar, ERD and members.",
-      inputSchema: z.object({ team_id: teamId }),
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}`)
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}`)
   );
 
   server.registerTool(
@@ -183,7 +183,7 @@ export function registerNexZeroTools(server: McpServer) {
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async (args, ctx) => run(ctx as ToolContext, "/api/teams", { method: "POST", body: args })
+    async (args, ctx) => run(ctx as ToolContext, "/api/projects", { method: "POST", body: args })
   );
 
   server.registerTool(
@@ -192,7 +192,7 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Update project",
       description: "Update a project's name, description, status or tags.",
       inputSchema: z.object({
-        id: teamId,
+        id: projectId,
         name: z.string().optional(),
         description: z.string().optional(),
         status: z.string().optional(),
@@ -201,7 +201,7 @@ export function registerNexZeroTools(server: McpServer) {
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async (args, ctx) => run(ctx as ToolContext, "/api/teams", { method: "PUT", body: args })
+    async (args, ctx) => run(ctx as ToolContext, "/api/projects", { method: "PUT", body: args })
   );
 
   server.registerTool(
@@ -209,24 +209,24 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Delete project",
       description: "Delete a project the user belongs to.",
-      inputSchema: z.object({ team_id: teamId }),
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}`, { method: "DELETE" })
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}`, { method: "DELETE" })
   );
 
   server.registerTool(
     "set_project_privacy",
     {
       title: "Set project privacy",
-      description: "Make a project private or visible. Requires a Pro or Enterprise plan.",
-      inputSchema: z.object({ team_id: teamId, is_private: z.boolean() }),
+      description: "Make a project private or visible. Requires a Pro plan or higher.",
+      inputSchema: z.object({ project_id: projectId, is_private: z.boolean() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, is_private }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/privacy`, { method: "PUT", body: { is_private } })
+    async ({ project_id, is_private }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/privacy`, { method: "PUT", body: { is_private } })
   );
 
   server.registerTool(
@@ -234,11 +234,11 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Get ticket",
       description: "Get one project ticket by index.",
-      inputSchema: z.object({ team_id: teamId, index: z.number().int().nonnegative() }),
+      inputSchema: z.object({ project_id: projectId, index: z.number().int().nonnegative() }),
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, index }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/tickets/${index}`)
+    async ({ project_id, index }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}/tickets/${index}`)
   );
 
   server.registerTool(
@@ -247,7 +247,7 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Create ticket",
       description: "Create a ticket on a project.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         creator: z.string(),
         creator_id: z.string(),
         to: z.string(),
@@ -258,8 +258,8 @@ export function registerNexZeroTools(server: McpServer) {
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, ...ticket }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/tickets`, { method: "POST", body: ticket })
+    async ({ project_id, ...ticket }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/tickets`, { method: "POST", body: ticket })
   );
 
   server.registerTool(
@@ -268,15 +268,15 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Update ticket",
       description: "Replace a ticket at the given index.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         ticketIndex: z.number().int().nonnegative(),
         ticket: z.record(z.string(), z.unknown()),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, ticketIndex, ticket }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/tickets`, { method: "PUT", body: { ticketIndex, ticket } })
+    async ({ project_id, ticketIndex, ticket }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/tickets`, { method: "PUT", body: { ticketIndex, ticket } })
   );
 
   server.registerTool(
@@ -284,12 +284,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Delete ticket",
       description: "Delete a ticket by index.",
-      inputSchema: z.object({ team_id: teamId, index: z.number().int().nonnegative() }),
+      inputSchema: z.object({ project_id: projectId, index: z.number().int().nonnegative() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id, index }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/tickets/${index}`, { method: "DELETE" })
+    async ({ project_id, index }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/tickets/${index}`, { method: "DELETE" })
   );
 
   server.registerTool(
@@ -298,7 +298,7 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Update kanban board",
       description: "Replace a project's kanban board columns and cards.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         kanban_data: z.object({
           todo: z.array(z.record(z.string(), z.unknown())),
           inprogress: z.array(z.record(z.string(), z.unknown())),
@@ -309,8 +309,8 @@ export function registerNexZeroTools(server: McpServer) {
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, kanban_data }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/kanban`, { method: "POST", body: { kanban_data } })
+    async ({ project_id, kanban_data }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/kanban`, { method: "POST", body: { kanban_data } })
   );
 
   server.registerTool(
@@ -318,12 +318,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Create calendar event",
       description: "Add an event to a project calendar.",
-      inputSchema: z.object({ team_id: teamId, event: z.record(z.string(), z.unknown()) }),
+      inputSchema: z.object({ project_id: projectId, event: z.record(z.string(), z.unknown()) }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, event }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/calendar`, { method: "POST", body: { event } })
+    async ({ project_id, event }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/calendar`, { method: "POST", body: { event } })
   );
 
   server.registerTool(
@@ -332,15 +332,15 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Update calendar event",
       description: "Update a project calendar event by index.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         eventIndex: z.number().int().nonnegative(),
         event: z.record(z.string(), z.unknown()),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, eventIndex, event }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/calendar`, { method: "PUT", body: { eventIndex, event } })
+    async ({ project_id, eventIndex, event }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/calendar`, { method: "PUT", body: { eventIndex, event } })
   );
 
   server.registerTool(
@@ -348,12 +348,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Delete calendar event",
       description: "Delete a project calendar event by index.",
-      inputSchema: z.object({ team_id: teamId, eventIndex: z.number().int().nonnegative() }),
+      inputSchema: z.object({ project_id: projectId, eventIndex: z.number().int().nonnegative() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id, eventIndex }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/calendar`, { method: "DELETE", body: { eventIndex } })
+    async ({ project_id, eventIndex }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/calendar`, { method: "DELETE", body: { eventIndex } })
   );
 
   server.registerTool(
@@ -362,17 +362,17 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Save ERD",
       description: "Save a project's database diagram nodes and connections.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         erd: z.array(z.unknown()),
         connections: z.array(z.unknown()),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, erd, connections }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/erd`, {
+    async ({ project_id, erd, connections }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/erd`, {
         method: "POST",
-        body: { teamId: team_id, erd, connections },
+        body: { projectId: project_id, erd, connections },
       })
   );
 
@@ -381,11 +381,11 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Get flowchart",
       description: "Load a project's flowchart.",
-      inputSchema: z.object({ team_id: teamId }),
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/flowchart`)
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}/flowchart`)
   );
 
   server.registerTool(
@@ -394,15 +394,15 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Save flowchart",
       description: "Save a project's flowchart nodes and edges.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         nodes: z.array(z.unknown()),
         edges: z.array(z.unknown()),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, nodes, edges }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/flowchart`, { method: "PUT", body: { nodes, edges } })
+    async ({ project_id, nodes, edges }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/flowchart`, { method: "PUT", body: { nodes, edges } })
   );
 
   server.registerTool(
@@ -410,12 +410,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Accept invite",
       description: "Join a project the signed-in user has a pending invite for. Use invite_member to invite someone else.",
-      inputSchema: z.object({ team_id: teamId }),
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants`, { method: "POST", body: {} })
+    async ({ project_id }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/integrants`, { method: "POST", body: {} })
   );
 
   server.registerTool(
@@ -423,12 +423,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Invite member",
       description: "Invite a NexZero user to a project by email.",
-      inputSchema: z.object({ team_id: teamId, requested_email: z.string().email() }),
+      inputSchema: z.object({ project_id: projectId, requested_email: z.string().email() }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, requested_email }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants/request`, {
+    async ({ project_id, requested_email }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/integrants/request`, {
         method: "POST",
         body: { requested_email },
       })
@@ -439,12 +439,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Decline invite",
       description: "Decline a pending project invitation by request index.",
-      inputSchema: z.object({ team_id: teamId, request_index: z.number().int() }),
+      inputSchema: z.object({ project_id: projectId, request_index: z.number().int() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id, request_index }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants/request`, {
+    async ({ project_id, request_index }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/integrants/request`, {
         method: "DELETE",
         body: { request_index },
       })
@@ -456,15 +456,15 @@ export function registerNexZeroTools(server: McpServer) {
       title: "Change member role",
       description: "Change a project member role to admin or member.",
       inputSchema: z.object({
-        team_id: teamId,
+        project_id: projectId,
         member_id: z.string(),
         new_role: z.enum(["admin", "member"]),
       }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, member_id, new_role }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants/change-role`, {
+    async ({ project_id, member_id, new_role }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/integrants/change-role`, {
         method: "PATCH",
         body: { member_id, new_role },
       })
@@ -475,12 +475,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Remove member",
       description: "Remove a member from a project.",
-      inputSchema: z.object({ team_id: teamId, member_id: z.string() }),
+      inputSchema: z.object({ project_id: projectId, member_id: z.string() }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id, member_id }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/integrants/remove-member`, {
+    async ({ project_id, member_id }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/integrants/remove-member`, {
         method: "DELETE",
         body: { member_id },
       })
@@ -490,12 +490,12 @@ export function registerNexZeroTools(server: McpServer) {
     "get_github",
     {
       title: "Get GitHub integration",
-      description: "Load GitHub issues for a connected project repository. Requires Pro or Enterprise.",
-      inputSchema: z.object({ team_id: teamId }),
+      description: "Load GitHub issues for a connected project repository. Requires Pro or higher.",
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/github`)
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}/github`)
   );
 
   server.registerTool(
@@ -503,12 +503,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Connect GitHub",
       description: "Connect a GitHub repository to a project.",
-      inputSchema: z.object({ team_id: teamId, owner: z.string(), repo: z.string() }),
+      inputSchema: z.object({ project_id: projectId, owner: z.string(), repo: z.string() }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, owner, repo }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/github`, { method: "PUT", body: { owner, repo } })
+    async ({ project_id, owner, repo }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/github`, { method: "PUT", body: { owner, repo } })
   );
 
   server.registerTool(
@@ -516,23 +516,23 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Disconnect GitHub",
       description: "Disconnect GitHub from a project.",
-      inputSchema: z.object({ team_id: teamId }),
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: false, openWorldHint: false, destructiveHint: true },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/github`, { method: "DELETE" })
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}/github`, { method: "DELETE" })
   );
 
   server.registerTool(
     "get_slack",
     {
       title: "Get Slack integration",
-      description: "Load Slack channels and messages for a project. Requires Enterprise.",
-      inputSchema: z.object({ team_id: teamId }),
+      description: "Load Slack channels and messages for a project. Requires Max or higher.",
+      inputSchema: z.object({ project_id: projectId }),
       annotations: { readOnlyHint: true, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id }, ctx) => run(ctx as ToolContext, `/api/teams/${team_id}/slack`)
+    async ({ project_id }, ctx) => run(ctx as ToolContext, `/api/projects/${project_id}/slack`)
   );
 
   server.registerTool(
@@ -540,12 +540,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Connect Slack",
       description: "Connect a Slack channel to a project.",
-      inputSchema: z.object({ team_id: teamId, channel: z.string() }),
+      inputSchema: z.object({ project_id: projectId, channel: z.string() }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, channel }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/slack`, { method: "PUT", body: { channel } })
+    async ({ project_id, channel }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/slack`, { method: "PUT", body: { channel } })
   );
 
   server.registerTool(
@@ -553,12 +553,12 @@ export function registerNexZeroTools(server: McpServer) {
     {
       title: "Send Slack message",
       description: "Send a message to the project's connected Slack channel.",
-      inputSchema: z.object({ team_id: teamId, text: z.string().min(1) }),
+      inputSchema: z.object({ project_id: projectId, text: z.string().min(1) }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },
-    async ({ team_id, text }, ctx) =>
-      run(ctx as ToolContext, `/api/teams/${team_id}/slack`, { method: "POST", body: { text } })
+    async ({ project_id, text }, ctx) =>
+      run(ctx as ToolContext, `/api/projects/${project_id}/slack`, { method: "POST", body: { text } })
   );
 
   server.registerTool(
@@ -839,8 +839,8 @@ export function registerNexZeroTools(server: McpServer) {
     "start_checkout",
     {
       title: "Start checkout",
-      description: "Create a Stripe checkout link for the Pro or Enterprise plan.",
-      inputSchema: z.object({ plan: z.enum(["pro", "enterprise"]) }),
+      description: "Create a Stripe checkout link for the Pro, Max or Ultra plan.",
+      inputSchema: z.object({ plan: z.enum(["pro", "max", "ultra"]) }),
       annotations: { readOnlyHint: false, openWorldHint: true, destructiveHint: false },
       _meta: oauthMeta,
     },

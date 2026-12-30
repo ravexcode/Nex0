@@ -9,7 +9,7 @@ export async function getChatSystemPrompt(userId: string): Promise<string> {
   const [{ data: profile }, { data: teams }] = await Promise.all([
     supabase.from("profiles").select("display_name, plan").eq("id", userId).maybeSingle(),
     supabase
-      .from("teams")
+      .from("projects")
       .select("name, status, description, tickets")
       // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
       .contains("integrants_id", JSON.stringify([userId])),

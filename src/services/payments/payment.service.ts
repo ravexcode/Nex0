@@ -1,3 +1,4 @@
+import type { PaidPlan } from "@/utils/plans";
 import { getSessionStr } from "@/services/session.service";
 
 import { captureController } from "@/controllers/payments/payment.controller";
@@ -7,7 +8,7 @@ import { showSnackbar } from "@/components/ui/snackbar";
 import checkStatus from "@/utils/check-status";
 
 type CaptureData = {
-  plan: "pro" | "enterprise";
+  plan: PaidPlan;
   router: AppRouterInstance;
   snackbar: React.RefObject<null>;
 }

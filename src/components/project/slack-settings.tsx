@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { connectSlackRequest, loadSlackRequest, sendSlackRequest } from "@/client/features";
 import { getSessionStr } from "@/services/session.service";
 
-export default function SlackSettings({ teamId }: { teamId: number }) {
+export default function SlackSettings({ projectId }: { projectId: number }) {
   const [channels, setChannels] = useState<string[]>([]);
   const [channel, setChannel] = useState("#nexzero");
   const [connected, setConnected] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
   async function refresh() {
     const token = getSessionStr();
     if (!token) return;
-    const response = await loadSlackRequest(token, teamId);
+    const response = await loadSlackRequest(token, projectId);
     if (response.status >= 400) {
       setStatus(response.data.message || "Slack is unavailable");
       return;
@@ -33,7 +33,7 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
     const timer = setTimeout(() => void refresh(), 0);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [teamId]);
+  }, [projectId]);
 
   return (
     <div className="flex flex-col gap-3">
@@ -52,7 +52,7 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
         onClick={async () => {
           const token = getSessionStr();
           if (!token) return;
-          const response = await connectSlackRequest(token, teamId, channel);
+          const response = await connectSlackRequest(token, projectId, channel);
           setStatus(response.status < 400 ? `Connected to ${channel}.` : response.data.message);
           if (response.status < 400) setConnected(channel);
         }}>
@@ -65,7 +65,7 @@ export default function SlackSettings({ teamId }: { teamId: number }) {
             event.preventDefault();
             const token = getSessionStr();
             if (!token) return;
-            const response = await sendSlackRequest(token, teamId, text);
+            const response = await sendSlackRequest(token, projectId, text);
             setStatus(response.status < 400 ? "Message sent." : response.data.message);
             if (response.status < 400) refresh();
           }}>

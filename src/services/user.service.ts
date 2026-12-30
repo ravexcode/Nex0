@@ -8,6 +8,7 @@ import { fetchProfile, UpdateUserController, updateAiProvidersController } from 
 import type { UserData } from "@/types/user.types";
 import type { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { showSnackbar } from "@/components/ui/snackbar";
+import { currentPlan, planName } from "@/utils/plans";
 import checkStatus from "@/utils/check-status";
 
 export const USER_LOAD_ERROR = "nexzero:user-load-error";
@@ -50,18 +51,8 @@ export async function getUserService(data: GetData) {
   const profile = req.data.profile;
   const payments = req.data.payments;
 
-  if(payments && payments.length >= 1) {
-    const lastPayment = payments[payments.length - 1];
-    const expires = new Date(lastPayment.paid_at);
-    expires.setDate(expires.getDate() + 30);
-    const now = new Date();
-
-    if(now <= expires) {
-      plan = lastPayment.plan;
-      plan = plan.replaceAll('"', '');
-      plan = plan.charAt(0).toUpperCase() + plan.slice(1);
-    }
-  }
+  // Display name of the current plan ("Free", "Pro", "Max", "Ultra").
+  plan = planName(currentPlan("free", payments));
   
   if(req.data.projects && req.data.projects.length >= 1) {
     teams = req.data.projects;

@@ -1,167 +1,99 @@
-//Lib imports
-import supabase from "@/lib/server/db";
-
-//Next imports
 import { NextRequest, NextResponse } from "next/server";
-import { headers } from "next/headers";
 
-//Handlers imports
-import {
-  serverErrorHandler,
-  notFoundErrorHandler,
-  supabaseErrorHandler,
-  unauthorizedErrorHandler,
-  badRequestErrorHandler
-} from "@/app/api/handlers";
+import supabase from "@/lib/server/db";
+import { findUserTeam, getAuthUser, teamStateFor } from "@/lib/server/billing-team";
+import * as Handler from "@/app/api/handlers";
 
-export async function POST(req: NextRequest) {
+/** Billing team of the signed-in user, their pending invites and, for the lead, the invoice. */
+export async function GET() {
   try {
-    //User data for log in
-    const token = (await headers()).get("Authorization");
-    const { name, description, tags, status } = await req.json();
+    const user = await getAuthUser();
+    if (!user) return Handler.unauthorizedErrorHandler("Sign in to see your team");
 
-    //Verifies if the data is OK. The description is optional.
-    if(!name || !tags || !status) return badRequestErrorHandler();
-
-    if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
-
-    //Gets the user from Supabase Auth
-    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
-
-    //Verifies if the user has been returned
-    if(!user) return notFoundErrorHandler("User not found");
-
-    //Verifies if there's an error
-    if(getUserError) return unauthorizedErrorHandler(getUserError.message);
-
-    //Gets the data
-    const { data: profile } = await supabase
-    .from("profiles")
-    .select("id, plan, email, display_name, avatar_url")
-    .eq("id", user.id)
-    .maybeSingle();
-
-    //Verifies if the user can create projects
-    if(profile && (profile.plan || "free").toLowerCase() === "free") {
-      const { data: teams } = await supabase
-      .from("teams")
-      .select("team_id")
-      // integrants_id is jsonb: the filter must be a JSON array, not a Postgres array literal
-      .contains("integrants_id", JSON.stringify([user.id]));
-
-      if(teams && teams.length >= 2) return unauthorizedErrorHandler("Projects limit reached");
-    }
-    
-    //The creator is the only initial member. Other people join through
-    //the invite flow, never from the request body.
-    const integrants = [
-      {
-        id: user.id,
-        email: profile?.email || user.email,
-        username: profile?.display_name || user.user_metadata?.display_name || user.email || "User",
-        type: "admin",
-        avatar_url: profile?.avatar_url ?? null,
-      },
-    ];
-
-    //Creates the team
-    const team = {
-      name,
-      description: typeof description === "string" ? description.trim() : "",
-      integrants,
-      integrants_id: [user.id],
-      owner_id: user.id,
-      created_at: new Date(),
-      tags,
-      kanban_board: {
-        "todo": [],
-        "inprogress": [],
-        "done": [],
-        "verified": []
-      },
-      status
-    };
-
-    //Saves the team to user data
-    const { data: newTeam, error: saveTeamError } = await supabase
-    .from("teams")
-    .insert([team])
-    .select()
-    .single();
-
-    //Looks if there's an error
-    if(saveTeamError) return supabaseErrorHandler(saveTeamError);
-
-    //If all is OK returns success
-    return NextResponse.json({
-      message: "Team created successfully",
-      team: newTeam
-    })
-  } catch(e: unknown) {
-    return serverErrorHandler(e);
+    return NextResponse.json({ message: "Team got", ...(await teamStateFor(user.id)) });
+  } catch (e: unknown) {
+    return Handler.serverErrorHandler(e);
   }
 }
 
+function cleanName(value: unknown) {
+  const name = typeof value === "string" ? value.trim() : "";
+  return name.length >= 1 && name.length <= 80 ? name : null;
+}
 
-//Updates the team
-export async function PUT(req: NextRequest){
+/** Creates a team led by the signed-in user. The lead is its first active member. */
+export async function POST(req: NextRequest) {
   try {
-    //Gets the data
-    const { id, name, description, status, tags } = await req.json();
+    const user = await getAuthUser();
+    if (!user) return Handler.unauthorizedErrorHandler("Sign in to create a team");
 
-    const token = (await headers()).get("Authorization");
+    const { name: rawName } = await req.json();
+    const name = cleanName(rawName);
+    if (!name) return Handler.errorTemplate("Enter a team name of up to 80 characters", "Bad request", 400);
 
-    //Verifies if the data is OK
-    if(!id || (!name && !description && !status && !tags)) return badRequestErrorHandler();
+    if (await findUserTeam(user.id)) {
+      return Handler.errorTemplate("You are already in a team. Leave it before creating one.", "Conflict", 409);
+    }
 
-    if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
+    const { data: team, error: createError } = await supabase
+      .from("teams")
+      .insert({ name, lead_id: user.id })
+      .select("*")
+      .single();
+    if (createError) return Handler.supabaseErrorHandler(createError);
 
-    //Gets the user from Supabase Auth
-    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
+    const { error: memberError } = await supabase
+      .from("team_members")
+      .insert({ team_id: team.id, user_id: user.id, plan: "pro", status: "active" });
+    if (memberError) {
+      await supabase.from("teams").delete().eq("id", team.id);
+      return Handler.supabaseErrorHandler(memberError);
+    }
 
-    //Verifies if the user has been returned
-    if(!user) return notFoundErrorHandler("User not found");
+    return NextResponse.json({ message: "Team created", ...(await teamStateFor(user.id)) });
+  } catch (e: unknown) {
+    return Handler.serverErrorHandler(e);
+  }
+}
 
-    //Verifies if there's an error
-    if(getUserError) return unauthorizedErrorHandler(getUserError.message);
+/** Renames the team. Lead only. */
+export async function PATCH(req: NextRequest) {
+  try {
+    const user = await getAuthUser();
+    if (!user) return Handler.unauthorizedErrorHandler("Sign in to edit your team");
 
-    //Gets the team data
-    const { data: team, error: getTeamError } = await supabase
-    .from("teams")
-    .select("*")
-    .eq("team_id", id)
-    .maybeSingle();
+    const found = await findUserTeam(user.id);
+    if (found?.role !== "lead") return Handler.unauthorizedErrorHandler("Only the team lead can rename the team");
 
-    //Verifies if the team data has been gotten
-    if(!team) return notFoundErrorHandler("Team not found");
+    const { name: rawName } = await req.json();
+    const name = cleanName(rawName);
+    if (!name) return Handler.errorTemplate("Enter a team name of up to 80 characters", "Bad request", 400);
 
-    //Verifies if there's no error
-    if(getTeamError) return supabaseErrorHandler(getTeamError);
+    const { error } = await supabase.from("teams").update({ name }).eq("id", found.team.id);
+    if (error) return Handler.supabaseErrorHandler(error);
 
-    //Verifies if the user is in the team
-    if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You're not in the team");
+    return NextResponse.json({ message: "Team renamed", ...(await teamStateFor(user.id)) });
+  } catch (e: unknown) {
+    return Handler.serverErrorHandler(e);
+  }
+}
 
-    //Builds a partial update with only the provided fields
-    const updates: Record<string, unknown> = {};
-    if (name) updates.name = name;
-    if (description) updates.description = description;
-    if (status) updates.status = status;
-    if (tags) updates.tags = tags;
+/** Deletes the team. Lead only. Plans already paid keep running until they expire. */
+export async function DELETE() {
+  try {
+    const user = await getAuthUser();
+    if (!user) return Handler.unauthorizedErrorHandler("Sign in to delete your team");
 
-    //Saves the value in the DB
-    const { error: updateTeamError } = await supabase
-    .from("teams")
-    .update(updates)
-    .eq("team_id", id);
+    const found = await findUserTeam(user.id);
+    if (found?.role !== "lead") return Handler.unauthorizedErrorHandler("Only the team lead can delete the team");
 
-    //Verifies if there's no error
-    if(updateTeamError) return supabaseErrorHandler(updateTeamError);
+    // team_members rows go with the team (on delete cascade); the local store needs it spelled out.
+    await supabase.from("team_members").delete().eq("team_id", found.team.id);
+    const { error } = await supabase.from("teams").delete().eq("id", found.team.id);
+    if (error) return Handler.supabaseErrorHandler(error);
 
-    //if all is ok returns success msg
-    return NextResponse.json({
-      message: "Team updated"
-    });
-  } catch(e: unknown) {
-    return serverErrorHandler(e);
+    return NextResponse.json({ message: "Team deleted", ...(await teamStateFor(user.id)) });
+  } catch (e: unknown) {
+    return Handler.serverErrorHandler(e);
   }
 }

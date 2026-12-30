@@ -22,7 +22,7 @@ type UpdateData = {
 
 type RequestData = {
   token: string;
-  teamId: number;
+  projectId: number;
   index?: number;
 }
 
@@ -54,7 +54,7 @@ export async function updateTicketController(data: UpdateData) {
 }
 
 export async function getTicketController(data: RequestData) {
-  const req = await getTicketRequest(data.token, data.teamId, data.index);
+  const req = await getTicketRequest(data.token, data.projectId, data.index);
 
   return {
     message: req.data.message,
@@ -64,7 +64,7 @@ export async function getTicketController(data: RequestData) {
 }
 
 export async function deleteTicketController(data: RequestData) {
-  const req = await deleteTicketRequest(data.token, data.teamId, data.index);
+  const req = await deleteTicketRequest(data.token, data.projectId, data.index);
 
   return {
     message: req.data.message,

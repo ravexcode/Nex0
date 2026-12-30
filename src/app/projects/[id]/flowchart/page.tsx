@@ -30,7 +30,7 @@ export default function FlowchartPage() {
   const params = useParams();
   const router = useRouter();
   const snackbar = useRef(null);
-  const teamId = Number(params.id);
+  const projectId = Number(params.id);
 
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
@@ -42,14 +42,14 @@ export default function FlowchartPage() {
 
   useEffect(() => {
     async function load() {
-      const data = await loadOverviewPage(teamId, router, snackbar);
+      const data = await loadOverviewPage(projectId, router, snackbar);
       if (!data) return;
       setUser(data.user);
       setTeam(data.team);
 
       const token = getSessionStr();
       if (!token) return;
-      const response = await loadFlowchartRequest(token, teamId);
+      const response = await loadFlowchartRequest(token, projectId);
       if (response.status >= 400) {
         setStatus(response.data.message || "Could not load the flowchart");
         return;
@@ -98,7 +98,7 @@ export default function FlowchartPage() {
   async function save() {
     const token = getSessionStr();
     if (!token) return router.push("/auth/signin");
-    const response = await saveFlowchartRequest(token, teamId, { nodes, edges });
+    const response = await saveFlowchartRequest(token, projectId, { nodes, edges });
     setStatus(response.status < 400 ? "Flowchart saved." : response.data.message || "Could not save the flowchart");
   }
 

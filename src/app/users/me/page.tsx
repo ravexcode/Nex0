@@ -141,9 +141,9 @@ export default function ProfilePage() {
                   {
                     user.teams.map((team) => 
                       <Link
-                      href={`/projects/${team.team_id}`}
+                      href={`/projects/${team.project_id}`}
                       className="flex w-full flex-col gap-1 rounded-md border border-border bg-surface p-3 transition-colors duration-150 hover:border-border-hover hover:bg-surface-hover"
-                      key={team.team_id}>
+                      key={team.project_id}>
                         <p className="text-lg font-medium tracking-wide"> {team.name} </p>
                         <p
                         className="flex gap-2 items-center text-sm">

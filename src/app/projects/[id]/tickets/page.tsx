@@ -95,7 +95,7 @@ export default function TicketsTeamPage(){
                       content={ticket}
                       userId={user.id}
                       index={index}
-                      teamId={params.id}
+                      projectId={params.id}
                       router={router}
                       key={index}/>
                     )

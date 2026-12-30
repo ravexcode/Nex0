@@ -1,18 +1,19 @@
 import { headers } from "next/headers";
 import supabase from "@/lib/server/db";
+import { currentPlan } from "@/utils/plans";
 
-export async function requireTeamMember(teamId: string | undefined) {
+export async function requireTeamMember(projectId: string | undefined) {
   const token = (await headers()).get("Authorization");
-  if (!teamId) return { error: "missing-team" as const };
+  if (!projectId) return { error: "missing-team" as const };
   if (!token) return { error: "missing-token" as const };
 
   const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
   if (getUserError || !user) return { error: "unauthorized" as const };
 
   const { data: team, error: getTeamError } = await supabase
-    .from("teams")
+    .from("projects")
     .select("*")
-    .eq("team_id", teamId)
+    .eq("project_id", projectId)
     .maybeSingle();
 
   if (getTeamError) return { error: "team-read" as const, message: getTeamError.message };
@@ -32,13 +33,7 @@ export async function requireTeamMember(teamId: string | undefined) {
     .select("*")
     .eq("user_id", user.id);
 
-  let plan = profile?.plan ?? "free";
-  const lastPayment = Array.isArray(payments) ? payments[payments.length - 1] : null;
-  if (lastPayment?.paid_at && lastPayment?.plan) {
-    const expires = new Date(lastPayment.paid_at);
-    expires.setDate(expires.getDate() + 30);
-    if (new Date() <= expires) plan = String(lastPayment.plan).replaceAll('"', "");
-  }
+  const plan = currentPlan(profile?.plan, payments);
 
   return { user, team, profile: { ...(profile ?? {}), plan } };
 }

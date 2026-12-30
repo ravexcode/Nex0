@@ -148,7 +148,7 @@ export default function ProfilePage() {
                     user.teams.map((team: Team) => 
                       <div
                       className="w-full rounded-md bg-surface flex flex-col gap-1 p-2"
-                      key={team.team_id}>
+                      key={team.project_id}>
                         <p className="text-lg font-medium tracking-wide"> {team.name} </p>
                         <p
                         className="flex gap-2 items-center text-sm">

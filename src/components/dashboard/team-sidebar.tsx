@@ -58,7 +58,7 @@ function TeamSideBar({ user, team }: Props) {
           <SidebarSection label="Project" expanded={expanded} />
 
           <Icon
-          action={`/projects/${team.team_id}`}
+          action={`/projects/${team.project_id}`}
           name="Project dashboard"
           isDisplayed={expanded}>
             <AppWindowIcon
@@ -68,7 +68,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/integrants`}
+          action={`/projects/${team.project_id}/integrants`}
           name="Integrants"
           isDisplayed={expanded}>
             <UsersIcon
@@ -78,7 +78,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/tickets`}
+          action={`/projects/${team.project_id}/tickets`}
           name="Issue Tracking"
           isDisplayed={expanded}>
             <FolderIcon
@@ -88,7 +88,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/erd`}
+          action={`/projects/${team.project_id}/erd`}
           name="Database diagram"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
@@ -99,7 +99,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/kanban-board`}
+          action={`/projects/${team.project_id}/kanban-board`}
           name="Kanban board"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
@@ -110,7 +110,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/calendar`}
+          action={`/projects/${team.project_id}/calendar`}
           name="Calendar"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
@@ -121,7 +121,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/flowchart`}
+          action={`/projects/${team.project_id}/flowchart`}
           name="Flowchart builder"
           isDisplayed={expanded}>
             <NetworkIcon
@@ -131,7 +131,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/github`}
+          action={`/projects/${team.project_id}/github`}
           name="GitHub repository"
           isDisplayed={expanded}
           disabled={ user.plan === "Free" }>
@@ -142,7 +142,7 @@ function TeamSideBar({ user, team }: Props) {
           </Icon>
 
           <Icon
-          action={`/projects/${team.team_id}/settings`}
+          action={`/projects/${team.project_id}/settings`}
           name="Project settings"
           isDisplayed={expanded}>
             <SettingsIcon

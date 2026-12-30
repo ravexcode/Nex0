@@ -71,7 +71,7 @@ export async function applySettings(
     router,
     snackbar,
     project: {
-      id: team.team_id,
+      id: team.project_id,
       name: team.name,
       description: team.description,
       status: team.status as Status,

@@ -28,8 +28,8 @@ export async function DELETE() {
 
     //Gets teams data
     const { data: teams } = await supabase
-    .from("teams")
-    .select("team_id, integrants, integrants_id");
+    .from("projects")
+    .select("project_id, integrants, integrants_id");
 
     //Deletes the user
     const { error } = await supabase.auth.admin.deleteUser(user.id);
@@ -44,14 +44,14 @@ export async function DELETE() {
 
         if (isOnlyUser) {
           const { error: deleteTeamError } = await supabase
-            .from("teams")
+            .from("projects")
             .delete()
-            .eq("team_id", team.team_id);
+            .eq("project_id", team.project_id);
 
           if (deleteTeamError) return Handlers.supabaseErrorHandler(deleteTeamError);
         } else {
           const { error: updateTeamError } = await supabase
-            .from("teams")
+            .from("projects")
             .update({
               integrants: team.integrants.filter(
                 (integrant: UserBasic) => integrant.id !== user.id
@@ -60,7 +60,7 @@ export async function DELETE() {
                 (integrant_id: string) => integrant_id !== user.id
               )
             })
-            .eq("team_id", team.team_id);
+            .eq("project_id", team.project_id);
 
           if (updateTeamError) return Handlers.supabaseErrorHandler(updateTeamError);
         }

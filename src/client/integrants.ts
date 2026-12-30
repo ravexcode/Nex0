@@ -5,7 +5,7 @@ export async function requestIntegrantRequest(
   id: number,
   reqEmail: string
 ) {
-  return apiFetch(`/api/teams/${id}/integrants/request`, {
+  return apiFetch(`/api/projects/${id}/integrants/request`, {
     method: "POST",
     token,
     body: {
@@ -20,7 +20,7 @@ export async function changeRoleRequest(
   memberId: string,
   newRole: string
 ) {
-  return apiFetch(`/api/teams/${id}/integrants/change-role`, {
+  return apiFetch(`/api/projects/${id}/integrants/change-role`, {
     method: "PATCH",
     token,
     body: {
@@ -35,7 +35,7 @@ export async function removeMemberRequest(
   id: number,
   memberId: string
 ) {
-  return apiFetch(`/api/teams/${id}/integrants/remove-member`, {
+  return apiFetch(`/api/projects/${id}/integrants/remove-member`, {
     method: "DELETE",
     token,
     body: {
@@ -55,7 +55,7 @@ export async function addIntegrantRequest(
     avatar_url?: string;
   }
 ) {
-  return apiFetch(`/api/teams/${id}/integrants`, {
+  return apiFetch(`/api/projects/${id}/integrants`, {
     method: "POST",
     token,
     body: member,

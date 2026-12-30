@@ -98,7 +98,7 @@ export async function saveKanban(
 
   if(!token) return false;
 
-  const res = await saveKanbanRequest(token, team.team_id, team.kanban_board);
+  const res = await saveKanbanRequest(token, team.project_id, team.kanban_board);
 
   showSnackbar(res.data.message, checkStatus(res.status), snackbar);
 

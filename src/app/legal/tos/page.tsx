@@ -12,7 +12,7 @@ export default function TermsPage() {
       <section>
         <h2>Accounts</h2>
         <p>
-          You are responsible for the account you create and for the activity in projects you own. Keep your password private. You can change your display name, upload a profile picture on a Pro or Enterprise plan, and delete the account from Settings.
+          You are responsible for the account you create and for the activity in projects you own. Keep your password private. You can change your display name, upload a profile picture on a Pro plan or higher, and delete the account from Settings.
         </p>
       </section>
       <section>
@@ -24,7 +24,7 @@ export default function TermsPage() {
       <section>
         <h2>Plans</h2>
         <p>
-          Free, Pro, and Enterprise plans change which features are available, including GitHub connection, private projects, profile pictures, and Slack. Plan prices shown in the product are the prices for that plan. A paid plan lasts 30 days from the recorded payment unless it is renewed.
+          Free, Pro, Max, and Ultra plans change which features are available, including GitHub connection, private projects, profile pictures, and Slack. Plan prices shown in the product are the prices for that plan. A paid plan lasts 30 days from the recorded payment unless it is renewed. On a Team, the team lead pays the plans of every member in one invoice, with a 20% discount, and receives that invoice.
         </p>
       </section>
       <section>

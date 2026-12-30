@@ -248,13 +248,13 @@ export function translateAll(nodes: Node[], translator: Translator): string {
 
 //-------- Save --------
 export async function saveErdData(
-  teamId: number,
+  projectId: number,
   nodes: Node[],
   edges: Edge[],
   snackbar: React.RefObject<null>
 ) {
   await saveERD(
-    { teamId, erd: nodes || [], connections: edges || [] },
+    { projectId, erd: nodes || [], connections: edges || [] },
     snackbar
   );
 }

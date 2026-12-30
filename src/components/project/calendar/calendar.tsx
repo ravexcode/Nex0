@@ -121,7 +121,7 @@ export default function Calendar({ projectId }: Props) {
       },
     };
 
-    const success = await createEvent(team.team_id, enriched, snackbar, router);
+    const success = await createEvent(team.project_id, enriched, snackbar, router);
     if (!success) return;
 
     setTeam((prev) => {
@@ -139,7 +139,7 @@ export default function Calendar({ projectId }: Props) {
     if (!team) return;
 
     const success = await updateEvent(
-      team.team_id,
+      team.project_id,
       index,
       event,
       snackbar,
@@ -160,7 +160,7 @@ export default function Calendar({ projectId }: Props) {
   async function handleDeleteEvent(index: number) {
     if (!team) return;
 
-    const success = await deleteEvent(team.team_id, index, snackbar, router);
+    const success = await deleteEvent(team.project_id, index, snackbar, router);
     if (!success) return;
 
     setTeam((prev) => {

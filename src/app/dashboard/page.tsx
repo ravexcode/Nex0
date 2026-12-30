@@ -14,7 +14,7 @@ import Team, { Ticket } from "@/types/team.types";
 import { getUser } from "@/modules/user.module";
 import { needsOnboarding } from "@/utils/onboarding";
 
-type OpenIssue = Ticket & { teamId: number; teamName: string };
+type OpenIssue = Ticket & { projectId: number; teamName: string };
 
 export default function Dashboard() {
   const router = useRouter();
@@ -56,7 +56,7 @@ export default function Dashboard() {
     for (const team of user?.teams ?? []) {
       for (const ticket of team.tickets ?? []) {
         if (!ticket.is_completed) {
-          issues.push({ ...ticket, teamId: team.team_id, teamName: team.name });
+          issues.push({ ...ticket, projectId: team.project_id, teamName: team.name });
         }
       }
     }
@@ -153,8 +153,8 @@ export default function Dashboard() {
                       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                         {teams.map((team: Team, index: number) => (
                           <ProjectCard
-                            key={team.team_id}
-                            id={team.team_id}
+                            key={team.project_id}
+                            id={team.project_id}
                             title={team.name}
                             description={team.description}
                             index={index}
@@ -162,7 +162,7 @@ export default function Dashboard() {
                             tags={team.tags!}
                             members={team.integrants?.length ?? 0}
                             openIssues={(team.tickets ?? []).filter((ticket) => !ticket.is_completed).length}
-                            goToTeam={() => { return router.push(`/projects/${team.team_id}`) }}
+                            goToTeam={() => { return router.push(`/projects/${team.project_id}`) }}
                           />
                         ))}
                       </div>
@@ -216,9 +216,9 @@ export default function Dashboard() {
                       openIssues.length > 0 ? (
                         <ul className="flex flex-col">
                           {openIssues.slice(0, 6).map((issue, index) => (
-                            <li key={`${issue.teamId}-${issue.title}-${index}`}>
+                            <li key={`${issue.projectId}-${issue.title}-${index}`}>
                               <Link
-                                href={`/projects/${issue.teamId}/tickets`}
+                                href={`/projects/${issue.projectId}/tickets`}
                                 className={rowClass}>
                                 <CircleDotIcon size={15} strokeWidth={2} className="shrink-0 text-amber-400" aria-hidden />
                                 <span className="min-w-0 flex-1 truncate text-sm text-text">{issue.title}</span>

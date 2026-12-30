@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import SideBar from "@/components/dashboard/sidebar";
 import { SettingsSkeleton } from "@/components/screens/skeletons";
 import AiProvidersSettings from "@/components/settings/ai-providers-settings";
+import TeamSettings from "@/components/settings/team-settings";
 import {
   SettingsActions,
   SettingsPanel,
@@ -20,8 +21,9 @@ import { UserData } from "@/types/user.types";
 import { getSessionStr, logOut } from "@/services/session.service";
 import { getUser } from "@/modules/user.module";
 import { apiFetch } from "@/utils/http";
+import { planName } from "@/utils/plans";
 
-type PaymentRow = { plan?: string; paid_at?: string };
+type PaymentRow = { plan?: string; paid_at?: string; payment_type?: string };
 
 const SECTIONS = [
   { id: "profile", label: "Profile" },
@@ -29,6 +31,7 @@ const SECTIONS = [
   { id: "mcp", label: "MCP" },
   { id: "support", label: "Support" },
   { id: "billing", label: "Billing" },
+  { id: "team", label: "Team" },
   { id: "danger", label: "Danger zone" },
 ];
 
@@ -110,7 +113,7 @@ export default function ConfigurationPage() {
       <main id="content" className="relative z-3 h-[calc(100dvh-3.5rem)] w-full overflow-auto md:h-dvh">
         <SettingsShell
           title="Settings"
-          description="Your account, AI providers, MCP, support, and billing."
+          description="Your account, AI providers, MCP, support, billing, and team."
           sections={SECTIONS}
           active={section}
           onSelect={(id) => {
@@ -126,7 +129,7 @@ export default function ConfigurationPage() {
               <SettingsPanel title="Profile" description="How you appear in NexZero.">
                 <SettingsRow
                   title="Profile photo"
-                  description="PNG, JPEG, or WebP. Available on Pro and Enterprise."
+                  description="PNG, JPEG, or WebP. Available on Pro and higher."
                   htmlFor="profile-photo">
                   <div className="flex items-center gap-3">
                     {user.avatar_url ? (
@@ -160,7 +163,7 @@ export default function ConfigurationPage() {
                             window.localStorage.removeItem("user");
                             showSnackbar("Profile picture saved.", "valid", snackbar);
                           } else {
-                            showSnackbar(response.data?.message ?? "Profile pictures need a Pro or Enterprise plan.", "warn", snackbar);
+                            showSnackbar(response.data?.message ?? "Profile pictures need a Pro plan or higher.", "warn", snackbar);
                           }
                         }}
                       />
@@ -263,7 +266,10 @@ export default function ConfigurationPage() {
                     <ul className="flex flex-col gap-2">
                       {payments.map((payment, index) => (
                         <li key={`${payment.plan}-${payment.paid_at}-${index}`} className="flex justify-between gap-4 text-sm text-text-secondary">
-                          <span className="text-text">{payment.plan ?? "Plan"}</span>
+                          <span className="text-text">
+                            {planName(payment.plan)}
+                            {payment.payment_type === "team" && <span className="text-text-tertiary"> · paid by your team</span>}
+                          </span>
                           <time dateTime={payment.paid_at}>{payment.paid_at ? new Date(payment.paid_at).toLocaleDateString() : "Date unavailable"}</time>
                         </li>
                       ))}
@@ -274,6 +280,8 @@ export default function ConfigurationPage() {
               )}
             </SettingsPanel>
           )}
+
+          {section === "team" && <TeamSettings userId={user.id} />}
 
           {section === "danger" && (
             <form

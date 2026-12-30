@@ -1,0 +1,181 @@
+//Next imports
+import { type NextRequest, NextResponse } from "next/server";
+import { headers } from "next/headers";
+
+//Lib imports
+import supabase from "@/lib/server/db";
+import { resend } from "@/lib/server/resend";
+
+//Resend templates
+import { RequestTemplate } from "@/lib/server/email-templates";
+
+//Types imports
+import { ParamsType } from "@/app/api/projects/[projectId]/params.type";
+
+//Handlers imports
+import {
+  serverErrorHandler,
+  notFoundErrorHandler,
+  supabaseErrorHandler,
+  unauthorizedErrorHandler,
+  badRequestErrorHandler,
+  resendErrorHandler,
+  errorTemplate
+} from "@/app/api/handlers";
+
+//Send request
+export async function POST(req: NextRequest, { params }: ParamsType) {
+  try {
+    //Gets the data
+    const token = (await headers()).get("Authorization");
+    const { requested_email } = await req.json();
+    const { projectId } = await params;
+
+    if(!requested_email || !projectId) return badRequestErrorHandler();
+
+    if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
+
+    //Gets the user from Supabase Auth
+    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
+
+    //Verifies if the user has been returned
+    if(!user) return notFoundErrorHandler("User not found");
+
+    //Verifies if there's an error
+    if(getUserError) return unauthorizedErrorHandler(getUserError.message);
+
+    //Gets the team data
+    const { data: team, error: getTeamError } = await supabase
+    .from("projects")
+    .select("*")
+    .eq("project_id", projectId)
+    .maybeSingle();
+
+    //Verifies if the team data has been gotten
+    if(!team) return notFoundErrorHandler("Team don't found");
+
+    //Verifies if there's no error
+    if(getTeamError) return supabaseErrorHandler(getTeamError);
+
+    //Verifies if the user is in the team
+    if(!team?.integrants_id.includes(user.id)) return unauthorizedErrorHandler("You aren't in the team");
+
+    if(team.is_private) return unauthorizedErrorHandler("Private projects do not accept new members");
+
+    //Searchs the user
+    const { data: requested, error: getRequestedError } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("email", requested_email)
+    .maybeSingle();
+
+    //Error handlers
+    if(!requested) return notFoundErrorHandler("Profile don't found");
+    if(getRequestedError) return supabaseErrorHandler(getRequestedError);
+    
+    const pending = Array.isArray(requested.request) ? requested.request : [];
+
+    if (pending.some((item: { id?: string | number }) => String(item.id) === String(projectId))) {
+      return errorTemplate(
+        "User already requested",
+        "Conflict",
+        409
+      );
+    }
+    
+    //Sends the email
+    const { error: resendError } = await resend
+    .emails
+    .send({
+      from: 'NexZero <noreply@ravexcode.com>',
+      to: requested_email,
+      subject: "Request recivied",
+      react: RequestTemplate({
+        username: requested.display_name,
+        link: `${process.env.API_URL ?? "http://localhost:7000"}/projects/${projectId}/accept-request`
+      })
+    });
+
+    //Error handlers
+    if(resendError) return resendErrorHandler(resendError);
+
+    //Updates user
+    const { error: saveRequestError } = await supabase
+    .from("profiles")
+    .update({
+      request: [
+        ...pending,
+        {
+          name: team.name,
+          id: projectId,
+          sent_at: new Date()
+        }
+      ]
+    })
+    .eq("id", requested.id);
+
+    if(saveRequestError) return supabaseErrorHandler(saveRequestError);
+
+    //Success response
+    return NextResponse.json({ message: "Request sent successfully!" });
+  } catch(e: unknown) {
+    return serverErrorHandler(e);
+  }
+}
+
+export async function DELETE(req: NextRequest, { params }: ParamsType) {
+  try {
+    //Gets the data
+    const token = (await headers()).get("Authorization");
+    const { request_index } = await req.json();
+    const { projectId } = await params;
+
+    if(typeof request_index !== "number" || !projectId) return badRequestErrorHandler();
+
+    if(!token) return unauthorizedErrorHandler("Authorization token not inserted");
+
+    //Gets the user from Supabase Auth
+    const { data: { user }, error: getUserError } = await supabase.auth.getUser(token);
+
+    //Verifies if the user has been returned
+    if(!user) return notFoundErrorHandler("User not found");
+
+    //Verifies if there's an error
+    if(getUserError) return unauthorizedErrorHandler(getUserError.message);
+
+    //Searchs the user
+    const { data: profile, error: getRequestedError } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+    //Error handlers
+    if(!profile) return notFoundErrorHandler("Profile don't found");
+
+    if(getRequestedError) return supabaseErrorHandler(getRequestedError);
+
+    //Delete request
+    const updatedRequests = (Array.isArray(profile.request) ? profile.request : []).filter(
+      (
+        _ : unknown,
+        index : number
+      ) => index !== request_index
+    );
+
+    //Sets the value in the user
+    const { error: updateUserError } = await supabase
+    .from("profiles")
+    .update({
+      request: updatedRequests
+    })
+    .eq("id", user.id);
+
+    if(updateUserError) return supabaseErrorHandler(updateUserError);
+
+    //Returns success
+    return NextResponse.json({ message: "Request deleted successfully" });
+  } catch(e: unknown) {
+    return serverErrorHandler(e);
+  }
+}

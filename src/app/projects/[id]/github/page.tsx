@@ -18,7 +18,7 @@ export default function GithubPage() {
   const params = useParams();
   const router = useRouter();
   const snackbar = useRef(null);
-  const teamId = Number(params.id);
+  const projectId = Number(params.id);
 
   const [user, setUser] = useState<UserData>();
   const [team, setTeam] = useState<Team>();
@@ -32,7 +32,7 @@ export default function GithubPage() {
   async function refresh() {
     const token = getSessionStr();
     if (!token) return router.push("/auth/signin");
-    const response = await loadGithubRequest(token, teamId);
+    const response = await loadGithubRequest(token, projectId);
     if (response.status >= 400) {
       setStatus(response.data.message || "GitHub integration is unavailable");
       return;
@@ -49,7 +49,7 @@ export default function GithubPage() {
 
   useEffect(() => {
     async function load() {
-      const data = await loadOverviewPage(teamId, router, snackbar);
+      const data = await loadOverviewPage(projectId, router, snackbar);
       if (!data) return;
       setUser(data.user);
       setTeam(data.team);
@@ -62,7 +62,7 @@ export default function GithubPage() {
   async function connect() {
     const token = getSessionStr();
     if (!token) return;
-    const response = await connectGithubRequest(token, teamId, owner, repo);
+    const response = await connectGithubRequest(token, projectId, owner, repo);
     if (response.status >= 400) {
       setStatus(response.data.message || "Could not connect the repository");
       return;
@@ -76,7 +76,7 @@ export default function GithubPage() {
   async function disconnect() {
     const token = getSessionStr();
     if (!token) return;
-    const response = await disconnectGithubRequest(token, teamId);
+    const response = await disconnectGithubRequest(token, projectId);
     if (response.status >= 400) {
       setStatus(response.data.message || "Could not disconnect the repository");
       return;

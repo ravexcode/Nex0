@@ -1,7 +1,8 @@
+import type { PaidPlan } from "@/utils/plans";
 import { captureRequest } from "@/client/payment";
 
 type CaptureData = {
-  plan: "pro" | "enterprise";
+  plan: PaidPlan;
   token: string;
 }
 

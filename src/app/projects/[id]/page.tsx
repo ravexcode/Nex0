@@ -100,7 +100,7 @@ export default function TeamPage(){
 
               <p
               className="text-sm opacity-80 font-light mt-2">
-                Team ID: {team.team_id}
+                Team ID: {team.project_id}
               </p>
 
               <p

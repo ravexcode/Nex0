@@ -13,7 +13,7 @@ interface Props {
   content: Ticket;
   userId: string;
   index: number;
-  teamId: ParamValue;
+  projectId: ParamValue;
   router: AppRouterInstance;
 }
 
@@ -27,7 +27,7 @@ export default function TicketCard(props: Props) {
     <section
     className="rounded-md min-h-max md:h-65 xl:h-60 bg-surface border border-border duration-150 hover:border-main hover:-translate-y-1 p-4 relative cursor-pointer flex flex-col"
     onClick={() => {
-      props.router.push(`/projects/${props.teamId}/tickets/${props.index}`);
+      props.router.push(`/projects/${props.projectId}/tickets/${props.index}`);
       return;
     }}>
 

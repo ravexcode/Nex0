@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import supabase from "@/lib/server/db";
 
 //Handlers imports
+import { currentPlan } from "@/utils/plans";
 import {
   notFoundErrorHandler,
   supabaseErrorHandler,
@@ -38,8 +39,8 @@ export async function GET(
     if(!user) return notFoundErrorHandler("User not found");
 
     const { data: teams, error: getTeamsError } = await supabase
-    .from("teams")
-    .select("team_id, name, status, description, tags, is_private, integrants_id")
+    .from("projects")
+    .select("project_id, name, status, description, tags, is_private, integrants_id")
     .contains( "integrants_id", [ id ] );
 
     if(getTeamsError) return supabaseErrorHandler(getTeamsError);
@@ -52,18 +53,12 @@ export async function GET(
     if(getPaymentsError) return supabaseErrorHandler(getPaymentsError);
 
     // Plan shown on the profile: the last payment counts for 30 days.
-    let plan = String(user.plan || "free");
-    const lastPayment = Array.isArray(payments) ? payments[payments.length - 1] : null;
-    if(lastPayment?.paid_at && lastPayment?.plan) {
-      const expires = new Date(lastPayment.paid_at);
-      expires.setDate(expires.getDate() + 30);
-      if(new Date() <= expires) plan = String(lastPayment.plan).replaceAll('"', "");
-    }
+    const plan = currentPlan(user.plan, payments);
 
     const visibleTeams = (teams || [])
     .filter((team: { is_private?: boolean }) => !team.is_private)
-    .map(({ team_id, name, status, description, tags }: { team_id: number, name: string, status: string, description: string, tags?: string[] }) => ({
-      team_id, name, status, description, tags
+    .map(({ project_id, name, status, description, tags }: { project_id: number, name: string, status: string, description: string, tags?: string[] }) => ({
+      project_id, name, status, description, tags
     }));
 
     return NextResponse.json({
