@@ -16,15 +16,40 @@ function getSupabaseData() {
   throw new Error("Supabase URL or ANON Key not found");
 }
 
+// The shared client never holds a user session: auth state is not persisted
+// or refreshed, so every query runs with the server key, never with the JWT
+// of whoever signed in last.
+const serverAuthOptions = {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+};
+
 // Local JSON store keeps the app usable when Supabase is only a placeholder.
 const supabase = (
   localStoreEnabled()
     ? createLocalClient()
     : createClient(
       getSupabaseData().url,
-      getSupabaseData().key
+      getSupabaseData().key,
+      serverAuthOptions
     )
 ) as unknown as SupabaseClient;
+
+/**
+ * A fresh client for sign-in, sign-up, OAuth and token refresh. Those calls
+ * store a session on the client they run on, so they must never run on the
+ * shared client above. One per request.
+ */
+export function createAuthClient() {
+  return (
+    localStoreEnabled()
+      ? createLocalClient()
+      : createClient(getSupabaseData().url, getSupabaseData().key, serverAuthOptions)
+  ) as unknown as SupabaseClient;
+}
 
 //Exports the supabase client
 export default supabase

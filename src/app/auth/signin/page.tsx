@@ -74,7 +74,8 @@ export default function LogInPage() {
                 password
               },
               setIsFormDisponible,
-              router
+              router,
+              snackbar
             )}
             title="Welcome back!"
             submitText="Sign in"
@@ -85,14 +86,17 @@ export default function LogInPage() {
                 <p className="text-sm text-text-secondary">Sign in with</p>
                 <ProviderButton
                 provider="Github"
+                snackbar={snackbar}
                 toggler={setIsFormDisponible}
                 toggled={isFormDisponible} />
                 <ProviderButton
                 provider="Google"
+                snackbar={snackbar}
                 toggler={setIsFormDisponible}
                 toggled={isFormDisponible} />
                 <ProviderButton
                 provider="Gitlab"
+                snackbar={snackbar}
                 toggler={setIsFormDisponible}
                 toggled={isFormDisponible} />
               </div>

@@ -80,7 +80,8 @@ export default function RegisterPage() {
             },
             setIsFormDisponible,
             confirm,
-            router
+            router,
+            snackbar
           )}
           title="Get started!"
           submitText="Sign up"
@@ -91,14 +92,17 @@ export default function RegisterPage() {
               <p className="text-sm text-text-secondary">Sign up with</p>
               <ProviderButton
               provider="Github"
+              snackbar={snackbar}
               toggled={isFormDisponible}
               toggler={setIsFormDisponible} />
               <ProviderButton
               provider="Google"
+              snackbar={snackbar}
               toggled={isFormDisponible}
               toggler={setIsFormDisponible} />
               <ProviderButton
               provider="Gitlab"
+              snackbar={snackbar}
               toggler={setIsFormDisponible}
               toggled={isFormDisponible} />
             </div>
@@ -143,7 +147,8 @@ export default function RegisterPage() {
               setPassword(e.target.value)
             }}
             title="Insert your password"
-            name="password"/>
+            name="password"
+            isNew/>
 
             <span className="h-3"></span>
 

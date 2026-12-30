@@ -1,7 +1,7 @@
 //Lib imports
-import supabase from "@/lib/server/db";
+import supabase, { createAuthClient } from "@/lib/server/db";
 
-import { serverErrorHandler, badRequestErrorHandler } from "@/app/api/handlers";
+import { serverErrorHandler, badRequestErrorHandler, errorTemplate } from "@/app/api/handlers";
 
 //NextJS imports
 import { type NextRequest, NextResponse } from "next/server";
@@ -10,20 +10,33 @@ export async function POST(req: NextRequest) {
   try {
     const { email, password, name } = await req.json();
 
-    if(!email || !password || !name) return badRequestErrorHandler();
+    if(typeof email !== "string" || typeof password !== "string" || typeof name !== "string" || !email || !password || !name.trim()) {
+      return badRequestErrorHandler();
+    }
 
-    const { data, error } = await supabase.auth.signUp({
-      email,
+    if(password.length < 8) {
+      return errorTemplate("Password must be at least 8 characters", "Bad Request", 400);
+    }
+
+    const { data, error } = await createAuthClient().auth.signUp({
+      email: email.trim(),
       password,
       options: {
         data: {
-          display_name: name,
+          display_name: name.trim(),
         },
         emailRedirectTo: `${process.env.API_URL || "http://localhost:7000"}/oauth/callback`,
       }
     });
 
-    if(error) return serverErrorHandler(error);
+    if(error) {
+      const status = (error as { status?: number }).status;
+      return errorTemplate(
+        error.message || "Could not create the account",
+        "Bad Request",
+        status && status >= 400 && status < 500 ? status : 400
+      );
+    }
 
     //Creates the profile row for the new user
     if(data.user) {
@@ -31,8 +44,8 @@ export async function POST(req: NextRequest) {
       .from("profiles")
       .insert({
         id: data.user.id,
-        email,
-        display_name: name,
+        email: email.trim(),
+        display_name: name.trim(),
         to_do_list: []
       });
 
@@ -41,8 +54,11 @@ export async function POST(req: NextRequest) {
       if(profileError) console.error("Profile insert failed:", profileError.message);
     }
 
+    // With email confirmation on, Supabase returns no session until the
+    // user clicks the link in the email.
     return NextResponse.json({
-      message: "Signed up successfully",
+      message: data.session ? "Signed up successfully" : "Check your email to confirm your account",
+      needs_confirmation: !data.session,
       token: data.session?.access_token,
       refresh_token: data.session?.refresh_token
     }, {

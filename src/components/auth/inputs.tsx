@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 const inputClasses = {
   container: "relative flex w-full flex-col items-start justify-center gap-1.5",
   label: "text-sm text-text-secondary",
-  input: "min-h-11 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-[#878787] transition-[border-color,box-shadow] duration-150 hover:border-border-hover focus-visible:border-main md:text-sm"
+  input: "min-h-11 w-full rounded-md border border-border bg-surface-hover px-3 py-2 text-base text-text placeholder:text-text-tertiary transition-[border-color,box-shadow] duration-150 hover:border-border-hover focus-visible:border-main md:text-sm"
 }
 
 export function Input(props : {
@@ -18,7 +18,7 @@ export function Input(props : {
   const id = useId();
   const autoComplete =
     props.type === "email" ? "email" :
-    props.name === "name" ? "username" :
+    props.name === "name" ? "name" :
     "on";
 
   return (
@@ -36,6 +36,7 @@ export function Input(props : {
       name={props.name}
       type={props.type}
       autoComplete={autoComplete}
+      required
       spellCheck={props.type === "email" ? false : undefined}
       placeholder={props.guide}
       className={inputClasses.input}/>
@@ -46,6 +47,8 @@ export function Input(props : {
 export function PasswordInput(props : {
   title: string;
   name: string;
+  // Sign-up fields: browsers offer to generate and save a new password.
+  isNew?: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
   value: string;
 }){
@@ -67,7 +70,8 @@ export function PasswordInput(props : {
         id={id}
         name={props.name}
         type={isShown ? "text" : "password"}
-        autoComplete={props.name === "confirm" ? "new-password" : "current-password"}
+        autoComplete={props.isNew || props.name === "confirm" ? "new-password" : "current-password"}
+        required
         onChange={(e) => props.onChange(e)}
         value={props.value}
         placeholder="Enter a password…"

@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import supabase from "@/lib/server/db";
+import supabase, { createAuthClient } from "@/lib/server/db";
 import { decryptSecret, encryptSecret } from "./secrets";
 
 export type StoredMcpSession = {
@@ -151,7 +151,7 @@ async function activateSession(accessToken: string, refreshToken?: string | null
 
   if (!refreshToken) return null;
 
-  const refreshed = await supabase.auth.refreshSession({ refresh_token: refreshToken });
+  const refreshed = await createAuthClient().auth.refreshSession({ refresh_token: refreshToken });
   const nextAccess = refreshed.data.session?.access_token;
   const nextRefresh = refreshed.data.session?.refresh_token ?? refreshToken;
   const user = refreshed.data.user ?? refreshed.data.session?.user;

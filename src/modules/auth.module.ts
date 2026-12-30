@@ -20,30 +20,34 @@ type SignUpCredentials = {
 export function signInModule(
   e: React.SubmitEvent<HTMLFormElement>,
   credentials: SignInCredentials,
-  setLoading: React.Dispatch<React.SetStateAction<boolean>>,
-  router: AppRouterInstance
+  setAvailable: React.Dispatch<React.SetStateAction<boolean>>,
+  router: AppRouterInstance,
+  snackbar: React.RefObject<null>
 ) {
   return signInService(
     e,
     credentials,
-    setLoading, 
-    router
+    setAvailable,
+    router,
+    snackbar
   );
 }
 
 export function signUpModule(
   e: React.SubmitEvent<HTMLFormElement>,
   credentials: SignUpCredentials,
-  setLoading: React.Dispatch<React.SetStateAction<boolean>>,
+  setAvailable: React.Dispatch<React.SetStateAction<boolean>>,
   confirm: string,
-  router: AppRouterInstance
+  router: AppRouterInstance,
+  snackbar: React.RefObject<null>
 ) {
   return signUpService(
     e,
     credentials,
-    setLoading, 
+    setAvailable,
     confirm,
-    router
+    router,
+    snackbar
   );
 }
 

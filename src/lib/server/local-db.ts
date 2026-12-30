@@ -306,7 +306,17 @@ export function createLocalClient() {
         user.last_sign_in_at = new Date().toISOString();
         writeStore(store);
         return {
-          data: { session: { access_token: token }, user: publicUser(user) },
+          data: { session: { access_token: token, refresh_token: token }, user: publicUser(user) },
+          error: null,
+        };
+      },
+      async refreshSession({ refresh_token }: { refresh_token: string }) {
+        const store = readStore();
+        const userId = store.sessions[refresh_token];
+        const user = store.users.find((item) => item.id === userId);
+        if (!user) return { data: { session: null, user: null }, error: { message: "Invalid refresh token" } };
+        return {
+          data: { session: { access_token: refresh_token, refresh_token }, user: publicUser(user) },
           error: null,
         };
       },
@@ -323,8 +333,14 @@ export function createLocalClient() {
           last_sign_in_at: new Date().toISOString(),
         };
         store.users.push(user);
+        // The local store has no email confirmation: sign the user in.
+        const token = `local.${randomUUID()}`;
+        store.sessions[token] = user.id;
         writeStore(store);
-        return { data: { user: publicUser(user), session: null }, error: null };
+        return {
+          data: { user: publicUser(user), session: { access_token: token, refresh_token: token } },
+          error: null,
+        };
       },
       async signInWithOAuth() {
         return {
