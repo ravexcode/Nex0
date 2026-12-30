@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+
+import LoadingDashboard from "@/components/screens/loading-screen";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -13,5 +16,5 @@ export default function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <Suspense fallback={<LoadingDashboard />}>{children}</Suspense>;
 }
